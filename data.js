@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-29T04:42:56+09:00",
+  updatedAt: "2026-11-29T05:38:14+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -27634,7 +27634,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 5패·6위·승점 8, 한국전력(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 04:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 05:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -27986,7 +27986,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 4패·5위·승점 8, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 04:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 05:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-28 END */,
@@ -38842,7 +38842,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 5승 2패·1위·승점 15, 현대캐피탈(원정) 5승 2패·3위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 04:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 05:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -39148,7 +39148,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 0승 7패·7위·승점 1, 도로공사(원정) 6승 1패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 04:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 05:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -42449,6 +42449,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "엘체 2-3 아틀레티코 마드리드: 시메오네의 팀은 5골 스릴러 이후 속도를 유지합니다",
+              "description": "아틀레티코 마드리드는 엘체를 상대로 골로 승리한 후 라리가 선두 바르셀로나와 승점 2점 차이를 유지했습니다.",
+              "titleEn": "Elche 2-3 Atletico Madrid: Simeone's side keep pace after five-goal thriller",
+              "descriptionEn": "Atletico Madrid held on to remain within two points of LaLiga leaders Barcelona after their goal-laden win over Elche.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/ab4w4grucrnu16y26a7zxitpw-elche-2-3-atletico-madrid-simeones-side-keep-pace-after-five-goal-thriller",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-28T20:06:26Z"
+            },
             "playerOfTheMatch": {
               "name": "Julián Álvarez",
               "teamEn": "Atlético Madrid",
@@ -43081,6 +43092,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "입스위치 타운 2-2 애스턴 빌라: 에메리의 부하들이 4연속 무승부에서 기회를 놓쳤습니다.",
+              "description": "Aston Villa는 프리미어 리그 8경기에서 무패했지만, 입스위치 타운에 의해 막힌 후 마지막 4경기에서 각각 무패를 기록했습니다.",
+              "titleEn": "Ipswich Town 2-2 Aston Villa: Emery's men rue missed chances in fourth straight draw",
+              "descriptionEn": "Aston Villa are unbeaten in eight Premier League games, but have drawn each of their last four, after being pegged back by Ipswich Town.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/zvmsrya3l7ko1rcnz43xzgki6-ipswich-town-2-2-aston-villa-emerys-men-rue-missed-chances-fourth-straight-draw",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-28T19:47:39Z"
+            },
             "playerOfTheMatch": {
               "name": "Johan Manzambi",
               "teamEn": "Aston Villa",
