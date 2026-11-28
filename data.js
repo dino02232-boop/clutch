@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-29T06:16:18+09:00",
+  updatedAt: "2026-11-29T06:34:14+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20578,7 +20578,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 5패·6위·승점 8, 한국전력(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 05:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -20930,7 +20930,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 4패·5위·승점 8, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 05:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-28 END */,
@@ -31786,7 +31786,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 5승 2패·1위·승점 15, 현대캐피탈(원정) 5승 2패·3위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:16 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32092,13 +32092,13 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 0승 7패·7위·승점 1, 도로공사(원정) 6승 1패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:16 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
 
         /* SOCCER-AUTO 2026-11-29 START */
-        {
+                {
           "id": "soccer-bre-man-20261129",
           "espnId": "401879226",
           "sport": "soccer",
@@ -32152,6 +32152,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 맨체스터 유나이티드가 19위(승점 8, 득실 -13)로 하위권, 브렌트퍼드가 5위(승점 20, 득실 +13)로 상위권입니다. 홈에서 맨체스터 유나이티드는 1승 2무 3패, 원정에서 브렌트퍼드는 1승 4무 1패이고, 최근 5경기는 맨체스터 유나이티드 1승 2무 2패, 브렌트퍼드 2승 1무 2패입니다. 두 팀 평균 득점을 합치면 3.2골, 평균 실점은 3.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 4,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "2",
+                "2"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -32309,13 +32326,13 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "name": "Sepp van den Berg",
-                    "rating": 8.0,
+                    "rating": 7.9,
                     "pos": "DF",
                     "starter": true
                   },
                   {
                     "name": "Michael Kayode",
-                    "rating": 7.8,
+                    "rating": 7.7,
                     "pos": "DF",
                     "starter": true
                   },
@@ -32333,14 +32350,8 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "name": "Jaidon Anthony",
-                    "rating": 7.0,
+                    "rating": 7.1,
                     "pos": "FW",
-                    "starter": true
-                  },
-                  {
-                    "name": "Mamadou Sangaré",
-                    "rating": 7.0,
-                    "pos": "MF",
                     "starter": true
                   },
                   {
@@ -32348,6 +32359,12 @@ window.CLUTCH_DATA = {
                     "rating": 6.9,
                     "pos": "FW",
                     "starter": false
+                  },
+                  {
+                    "name": "Mamadou Sangaré",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
                   },
                   {
                     "name": "Mathias Jensen",
@@ -32483,19 +32500,19 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "name": "Bryan Mbeumo",
-                    "rating": 7.4,
+                    "rating": 7.3,
                     "pos": "FW",
                     "starter": false
                   },
                   {
                     "name": "Youri Tielemans",
-                    "rating": 7.1,
+                    "rating": 7.2,
                     "pos": "MF",
                     "starter": true
                   },
                   {
                     "name": "Kobbie Mainoo",
-                    "rating": 6.9,
+                    "rating": 7.1,
                     "pos": "MF",
                     "starter": true
                   },
@@ -32507,7 +32524,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "name": "Amad Diallo",
-                    "rating": 6.6,
+                    "rating": 6.7,
                     "pos": "FW",
                     "starter": true
                   },
@@ -32522,12 +32539,6 @@ window.CLUTCH_DATA = {
                     "rating": 6.6,
                     "pos": "FW",
                     "starter": false
-                  },
-                  {
-                    "name": "Harry Maguire",
-                    "rating": 6.4,
-                    "pos": "DF",
-                    "starter": true
                   },
                   {
                     "name": "Leny Yoro",
@@ -32548,8 +32559,14 @@ window.CLUTCH_DATA = {
                     "starter": true
                   },
                   {
-                    "name": "Diogo Dalot",
+                    "name": "Harry Maguire",
                     "rating": 6.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diogo Dalot",
+                    "rating": 6.2,
                     "pos": "DF",
                     "starter": true
                   },
@@ -32561,7 +32578,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "name": "Senne Lammens",
-                    "rating": 4.2,
+                    "rating": 4.1,
                     "pos": "GK",
                     "starter": true
                   }
@@ -32610,9 +32627,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795532,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-cov-lee-20261129",
           "espnId": "401879227",
           "sport": "soccer",
@@ -32666,6 +32684,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 리즈 유나이티드가 6위(승점 20, 득실 +8)로 상위권, 코번트리 시티가 16위(승점 12, 득실 -11)로 하위권입니다. 홈에서 리즈 유나이티드는 3승 3무, 원정에서 코번트리 시티는 1승 5패이고, 최근 5경기는 리즈 유나이티드 2승 2무 1패, 코번트리 시티 2승 3패입니다. 두 팀 평균 득점을 합치면 2.5골, 평균 실점은 2.8골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "2",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -33131,9 +33166,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795531,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-ath-mcf-20261129",
           "espnId": "401882790",
           "sport": "soccer",
@@ -33187,6 +33223,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 말라가가 20위(승점 5, 득실 -16)로 하위권, 아틀레틱 빌바오가 7위(승점 19, 득실 +4)로 중위권입니다. 홈에서 말라가는 3무 4패, 원정에서 아틀레틱 빌바오는 2승 2무 2패이고, 최근 5경기는 말라가 1승 1무 3패, 아틀레틱 빌바오 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 2.4골, 평균 실점은 3.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 4,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "4",
+                "0"
+              ],
+              "home": [
+                "1",
+                "2"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -33652,9 +33705,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868147,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-laz-tor-20261129",
           "espnId": "401874826",
           "sport": "soccer",
@@ -33708,6 +33762,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 토리노가 13위(승점 14, 득실 -4)로 중위권, 라치오가 1위(승점 35, 득실 +20)로 상위권입니다. 홈에서 토리노는 2승 1무 4패, 원정에서 라치오는 6승 1무이고, 최근 5경기는 토리노 1승 1무 3패, 라치오 4승 1무입니다. 두 팀 평균 득점을 합치면 3.5골, 평균 실점은 2.3골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -34167,9 +34238,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749767,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-atm-elc-20261129",
           "espnId": "401882793",
           "sport": "soccer",
@@ -34223,6 +34295,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 엘체가 19위(승점 11, 득실 -7)로 하위권, 아틀레티코 마드리드가 2위(승점 34, 득실 +17)로 상위권입니다. 홈에서 엘체는 1무 6패, 원정에서 아틀레티코 마드리드는 7승 1패이고, 최근 5경기는 엘체 2승 1무 2패, 아틀레티코 마드리드 3승 2패입니다. 두 팀 평균 득점을 합치면 3.3골, 평균 실점은 2.6골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 3,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "3",
+                "0"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -34680,9 +34769,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868144,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-avl-ips-20261129",
           "espnId": "401878752",
           "sport": "soccer",
@@ -34736,6 +34826,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 입스위치 타운이 15위(승점 12, 득실 -7)로 하위권, 애스턴 빌라가 11위(승점 15, 득실 -3)로 중위권입니다. 홈에서 입스위치 타운은 2승 2무 2패, 원정에서 애스턴 빌라는 2승 3무 1패이고, 최근 5경기는 입스위치 타운 2무 3패, 애스턴 빌라 3무 2패입니다. 두 팀 평균 득점을 합치면 2.7골, 평균 실점은 3.6골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -35163,9 +35270,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795530,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-sge-vfb-20261129",
           "espnId": "401884726",
           "sport": "soccer",
@@ -35219,6 +35327,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 슈투트가르트가 8위(승점 14, 득실 0)로 중위권, 아인트라흐트 프랑크푸르트가 7위(승점 16, 득실 -4)로 중위권입니다. 홈에서 슈투트가르트는 2승 1무 2패, 원정에서 아인트라흐트 프랑크푸르트는 1승 3무 2패이고, 최근 5경기는 슈투트가르트 2승 1무 2패, 아인트라흐트 프랑크푸르트 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 3.1골, 평균 실점은 3.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -35647,7 +35772,8 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881240,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
         {
           "id": "soccer-gen-int-20261129",
