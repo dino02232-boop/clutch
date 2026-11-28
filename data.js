@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-29T06:34:14+09:00",
+  updatedAt: "2026-11-29T07:33:26+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20578,7 +20578,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 5패·6위·승점 8, 한국전력(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 07:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -20930,7 +20930,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 4패·5위·승점 8, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 07:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-28 END */,
@@ -31786,7 +31786,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 5승 2패·1위·승점 15, 현대캐피탈(원정) 5승 2패·3위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 07:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32092,7 +32092,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 0승 7패·7위·승점 1, 도로공사(원정) 6승 1패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 07:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -35775,7 +35775,7 @@ window.CLUTCH_DATA = {
           },
           "status": "final"
         },
-        {
+                {
           "id": "soccer-gen-int-20261129",
           "espnId": "401874977",
           "sport": "soccer",
@@ -35858,6 +35858,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 인터 밀란이 3위(승점 29, 득실 +15)로 상위권, 제노아가 10위(승점 16, 득실 -3)로 중위권입니다. 홈에서 인터 밀란은 6전 전승, 원정에서 제노아는 2승 3패이고, 최근 5경기는 인터 밀란 3승 1무 1패, 제노아 4승 1패입니다. 두 팀 평균 득점을 합치면 3.8골, 평균 실점은 2.7골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 4,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "3",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -35970,7 +35987,99 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 1명"
+                "injurySummary": "결장 2명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Kingsley Ehizibue",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hamed Traorè",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Junior Messias",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Samuel Wiafe",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Johan Vásquez",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Mitaj",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mikael Egill Ellertsson",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Morten Frendrup",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Vítinha",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lorenzo Venturino",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Milutin Osmajić",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Franz-Ethan Meichtry",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alessandro Marcandalli",
+                    "rating": 5.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sebastian Otoa",
+                    "rating": 5.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Justin Bijlow",
+                    "rating": 4.6,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "INT",
@@ -36086,7 +36195,93 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 2명"
+                "injurySummary": "결장 2명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Marcus Thuram",
+                    "rating": 8.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Petar Sučić",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lautaro Martínez",
+                    "rating": 8.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Curtis Jones",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ivan Provedel",
+                    "rating": 8.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Dimarco",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yann Aurel Bisseck",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andy Diouf",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Augusto",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicolò Barella",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Manuel Akanji",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Francesco Pio Esposito",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "John Stones",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Piotr Zieliński",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -36131,9 +36326,72 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749764,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "인터 4-0 제노아: 스쿠데토 보유자들이 홈에서 큰 승리를 거두며 라치오에게 압박을 가하고 있습니다.",
+              "description": "라치오가 토요일 초 세리에 A 시즌에 좋은 출발을 유지하는 것을 지켜본 후 인테르는 제노아를 상대로 대대적으로 대응했습니다.",
+              "titleEn": "Inter 4-0 Genoa: Scudetto holders keep pressure on Lazio with big home win",
+              "descriptionEn": "After watching Lazio maintain their flying start to the Serie A season earlier on Saturday, Inter responded in a big way versus Genoa.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1fi6v05vlb2on1qp11r5q1junf-inter-4-0-genoa-scudetto-holders-keep-pressure-lazio-big-home-win",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-28T21:48:20Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Marcus Thuram",
+              "teamEn": "Inter",
+              "team": "인터 밀란",
+              "side": "home",
+              "rating": 8.9
+            },
+            "carry": {
+              "name": "Marcus Thuram",
+              "team": "인터 밀란",
+              "side": "home",
+              "tag": "up",
+              "line": "Marcus Thuram의 멀티골(평점 8.9)에 힘입어 4-0 승리를 거뒀습니다.",
+              "facts": [
+                "평점 8.9",
+                "골 2",
+                "유효슈팅 2",
+                "83분"
+              ],
+              "pos": "FW",
+              "rating": 8.9,
+              "min": 83,
+              "goals": 2,
+              "assists": 0,
+              "shots": 4,
+              "shotsOnTarget": 2,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Justin Bijlow",
+              "team": "제노아",
+              "side": "away",
+              "tag": "down",
+              "line": "Justin Bijlow의 선방 0개·4실점(평점 4.6)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 4.6",
+                "선방 0",
+                "실점 4",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 4.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 0,
+              "conceded": 4
+            }
           }
         },
-        {
+                {
           "id": "soccer-ala-rma-20261129",
           "espnId": "401882789",
           "sport": "soccer",
@@ -36216,6 +36474,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 레알 마드리드가 3위(승점 33, 득실 +22)로 상위권, 알라베스가 9위(승점 16, 득실 0)로 중위권입니다. 홈에서 레알 마드리드는 6전 전승, 원정에서 알라베스는 3무 3패이고, 최근 5경기는 레알 마드리드 5연승, 알라베스 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 3.9골, 평균 실점은 2.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -36339,7 +36614,105 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Antonio Sivera",
+                    "rating": 8.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Pérez",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nahuel Tenaglia",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mariano Díaz",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Toni Martínez",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Denis Suárez",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ville Koski",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonny Otto",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Ibáñez",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Blanco",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abderrahman Rebbach",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicolás Valentini",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Selu Diallo",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Youssef Enríquez",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ander Guevara",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Aitor Mañas",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "RMA",
@@ -36457,7 +36830,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Kylian Mbappé",
+                    "rating": 8.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arda Güler",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jude Bellingham",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Cucurella",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yan Diomande",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dean Huijsen",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vinícius Júnior",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bernardo Silva",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Aurélien Tchouaméni",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ibrahima Konaté",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Brahim Díaz",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Valverde",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Espí",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Thibaut Courtois",
+                    "rating": 5.5,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -36502,6 +36961,67 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868148,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "레알 마드리드 1-2 알라베스: 벨링엄, 라리가 충격 패배로 퇴장",
+              "description": "모든 대회에서 10승을 거둔 레알 마드리드는 토요일 홈경기에서 알라베스에게 예상치 못한 패배를 당했습니다.",
+              "titleEn": "Real Madrid 1-2 Alaves: Bellingham sent off in shock LaLiga defeat",
+              "descriptionEn": "After 10 wins on the bounce in all competitions, Real Madrid fell to an unexpected defeat at home to Alaves on Saturday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/18ob3tjmqjfz11e5xbhkbvak7s-real-madrid-1-2-alaves-bellingham-sent-off-shock-laliga-defeat",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-28T22:18:28Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Kylian Mbappé",
+              "teamEn": "Real Madrid",
+              "team": "레알 마드리드",
+              "side": "home",
+              "rating": 8.3
+            },
+            "carry": {
+              "name": "Antonio Sivera",
+              "team": "알라베스",
+              "side": "away",
+              "tag": "up",
+              "line": "Antonio Sivera의 선방 6개(평점 8.1)로 1실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 8.1",
+                "선방 6",
+                "실점 1",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 8.1,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 6,
+              "conceded": 1
+            },
+            "low": {
+              "name": "Thibaut Courtois",
+              "team": "레알 마드리드",
+              "side": "home",
+              "tag": "down",
+              "line": "Thibaut Courtois의 선방 0개·2실점(평점 5.5) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 5.5",
+                "선방 0",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.5,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 0,
+              "conceded": 2
+            }
           }
         },
         {
