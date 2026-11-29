@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-29T08:30:44+09:00",
+  updatedAt: "2026-11-29T09:40:18+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20578,7 +20578,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 5패·6위·승점 8, 한국전력(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 08:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 09:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -20930,7 +20930,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 4패·5위·승점 8, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 08:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 09:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-28 END */,
@@ -31786,7 +31786,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 5승 2패·1위·승점 15, 현대캐피탈(원정) 5승 2패·3위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 08:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 09:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32092,7 +32092,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 0승 7패·7위·승점 1, 도로공사(원정) 6승 1패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 08:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 09:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -40740,14 +40740,14 @@ window.CLUTCH_DATA = {
         /* SOCCER-AUTO 2026-11-29 END */,
 
         /* NBA-AUTO 2026-11-29 START */
-        {
+                {
           "id": "nba-orl-was-20261129",
           "espnId": "401910046",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-29T07:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Capital One Arena",
           "away": {
             "name": "올랜도 매직",
@@ -40788,6 +40788,83 @@ window.CLUTCH_DATA = {
               "text": "**워싱턴 위저즈**(홈) 7승 12패(홈 3승 6패, 최근 5경기 3승 2패), **올랜도 매직**(원정) 7승 10패(원정 6승 4패, 최근 5경기 2승 3패, 2연패). 직전 경기(11.25) **올랜도 매직**은 디트로이트 피스턴스에 86-104로 졌고, Desmond Bane 21점·1리바운드·5어시스트, Franz Wagner 20점·9리바운드·6어시스트를 기록했습니다. 직전 경기(11.25) **워싱턴 위저즈**는 워싱턴 위저즈에 131-116로 이겼고, Jayson Tatum 41점·6리바운드·8어시스트, Paul George 28점·4리바운드·9어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 116,
+            "homeScore": 91,
+            "lines": {
+              "away": [
+                "30",
+                "38",
+                "27",
+                "21"
+              ],
+              "home": [
+                "21",
+                "17",
+                "30",
+                "23"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Franz Wagner",
+                "team": "ORL",
+                "min": "30",
+                "pts": 23,
+                "reb": "4",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png"
+              },
+              {
+                "name": "Tristan da Silva",
+                "team": "ORL",
+                "min": "27",
+                "pts": 22,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702382.png"
+              },
+              {
+                "name": "Trae Young",
+                "team": "WSH",
+                "min": "31",
+                "pts": 19,
+                "reb": "3",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
+              },
+              {
+                "name": "Wendell Carter Jr.",
+                "team": "ORL",
+                "min": "27",
+                "pts": 17,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png"
+              },
+              {
+                "name": "Jevon Carter",
+                "team": "ORL",
+                "min": "26",
+                "pts": 17,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133635.png"
+              },
+              {
+                "name": "AJ Dybantsa",
+                "team": "WSH",
+                "min": "36",
+                "pts": 16,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
