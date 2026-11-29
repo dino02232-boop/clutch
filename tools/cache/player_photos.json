@@ -819,6 +819,15 @@
    "espnId": "384482",
    "checked": "2026-11-20T23:29:15+09:00"
   },
+  "gvidas gineitis": {
+   "name": "Gvidas Gineitis",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lens_-_Torino_FC_%2802-08-2023%29_9_%28cropped%29.jpg/120px-Lens_-_Torino_FC_%2802-08-2023%29_9_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Gvidas Gineitis",
+   "espnId": "338266",
+   "checked": "2026-11-30T06:16:38+09:00"
+  },
   "haris tabakovic": {
    "name": "Haris Tabakovic",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/FC_Red_Bull_Salzburg_gegen_TSV_Hartberg_%28Bundesliga_2026-27_Erste_Runde%29_05.jpg/120px-FC_Red_Bull_Salzburg_gegen_TSV_Hartberg_%28Bundesliga_2026-27_Erste_Runde%29_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1161,6 +1170,15 @@
    "espnId": "261616",
    "checked": "2026-11-20T23:28:01+09:00"
   },
+  "jude bellingham": {
+   "name": "Jude Bellingham",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg/120px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Jude Bellingham",
+   "espnId": "291281",
+   "checked": "2026-11-30T06:16:29+09:00"
+  },
   "julio enciso": {
    "name": "Julio Enciso",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Julio_Enciso_France_v_Paraguay_4_July_2026-039.jpg/120px-Julio_Enciso_France_v_Paraguay_4_July_2026-039.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1232,6 +1250,15 @@
    "title": "Keito Nakamura",
    "espnId": "265953",
    "checked": "2026-11-26T09:25:22+09:00"
+  },
+  "kenan karaman": {
+   "name": "Kenan Karaman",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kenan_Karaman.jpg/120px-Kenan_Karaman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Kenan Karaman",
+   "espnId": "188057",
+   "checked": "2026-11-30T06:16:35+09:00"
   },
   "kevin de bruyne": {
    "name": "Kevin De Bruyne",
@@ -2467,5 +2494,5 @@
    "checked": "2026-11-20T23:22:31+09:00"
   }
  },
- "updatedAt": "2026-11-30T05:40:19+09:00"
+ "updatedAt": "2026-11-30T06:16:58+09:00"
 }
