@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-29T22:32:43+09:00",
+  updatedAt: "2026-11-29T23:39:00+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20578,7 +20578,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 5패·6위·승점 8, 한국전력(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 22:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 23:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -20930,7 +20930,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 4패·5위·승점 8, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 22:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 23:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-28 END */,
@@ -31839,7 +31839,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 22:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 23:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32191,7 +32191,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 22:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 23:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -37785,7 +37785,7 @@ window.CLUTCH_DATA = {
             }
           }
         },
-        {
+                {
           "id": "soccer-liv-eve-20261129",
           "espnId": "401879229",
           "sport": "soccer",
@@ -37868,6 +37868,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 에버턴이 9위(승점 16, 득실 -2)로 중위권, 리버풀이 4위(승점 21, 득실 +8)로 상위권입니다. 홈에서 에버턴은 3승 1무 1패, 원정에서 리버풀은 4승 1무이고, 최근 5경기는 에버턴 3승 2패, 리버풀 3승 2패입니다. 두 팀 평균 득점을 합치면 2.7골, 평균 실점은 2.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -37994,7 +38011,93 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 4명 · 불확실 2명"
+                "injurySummary": "결장 4명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Florian Wirtz",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dominik Szoboszlai",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miloš Kerkez",
+                    "rating": 8.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Virgil van Dijk",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alisson Becker",
+                    "rating": 7.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jérémy Jacquet",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Trey Nyoni",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Bradley Barcola",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alexis Mac Allister",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alexander Isak",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ronald Araujo",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jeremie Frimpong",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Víctor Muñoz",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Rio Ngumoha",
+                    "rating": 5.8,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "EVE",
@@ -38097,7 +38200,87 @@ window.CLUTCH_DATA = {
                     "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
                   }
                 ],
-                "injurySummary": "결장 1명"
+                "injurySummary": "결장 1명",
+                "players": [
+                  {
+                    "name": "Jack Grealish",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kiernan Dewsbury-Hall",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vitaliy Mykolenko",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Garner",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jarrad Branthwaite",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hayden Hackney",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tyler Dibling",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jake O'Brien",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michael Keane",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jordan Pickford",
+                    "rating": 6.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tyrique George",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Thierno Barry",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Harrison Armstrong",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -38111,7 +38294,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/el24x91727900526.jpg",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 6.3
                   },
                   {
                     "name": "Kiernan Dewsbury-Hall",
@@ -38119,7 +38303,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://upload.wikimedia.org/wikipedia/commons/7/77/Kiernan_Dewsbury-Hall_FIFA_Club_World_Cup_final_extraction.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
                     "stats": [
                       "도움 1"
-                    ]
+                    ],
+                    "rating": 7.4
                   }
                 ]
               },
@@ -38133,7 +38318,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg/120px-Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 7"
-                    ]
+                    ],
+                    "rating": 6.9
                   },
                   {
                     "name": "Florian Wirtz",
@@ -38141,7 +38327,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg/120px-Florian_Wirtz_Ecuador_v_Germany_25_June_2026-181_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 4"
-                    ]
+                    ],
+                    "rating": 8.5
                   }
                 ]
               }
@@ -38188,6 +38375,49 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795528,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "에버턴 1-1 리버풀 : Frimpong 자책골로 더비 무승부에서 Szoboszlai 기절을 취소",
+              "description": "에버턴과 리버풀은 일요일 팽팽한 1-1 무승부를 기록한 후 이번 캠페인의 첫 번째 머지사이드 더비에서 각각 승점을 획득해야 했습니다.",
+              "titleEn": "Everton 1-1 Liverpool: Frimpong own goal cancels out Szoboszlai stunner in derby draw",
+              "descriptionEn": "Everton and Liverpool had to settle for a point apiece from the first Merseyside derby of the campaign, after a tense 1-1 draw on Sunday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1id6us4yvzcbd1w82ciov5py5x-everton-1-1-liverpool-frimpong-own-goal-cancels-out-szoboszlai-stunner-derby-draw",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T14:23:52Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Florian Wirtz",
+              "teamEn": "Liverpool",
+              "team": "리버풀",
+              "side": "away",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Florian Wirtz",
+              "team": "리버풀",
+              "side": "away",
+              "tag": "top",
+              "line": "Florian Wirtz의 평점 8.5가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.5",
+                "도움 1",
+                "유효슈팅 2",
+                "기회창출 4",
+                "89분"
+              ],
+              "pos": "MF",
+              "rating": 8.5,
+              "min": 89,
+              "goals": 0,
+              "assists": 1,
+              "shots": 4,
+              "shotsOnTarget": 2,
+              "chancesCreated": 4
+            }
           }
         },
         {
