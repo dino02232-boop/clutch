@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T06:17:20+09:00",
+  updatedAt: "2026-11-30T06:37:26+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -22589,7 +22589,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22941,7 +22941,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -35950,7 +35950,7 @@ window.CLUTCH_DATA = {
       date: "2026-11-30",
       games: [
         /* SOCCER-AUTO 2026-11-30 START */
-        {
+                {
           "id": "soccer-bar-dep-20261130",
           "espnId": "401882794",
           "sport": "soccer",
@@ -36004,6 +36004,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 데포르티보가 13위(승점 15, 득실 -5)로 중위권, 바르셀로나가 1위(승점 39, 득실 +40)로 상위권입니다. 홈에서 데포르티보는 2승 3무 2패, 원정에서 바르셀로나는 7전 전승이고, 최근 5경기는 데포르티보 2승 1무 2패, 바르셀로나 5연승입니다. 두 팀 평균 득점을 합치면 5.2골, 평균 실점은 2.7골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 5,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "2",
+                "3"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -36467,9 +36484,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868143,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-fca-tsg-20261130",
           "espnId": "401884725",
           "sport": "soccer",
@@ -36523,6 +36541,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 호펜하임이 15위(승점 12, 득실 -6)로 하위권, 아우크스부르크가 8위(승점 15, 득실 +6)로 중위권입니다. 홈에서 호펜하임은 3승 3패, 원정에서 아우크스부르크는 2승 3패이고, 최근 5경기는 호펜하임 2승 1무 2패, 아우크스부르크 2승 1무 2패입니다. 두 팀 평균 득점을 합치면 4.0골, 평균 실점은 3.9골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 4,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "4",
+                "0"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -37013,9 +37048,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881237,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-mnc-ars-20261130",
           "espnId": "401878753",
           "sport": "soccer",
@@ -37069,6 +37105,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 아스널이 1위(승점 29, 득실 +10)로 상위권, 맨체스터 시티가 2위(승점 23, 득실 +8)로 상위권입니다. 홈에서 아스널은 5승 1무, 원정에서 맨체스터 시티는 3승 1무 2패이고, 최근 5경기는 아스널 3승 2무, 맨체스터 시티 1승 2무 2패입니다. 두 팀 평균 득점을 합치면 3.6골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -37513,9 +37566,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795525,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-mon-roma-20261130",
           "espnId": "401874769",
           "sport": "soccer",
@@ -37569,6 +37623,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 AS 로마가 2위(승점 33, 득실 +29)로 상위권, 몬차가 15위(승점 10, 득실 -9)로 하위권입니다. 홈에서 AS 로마는 6승 1무, 원정에서 몬차는 1무 6패이고, 최근 5경기는 AS 로마 3승 1무 1패, 몬차 1승 4패입니다. 두 팀 평균 득점을 합치면 4.6골, 평균 실점은 3.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 4,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "3",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -38012,9 +38083,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749760,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-vil-cel-20261130",
           "espnId": "401882795",
           "sport": "soccer",
@@ -38068,6 +38140,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 셀타 비고가 15위(승점 13, 득실 -2)로 하위권, 비야레알이 10위(승점 18, 득실 +2)로 중위권입니다. 홈에서 셀타 비고는 2승 3무 3패, 원정에서 비야레알은 3승 2무 3패이고, 최근 5경기는 셀타 비고 1승 1무 3패, 비야레알 2승 3패입니다. 두 팀 평균 득점을 합치면 2.4골, 평균 실점은 2.4골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -38526,9 +38615,10 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868142,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
-        {
+                {
           "id": "soccer-b04-dor-20261130",
           "espnId": "401884727",
           "sport": "soccer",
@@ -38582,6 +38672,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 도르트문트가 1위(승점 24, 득실 +9)로 상위권, 바이어 레버쿠젠이 5위(승점 22, 득실 +8)로 상위권입니다. 홈에서 도르트문트는 4승 1무 1패, 원정에서 바이어 레버쿠젠은 3승 1무 2패이고, 최근 5경기는 도르트문트 3승 2무, 바이어 레버쿠젠 3승 2패입니다. 두 팀 평균 득점을 합치면 4.0골, 평균 실점은 2.4골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "2"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -39036,9 +39143,66 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881233,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "보루시아 도르트문트 1-2 바이엘 레버쿠젠: 페르난데스, 분데스리가 선두 무패 출발 종료",
+              "description": "바이엘 레버쿠젠은 초반 실점했지만 최고의 호응을 얻었고 결국 후반 2골로 보답을 받았다.",
+              "titleEn": "Borussia Dortmund 1-2 Bayer Leverkusen: Fernandez ends' Bundesliga leaders' unbeaten start",
+              "descriptionEn": "Bayer Leverkusen conceded an early goal but had the best response and eventually got their rewards with two second-half goals.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1nep01ne9b5pd18r43zuv0hj3p-borussia-dortmund-1-2-bayer-leverkusen-fernandez-ends-bundesliga-leaders-unbeaten-start",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T20:36:42Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Felix Nmecha",
+              "teamEn": "Borussia Dortmund",
+              "team": "도르트문트",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Aleix García",
+              "team": "바이어 레버쿠젠",
+              "side": "away",
+              "tag": "up",
+              "line": "Aleix García의 평점 8.4가 팀에서 가장 높았습니다. 2-1 승리였습니다.",
+              "facts": [
+                "평점 8.4",
+                "도움 1",
+                "기회창출 3",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.4,
+              "min": 90,
+              "goals": 0,
+              "assists": 1,
+              "chancesCreated": 3
+            },
+            "low": {
+              "name": "Waldemar Anton",
+              "team": "도르트문트",
+              "side": "home",
+              "tag": "down",
+              "line": "Waldemar Anton의 평점 6.0이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.0",
+                "70분"
+              ],
+              "pos": "DF",
+              "rating": 6.0,
+              "min": 70,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
           }
         },
-        {
+                {
           "id": "soccer-juv-como-20261130",
           "espnId": "401874994",
           "sport": "soccer",
@@ -39121,6 +39285,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 코모가 5위(승점 26, 득실 +10)로 상위권, 유벤투스가 7위(승점 21, 득실 +7)로 중위권입니다. 홈에서 코모는 4승 1무, 원정에서 유벤투스는 2승 2무 2패이고, 최근 5경기는 코모 4승 1패, 유벤투스 4승 1무입니다. 두 팀 평균 득점을 합치면 3.3골, 평균 실점은 1.8골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "1",
+                "2"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -39243,7 +39424,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 4명 · 불확실 1명"
+                "injurySummary": "결장 4명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Andrea Cambiaso",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Zeki Çelik",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pape Sarr",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Francisco Conceição",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Teun Koopmeiners",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Weston McKennie",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Gatti",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Guglielmo Vicario",
+                    "rating": 6.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jhon Lucumí",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kerim Alajbegović",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Juan Cabal",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nick Woltemade",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gleison Bremer",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pierre Kalulu",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jeff Ekhator",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Randal Kolo Muani",
+                    "rating": 4.5,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "COMO",
@@ -39360,7 +39639,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Nico Paz",
+                    "rating": 8.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anastasios Douvikas",
+                    "rating": 8.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Martin Baturina",
+                    "rating": 8.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Máximo Perrone",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jacobo Ramón",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Da Cunha",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Trevoh Chalobah",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yan Couto",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kaiki",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jean Butez",
+                    "rating": 6.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luis Milla",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Samuele Ricci",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mattia Liberali",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marc-Oliver Kempf",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Álex Valle",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Papaccioli",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -39405,7 +39782,8 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749762,
             "fotmobSwapped": false
-          }
+          },
+          "status": "final"
         },
         {
           "id": "soccer-sev-rso-20261130",
