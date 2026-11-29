@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T04:44:28+09:00",
+  updatedAt: "2026-11-30T05:40:39+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -31839,7 +31839,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 04:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32191,7 +32191,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 04:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -48139,7 +48139,7 @@ window.CLUTCH_DATA = {
             }
           }
         },
-        {
+                {
           "id": "soccer-b04-dor-20261130",
           "espnId": "401884727",
           "sport": "soccer",
@@ -48222,6 +48222,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 도르트문트가 1위(승점 24, 득실 +10)로 상위권, 바이어 레버쿠젠이 5위(승점 19, 득실 +7)로 상위권입니다. 홈에서 도르트문트는 4승 1무, 원정에서 바이어 레버쿠젠은 2승 1무 2패이고, 최근 5경기는 도르트문트 3승 2무, 바이어 레버쿠젠 3승 2패입니다. 두 팀 평균 득점을 합치면 4.1골, 평균 실점은 2.4골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "2"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -48335,7 +48352,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 초"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Aleix García",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Patrik Schick",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miguel Gutiérrez",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jarell Quansah",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ibrahim Maza",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Afonso Moreira",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Edmond Tapsoba",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nathan Tella",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Facundo Medina",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mark Flekken",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Equi Fernández",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Malik Tillman",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Moussa Diaby",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "DOR",
@@ -48453,7 +48550,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Felix Nmecha",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gregor Kobel",
+                    "rating": 7.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joey Veerman",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Konstantinos Karetsas",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jobe Bellingham",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carney Chukwuemeka",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ethan Nwaneri",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nico Schlotterbeck",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fábio Silva",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Joane Gadou",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Maximilian Beier",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ramy Bensebaini",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Daniel Svensson",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Serhou Guirassy",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Waldemar Anton",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Julian Ryerson",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -48467,7 +48662,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Felix_Nmecha_Ecuador_v_Germany_25_June_2026-150.jpg/120px-Felix_Nmecha_Ecuador_v_Germany_25_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 5"
-                    ]
+                    ],
+                    "rating": 8.5
                   },
                   {
                     "name": "Jobe Bellingham",
@@ -48475,7 +48671,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Jobe_Bellingham_Jan_2022.png/120px-Jobe_Bellingham_Jan_2022.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 7.2
                   }
                 ]
               },
@@ -48489,7 +48686,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/2020-03-10_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League_Achtelfinale%2C_RB_Leipzig_-_Tottenham_Hotspur_1DX_3672_by_Stepro.jpg/120px-2020-03-10_Fu%C3%9Fball%2C_M%C3%A4nner%2C_UEFA_Champions_League_Achtelfinale%2C_RB_Leipzig_-_Tottenham_Hotspur_1DX_3672_by_Stepro.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 9"
-                    ]
+                    ],
+                    "rating": 8.0
                   },
                   {
                     "name": "Miguel Gutiérrez",
@@ -48497,7 +48695,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n8z1tk1684604627.jpg",
                     "stats": [
                       "도움 4"
-                    ]
+                    ],
+                    "rating": 7.9
                   }
                 ]
               }
@@ -48544,6 +48743,63 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881233,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "보루시아 도르트문트 1-2 바이엘 레버쿠젠: 페르난데스, 분데스리가 선두 무패 출발 종료",
+              "description": "바이엘 레버쿠젠은 초반 실점했지만 최고의 호응을 얻었고 결국 후반 2골로 보답을 받았다.",
+              "titleEn": "Borussia Dortmund 1-2 Bayer Leverkusen: Fernandez ends' Bundesliga leaders' unbeaten start",
+              "descriptionEn": "Bayer Leverkusen conceded an early goal but had the best response and eventually got their rewards with two second-half goals.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1nep01ne9b5pd18r43zuv0hj3p-borussia-dortmund-1-2-bayer-leverkusen-fernandez-ends-bundesliga-leaders-unbeaten-start",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T20:36:42Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Felix Nmecha",
+              "teamEn": "Borussia Dortmund",
+              "team": "도르트문트",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Aleix García",
+              "team": "바이어 레버쿠젠",
+              "side": "away",
+              "tag": "up",
+              "line": "Aleix García의 평점 8.4가 팀에서 가장 높았습니다. 2-1 승리였습니다.",
+              "facts": [
+                "평점 8.4",
+                "도움 1",
+                "기회창출 3",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.4,
+              "min": 90,
+              "goals": 0,
+              "assists": 1,
+              "chancesCreated": 3
+            },
+            "low": {
+              "name": "Waldemar Anton",
+              "team": "도르트문트",
+              "side": "home",
+              "tag": "down",
+              "line": "Waldemar Anton의 평점 6.0이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.0",
+                "70분"
+              ],
+              "pos": "DF",
+              "rating": 6.0,
+              "min": 70,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {

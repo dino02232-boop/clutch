@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T04:44:28+09:00
+   생성 시각(기준): 2026-11-30T05:40:39+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T04:44:28+09:00",
+  "updated": "2026-11-30T05:40:39+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1648,12 +1648,12 @@ window.CLUTCH_STANDINGS = {
               "team": "도르트문트",
               "abbr": "DOR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
-              "played": 10,
+              "played": 11,
               "win": 7,
               "draw": 3,
-              "loss": 0,
+              "loss": 1,
               "points": 24,
-              "diff": 10,
+              "diff": 9,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1724,12 +1724,12 @@ window.CLUTCH_STANDINGS = {
               "team": "바이어 레버쿠젠",
               "abbr": "B04",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-              "played": 10,
-              "win": 6,
+              "played": 11,
+              "win": 7,
               "draw": 1,
               "loss": 3,
-              "points": 19,
-              "diff": 7,
+              "points": 22,
+              "diff": 8,
               "pct": null,
               "gb": null,
               "zone": {
