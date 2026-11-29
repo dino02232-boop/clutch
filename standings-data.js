@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-29T09:40:18+09:00
+   생성 시각(기준): 2026-11-29T11:00:52+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-29T09:40:18+09:00",
+  "updated": "2026-11-29T11:00:52+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5735,30 +5735,30 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 13,
-              "team": "샬럿 호네츠",
-              "abbr": "CHA",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
-              "played": 17,
-              "win": 4,
+              "team": "브루클린 네츠",
+              "abbr": "BKN",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+              "played": 19,
+              "win": 5,
               "draw": null,
-              "loss": 13,
+              "loss": 14,
               "points": null,
-              "diff": -166,
-              "pct": ".235",
+              "diff": -160,
+              "pct": ".263",
               "gb": "10.5",
               "zone": null
             },
             {
               "rank": 14,
-              "team": "브루클린 네츠",
-              "abbr": "BKN",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+              "team": "샬럿 호네츠",
+              "abbr": "CHA",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
               "played": 18,
               "win": 4,
               "draw": null,
               "loss": 14,
               "points": null,
-              "diff": -162,
+              "diff": -168,
               "pct": ".222",
               "gb": "11",
               "zone": null
