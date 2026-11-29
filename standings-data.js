@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-29T21:14:43+09:00
+   생성 시각(기준): 2026-11-29T22:32:43+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-29T21:14:43+09:00",
+  "updated": "2026-11-29T22:32:43+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -2684,18 +2684,33 @@ window.CLUTCH_STANDINGS = {
               "team": "피오렌티나",
               "abbr": "FIO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-              "played": 12,
+              "played": 13,
               "win": 2,
               "draw": 3,
-              "loss": 7,
+              "loss": 8,
               "points": 9,
-              "diff": -11,
+              "diff": -12,
               "pct": null,
               "gb": null,
               "zone": null
             },
             {
               "rank": 17,
+              "team": "우디네세",
+              "abbr": "UDI",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+              "played": 13,
+              "win": 2,
+              "draw": 3,
+              "loss": 8,
+              "points": 9,
+              "diff": -12,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 18,
               "team": "사수올로",
               "abbr": "SAS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
@@ -2707,10 +2722,14 @@ window.CLUTCH_STANDINGS = {
               "diff": -15,
               "pct": null,
               "gb": null,
-              "zone": null
+              "zone": {
+                "label": "강등",
+                "color": "#FF7F84",
+                "src": "Relegated"
+              }
             },
             {
-              "rank": 18,
+              "rank": 19,
               "team": "파르마",
               "abbr": "PAR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
@@ -2729,7 +2748,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 19,
+              "rank": 20,
               "team": "베네치아",
               "abbr": "VEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
@@ -2739,25 +2758,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 10,
               "points": 7,
               "diff": -17,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "강등",
-                "color": "#FF7F84",
-                "src": "Relegated"
-              }
-            },
-            {
-              "rank": 20,
-              "team": "우디네세",
-              "abbr": "UDI",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-              "played": 12,
-              "win": 1,
-              "draw": 3,
-              "loss": 8,
-              "points": 6,
-              "diff": -13,
               "pct": null,
               "gb": null,
               "zone": {
