@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T06:37:26+09:00",
+  updatedAt: "2026-11-30T07:37:18+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -22589,7 +22589,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22941,7 +22941,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -39783,9 +39783,73 @@ window.CLUTCH_DATA = {
             "fotmobId": 5749762,
             "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "코모 3-0 유벤투스 : Kolo Muani red 이후 Paz와 Douvikas 스타",
+              "description": "Randal Kolo Muani의 초기 레드카드는 세리에 A에서 Como에게 3-0으로 패한 유벤투스에게 매우 큰 손실을 입혔습니다.",
+              "titleEn": "Como 3-0 Juventus: Paz and Douvikas star after Kolo Muani red",
+              "descriptionEn": "Randal Kolo Muani's early red card proved very costly for Juventus, who were blown away 3-0 by Como in Serie A.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/mlfclo2ybo90163dbw0qh3lod-como-3-0-juventus-paz-douvikas-star-after-kolo-muani-red",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T21:47:18Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Nico Paz",
+              "teamEn": "Como",
+              "team": "코모",
+              "side": "home",
+              "rating": 8.9
+            },
+            "carry": {
+              "name": "Nico Paz",
+              "team": "코모",
+              "side": "home",
+              "tag": "up",
+              "line": "Nico Paz의 골과 도움 하나씩(평점 8.9)으로 3-0 승리에 힘을 보탰습니다.",
+              "facts": [
+                "평점 8.9",
+                "골 1",
+                "도움 1",
+                "유효슈팅 4",
+                "기회창출 1",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.9,
+              "min": 90,
+              "goals": 1,
+              "assists": 1,
+              "shots": 5,
+              "shotsOnTarget": 4,
+              "chancesCreated": 1,
+              "mvp": true
+            },
+            "low": {
+              "name": "Guglielmo Vicario",
+              "team": "유벤투스",
+              "side": "away",
+              "tag": "down",
+              "line": "Guglielmo Vicario의 선방 5개·3실점(평점 6.1)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 6.1",
+                "선방 5",
+                "실점 3",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.1,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 5,
+              "conceded": 3
+            }
+          }
         },
-        {
+                {
           "id": "soccer-sev-rso-20261130",
           "espnId": "401882788",
           "sport": "soccer",
@@ -39868,6 +39932,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 레알 소시에다드가 5위(승점 22, 득실 0)로 상위권, 세비야가 9위(승점 19, 득실 -2)로 중위권입니다. 홈에서 레알 소시에다드는 4승 1무 1패, 원정에서 세비야는 2승 2무 2패이고, 최근 5경기는 레알 소시에다드 1승 1무 3패, 세비야 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 3.2골, 평균 실점은 3.3골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 4,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "2",
+                "2"
+              ],
+              "home": [
+                "0",
+                "2"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -39986,7 +40067,99 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Félix Correia",
+                    "rating": 8.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucien Agoumé",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Iglesias",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rubén Vargas",
+                    "rating": 8.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gabriel Suazo",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssouf Fofana",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Isaac Romero",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Odysseas Vlachodimos",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Peque Fernández",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kike Salas",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrés López",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jon Guridi",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giorgi Kochorashvili",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lucas Stassin",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chidera Ejuke",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "RSO",
@@ -40103,7 +40276,99 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Mikel Oyarzabal",
+                    "rating": 8.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Luka Sučić",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jon Gorrotxategi",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Díaz",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gonçalo Guedes",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Takefusa Kubo",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Soler",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jon Martín",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arsen Zakharyan",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Héctor Fort",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jon Aramburu",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sergio Gómez",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Orri Óskarsson",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mamadou Sarr",
+                    "rating": 5.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Remiro",
+                    "rating": 4.0,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -40148,6 +40413,69 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868149,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "레알 소시에다드 2-4 세비야: 로메로, 라리가 스릴러를 마무리하기 위해 늦게 파업",
+              "description": "레알 소시에다드는 두 번이나 세비야를 상대로 복귀를 위협했지만 루이스 가르시아의 팀은 라리가에서 다시 승리하기 위해 용기를 냈습니다.",
+              "titleEn": "Real Sociedad 2-4 Sevilla: Romero strikes late to settle LaLiga thriller",
+              "descriptionEn": "Real Sociedad twice threatened a comeback against Sevilla, but Luis Garcia's side held their nerve to get back to winning ways in LaLiga.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/kswupl648ygd1pbvc6usqzwth-real-sociedad-2-4-sevilla-romero-strikes-late-settle-laliga-thriller",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T22:13:41Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Mikel Oyarzabal",
+              "teamEn": "Real Sociedad",
+              "team": "레알 소시에다드",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Félix Correia",
+              "team": "세비야",
+              "side": "away",
+              "tag": "up",
+              "line": "Félix Correia의 골(평점 8.3)에 힘입어 4-2 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.3",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 1",
+                "80분"
+              ],
+              "pos": "FW",
+              "rating": 8.3,
+              "min": 80,
+              "goals": 1,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 1,
+              "chancesCreated": 1
+            },
+            "low": {
+              "name": "Alex Remiro",
+              "team": "레알 소시에다드",
+              "side": "home",
+              "tag": "down",
+              "line": "Alex Remiro의 선방 3개·4실점(평점 4.0)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 4.0",
+                "선방 3",
+                "실점 4",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 4.0,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 3,
+              "conceded": 4
+            }
           }
         }
         /* SOCCER-AUTO 2026-11-30 END */,
