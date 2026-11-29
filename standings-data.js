@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T01:36:45+09:00
+   생성 시각(기준): 2026-11-30T02:35:35+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T01:36:45+09:00",
+  "updated": "2026-11-30T02:35:35+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -831,12 +831,12 @@ window.CLUTCH_STANDINGS = {
               "team": "바르셀로나",
               "abbr": "BAR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-              "played": 13,
-              "win": 12,
+              "played": 14,
+              "win": 13,
               "draw": 0,
               "loss": 1,
-              "points": 36,
-              "diff": 36,
+              "points": 39,
+              "diff": 40,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1043,12 +1043,12 @@ window.CLUTCH_STANDINGS = {
               "team": "데포르티보",
               "abbr": "DEP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
-              "played": 13,
+              "played": 14,
               "win": 3,
               "draw": 6,
-              "loss": 4,
+              "loss": 5,
               "points": 15,
-              "diff": -1,
+              "diff": -5,
               "pct": null,
               "gb": null,
               "zone": null

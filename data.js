@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T01:36:45+09:00",
+  updatedAt: "2026-11-30T02:35:36+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -31839,7 +31839,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 01:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 02:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32191,7 +32191,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 01:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 02:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -40330,6 +40330,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "풀럼 1-2 본머스: 클루이베르트, 원정팀 리그 연승을 6연승으로 연장",
+              "description": "저스틴 클루이베르트는 일요일 풀럼을 상대로 골을 넣으며 본머스의 승리를 거두었으나 막판 퇴장당했습니다.",
+              "titleEn": "Fulham 1-2 Bournemouth: Kluivert extends visitors' league winning streak to six",
+              "descriptionEn": "Justin Kluivert was Bournemouth's match-winner on Sunday as he scored the winner over Fulham, but was sent off in the closing stages.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/nn876av1jsf21gcihs0w6v5kl-fulham-1-2-bournemouth-kluivert-extends-visitors-league-winning-streak-six",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T16:39:19Z"
+            },
             "playerOfTheMatch": {
               "name": "Marcus Tavernier",
               "teamEn": "AFC Bournemouth",
@@ -41006,6 +41017,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "크리스털 팰리스 2-3 헐 시티: Frank의 홈 리그 데뷔가 패배로 끝나기 때문에 늦은 쇼가 충분하지 않습니다.",
+              "description": "늦은 복귀 위협에도 불구하고 토마스 프랭크의 홈 프리미어리그 경기는 헐 시티가 승점 3점을 모두 확보한 후 패배로 끝났습니다.",
+              "titleEn": "Crystal Palace 2-3 Hull City: Late show not enough as Frank's home league debut ends in defeat",
+              "descriptionEn": "Despite threatening a late comeback, Thomas Frank's home Premier League bow ended in defeat after Hull City secured all three points.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/gq7jd3v5efvz1w68v2q7x0bcj-crystal-palace-2-3-hull-city-late-show-not-enough-franks-home-league-debut-ends-defeat",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T16:52:55Z"
+            },
             "playerOfTheMatch": {
               "name": "Regan Slater",
               "teamEn": "Hull City",
@@ -42329,6 +42351,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "선더랜드 0-2 토트넘 : 매디슨의 코너킥 골 헤드 라인 원정 승리",
+              "description": "토마스 뫼니에의 조기 퇴장 이후 토트넘은 제임스 매디슨의 더블을 통해 승점 3점을 모두 획득하며 1위를 차지했다.",
+              "titleEn": "Sunderland 0-2 Tottenham: Maddison's corner goal headlines away win",
+              "descriptionEn": "After Thomas Meunier's early red card, Tottenham were on top and claimed all three points through James Maddison's double.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/lthc2m03rgjy1thf4esybqbl2-sunderland-0-2-tottenham-maddisons-corner-goal-headlines-away-win",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T16:33:20Z"
+            },
             "playerOfTheMatch": {
               "name": "James Maddison",
               "teamEn": "Tottenham Hotspur",
@@ -42976,21 +43009,21 @@ window.CLUTCH_DATA = {
               "teamEn": "RB Leipzig",
               "team": "RB 라이프치히",
               "side": "away",
-              "rating": 8.4
+              "rating": 8.3
             },
             "carry": {
               "name": "Maxime Estève",
               "team": "RB 라이프치히",
               "side": "away",
               "tag": "top",
-              "line": "Maxime Estève의 평점 8.4가 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
+              "line": "Maxime Estève의 평점 8.3이 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
               "facts": [
-                "평점 8.4",
+                "평점 8.3",
                 "슈팅 1",
                 "90분"
               ],
               "pos": "DF",
-              "rating": 8.4,
+              "rating": 8.3,
               "min": 90,
               "goals": 0,
               "assists": 0,
@@ -44792,7 +44825,7 @@ window.CLUTCH_DATA = {
       date: "2026-11-30",
       games: [
         /* SOCCER-AUTO 2026-11-30 START */
-        {
+                {
           "id": "soccer-bar-dep-20261130",
           "espnId": "401882794",
           "sport": "soccer",
@@ -44875,6 +44908,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 데포르티보가 12위(승점 15, 득실 -1)로 중위권, 바르셀로나가 1위(승점 36, 득실 +36)로 상위권입니다. 홈에서 데포르티보는 2승 3무 1패, 원정에서 바르셀로나는 6전 전승이고, 최근 5경기는 데포르티보 2승 1무 2패, 바르셀로나 5연승입니다. 두 팀 평균 득점을 합치면 5.1골, 평균 실점은 2.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 5,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "2",
+                "3"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -45010,7 +45060,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 2월 말"
                   }
                 ],
-                "injurySummary": "결장 5명 · 불확실 3명"
+                "injurySummary": "결장 5명 · 불확실 3명",
+                "players": [
+                  {
+                    "name": "Raphinha",
+                    "rating": 9.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lamine Yamal",
+                    "rating": 9.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedri",
+                    "rating": 8.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anthony Gordon",
+                    "rating": 8.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joan García",
+                    "rating": 8.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Olmo",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gerard Martín",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eric García",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Frenkie de Jong",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodri",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gavi",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "João Cancelo",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jules Koundé",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Andreas Christensen",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pau Cubarsí",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "DEP",
@@ -45113,7 +45255,99 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 1명"
+                "injurySummary": "결장 1명",
+                "players": [
+                  {
+                    "name": "Pierre-Emerick Aubameyang",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bil Nsongo",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luismi Cruz",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Adama Traoré",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Leo Román",
+                    "rating": 6.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lorenzo Amatucci",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Soriano",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marc Casadó",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yeremay Hernández",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Mella",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Villares",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Giacomo Quagliata",
+                    "rating": 5.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miguel Loureiro",
+                    "rating": 4.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "José Giménez",
+                    "rating": 4.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrià Altimira",
+                    "rating": 4.3,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -45127,7 +45361,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg/120px-1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 5"
-                    ]
+                    ],
+                    "rating": 7.4
                   },
                   {
                     "name": "Mario Soriano Carreno",
@@ -45148,7 +45383,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg/120px-Raphinha_Brazil_V_Morocco_13_June_2026-133_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 15"
-                    ]
+                    ],
+                    "rating": 9.8
                   },
                   {
                     "name": "Lamine Yamal",
@@ -45156,7 +45392,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lamine_Yamal_France_v_Spain_7.24.26-142.jpg/120px-Lamine_Yamal_France_v_Spain_7.24.26-142.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 9"
-                    ]
+                    ],
+                    "rating": 9.5
                   }
                 ]
               }
@@ -45203,6 +45440,59 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868143,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Raphinha",
+              "teamEn": "Barcelona",
+              "team": "바르셀로나",
+              "side": "away",
+              "rating": 9.8
+            },
+            "carry": {
+              "name": "Raphinha",
+              "team": "바르셀로나",
+              "side": "away",
+              "tag": "up",
+              "line": "Raphinha의 해트트릭(평점 9.8)에 힘입어 5-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.8",
+                "골 3",
+                "유효슈팅 4",
+                "기회창출 6",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 9.8,
+              "min": 90,
+              "goals": 3,
+              "assists": 0,
+              "shots": 7,
+              "shotsOnTarget": 4,
+              "chancesCreated": 6,
+              "mvp": true
+            },
+            "low": {
+              "name": "Leo Román",
+              "team": "데포르티보",
+              "side": "home",
+              "tag": "down",
+              "line": "Leo Román의 선방 7개·5실점(평점 6.3)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 6.3",
+                "선방 7",
+                "실점 5",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.3,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 7,
+              "conceded": 5
+            }
           }
         },
         {
