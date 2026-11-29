@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T03:37:46+09:00",
+  updatedAt: "2026-11-30T04:44:28+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -31839,7 +31839,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 03:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 04:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32191,7 +32191,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 03:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 04:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -46789,6 +46789,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "아스날 2-2 맨체스터 시티: VAR 드라마, 방문객의 마지막 헐떡거리는 페널티킥 거부",
+              "description": "아스날은 후반 추가 시간에 페널티킥을 얻어야 했던 맨체스터 시티와 두 번이나 반격해 2-2 무승부를 기록했습니다.",
+              "titleEn": "Arsenal 2-2 Manchester City: VAR drama denies visitors' last-gasp penalty",
+              "descriptionEn": "Arsenal twice fought back to draw 2-2 with Manchester City, who should have been awarded a penalty deep into second-half stoppage time.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1sric4cyntvp61mop79s3ivmot-arsenal-2-2-manchester-city-var-drama-denies-visitors-last-gasp-penalty",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-29T19:05:03Z"
+            },
             "playerOfTheMatch": {
               "name": "Erling Haaland",
               "teamEn": "Manchester City",
@@ -46819,7 +46830,7 @@ window.CLUTCH_DATA = {
             }
           }
         },
-        {
+                {
           "id": "soccer-mon-roma-20261130",
           "espnId": "401874769",
           "sport": "soccer",
@@ -46902,6 +46913,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 AS 로마가 2위(승점 30, 득실 +25)로 상위권, 몬차가 14위(승점 10, 득실 -5)로 중위권입니다. 홈에서 AS 로마는 5승 1무, 원정에서 몬차는 1무 5패이고, 최근 5경기는 AS 로마 3승 1무 1패, 몬차 1승 4패입니다. 두 팀 평균 득점을 합치면 4.7골, 평균 실점은 3.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 4,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "3",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -47014,7 +47042,93 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 1명"
+                "injurySummary": "결장 2명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Matteo Pessina",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dany Mota",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jan Ziólkowski",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gustavo Varela",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leonardo Colombo",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lorenzo Lucchesi",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ricardo Mangas",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jay Robinson",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Exequiel Zeballos",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Eddy Kouadio",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrea Carboni",
+                    "rating": 5.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Demba Thiam",
+                    "rating": 5.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Saba Goglichidze",
+                    "rating": 5.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Samuele Birindelli",
+                    "rating": 5.5,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "ROMA",
@@ -47122,7 +47236,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 초"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Matías Soulé",
+                    "rating": 8.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Manu Koné",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodrigo Mora",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Donyell Malen",
+                    "rating": 8.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leonardo Balerdi",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mile Svilar",
+                    "rating": 8.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Emanuele Lulli",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Santiago Castro",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Evan N'Dicka",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Hermoso",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Wesley",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daniele Ghilardi",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Bryan Cristante",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Paulo Dybala",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Konstantinos Koulierakis",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -47136,14 +47342,16 @@ window.CLUTCH_DATA = {
                     "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F259481.png&w=120&h=120&scale=crop",
                     "stats": [
                       "득점 12"
-                    ]
+                    ],
+                    "rating": 8.3
                   },
                   {
                     "name": "Wesley",
                     "id": "332354",
                     "stats": [
                       "도움 5"
-                    ]
+                    ],
+                    "rating": 7.4
                   }
                 ]
               },
@@ -47157,7 +47365,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Gustavo_Varela%2C_Monza_vs._Sassuolo_2026-09-18_%28cropped%29.jpg/120px-Gustavo_Varela%2C_Monza_vs._Sassuolo_2026-09-18_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 11"
-                    ]
+                    ],
+                    "rating": 6.5
                   },
                   {
                     "name": "Ricardo Mangas",
@@ -47165,7 +47374,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/gf05v71630491320.jpg",
                     "stats": [
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 6.2
                   }
                 ]
               }
@@ -47212,9 +47422,62 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749760,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Matías Soulé",
+              "teamEn": "Roma",
+              "team": "AS 로마",
+              "side": "home",
+              "rating": 8.9
+            },
+            "carry": {
+              "name": "Matías Soulé",
+              "team": "AS 로마",
+              "side": "home",
+              "tag": "up",
+              "line": "Matías Soulé의 멀티골(평점 8.9)에 힘입어 4-0 승리를 거뒀습니다.",
+              "facts": [
+                "평점 8.9",
+                "골 2",
+                "유효슈팅 2",
+                "기회창출 2",
+                "58분"
+              ],
+              "pos": "MF",
+              "rating": 8.9,
+              "min": 58,
+              "goals": 2,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 2,
+              "chancesCreated": 2,
+              "mvp": true
+            },
+            "low": {
+              "name": "Demba Thiam",
+              "team": "몬차",
+              "side": "away",
+              "tag": "down",
+              "line": "Demba Thiam의 선방 4개·4실점(평점 5.5)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 5.5",
+                "선방 4",
+                "실점 4",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.5,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 4,
+              "conceded": 4
+            }
           }
         },
-        {
+                {
           "id": "soccer-vil-cel-20261130",
           "espnId": "401882795",
           "sport": "soccer",
@@ -47297,6 +47560,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 셀타 비고가 15위(승점 13, 득실 -1)로 하위권, 비야레알이 10위(승점 15, 득실 +1)로 중위권입니다. 홈에서 셀타 비고는 2승 3무 2패, 원정에서 비야레알은 2승 2무 3패이고, 최근 5경기는 셀타 비고 1승 1무 3패, 비야레알 2승 3패입니다. 두 팀 평균 득점을 합치면 2.3골, 평균 실점은 2.3골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -47410,7 +47690,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Georges Mikautadze",
+                    "rating": 8.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Logan Costa",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Santi Comesaña",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pape Gueye",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Freeman",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Romero",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tajon Buchanan",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Maciá",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tani Oluwaseyi",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Santiago Mouriño",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Renato Veiga",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sergi Cardona",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Péter Gulácsi",
+                    "rating": 6.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alberto Moleiro",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "CEL",
@@ -47537,7 +47903,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 5명 · 불확실 1명"
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Williot Swedberg",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ilaix Moriba",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Álvaro Núñez",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Álvarez",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Alonso",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Galán",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sebastián Cáceres",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ferrán Jutglà",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Burcio",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Andrés Antañón",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iago Aspas",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Javi Rueda",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Durán",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ionuț Radu",
+                    "rating": 5.5,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -47551,7 +48003,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Fot_pablito.jpg/120px-Fot_pablito.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 3"
-                    ]
+                    ],
+                    "rating": 6.1
                   },
                   {
                     "name": "Hugo Álvarez",
@@ -47559,7 +48012,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/6fz2p11723537408.jpg",
                     "stats": [
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 6.9
                   }
                 ]
               },
@@ -47573,7 +48027,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Mikautadze_asse_ol_2425.png/120px-Mikautadze_asse_ol_2425.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 3"
-                    ]
+                    ],
+                    "rating": 8.8
                   },
                   {
                     "name": "Alberto Moleiro",
@@ -47581,7 +48036,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/j64kp01701093262.jpg",
                     "stats": [
                       "도움 5"
-                    ]
+                    ],
+                    "rating": 6.1
                   }
                 ]
               }
@@ -47628,6 +48084,59 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868142,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Georges Mikautadze",
+              "teamEn": "Villarreal",
+              "team": "비야레알",
+              "side": "away",
+              "rating": 8.8
+            },
+            "carry": {
+              "name": "Georges Mikautadze",
+              "team": "비야레알",
+              "side": "away",
+              "tag": "up",
+              "line": "Georges Mikautadze의 멀티골(평점 8.8)에 힘입어 2-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 8.8",
+                "골 2",
+                "유효슈팅 2",
+                "기회창출 1",
+                "74분"
+              ],
+              "pos": "FW",
+              "rating": 8.8,
+              "min": 74,
+              "goals": 2,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 2,
+              "chancesCreated": 1,
+              "mvp": true
+            },
+            "low": {
+              "name": "Ionuț Radu",
+              "team": "셀타 비고",
+              "side": "home",
+              "tag": "down",
+              "line": "Ionuț Radu의 선방 0개·2실점(평점 5.5) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 5.5",
+                "선방 0",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.5,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 0,
+              "conceded": 2
+            }
           }
         },
         {
