@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-29T12:17:56+09:00",
+  updatedAt: "2026-11-29T13:29:01+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20578,7 +20578,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 5패·6위·승점 8, 한국전력(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 12:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 13:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -20930,7 +20930,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 4패·5위·승점 8, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 12:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 13:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-28 END */,
@@ -31786,7 +31786,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 5승 2패·1위·승점 15, 현대캐피탈(원정) 5승 2패·3위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 12:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 13:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32092,7 +32092,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 0승 7패·7위·승점 1, 도로공사(원정) 6승 1패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 12:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-29 13:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -41463,14 +41463,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-28 06:25 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-ind-chi-20261129",
           "espnId": "401910048",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-29T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "United Center",
           "away": {
             "name": "인디애나 페이서스",
@@ -41511,6 +41511,83 @@ window.CLUTCH_DATA = {
               "text": "**시카고 불스**(홈) 6승 12패(홈 2승 6패, 최근 5경기 3승 2패, 2연승), **인디애나 페이서스**(원정) 6승 12패(원정 3승 6패, 최근 5경기 1승 4패). 직전 경기(11.24) **인디애나 페이서스**는 오클라호마시티 썬더에 125-120로 이겼고, Pascal Siakam 20점·8리바운드·5어시스트, Kelly Oubre Jr. 20점·4리바운드·2어시스트를 기록했습니다. 직전 경기(11.26) **시카고 불스**는 샬럿 호네츠에 107-105로 이겼고, Matas Buzelis 24점·5리바운드·0어시스트, Josh Giddey 12점·11리바운드·7어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 107,
+            "homeScore": 108,
+            "lines": {
+              "away": [
+                "32",
+                "26",
+                "26",
+                "23"
+              ],
+              "home": [
+                "21",
+                "29",
+                "28",
+                "30"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Matas Buzelis",
+                "team": "CHI",
+                "min": "35",
+                "pts": 22,
+                "reb": "7",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711294.png"
+              },
+              {
+                "name": "Kelly Oubre Jr.",
+                "team": "IND",
+                "min": "37",
+                "pts": 19,
+                "reb": "4",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png"
+              },
+              {
+                "name": "Aaron Nesmith",
+                "team": "IND",
+                "min": "35",
+                "pts": 19,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png"
+              },
+              {
+                "name": "Buddy Hield",
+                "team": "CHI",
+                "min": "32",
+                "pts": 19,
+                "reb": "6",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990984.png"
+              },
+              {
+                "name": "Tre Jones",
+                "team": "CHI",
+                "min": "36",
+                "pts": 19,
+                "reb": "2",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395626.png"
+              },
+              {
+                "name": "Obi Toppin",
+                "team": "IND",
+                "min": "22",
+                "pts": 15,
+                "reb": "2",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278355.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -41758,14 +41835,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-28 06:25 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-okc-mil-20261129",
           "espnId": "401910049",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-29T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Fiserv Forum",
           "away": {
             "name": "오클라호마시티 썬더",
@@ -41806,6 +41883,83 @@ window.CLUTCH_DATA = {
               "text": "**밀워키 벅스**(홈) 2승 17패(홈 1승 9패, 최근 5경기 1승 4패), **오클라호마시티 썬더**(원정) 10승 9패(원정 4승 7패, 최근 5경기 1승 4패, 3연패). 직전 경기(11.26) **오클라호마시티 썬더**는 미네소타 팀버울브스에 106-113로 졌고, Shai Gilgeous-Alexander 32점·3리바운드·5어시스트, Ajay Mitchell 25점·3리바운드·3어시스트를 기록했습니다. 직전 경기(11.26) **밀워키 벅스**는 브루클린 네츠에 97-104로 졌고, Tyler Herro 28점·2리바운드·5어시스트, Jaime Jaquez Jr. 21점·5리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 111,
+            "homeScore": 119,
+            "lines": {
+              "away": [
+                "26",
+                "38",
+                "18",
+                "29"
+              ],
+              "home": [
+                "27",
+                "31",
+                "34",
+                "27"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "min": "35",
+                "pts": 31,
+                "reb": "1",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+              },
+              {
+                "name": "Kel'el Ware",
+                "team": "MIL",
+                "min": "31",
+                "pts": 30,
+                "reb": "13",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
+              },
+              {
+                "name": "Ryan Rollins",
+                "team": "MIL",
+                "min": "38",
+                "pts": 28,
+                "reb": "4",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4591725.png"
+              },
+              {
+                "name": "Ajay Mitchell",
+                "team": "OKC",
+                "min": "33",
+                "pts": 24,
+                "reb": "4",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png"
+              },
+              {
+                "name": "Brayden Burries",
+                "team": "MIL",
+                "min": "37",
+                "pts": 20,
+                "reb": "7",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5082206.png"
+              },
+              {
+                "name": "Alex Caruso",
+                "team": "OKC",
+                "min": "24",
+                "pts": 13,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991350.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -42036,14 +42190,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-28 06:25 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-phi-hou-20261129",
           "espnId": "401910050",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-29T10:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Toyota Center (Houston)",
           "away": {
             "name": "필라델피아 세븐티식서스",
@@ -42084,6 +42238,83 @@ window.CLUTCH_DATA = {
               "text": "**휴스턴 로키츠**(홈) 14승 5패(홈 9승 1패, 최근 5경기 3승 2패, 2연승), **필라델피아 세븐티식서스**(원정) 15승 4패(원정 7승 1패, 최근 5경기 4승 1패). 직전 경기(11.25) **필라델피아 세븐티식서스**는 마이애미 히트에 111-104로 이겼고, Tyrese Maxey 30점·4리바운드·6어시스트, LeBron James 25점·10리바운드·12어시스트를 기록했습니다. 직전 경기(11.26) **휴스턴 로키츠**는 피닉스 선즈에 116-104로 이겼고, Alperen Sengun 23점·11리바운드·11어시스트, Kevin Durant 20점·10리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 93,
+            "homeScore": 131,
+            "lines": {
+              "away": [
+                "26",
+                "24",
+                "25",
+                "18"
+              ],
+              "home": [
+                "36",
+                "26",
+                "31",
+                "38"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Alperen Sengun",
+                "team": "HOU",
+                "min": "31",
+                "pts": 21,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+              },
+              {
+                "name": "Amen Thompson",
+                "team": "HOU",
+                "min": "26",
+                "pts": 20,
+                "reb": "5",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684740.png"
+              },
+              {
+                "name": "Tyrese Maxey",
+                "team": "PHI",
+                "min": "26",
+                "pts": 17,
+                "reb": "2",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
+              },
+              {
+                "name": "Jabari Smith Jr.",
+                "team": "HOU",
+                "min": "27",
+                "pts": 17,
+                "reb": "6",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432639.png"
+              },
+              {
+                "name": "Kevin Durant",
+                "team": "HOU",
+                "min": "25",
+                "pts": 16,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png"
+              },
+              {
+                "name": "Tari Eason",
+                "team": "HOU",
+                "min": "23",
+                "pts": 15,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433192.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
