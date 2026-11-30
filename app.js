@@ -514,7 +514,7 @@
     return '<button class="day-cell' + (on ? " on" : "") + (past ? " past" : "") + (isToday ? " today" : "") + '"' +
       ' type="button" data-date="' + ds + '" aria-pressed="' + on + '"' +
       (isToday ? ' aria-current="date"' : "") +
-      ' aria-label="' + longDate(ds) + '">' +
+      ' aria-label="' + (isToday ? "오늘, " : "") + longDate(ds) + '">' +
       '<span class="w">' + top + "</span>" +
       '<span class="d">' + Number(ds.slice(8, 10)) + "</span>" +
       "</button>";
