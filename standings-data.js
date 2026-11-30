@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T10:36:23+09:00
+   생성 시각(기준): 2026-11-30T11:15:13+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T10:36:23+09:00",
+  "updated": "2026-11-30T11:15:13+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5863,14 +5863,14 @@ window.CLUTCH_STANDINGS = {
               "team": "포틀랜드 트레일블레이저스",
               "abbr": "POR",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-              "played": 19,
-              "win": 13,
+              "played": 20,
+              "win": 14,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 137,
-              "pct": ".684",
-              "gb": "3",
+              "diff": 140,
+              "pct": ".700",
+              "gb": "2.5",
               "zone": null
             },
             {
@@ -5953,14 +5953,14 @@ window.CLUTCH_STANDINGS = {
               "team": "뉴올리언스 펠리컨스",
               "abbr": "NO",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-              "played": 20,
+              "played": 21,
               "win": 6,
               "draw": null,
-              "loss": 14,
+              "loss": 15,
               "points": null,
-              "diff": -151,
-              "pct": ".300",
-              "gb": "10.5",
+              "diff": -154,
+              "pct": ".286",
+              "gb": "11",
               "zone": null
             },
             {

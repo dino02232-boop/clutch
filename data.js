@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T10:36:23+09:00",
+  updatedAt: "2026-11-30T11:15:13+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -22589,7 +22589,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 10:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 11:14 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22941,7 +22941,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 10:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 11:14 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -42971,14 +42971,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-30 10:06 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-nop-por-20261130",
           "espnId": "401910058",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Moda Center",
           "odds": {
             "provider": "Draft Kings",
@@ -43044,70 +43044,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "15.8 - 3rd Quarter",
-            "awayScore": 82,
-            "homeScore": 75,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 109,
+            "homeScore": 112,
             "lines": {
               "away": [
                 "23",
                 "31",
-                "28"
+                "28",
+                "27"
               ],
               "home": [
                 "25",
                 "25",
-                "25"
+                "25",
+                "37"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Trey Murphy III",
                 "team": "NO",
-                "min": "26",
-                "pts": 24,
+                "min": "35",
+                "pts": 30,
                 "reb": "5",
-                "ast": "2"
-              },
-              {
-                "name": "Derik Queen",
-                "team": "NO",
-                "min": "23",
-                "pts": 20,
-                "reb": "8",
-                "ast": "1"
-              },
-              {
-                "name": "Sidy Cissoko",
-                "team": "POR",
-                "min": "31",
-                "pts": 18,
-                "reb": "4",
-                "ast": "0"
-              },
-              {
-                "name": "Scoot Henderson",
-                "team": "POR",
-                "min": "21",
-                "pts": 17,
-                "reb": "5",
-                "ast": "2"
-              },
-              {
-                "name": "Jordan Poole",
-                "team": "NO",
-                "min": "12",
-                "pts": 12,
-                "reb": "0",
-                "ast": "0"
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png"
               },
               {
                 "name": "Ja Morant",
                 "team": "POR",
-                "min": "18",
-                "pts": 10,
-                "reb": "2",
-                "ast": "6"
+                "min": "28",
+                "pts": 24,
+                "reb": "3",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
+              },
+              {
+                "name": "Jordan Poole",
+                "team": "NO",
+                "min": "24",
+                "pts": 23,
+                "reb": "1",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277956.png"
+              },
+              {
+                "name": "Derik Queen",
+                "team": "NO",
+                "min": "31",
+                "pts": 22,
+                "reb": "12",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
+              },
+              {
+                "name": "Jrue Holiday",
+                "team": "POR",
+                "min": "34",
+                "pts": 20,
+                "reb": "3",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png"
+              },
+              {
+                "name": "Scoot Henderson",
+                "team": "POR",
+                "min": "34",
+                "pts": 20,
+                "reb": "5",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683678.png"
               }
             ]
           },
