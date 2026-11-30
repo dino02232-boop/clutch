@@ -38,7 +38,9 @@
     var name = x.nickname || x.displayName || '회원';
     var pts = metric === 'week' ? Number(x.weekProfit || 0) : Number(x.points || 0);
     var sub = '적중 ' + Number(x.winRate || 0).toFixed(1) + '% · 최고 ' + Number(x.maxOdds || 0).toFixed(2) + '배';
-    var ava = (x.char && window.VERSUS_CHAR) ? window.VERSUS_CHAR.html(x.char, 26, 'avt-sm') : '';
+    // 캐릭터를 저장하지 않은 회원도 기본 조합으로 그린다(전원 표시).
+    // 랭킹처럼 좁은 자리에서는 전신이 아니라 머리·어깨만 잘라 크게 보여 준다.
+    var ava = window.VERSUS_CHAR ? window.VERSUS_CHAR.html(x.char || null, 28, 'avt-sm', { crop: 'bust' }) : '';
     return '<div class="rk-row' + (i < 3 ? ' top' + (i + 1) : '') + '">' +
       '<span class="rk-no">' + (i + 1) + '</span>' +
       '<span class="rk-who"><span class="rk-nmline">' + ava + rankNameHTML(uid, name) +
@@ -312,12 +314,13 @@
   }
   // 글쓴이·댓글쓴이 표시 — clickable 이면 닉네임을 눌러 쪽지를 보낼 수 있는 버튼으로 그린다.
   // (목록 행은 행 전체가 '글 열기' 링크라서 버튼을 넣지 않는다 — 상세·댓글에서만)
-  /* 글쓴이 닉네임 옆 작은 캐릭터 — 저장한 char 가 있는 사람만(없으면 아무것도 안 붙는다).
+  /* 글쓴이 닉네임 옆 작은 캐릭터 — 저장한 char 가 없으면 기본 조합(무료 파츠)으로 그린다.
+     그래서 아직 캐릭터를 저장하지 않은 사람도 목록·상세·댓글에서 자기 아바타를 갖는다.
      목록의 촘촘한 한 줄에서는 16px, 상세·댓글에서는 22px. */
   function avaHTML(uid, size) {
+    if (!window.VERSUS_CHAR) return '';
     var pr = uid ? profOf(uid) : null;
-    if (!pr || !pr.char || !window.VERSUS_CHAR) return '';
-    return window.VERSUS_CHAR.html(pr.char, size, size >= 22 ? 'avt-xs' : 'avt-xs');
+    return window.VERSUS_CHAR.html(pr ? pr.char : null, size, 'avt-xs', { crop: 'bust' });
   }
   function authorHTML(uid, name, pts, clickable) {
     var can = !!(clickable && uid && !isMine(uid));
@@ -662,7 +665,8 @@
       allDocs.forEach(function (d) {
         var p = d.data() || {};
         postMap[d.id] = p;
-        if (p.points == null) profFetch(p.uid);
+        // 티어 배지뿐 아니라 아바타(char)도 필요하므로 글마다 한 번씩 읽어 둔다(uid 별 캐시).
+        if (p.uid) profFetch(p.uid);
       });
       // 글 상세를 보고 있을 때는 목록을 드러내지 않는다(추천 수만 바뀌어도 스냅샷이 오므로)
       if (!$('postDetail') || $('postDetail').hidden) node.hidden = false;
@@ -745,7 +749,7 @@
       db.collection('posts').doc(id).get().then(function (d) {
         if (!d.exists) { closeDetail(); return; }
         postMap[id] = d.data() || {};
-        if (postMap[id].points == null) profFetch(postMap[id].uid);
+        if (postMap[id].uid) profFetch(postMap[id].uid);
         if (hashId() === id) renderDetail(id);
       }, function () {
         if ($('detailBody')) $('detailBody').textContent = '글을 불러오지 못했습니다.';

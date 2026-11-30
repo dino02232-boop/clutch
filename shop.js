@@ -73,7 +73,8 @@
   /* ── 그리기 ─────────────────────────────────────────────── */
   function renderMe() {
     var ava = $('shopAva');
-    if (ava) ava.innerHTML = C.html(S.preview, 96, 'avt-lg');
+    // 전신이 또렷하게 보이도록 220px(모바일 390px 화면 기준)로 크게 그린다.
+    if (ava) ava.innerHTML = C.html(S.preview, 220, 'avt-lg');
     var nm = $('shopName');
     if (nm) {
       if (S.me) {
@@ -110,18 +111,20 @@
   }
 
   function cardHTML(p) {
-    // 이 파츠를 입힌 모습을 카드 그림으로 보여 준다(전체 아바타 합성).
+    // 이 파츠를 입힌 모습을 카드 그림으로 보여 준다(전체 아바타 합성 = 전신 썸네일).
     var demo = Object.assign({}, S.preview);
     demo[p.slot] = p.id;
     var equipped = C.norm(S.saved)[p.slot] === p.id;
     var previewing = S.preview[p.slot] === p.id;
     var have = owns(p.id);
+    var tier = C.TIERS[p.tier] || C.TIERS.basic;
     var label, cls = '', dis = '';
     if (equipped) { label = '착용 중'; cls = 'owned'; dis = ' disabled'; }
     else if (have) { label = '입기'; cls = 'owned'; }
     else { label = S.me ? fmt(p.price) + 'P 구매' : '로그인'; }
-    return '<div class="part-card' + (equipped ? ' on' : '') + (previewing && !equipped ? ' previewing' : '') + '" data-part="' + p.id + '">' +
-      '<span class="pc-img">' + C.svg(demo, 64) + '</span>' +
+    return '<div class="part-card tier-' + p.tier + (equipped ? ' on' : '') + (previewing && !equipped ? ' previewing' : '') + '" data-part="' + p.id + '">' +
+      '<span class="pc-tier">' + esc(tier.name) + '</span>' +
+      '<span class="pc-img">' + C.svg(demo, 72) + '</span>' +
       '<span class="pc-name">' + esc(p.name) + '</span>' +
       '<span class="pc-price' + (p.price ? '' : ' free') + '">' + (p.price ? fmt(p.price) + 'P' : '무료') + '</span>' +
       '<button type="button" class="pc-act' + cls + '" data-act="' + p.id + '"' + dis + '>' + esc(label) + '</button>' +

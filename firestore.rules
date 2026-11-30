@@ -13,37 +13,62 @@ service cloud.firestore {
        id·가격이 정확히 같아야 한다. 규칙은 서버에서 다시 검사하므로
        클라이언트가 가격을 낮춰 보내도 통과하지 않는다. */
     function paidPart(id, price) {
-      return (id == 'bg-court'    && price == 500)
-          || (id == 'bg-night'    && price == 800)
-          || (id == 'bg-confetti' && price == 1200)
-          || (id == 'body-hoodie' && price == 500)
-          || (id == 'body-stripe' && price == 800)
-          || (id == 'body-jersey' && price == 800)
-          || (id == 'body-suit'   && price == 1200)
-          || (id == 'face-cool'   && price == 500)
-          || (id == 'face-wink'   && price == 800)
-          || (id == 'face-cat'    && price == 800)
-          || (id == 'face-star'   && price == 1200)
-          || (id == 'hair-bun'    && price == 500)
-          || (id == 'hair-spike'  && price == 800)
-          || (id == 'hair-wave'   && price == 800)
-          || (id == 'hair-pony'   && price == 1200)
-          || (id == 'acc-glasses' && price == 500)
-          || (id == 'acc-band'    && price == 800)
-          || (id == 'acc-crown'   && price == 2000);
+      return           (id == 'bg-court'           && price == 1000)
+          || (id == 'bg-night'           && price == 3000)
+          || (id == 'bg-confetti'        && price == 4000)
+          || (id == 'bg-sakura'          && price == 15000)
+          || (id == 'hair-bob'           && price == 800)
+          || (id == 'hair-bun'           && price == 1200)
+          || (id == 'hair-spike'         && price == 1500)
+          || (id == 'hair-wave'          && price == 4500)
+          || (id == 'hair-pony'          && price == 6000)
+          || (id == 'hair-star'          && price == 20000)
+          || (id == 'face-cool'          && price == 500)
+          || (id == 'face-wink'          && price == 1000)
+          || (id == 'face-cat'           && price == 1500)
+          || (id == 'face-star'          && price == 5000)
+          || (id == 'body-stripe'        && price == 1000)
+          || (id == 'body-hoodie'        && price == 1500)
+          || (id == 'body-jersey'        && price == 3000)
+          || (id == 'body-school'        && price == 3500)
+          || (id == 'body-suit'          && price == 5000)
+          || (id == 'body-dragon'        && price == 90000)
+          || (id == 'body-gold'          && price == 120000)
+          || (id == 'shoes-runner'       && price == 800)
+          || (id == 'shoes-boots'        && price == 1500)
+          || (id == 'shoes-loafer'       && price == 3000)
+          || (id == 'shoes-wing'         && price == 15000)
+          || (id == 'hat-beanie'         && price == 800)
+          || (id == 'hat-cap'            && price == 1000)
+          || (id == 'hat-grad'           && price == 3000)
+          || (id == 'hat-crown'          && price == 15000)
+          || (id == 'hat-horn'           && price == 25000)
+          || (id == 'acc-glasses'        && price == 800)
+          || (id == 'acc-sunglasses'     && price == 1200)
+          || (id == 'acc-mask'           && price == 1200)
+          || (id == 'acc-earring'        && price == 1500)
+          || (id == 'acc-necklace'       && price == 3000)
+          || (id == 'acc-bracelet'       && price == 3000)
+          || (id == 'acc-headphone'      && price == 5000)
+          || (id == 'acc-gem-earring'    && price == 15000)
+          || (id == 'back-cape'          && price == 15000)
+          || (id == 'back-wings'         && price == 20000)
+          || (id == 'back-aura'          && price == 30000);
     }
-    // 처음부터 착용할 수 있는 기본 파츠(무료)
+    // 처음부터 착용할 수 있는 기본 파츠(무료) — 슬롯마다 하나씩.
     function freePart(id) {
-      return id == 'bg-mint' || id == 'body-tee' || id == 'face-smile'
-          || id == 'hair-short' || id == 'acc-none';
+      return id == 'bg-mint' || id == 'hair-short' || id == 'face-smile' || id == 'body-tee' || id == 'shoes-sneak' || id == 'hat-none' || id == 'acc-none' || id == 'back-none';
     }
     // 슬롯마다 허용되는 파츠 id 집합 — 엉뚱한 칸에 다른 파츠를 넣지 못하게 한다.
     function knownPart(slot, id) {
-      return (slot == 'bg' && (id == 'bg-mint' || id == 'bg-court' || id == 'bg-night' || id == 'bg-confetti'))
-          || (slot == 'body' && (id == 'body-tee' || id == 'body-hoodie' || id == 'body-stripe' || id == 'body-jersey' || id == 'body-suit'))
-          || (slot == 'face' && (id == 'face-smile' || id == 'face-cool' || id == 'face-wink' || id == 'face-cat' || id == 'face-star'))
-          || (slot == 'hair' && (id == 'hair-short' || id == 'hair-bun' || id == 'hair-spike' || id == 'hair-wave' || id == 'hair-pony'))
-          || (slot == 'acc'  && (id == 'acc-none' || id == 'acc-glasses' || id == 'acc-band' || id == 'acc-crown'));
+      return           (slot == 'bg'     && (id == 'bg-mint' || id == 'bg-court' || id == 'bg-night' || id == 'bg-confetti' || id == 'bg-sakura'))
+          || (slot == 'hair'   && (id == 'hair-short' || id == 'hair-bob' || id == 'hair-bun' || id == 'hair-spike' || id == 'hair-wave' || id == 'hair-pony' || id == 'hair-star'))
+          || (slot == 'face'   && (id == 'face-smile' || id == 'face-cool' || id == 'face-wink' || id == 'face-cat' || id == 'face-star'))
+          || (slot == 'body'   && (id == 'body-tee' || id == 'body-stripe' || id == 'body-hoodie' || id == 'body-jersey' || id == 'body-school' || id == 'body-suit' || id == 'body-dragon' || id == 'body-gold'))
+          || (slot == 'shoes'  && (id == 'shoes-sneak' || id == 'shoes-runner' || id == 'shoes-boots' || id == 'shoes-loafer' || id == 'shoes-wing'))
+          || (slot == 'hat'    && (id == 'hat-none' || id == 'hat-beanie' || id == 'hat-cap' || id == 'hat-grad' || id == 'hat-crown' || id == 'hat-horn'))
+          || (slot == 'acc'    && (id == 'acc-none' || id == 'acc-glasses' || id == 'acc-sunglasses' || id == 'acc-mask' || id == 'acc-earring' || id == 'acc-necklace' || id == 'acc-bracelet' || id == 'acc-headphone' || id == 'acc-gem-earring'))
+          || (slot == 'back'   && (id == 'back-none' || id == 'back-cape' || id == 'back-wings' || id == 'back-aura'));
     }
     // 그 칸에 그 파츠를 쓸 수 있는가 = 무료이거나, 산 기록(users/{uid}/items/{id})이 있거나
     function ownsPart(uid, slot, id) {
@@ -51,18 +76,22 @@ service cloud.firestore {
           && (freePart(id)
               || exists(/databases/$(database)/documents/users/$(uid)/items/$(id)));
     }
-    /* 캐릭터 저장값(char) — 다섯 칸이 모두 있고, 각 칸이 그 슬롯의 알려진 파츠이며
-       (무료이거나 구매한) 파츠일 때만 통과한다. 포인트·다른 필드는 함께 못 바꾼다. */
+    /* 캐릭터 저장값(char) — 여덟 칸(bg·hair·face·body·shoes·hat·acc·back)이 모두 있고,
+       각 칸이 그 슬롯의 알려진 파츠이며 (무료이거나 구매한) 파츠일 때만 통과한다.
+       포인트·다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
     function validChar(uid) {
       let c = request.resource.data.char;
       return c is map
-        && c.keys().hasOnly(['bg','body','face','hair','acc'])
-        && c.size() == 5
+        && c.keys().hasOnly(['bg','hair','face','body','shoes','hat','acc','back'])
+        && c.size() == 8
         && c.bg is string && ownsPart(uid, 'bg', c.bg)
-        && c.body is string && ownsPart(uid, 'body', c.body)
-        && c.face is string && ownsPart(uid, 'face', c.face)
         && c.hair is string && ownsPart(uid, 'hair', c.hair)
-        && c.acc is string && ownsPart(uid, 'acc', c.acc);
+        && c.face is string && ownsPart(uid, 'face', c.face)
+        && c.body is string && ownsPart(uid, 'body', c.body)
+        && c.shoes is string && ownsPart(uid, 'shoes', c.shoes)
+        && c.hat is string && ownsPart(uid, 'hat', c.hat)
+        && c.acc is string && ownsPart(uid, 'acc', c.acc)
+        && c.back is string && ownsPart(uid, 'back', c.back);
     }
     /* ══ 베팅 아이템 ════════════════════════════════════════
        재고가 아니라 베팅할 때 함께 결제한다.
