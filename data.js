@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T08:35:07+09:00",
+  updatedAt: "2026-11-30T09:46:06+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -22589,7 +22589,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 08:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 09:45 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22941,7 +22941,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 08:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 09:45 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -41500,14 +41500,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-28 06:25 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-phx-utah-20261130",
           "espnId": "401910053",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T07:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Delta Center",
           "away": {
             "name": "피닉스 선즈",
@@ -41548,6 +41548,83 @@ window.CLUTCH_DATA = {
               "text": "**유타 재즈**(홈) 3승 16패(홈 1승 9패, 최근 5경기 2승 3패, 3연패), **피닉스 선즈**(원정) 9승 8패(원정 4승 4패, 최근 5경기 4승 1패). 직전 경기(11.26) **피닉스 선즈**는 휴스턴 로키츠에 104-116로 졌고, Devin Booker 25점·0리바운드·5어시스트, Jalen Green 16점·4리바운드·5어시스트를 기록했습니다. 직전 경기(11.24) **유타 재즈**는 LA 레이커스에 94-109로 졌고, Kyle Filipowski 21점·12리바운드·4어시스트, Ace Bailey 18점·5리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 105,
+            "homeScore": 112,
+            "lines": {
+              "away": [
+                "27",
+                "25",
+                "30",
+                "23"
+              ],
+              "home": [
+                "29",
+                "24",
+                "29",
+                "30"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Keyonte George",
+                "team": "UTAH",
+                "min": "39",
+                "pts": 32,
+                "reb": "3",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+              },
+              {
+                "name": "Devin Booker",
+                "team": "PHX",
+                "min": "35",
+                "pts": 23,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+              },
+              {
+                "name": "Darryn Peterson",
+                "team": "UTAH",
+                "min": "33",
+                "pts": 19,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png"
+              },
+              {
+                "name": "Ace Bailey",
+                "team": "UTAH",
+                "min": "34",
+                "pts": 18,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png"
+              },
+              {
+                "name": "Jalen Green",
+                "team": "PHX",
+                "min": "24",
+                "pts": 15,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png"
+              },
+              {
+                "name": "Miles Bridges",
+                "team": "PHX",
+                "min": "31",
+                "pts": 14,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066383.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

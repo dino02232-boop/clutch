@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T08:35:07+09:00
+   생성 시각(기준): 2026-11-30T09:46:06+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T08:35:07+09:00",
+  "updated": "2026-11-30T09:46:06+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5938,14 +5938,14 @@ window.CLUTCH_STANDINGS = {
               "team": "피닉스 선즈",
               "abbr": "PHX",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
-              "played": 18,
+              "played": 19,
               "win": 9,
               "draw": null,
-              "loss": 9,
+              "loss": 10,
               "points": null,
-              "diff": -25,
-              "pct": ".500",
-              "gb": "6.5",
+              "diff": -32,
+              "pct": ".474",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5983,14 +5983,14 @@ window.CLUTCH_STANDINGS = {
               "team": "유타 재즈",
               "abbr": "UTAH",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-              "played": 20,
-              "win": 3,
+              "played": 21,
+              "win": 4,
               "draw": null,
               "loss": 17,
               "points": null,
-              "diff": -156,
-              "pct": ".150",
-              "gb": "13.5",
+              "diff": -149,
+              "pct": ".190",
+              "gb": "13",
               "zone": null
             },
             {
