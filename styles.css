@@ -218,9 +218,10 @@ header.top {
 .day-cell {
   appearance: none;
   -webkit-appearance: none;
-  flex: 0 0 auto;
-  width: 47px;
+  /* 날짜가 적으면 폭을 나눠 채우고, 많으면 47px로 붙어 가로로 넘긴다 */
+  flex: 1 0 47px;
   min-width: 47px;
+  max-width: 92px;
   display: flex;
   flex-direction: column;
   align-items: center;
