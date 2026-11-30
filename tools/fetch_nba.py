@@ -593,6 +593,15 @@ def build_game(event, day):
     away_name = ko(away_abbr, away_c["team"].get("displayName", ""))
     home_name = ko(home_abbr, home_c["team"].get("displayName", ""))
 
+    # 팀이 아직 정해지지 않은 경기(ESPN 이 TBD 로 보내는 컵대회 자리)는 카드로 만들지 않는다.
+    #  · 두 팀 모두 TBD 면 화면에 "TBD @ TBD" 카드가 생기고,
+    #  · id 가 nba-tbd-tbd-날짜 로 같아져 같은 날 TBD 경기가 여러 장이면 id 가 중복된다.
+    # 팀이 정해지면 ESPN 이 같은 경기를 실제 약어로 보내 주므로 다음 갱신에서 정상 카드가 들어간다.
+    if ("TBD" in (away_abbr, home_abbr) or not away_abbr or not home_abbr
+            or away_abbr == home_abbr or "TBD" in (away_name, home_name)):
+        print("  · espnId %s — 두 팀이 아직 정해지지 않아(TBD) 카드를 만들지 않습니다" % eid)
+        return None
+
     # 경기 상태 — pre / in / post
     st = (comp.get("status") or {}).get("type") or {}
     state = st.get("state") or "pre"
@@ -958,9 +967,21 @@ def main():
 
     now = datetime.now(KST)
     built = {}
+    seen_ids = {}
     for day in days:
         evs = sorted(by_day[day], key=lambda e: ((e["competitions"][0].get("date") or ""), e["id"]))
-        built[day] = [g for g in (build_game(e, day) for e in evs) if g]
+        games = []
+        for e in evs:
+            g = build_game(e, day)
+            if not g:
+                continue
+            # 같은 id 가 두 번 나오면 카드 하나만 남긴다(화면에서 같은 경기가 겹쳐 보이지 않게).
+            if g["id"] in seen_ids:
+                print("  ! %s id 가 중복되어 뒤 카드(espnId %s)를 건너뜁니다" % (g["id"], g.get("espnId")))
+                continue
+            seen_ids[g["id"]] = g.get("espnId")
+            games.append(g)
+        built[day] = games
 
     if not args.write:
         for day in days:

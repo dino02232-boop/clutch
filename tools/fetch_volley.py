@@ -140,7 +140,6 @@ def _r1(v):
 
 def build_players(rows, hcode, acode):
     """기록지 player[] → 카드용 선수 기록(출전 선수만, 짧은 키).
-
     pt 득점 · at 공격시도 · asn 공격성공 · ap 공격성공률(%) · ep 공격효율(%)
     bk 블로킹 · sv 서브득점 · dg 디그 · rc 리시브성공 · rt 리시브시도 · set 세트성공 · er 범실
     """
@@ -161,12 +160,47 @@ def build_players(rows, hcode, acode):
             "p": str(p.get("position") or "").strip(),
             "s": side,
             "pt": pt, "at": at, "asn": ats,
-            "ap": _r1(p.get("atsp")), "ep": _r1(p.get("atgp")),
+            "ap": _r1(p.get("atsp")),
             "bk": _i(p.get("bs")), "sv": _i(p.get("ss")),
             "dg": _i(p.get("ds")), "rc": _i(p.get("rs")), "rt": rt_t,
             "set": _i(p.get("sets")), "er": _i(p.get("err")),
         })
+        # ep(공격효율)는 KOVO 기록지의 atgp 그대로. 어떤 경기는 기록지가 전 선수 0.0 으로 비어
+        # 있다(예: 2026-11-27 흥국생명–GS칼텍스, gnum 48). 0.0 을 넣으면 '효율 0%'로 읽혀
+        # 기록을 지어낸 것이 되므로, 공격 시도가 있고 값이 실제로 있는 선수만 ep 를 넣는다.
+        ep = _r1(p.get("atgp"))
+        if at > 0 and ep > 0:
+            out[-1]["ep"] = ep
+    if out and any(x["at"] > 0 for x in out) and not any("ep" in x for x in out):
+        print("  · 기록지에 공격효율(atgp)이 없어 ep 를 비웁니다(공격 성공률 ap 는 그대로)")
     return [x for x in out if x["n"]]
+
+
+def merge_prev_eps(players, prev_players):
+    """새 기록지에 공격효율이 비어 있으면, 이전 data.js 에 있던 같은 선수의 값을 살린다.
+
+    KOVO 가 같은 경기의 기록지를 나중에 0.0 으로 다시 내려 주는 경우, 화면에 이미 있던 실제
+    값을 0.0 으로 덮어쓰지 않도록 하기 위한 것이다(선수 이름이 같은 사람끼리 맞춘다).
+    """
+    if not players or not prev_players:
+        return players
+    old = {}
+    for p in prev_players:
+        try:
+            ep = float(p.get("ep"))
+        except (TypeError, ValueError):
+            continue
+        if ep > 0 and p.get("n"):
+            old[str(p["n"]).strip()] = ep
+    if not old:
+        return players
+    for p in players:
+        if "ep" in p:
+            continue
+        keep = old.get(str(p.get("n") or "").strip())
+        if keep:
+            p["ep"] = round(keep, 1)
+    return players
 
 
 def team_rank(season, refresh=False):
@@ -220,6 +254,17 @@ def build_result(g):
         return None
     hp, ap = _pt(g.get("hspoint")), _pt(g.get("aspoint"))
     if hp is None or ap is None or hp < 0 or ap < 0 or hp + ap <= 0 or hp + ap > 5:
+        return None
+    # V리그는 5세트제 — 3세트를 먼저 이긴 팀이 있어야 경기가 끝난 것이다.
+    # KOVO 일정 응답은 1~2세트가 끝난 진행 중 경기에도 result(W/L)를 채우는 때가 있어,
+    # 그대로 두면 '1세트만 끝났는데 종료'로 카드가 굳는다. 세트 승수 3이 확인될 때만 결과로 인정한다.
+    if max(hp, ap) != 3:
+        print("  ! %s KOVO 상태가 끝남(%s)인데 세트 승수 %d:%d — 아직 진행 중으로 보고 결과를 넣지 않습니다"
+              % (g.get("gnum"), res, hp, ap))
+        return None
+    # 경기 종료 시각(getime)도 끝난 경기에만 채워진다 — 한 번 더 확인한다.
+    if not str(g.get("getime") or "").strip():
+        print("  ! %s 종료 시각이 없어 결과를 넣지 않습니다" % g.get("gnum"))
         return None
     # score 는 '홈 : 원정' 순서. 값이 있는데 세트 승수와 다르면 만들지 않는다.
     sc = str(g.get("score") or "").strip()
@@ -422,6 +467,44 @@ def build_game(g, ranks, at_iso, all_games=None, gcode="001", refresh=False):
 
 
 # ── data.js 갱신 ────────────────────────────────────────────────────
+def prev_game(src, game_id):
+    """data.js 에 이미 들어 있는 같은 id 의 경기 객체를 JSON 으로 읽는다(없으면 None)."""
+    key = '"id": "%s"' % game_id
+    i = src.find(key)
+    if i < 0:
+        return None
+    start = src.rfind("{", 0, i)
+    if start < 0:
+        return None
+    depth = 0
+    in_str = False
+    esc = False
+    k = start
+    while k < len(src):
+        ch = src[k]
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+        else:
+            if ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(src[start:k + 1])
+                    except json.JSONDecodeError:
+                        return None
+        k += 1
+    return None
+
+
 def marker(day, edge):
     return "/* VOLLEY-AUTO %s %s */" % (day, edge)
 
@@ -588,6 +671,11 @@ def main():
     src = open(DATA_JS, encoding="utf-8").read()
     for day in days:
         games = by_day[day]
+        for g in games:
+            prev = prev_game(src, g["id"])
+            if prev:
+                merge_prev_eps((g.get("result") or {}).get("players") or [],
+                               (prev.get("result") or {}).get("players") or [])
         if not games:
             out = remove_block(src, day)
             if out is not None:

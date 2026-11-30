@@ -50,6 +50,10 @@
   .msg-box { border-radius: 18px; max-height: 78vh; box-shadow: 0 20px 60px rgba(0, 0, 0, .28); }
 }
 .msg-box .bets-head b { font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+/* × 닫기 버튼은 제목과 같은 줄 오른쪽 끝에 둔다('내 베팅 내역' 모달과 같은 자리).
+   bet.css 의 space-between 규칙은 #betsModal 전용이라 쪽지 모달에서는 × 가 제목 옆에 붙어 있었다. */
+.msg-box .bets-head { justify-content: space-between; min-height: 30px; gap: 10px; }
+.msg-box .bets-head .bets-icon { margin-left: auto; }
 
 .msg-tabs { display: flex; gap: 6px; margin: 11px 0 10px; flex: 0 0 auto; }
 .msg-tabs button {

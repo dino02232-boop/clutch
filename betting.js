@@ -80,14 +80,25 @@
     syncDock();
   }
   function mount() {
-    if (!document.getElementById('betDock')) {
+    // 홈(index.html)에는 .top 머리와 배당 카드가 있다. 자유게시판·랭킹처럼 배당 슬립이 없는
+    // 페이지에서는 내비게이션(닉네임·포인트 알약 / 랭킹 / 자유게시판 / 로그인)만 붙인다.
+    // 알약을 누르면 내 베팅 내역 모달이 열리고, 그 머리에 닉네임 ✏️ 와 로그아웃이 있다.
+    var home = !!document.querySelector('.top');
+    if (home && !document.getElementById('betDock')) {
       var n = document.createElement('aside'); n.id='betDock'; n.className='bet-dock is-min';
       n.innerHTML='<div class="bet-dock-head"><b id="betDockTitle" role="button" tabindex="0">🧾 Bet</b><span id="betAuthState">로그인하면 10,000P 지급</span><button type="button" id="betDockToggle" class="bet-dock-toggle" aria-label="Bet 펼치기">펼치기</button></div><div id="betPicks"></div><div class="bet-stake"><label for="betStake">베팅 금액</label><input id="betStake" type="number" min="100" step="100" value="1000"><button id="betHalf">50%</button><button id="betAll">올인</button></div><div class="bet-total"><span>총 배당</span><b id="betOdds">1.00배</b><span>예상 획득</span><b id="betReturn">0P</b></div><button id="betSubmit" class="bet-submit">로그인 후 베팅 확정</button><p class="bet-money-note">가상 포인트로만 참여합니다. 충전·환전·현금화는 되지 않습니다.</p><p id="betNotice" aria-live="polite"></p></aside>';
       document.body.appendChild(n);
     }
     if (!document.getElementById('betNav')) {
       var nav=document.createElement('nav'); nav.id='betNav'; nav.className='bet-nav'; nav.innerHTML='<button type="button" id="betBalance" class="bet-pill" hidden aria-haspopup="dialog"></button><a href="ranking.html">🏆 랭킹</a><a href="board.html" data-board-link>💬 자유게시판<i data-board-badge class="cnt-badge" hidden></i></a><button id="betLogin">로그인</button><button id="betSupport" hidden>1,000P 지원</button>';
-      document.querySelector('.top')?.appendChild(nav);
+      var top = document.querySelector('.top');
+      var head = top ? null : (document.querySelector('.board-top') || document.querySelector('.rank-top'));
+      if (top) {
+        top.appendChild(nav);
+      } else if (head && head.parentNode) {
+        // 게시판·랭킹 머리 바로 아래에 같은 폭으로 붙인다(뒤로가기 줄과 겹치지 않게).
+        head.parentNode.insertBefore(nav, head.nextSibling);
+      }
     }
     document.body.addEventListener('click', function (e) {
       var b=e.target.closest('.o-pick'); if (!b) return;
@@ -128,23 +139,28 @@
     syncDock();
     paint();
   }
+  function paintNav() {
+    // 알약 안은 [닉네임][· 포인트] 두 조각으로 나눠 둔다. 폭이 모자라면 닉네임만 말줄임되고
+    // 포인트 숫자(1,000,000P)는 끝까지 보인다.
+    if(el('betBalance')){var pill=el('betBalance');pill.hidden=!me;pill.innerHTML=me?((window.clutchTierBadge?window.clutchTierBadge(balance,{label:false,cls:'pill'}):'')+'<span class="bet-pill-txt"><span class="bet-pill-name">'+esc(window.clutchNickname||me.displayName||'회원')+'</span><span class="bet-pill-pt">'+fmt(balance)+'P</span></span>'):'';}
+    if(el('betSupport'))el('betSupport').hidden=!(me&&balance<100);
+    var authstate=el('betAuthState'); if(authstate)authstate.textContent=me?((window.clutchNickname||me.displayName||'회원'))+' · '+fmt(balance)+'P':'로그인하면 10,000P 지급';
+    var loginBtn=el('betLogin'); if(loginBtn)loginBtn.hidden=!!me;
+    var bal=el('betBalance'); if(bal){bal.title=me?'내 베팅 내역 보기':'로그인';}
+    if(el('betDockTitle'))el('betDockTitle').textContent='🧾 Bet'+(slip.length?' ('+slip.length+')':'');
+  }
   function paint() {
+    // 배당 슬립(#betPicks)이 없는 화면(자유게시판·랭킹)에서는 내비게이션만 칠하고 끝낸다.
+    paintNav();
+    paintBetsMe();
     var picks=el('betPicks'); if(!picks)return;
     var mult=slip.reduce(function(a,x){return a*x.decimal;},1);
     picks.innerHTML=slip.length?slip.map(function(x,i){return '<div class="bet-pick"><button data-slip-remove="'+i+'" aria-label="선택 삭제">×</button><b>'+esc(x.home)+' vs '+esc(x.away)+'</b><span>'+esc(pickLabel(x))+' · '+x.decimal.toFixed(2)+'배</span></div>';}).join(''):'<p class="bet-empty">경기에서 배당을 선택하세요. 같은 경기의 승무패·핸디캡·언오버는 함께 담을 수 있습니다.</p>';
     if(el('betOdds'))el('betOdds').textContent=mult.toFixed(2)+'배';
     var stake=Number(el('betStake')&&el('betStake').value)||0;
     if(el('betReturn'))el('betReturn').textContent=fmt(payout(stake,mult))+'P';
-    // 알약 안은 [닉네임][· 포인트] 두 조각으로 나눠 둔다. 폭이 모자라면 닉네임만 말줄임되고
-    // 포인트 숫자(1,000,000P)는 끝까지 보인다.
-    if(el('betBalance')){var pill=el('betBalance');pill.hidden=!me;pill.innerHTML=me?((window.clutchTierBadge?window.clutchTierBadge(balance,{label:false,cls:'pill'}):'')+'<span class="bet-pill-txt"><span class="bet-pill-name">'+esc(window.clutchNickname||me.displayName||'회원')+'</span><span class="bet-pill-pt">'+fmt(balance)+'P</span></span>'):'';}
-    if(el('betSupport'))el('betSupport').hidden=!(me&&balance<100);
+    // 알약은 paintNav 가 칠한다(슬립이 없는 화면에서도 닉네임·포인트·로그아웃 자리가 보이도록).
     var submit=el('betSubmit'); if(submit)submit.textContent=me?'베팅 확정':'로그인 후 베팅 확정';
-    if(el('betDockTitle'))el('betDockTitle').textContent='🧾 Bet'+(slip.length?' ('+slip.length+')':'');
-    var authstate=el('betAuthState'); if(authstate)authstate.textContent=me?((window.clutchNickname||me.displayName||'회원'))+' · '+fmt(balance)+'P':'로그인하면 10,000P 지급';
-    var loginBtn=el('betLogin'); if(loginBtn)loginBtn.hidden=!!me;
-    var bal=el('betBalance'); if(bal){bal.title=me?'내 베팅 내역 보기':'로그인';}
-    paintBetsMe();
   }
   // 로그인은 auth.js 의 로그인/회원가입 모달로 연다(아이디·비밀번호 또는 Google).
   // 모달이 없는 화면에서는 예전처럼 Google 팝업으로 넘어간다.

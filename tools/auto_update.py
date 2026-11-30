@@ -67,6 +67,78 @@ def strip_updated_at(src):
 GAME_RE = re.compile(r'\n[ \t]*\{\n[ \t]*"id": "')
 
 
+def game_spans(src):
+    """data.js 안의 경기 객체를 (시작, 끝, 객체) 로 모두 돌려준다(끝은 닫는 } 다음 자리)."""
+    out = []
+    for m in GAME_RE.finditer(src):
+        start = src.index("{", m.start())
+        depth = 0
+        i = start
+        in_str = False
+        end = None
+        while i < len(src):
+            ch = src[i]
+            if in_str:
+                if ch == "\\":
+                    i += 2
+                    continue
+                if ch == '"':
+                    in_str = False
+            elif ch == '"':
+                in_str = True
+            elif ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+            i += 1
+        if end is None:
+            continue
+        try:
+            obj = json.loads(src[start:end])
+        except json.JSONDecodeError:
+            continue
+        out.append((start, end, obj))
+    return out
+
+
+def is_done(obj):
+    """이미 끝났거나 진행 중인 경기인가(결과를 지우면 안 되는 카드)."""
+    if obj.get("status") in ("final", "live"):
+        return True
+    return ((obj.get("result") or {}).get("state") in ("final", "live"))
+
+
+def preserve_finished(before_src, after_src):
+    """일일 재생성이 이미 끝난 경기의 결과를 지우지 않게, 예전 결과를 그대로 되돌려 놓는다.
+
+    daily 모드는 오늘~+6일 날짜 블록을 일정 소스에서 처음부터 다시 만든다. 그런데 일정 응답은
+    방금 끝난 경기를 아직 경기 전(scheduled)으로 보낼 때가 있어, 결과·점수·경기 후 리뷰가
+    한동안 사라져 보인다(2026-11-30 06:17 KST 커밋에서 축구 6경기가 20분 동안 사라짐).
+    새로 만든 카드가 끝난 상태가 아니면, 같은 id 의 예전 카드(결과 포함)를 그대로 다시 넣는다.
+    """
+    old = {}
+    for start, end, obj in game_spans(before_src):
+        if obj.get("id") and is_done(obj):
+            old[obj["id"]] = before_src[start:end]
+    if not old:
+        return after_src, 0
+    restored = 0
+    out = after_src
+    for start, end, obj in reversed(game_spans(after_src)):
+        if is_done(obj):
+            continue
+        keep = old.get(obj.get("id"))
+        if not keep:
+            continue
+        out = out[:start] + keep + out[end:]
+        restored += 1
+    return out, restored
+
+
+
 def games_of(src):
     """data.js 안의 경기 객체를 (date, sport) 기준으로 세고, 파싱 실패 수도 돌려준다."""
     counts = {}
@@ -141,14 +213,28 @@ def validate(before_src, after_src, sport_label):
     err = sanity(after_src)
     if err:
         return "%s 결과가 깨졌습니다: %s" % (sport_label, err)
+    ids = [o.get("id") for _s, _e, o in game_spans(after_src) if o.get("id")]
+    dup = {i for i in ids if ids.count(i) > 1}
+    old_ids = [o.get("id") for _s, _e, o in game_spans(before_src) if o.get("id")]
+    old_dup = {i for i in old_ids if old_ids.count(i) > 1}
+    new_dup = sorted(dup - old_dup)
+    if new_dup:
+        return "%s 경기 id 가 중복됐습니다: %s" % (sport_label, ", ".join(new_dup[:5]))
     old, _ = games_of(before_src)
     new, _ = games_of(after_src)
-    lost = []
-    for key, n in old.items():
-        if n and new.get(key, 0) < n:
-            lost.append("%s %s %d→%d" % (key[0], key[1], n, new.get(key, 0)))
-    if lost:
-        return "%s 경기가 줄었습니다: %s" % (sport_label, ", ".join(sorted(lost)[:6]))
+    # 경기 한 경기가 다른 날짜로 옮겨지면(ESPN 일정 변경) 날짜별 수는 줄고 늘 수 있다.
+    # 그래서 날짜별로 비교하지 않고, 종목 전체 경기 수가 줄었을 때만 이번 갱신을 버린다.
+    # (한 소스가 잠깐 실패해 경기가 통째로 사라지는 경우를 막는 것이 목적이다.)
+    sports = {k[1] for k in list(old) + list(new)}
+    for sp in sorted(sports):
+        o = sum(n for (d, s), n in old.items() if s == sp)
+        nw = sum(n for (d, s), n in new.items() if s == sp)
+        if nw < o:
+            return "%s 경기가 줄었습니다: 전체 %d→%d" % (sport_label, o, nw)
+    moved = ["%s %s %d→%d" % (d, s, n, new.get((d, s), 0))
+             for (d, s), n in sorted(old.items()) if n and new.get((d, s), 0) < n]
+    if moved:
+        log("  · 날짜별 경기 수가 바뀌었습니다(일정 이동): %s" % ", ".join(moved[:6]))
     old_days, new_days = day_dates(before_src), day_dates(after_src)
     dup = [d for d, n in new_days.items() if n > 1 and n > old_days.get(d, 0)]
     if dup:
@@ -355,6 +441,21 @@ def mode_daily(cur, today):
     return cur
 
 
+def nba_gap_day(cur, today):
+    """앞으로 2일 안의 날짜 중 NBA 경기 카드가 하나도 없는 첫 날(없으면 None).
+
+    ESPN 은 미래 경기 일정을 늦게 올리는 때가 있다(2026-11-30 기준 12/5·12/6 NBA 0경기).
+    하루 한 번 도는 일일 재생성만으로는 그 날이 최대 24시간 비어 보이므로, 30분마다 도는
+    결과 갱신에서 빈 날 하나만 다시 받아 채운다(요청 한 번, 경기가 없으면 그대로 둔다).
+    """
+    counts, _ = games_of(cur)
+    for i in (1, 2):
+        day = (today + timedelta(days=i)).isoformat()
+        if not counts.get((day, "basketball")):
+            return day
+    return None
+
+
 def mode_results(cur, today):
     log("· 끝난 경기 결과 갱신 (시작한 경기만 확인)")
     after = run_script(cur, ["refresh_results.py", "--write", "--started-only",
@@ -396,6 +497,22 @@ def main():
         return 1
 
     cur = mode_daily(original, today) if args.mode == "daily" else mode_results(original, today)
+
+    # 일일 재생성이 방금 끝난 경기의 결과를 지웠으면 예전 카드를 그대로 되돌려 놓는다.
+    if args.mode == "daily":
+        cur, restored = preserve_finished(original, cur)
+        if restored:
+            log("· 일일 재생성에서 사라진 결과 %d경기를 예전 카드로 되돌렸습니다" % restored)
+
+    # 앞날 NBA 일정이 비어 있으면 그 날만 다시 받아 채운다(ESPN 이 늦게 올린 일정).
+    if args.mode == "results":
+        gap = nba_gap_day(cur, today)
+        if gap:
+            log("· %s NBA 경기 카드가 비어 있어 다시 받습니다" % gap)
+            after = run_script(cur, ["fetch_nba.py", "--from", gap, "--to", gap, "--write"],
+                               "농구(NBA) 빈 날 채우기")
+            if after is not None:
+                cur = after
 
     # 순위표는 경기 결과에 따라 바뀌므로 결과 갱신과 같은 주기(results)에 돕니다.
     if args.mode == "results":

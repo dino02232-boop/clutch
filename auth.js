@@ -220,8 +220,17 @@
   // 리다이렉트 방식으로 넘어간다. 돌아온 뒤 결과는 아래 checkRedirect() 가 받는다.
   var REDIRECT_FALLBACK = {
     'auth/popup-blocked': 1,
-    'auth/operation-not-supported-in-this-environment': 1
+    'auth/operation-not-supported-in-this-environment': 1,
+    'auth/web-storage-unsupported': 1
   };
+  // iOS 사파리는 팝업 창이 열렸다가 결과 없이 닫히는 일이 잦다(그때 오는 코드가
+  // auth/popup-closed-by-user 라 '사용자가 닫았다'와 구분되지 않는다). 그래서 iOS 사파리에서는
+  // 처음부터 리다이렉트로 로그인한다(iOS 의 Chrome·Firefox 등은 각자 엔진이라 팝업을 쓴다).
+  var IOS_SAFARI = (function () {
+    var ua = (navigator.userAgent || '');
+    if (!/iPhone|iPad|iPod/.test(ua)) return false;
+    return !/CriOS|FxiOS|EdgiOS|OPiOS|Whale|SamsungBrowser/.test(ua);
+  })();
   // errText 의 기본 문구는 아이디·비밀번호 기준이라, 구글 버튼에서 난 오류는 여기서 갈라 준다.
   var GOOGLE_MSG = {
     'auth/operation-not-allowed': '구글 로그인이 아직 켜져 있지 않습니다. 관리자에게 문의해 주세요.'
@@ -230,8 +239,20 @@
     if (busy) return;
     if (!auth) { notice('Firebase 연결을 확인해 주세요.'); return; }
     notice('');
-    setBusy(true, '구글 로그인 중…');
     var provider = new firebase.auth.GoogleAuthProvider();
+    if (IOS_SAFARI && typeof auth.signInWithRedirect === 'function') {
+      setBusy(true, '구글 로그인으로 이동 중…');
+      try {
+        await auth.signInWithRedirect(provider);
+        return; // 페이지가 넘어간다. 결과는 돌아온 페이지의 checkRedirect() 가 받는다.
+      } catch (e0) {
+        // 리다이렉트가 막히는 환경이면 아래 팝업 시도로 넘어간다.
+        setBusy(false);
+        notice(errText(e0));
+        return;
+      }
+    }
+    setBusy(true, '구글 로그인 중…');
     try {
       var r = await auth.signInWithPopup(provider);
       await ensureUser(r && r.user, '');
