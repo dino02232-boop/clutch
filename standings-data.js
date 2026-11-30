@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T23:23:08+09:00
+   생성 시각(기준): 2026-12-01T04:58:57+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T23:23:08+09:00",
+  "updated": "2026-12-01T04:58:57+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -2591,6 +2591,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 10,
+              "team": "아탈란타",
+              "abbr": "ATA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+              "played": 13,
+              "win": 5,
+              "draw": 3,
+              "loss": 5,
+              "points": 18,
+              "diff": -2,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 11,
               "team": "칼리아리",
               "abbr": "CAG",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
@@ -2605,7 +2620,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 11,
+              "rank": 12,
               "team": "제노아",
               "abbr": "GEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
@@ -2615,21 +2630,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 7,
               "points": 16,
               "diff": -7,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 12,
-              "team": "아탈란타",
-              "abbr": "ATA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-              "played": 12,
-              "win": 4,
-              "draw": 3,
-              "loss": 5,
-              "points": 15,
-              "diff": -3,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2651,21 +2651,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 14,
-              "team": "레체",
-              "abbr": "LEC",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
-              "played": 12,
-              "win": 3,
-              "draw": 1,
-              "loss": 8,
-              "points": 10,
-              "diff": -13,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 15,
               "team": "몬차",
               "abbr": "MON",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
@@ -2675,6 +2660,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 9,
               "points": 10,
               "diff": -9,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 15,
+              "team": "레체",
+              "abbr": "LEC",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+              "played": 13,
+              "win": 3,
+              "draw": 1,
+              "loss": 9,
+              "points": 10,
+              "diff": -14,
               "pct": null,
               "gb": null,
               "zone": null

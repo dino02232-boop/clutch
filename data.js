@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-01T03:54:52+09:00",
+  updatedAt: "2026-12-01T04:58:57+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -44449,7 +44449,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 1승 6패·7위·승점 2, 우리카드(원정) 3승 4패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 03:54 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 04:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -44755,13 +44755,13 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 2승 5패·6위·승점 6, 현대건설(원정) 3승 4패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 03:54 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 04:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-01 END */,
 
         /* SOCCER-AUTO 2026-12-01 START */
-        {
+                {
           "id": "soccer-ata-lec-20261201",
           "espnId": "401875095",
           "sport": "soccer",
@@ -44844,6 +44844,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 레체가 14위(승점 10, 득실 -13)로 중위권, 아탈란타가 12위(승점 15, 득실 -3)로 중위권입니다. 홈에서 레체는 1승 4패, 원정에서 아탈란타는 1승 1무 3패이고, 최근 5경기는 레체 1무 4패, 아탈란타 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 2.8골, 평균 실점은 4.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -44965,7 +44982,87 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 2명"
+                "injurySummary": "결장 3명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Nicola Zalewski",
+                    "rating": 9.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marco Sportiello",
+                    "rating": 8.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nikola Krstović",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thomas Kristensen",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giorgio Scalvini",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eljif Elmas",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Pašalić",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Davide Zappacosta",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Raoul Bellanova",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Charles De Ketelaere",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Franck Kessié",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonathan Rowe",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sead Kolašinac",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "LEC",
@@ -45078,7 +45175,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Medon Berisha",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonino Gallo",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lassana Coulibaly",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Danilo Veiga",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssef Maleh",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kialonda Gaspar",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Willem Geubbels",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amar Fatah",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Omri Gandelman",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Wladimiro Falcone",
+                    "rating": 6.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jamil Siebert",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oumar Ngom",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joël Monteiro",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Konan N’Dri",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nikola Štulić",
+                    "rating": 5.8,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -45100,7 +45289,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/giruah1759694055.jpg",
                     "stats": [
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 7.3
                   }
                 ]
               },
@@ -45114,7 +45304,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Nikola_Krstovi%C4%87_%28cropped%29.jpg/120px-Nikola_Krstovi%C4%87_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 7"
-                    ]
+                    ],
+                    "rating": 7.8
                   },
                   {
                     "name": "Nicola Zalewski",
@@ -45122,7 +45313,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg/120px-FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 5"
-                    ]
+                    ],
+                    "rating": 9.0
                   }
                 ]
               }
@@ -45169,6 +45361,56 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749765,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Nicola Zalewski",
+              "teamEn": "Atalanta",
+              "team": "아탈란타",
+              "side": "away",
+              "rating": 9.0
+            },
+            "carry": {
+              "name": "Nicola Zalewski",
+              "team": "아탈란타",
+              "side": "away",
+              "tag": "up",
+              "line": "Nicola Zalewski의 도움 2개(평점 9.0)에 힘입어 2-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.0",
+                "도움 2",
+                "기회창출 3",
+                "82분"
+              ],
+              "pos": "MF",
+              "rating": 9.0,
+              "min": 82,
+              "goals": 0,
+              "assists": 2,
+              "chancesCreated": 3,
+              "mvp": true
+            },
+            "low": {
+              "name": "Wladimiro Falcone",
+              "team": "레체",
+              "side": "home",
+              "tag": "down",
+              "line": "Wladimiro Falcone의 선방 2개·2실점(평점 6.2) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 6.2",
+                "선방 2",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.2,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 2,
+              "conceded": 2
+            }
           }
         },
         {
