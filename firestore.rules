@@ -8,6 +8,79 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn() && request.auth.uid in ['xSLD6QapaAQIIQSsbDSYItjdFLX2', 'v5iaeJHK79bK5nRkSiDql3dcii03'];
     }
+    /* ══ 상점 · 캐릭터 ══════════════════════════════════════
+       파츠 가격표는 shop-items.js 의 PARTS(무료 0원 파츠 제외)와
+       id·가격이 정확히 같아야 한다. 규칙은 서버에서 다시 검사하므로
+       클라이언트가 가격을 낮춰 보내도 통과하지 않는다. */
+    function paidPart(id, price) {
+      return (id == 'bg-court'    && price == 500)
+          || (id == 'bg-night'    && price == 800)
+          || (id == 'bg-confetti' && price == 1200)
+          || (id == 'body-hoodie' && price == 500)
+          || (id == 'body-stripe' && price == 800)
+          || (id == 'body-jersey' && price == 800)
+          || (id == 'body-suit'   && price == 1200)
+          || (id == 'face-cool'   && price == 500)
+          || (id == 'face-wink'   && price == 800)
+          || (id == 'face-cat'    && price == 800)
+          || (id == 'face-star'   && price == 1200)
+          || (id == 'hair-bun'    && price == 500)
+          || (id == 'hair-spike'  && price == 800)
+          || (id == 'hair-wave'   && price == 800)
+          || (id == 'hair-pony'   && price == 1200)
+          || (id == 'acc-glasses' && price == 500)
+          || (id == 'acc-band'    && price == 800)
+          || (id == 'acc-crown'   && price == 2000);
+    }
+    // 처음부터 착용할 수 있는 기본 파츠(무료)
+    function freePart(id) {
+      return id == 'bg-mint' || id == 'body-tee' || id == 'face-smile'
+          || id == 'hair-short' || id == 'acc-none';
+    }
+    // 슬롯마다 허용되는 파츠 id 집합 — 엉뚱한 칸에 다른 파츠를 넣지 못하게 한다.
+    function knownPart(slot, id) {
+      return (slot == 'bg' && (id == 'bg-mint' || id == 'bg-court' || id == 'bg-night' || id == 'bg-confetti'))
+          || (slot == 'body' && (id == 'body-tee' || id == 'body-hoodie' || id == 'body-stripe' || id == 'body-jersey' || id == 'body-suit'))
+          || (slot == 'face' && (id == 'face-smile' || id == 'face-cool' || id == 'face-wink' || id == 'face-cat' || id == 'face-star'))
+          || (slot == 'hair' && (id == 'hair-short' || id == 'hair-bun' || id == 'hair-spike' || id == 'hair-wave' || id == 'hair-pony'))
+          || (slot == 'acc'  && (id == 'acc-none' || id == 'acc-glasses' || id == 'acc-band' || id == 'acc-crown'));
+    }
+    // 그 칸에 그 파츠를 쓸 수 있는가 = 무료이거나, 산 기록(users/{uid}/items/{id})이 있거나
+    function ownsPart(uid, slot, id) {
+      return knownPart(slot, id)
+          && (freePart(id)
+              || exists(/databases/$(database)/documents/users/$(uid)/items/$(id)));
+    }
+    /* 캐릭터 저장값(char) — 다섯 칸이 모두 있고, 각 칸이 그 슬롯의 알려진 파츠이며
+       (무료이거나 구매한) 파츠일 때만 통과한다. 포인트·다른 필드는 함께 못 바꾼다. */
+    function validChar(uid) {
+      let c = request.resource.data.char;
+      return c is map
+        && c.keys().hasOnly(['bg','body','face','hair','acc'])
+        && c.size() == 5
+        && c.bg is string && ownsPart(uid, 'bg', c.bg)
+        && c.body is string && ownsPart(uid, 'body', c.body)
+        && c.face is string && ownsPart(uid, 'face', c.face)
+        && c.hair is string && ownsPart(uid, 'hair', c.hair)
+        && c.acc is string && ownsPart(uid, 'acc', c.acc);
+    }
+    /* ══ 베팅 아이템 ════════════════════════════════════════
+       재고가 아니라 베팅할 때 함께 결제한다.
+         🚀 배당 부스터   : +1,000P 정액 (shop-items.js BOOST_PRICE)
+         🛡 한폴낙 방지권 : 건 금액(stake)과 같은 금액
+       그래서 베팅 생성 한 번에 빠져나가는 포인트가 stake 하나가 아니다.
+       아래 두 함수가 '베팅 문서의 boost·shield 와 정확히 맞는 금액'만 통과시킨다. */
+    function betChargeOk(uid) {
+      let s = request.resource.data.stake;
+      let b = request.resource.data.get('boost', false) == true;
+      let k = request.resource.data.get('shield', false) == true;
+      let before = get(/databases/$(database)/documents/users/$(uid)).data.points;
+      let after = getAfter(/databases/$(database)/documents/users/$(uid)).data.points;
+      return (b && k && after == before - s - 1000 - s)
+          || (b && !k && after == before - s - 1000)
+          || (!b && k && after == before - s - s)
+          || (!b && !k && after == before - s);
+    }
     function validUserCreate(uid) {
       return owner(uid)
         && request.resource.data.keys().hasOnly(['uid','displayName','nickname','photoURL','points','createdAt','weekProfit','totalProfit','winRate','maxOdds'])
@@ -45,16 +118,39 @@ service cloud.firestore {
       return getAfter(/databases/$(database)/documents/users/$(uid)).data.lastMsgAt == request.time
         && (!('lastMsgAt' in prev) || prev.lastMsgAt <= request.time - duration.value(3, 's'));
     }
+    /* 베팅 한 건으로 users.points 가 줄어드는 유일한 길 — 같은 트랜잭션에서 만들어진
+       그 베팅의 stake(+아이템 결제)와 정확히 같은 금액이어야 한다. */
     function matchingNewBet(uid) {
-      let bet = getAfter(/databases/$(database)/documents/bets/$(uid)/items/$(request.resource.data.lastBetId));
-      return request.resource.data.lastBetId is string
-        && bet.data.uid == uid
-        && bet.data.status == 'open'
-        && !exists(/databases/$(database)/documents/bets/$(uid)/items/$(request.resource.data.lastBetId))
-        && bet.data.stake == request.resource.data.lastStake
-        && request.resource.data.lastStake is int
-        && request.resource.data.lastStake >= 100
-        && request.resource.data.points == resource.data.points - request.resource.data.lastStake;
+      let bid = request.resource.data.lastBetId;
+      let bet = getAfter(/databases/$(database)/documents/bets/$(uid)/items/$(bid)).data;
+      let s = request.resource.data.lastStake;
+      let before = resource.data.points;
+      let after = request.resource.data.points;
+      let b = bet.get('boost', false) == true;
+      let k = bet.get('shield', false) == true;
+      return bid is string
+        && bet.uid == uid
+        && bet.status == 'open'
+        && !exists(/databases/$(database)/documents/bets/$(uid)/items/$(bid))
+        && bet.stake == s
+        && s is int
+        && s >= 100
+        && ((b && k && after == before - s - 1000 - s)
+         || (b && !k && after == before - s - 1000)
+         || (!b && k && after == before - s - s)
+         || (!b && !k && after == before - s));
+    }
+    /* 파츠 구매 한 건 — 같은 트랜잭션에서 만들어진 items/{파츠} 문서의 가격만큼만
+       포인트가 줄어야 한다(가격 자체는 items 생성 규칙이 가격표와 대조한다). */
+    function matchingNewItem(uid) {
+      let id = request.resource.data.lastItemId;
+      let item = getAfter(/databases/$(database)/documents/users/$(uid)/items/$(id)).data;
+      return id is string
+        && !exists(/databases/$(database)/documents/users/$(uid)/items/$(id))
+        && item.itemId == id
+        && item.price is int
+        && item.price > 0
+        && request.resource.data.points == resource.data.points - item.price;
     }
     match /users/{uid} {
       allow read: if true;
@@ -62,11 +158,19 @@ service cloud.firestore {
       allow update: if owner(uid) && (
         (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastBetId','lastStake'])
           && matchingNewBet(uid))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastItemId'])
+          && matchingNewItem(uid))
+        /* 하루 지원금 — 잔고가 100P 미만일 때만, 24시간에 한 번, 10,000P.
+           (betting.js 의 #betSupport 버튼·VERSUS_SHOP.SUPPORT_POINTS 와 같은 값) */
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','supportAt'])
           && resource.data.points < 100
-          && request.resource.data.points == resource.data.points + 1000
+          && request.resource.data.points == resource.data.points + 10000
           && request.resource.data.supportAt == request.time
           && (!('supportAt' in resource.data) || resource.data.supportAt <= request.time - duration.value(24, 'h')))
+        /* 캐릭터 착용·저장 — 값은 허용된 파츠 id 이고, 무료이거나 산 파츠만.
+           포인트나 다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['char'])
+          && validChar(uid))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname'])
           && request.resource.data.nickname is string
           && request.resource.data.nickname.size() >= 2
@@ -108,6 +212,24 @@ service cloud.firestore {
           && request.resource.data.readAt == request.time;
         allow delete: if false;
       }
+      /* ── 상점 구매 기록 ─────────────────────────────────────
+         파츠 하나 = 문서 하나(영구 소유). 문서 id 가 파츠 id 이고, 가격은 가격표와
+         같아야 하며, 같은 트랜잭션에서 포인트가 정확히 그 가격만큼 줄어야 한다.
+         고치거나 지우는 길은 없다(산 파츠를 되돌려 포인트를 받을 수 없게). */
+      match /items/{itemId} {
+        allow read: if owner(uid);
+        allow create: if owner(uid)
+          && request.resource.data.keys().hasOnly(['itemId','price','createdAt'])
+          && request.resource.data.itemId == itemId
+          && paidPart(itemId, request.resource.data.price)
+          && request.resource.data.price is int
+          && request.resource.data.createdAt == request.time
+          && !exists(/databases/$(database)/documents/users/$(uid)/items/$(itemId))
+          && getAfter(/databases/$(database)/documents/users/$(uid)).data.points
+             == get(/databases/$(database)/documents/users/$(uid)).data.points - request.resource.data.price
+          && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastItemId == itemId;
+        allow update, delete: if false;
+      }
       /* 게시판 읽음 표시 — 그 사람만 읽고 쓰는 작은 문서 하나(읽은 글 ID 목록). */
       match /state/{docId} {
         allow read: if owner(uid);
@@ -132,9 +254,14 @@ service cloud.firestore {
         && request.resource.data.combinedOdds is number
         && request.resource.data.createdAt == request.time
         && request.resource.data.weekKey is string
-        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey'])
+        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield'])
+        && (!('boost' in request.resource.data) || request.resource.data.boost is bool)
+        && (!('shield' in request.resource.data) || request.resource.data.shield is bool)
+        /* 한폴낙 방지권은 2픽 이상 조합 베팅에만 붙일 수 있다. */
+        && (request.resource.data.get('shield', false) == false || request.resource.data.picks.size() >= 2)
         && !exists(/databases/$(database)/documents/bets/$(uid)/items/$(betId))
-        && getAfter(/databases/$(database)/documents/users/$(uid)).data.points == get(/databases/$(database)/documents/users/$(uid)).data.points - request.resource.data.stake
+        /* 포인트 차감 = stake + (부스터 1,000P) + (방지권 stake) — 켠 아이템과 정확히 일치해야 한다. */
+        && betChargeOk(uid)
         && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastBetId == betId;
       allow update, delete: if false;
     }

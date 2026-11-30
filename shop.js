@@ -1,0 +1,321 @@
+/* =============================================================
+   VERSUS — 상점(shop.html)
+   -------------------------------------------------------------
+   캐릭터 꾸미기: 파츠 카드를 누르면 위 아바타에 바로 입혀 미리 보고,
+   '이 모습 저장'을 누르면 users/{uid}.char 에 남는다(착용은 무료).
+   구매는 포인트만 쓴다 — users/{uid}/items/{파츠id} 문서를 만들면서
+   같은 트랜잭션에서 points 를 깎는다(서버 규칙이 가격·차감을 다시 검사).
+
+   아이템 탭: 배당 부스터·한폴낙 방지권은 '미리 사 두는 재고'가 아니라
+   베팅할 때 함께 결제하는 방식이라 여기서는 설명과 Bet 창으로 가는 길만 둔다.
+   ============================================================= */
+(function () {
+  'use strict';
+
+  var db = window.clutchDb, auth = window.clutchAuth;
+  var C = window.VERSUS_CHAR, SHOP = window.VERSUS_SHOP;
+  if (!C) return;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString('ko-KR'); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var CONSOLE_URL = 'https://console.firebase.google.com/project/versus-3f808/firestore/databases/-default-/rules';
+
+  var S = {
+    me: null,
+    points: 0,
+    nickname: '',
+    owned: {},                       // 보유 파츠 id → true (무료 파츠는 여기 없어도 됨)
+    saved: C.norm(null),             // 서버에 저장된 캐릭터
+    preview: C.norm(null),           // 화면에서 미리 보는 캐릭터
+    dirty: false,
+    slot: 'hair',
+    tab: 'char',
+    rulesMissing: false,
+    busy: false,
+    userUnsub: null,
+    itemsUnsub: null
+  };
+
+  function part(id) { return C.part(id); }
+  function freePart(id) { var p = part(id); return !!p && !p.price; }
+  function owns(id) { return freePart(id) || !!S.owned[id]; }
+  function sameChar(a, b) { var x = C.norm(a), y = C.norm(b); return C.slots.every(function (s) { return x[s.key] === y[s.key]; }); }
+  function toast(t) { if (window.clutchToast) window.clutchToast(t); }
+
+  function banner(text, isRules) {
+    var n = $('shopBanner');
+    if (!n) return;
+    if (!text) { n.hidden = true; n.innerHTML = ''; return; }
+    n.hidden = false;
+    n.innerHTML = isRules
+      ? '지금은 <b>미리보기만</b> 됩니다 — 구매·저장에 필요한 Firebase 규칙이 아직 게시되지 않았어요. ' +
+        '<a href="' + CONSOLE_URL + '" target="_blank" rel="noopener">콘솔에서 규칙 게시</a> 후 다시 시도해 주세요.'
+      : esc(text);
+  }
+
+  /* Firebase 오류를 사람 말로. 규칙 미게시(permission-denied)는 따로 안내한다. */
+  function fail(e, fallback) {
+    var code = String((e && (e.code || (e.error && e.error.code))) || '');
+    var msg = String((e && e.message) || '');
+    if (code === 'permission-denied' || /permission|insufficient/i.test(msg)) {
+      S.rulesMissing = true;
+      banner(null, true);
+      return;
+    }
+    banner(fallback || (msg || '잠시 뒤 다시 시도해 주세요.'));
+  }
+
+  /* ── 그리기 ─────────────────────────────────────────────── */
+  function renderMe() {
+    var ava = $('shopAva');
+    if (ava) ava.innerHTML = C.html(S.preview, 96, 'avt-lg');
+    var nm = $('shopName');
+    if (nm) {
+      if (S.me) {
+        nm.textContent = S.nickname || S.me.displayName || '회원';
+        if (S.dirty) nm.textContent += ' · 미리보는 중';
+      } else {
+        nm.textContent = '로그인하고 꾸며 보세요';
+      }
+    }
+    var bal = $('shopBal');
+    if (bal) {
+      bal.innerHTML = S.me
+        ? '내 포인트 <b>' + fmt(S.points) + 'P</b>'
+        : '가입하면 10,000P 지급 · 지금은 미리보기만 됩니다';
+    }
+    var pts = $('shopPts');
+    if (pts) { pts.hidden = !S.me; pts.textContent = S.me ? fmt(S.points) + 'P' : ''; }
+    var save = $('shopSave'), reset = $('shopReset');
+    if (save) {
+      save.hidden = !S.me;
+      save.disabled = !S.dirty || S.busy;
+      save.textContent = S.dirty ? '이 모습 저장' : '저장됨';
+    }
+    if (reset) reset.hidden = !S.me || !S.dirty;
+  }
+
+  function renderCats() {
+    var box = $('shopCats');
+    if (!box) return;
+    box.innerHTML = C.slots.map(function (s) {
+      var on = s.key === S.slot;
+      return '<button type="button" class="sc-chip' + (on ? ' on' : '') + '" data-slot="' + s.key + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + esc(s.name) + '</button>';
+    }).join('');
+  }
+
+  function cardHTML(p) {
+    // 이 파츠를 입힌 모습을 카드 그림으로 보여 준다(전체 아바타 합성).
+    var demo = Object.assign({}, S.preview);
+    demo[p.slot] = p.id;
+    var equipped = C.norm(S.saved)[p.slot] === p.id;
+    var previewing = S.preview[p.slot] === p.id;
+    var have = owns(p.id);
+    var label, cls = '', dis = '';
+    if (equipped) { label = '착용 중'; cls = 'owned'; dis = ' disabled'; }
+    else if (have) { label = '입기'; cls = 'owned'; }
+    else { label = S.me ? fmt(p.price) + 'P 구매' : '로그인'; }
+    return '<div class="part-card' + (equipped ? ' on' : '') + (previewing && !equipped ? ' previewing' : '') + '" data-part="' + p.id + '">' +
+      '<span class="pc-img">' + C.svg(demo, 64) + '</span>' +
+      '<span class="pc-name">' + esc(p.name) + '</span>' +
+      '<span class="pc-price' + (p.price ? '' : ' free') + '">' + (p.price ? fmt(p.price) + 'P' : '무료') + '</span>' +
+      '<button type="button" class="pc-act' + cls + '" data-act="' + p.id + '"' + dis + '>' + esc(label) + '</button>' +
+      '</div>';
+  }
+
+  function renderGrid() {
+    var box = $('shopGrid');
+    if (!box) return;
+    box.innerHTML = C.partsOf(S.slot).map(cardHTML).join('');
+  }
+
+  function renderItems() {
+    var box = $('shopItems');
+    if (!box) return;
+    var boost = SHOP.BOOST_PRICE, shield = SHOP.SHIELD_RATIO;
+    box.innerHTML =
+      '<article class="item-card">' +
+        '<div class="item-ico" aria-hidden="true">🚀</div>' +
+        '<div class="item-body">' +
+          '<div class="item-h"><b>배당 부스터</b><span class="item-price">+ ' + fmt(boost) + 'P 정액</span></div>' +
+          '<p class="item-desc">Bet 창에서 켜면 그 베팅의 <b>합산 배당이 ×' + SHOP.BOOST_MULT.toFixed(1) + '</b> 로 올라갑니다. ' +
+            '베팅 금액은 그대로 두고 <b>' + fmt(boost) + 'P</b> 를 한 번 더 냅니다. 한 베팅에 한 번만 붙습니다.</p>' +
+          '<div class="item-foot"><a class="item-go" href="index.html">Bet 창에서 켜기 →</a><span class="item-tag">베팅할 때 결제</span></div>' +
+        '</div>' +
+      '</article>' +
+      '<article class="item-card">' +
+        '<div class="item-ico" aria-hidden="true">🛡</div>' +
+        '<div class="item-body">' +
+          '<div class="item-h"><b>한폴낙 방지권</b><span class="item-price">건 금액만큼</span></div>' +
+          '<p class="item-desc">2경기 이상 조합 베팅에서 켜면 <b>건 금액(stake)과 같은 금액</b>이 함께 나갑니다. ' +
+            '그 베팅이 <b>딱 한 경기만 틀려</b> 낙첨이 되면 건 포인트를 <b>전액 환불</b> 받습니다. ' +
+            '두 경기 이상 틀리면 환불 없이 그대로 낙첨입니다. 한 경기 베팅에는 쓸 수 없습니다.</p>' +
+          '<div class="item-foot"><a class="item-go" href="index.html">Bet 창에서 켜기 →</a><span class="item-tag">환불은 정산 때 자동</span></div>' +
+        '</div>' +
+      '</article>' +
+      '<p class="item-note">두 아이템 모두 미리 사 두는 재고가 아니라, 베팅을 확정할 때 포인트에서 함께 빠집니다. ' +
+        '포인트는 매일 ' + fmt(SHOP.SUPPORT_POINTS) + 'P 지원금으로 다시 채울 수 있어요.</p>';
+  }
+
+  function renderTabs() {
+    var tabs = document.querySelectorAll('.st-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === S.tab;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    if ($('tabChar')) $('tabChar').hidden = S.tab !== 'char';
+    if ($('tabItem')) $('tabItem').hidden = S.tab !== 'item';
+  }
+
+  function renderAll() { renderMe(); renderCats(); renderGrid(); renderItems(); renderTabs(); }
+
+  /* ── 구매·착용·저장 ─────────────────────────────────────── */
+  function login() {
+    if (window.clutchLogin) return window.clutchLogin('login');
+  }
+
+  async function buy(p) {
+    if (!S.me) return login();
+    if (S.busy) return;
+    if (S.owned[p.id]) return;
+    S.busy = true; banner('');
+    renderMe();
+    var uid = S.me.uid;
+    var userRef = db.collection('users').doc(uid);
+    var itemRef = userRef.collection('items').doc(p.id);
+    try {
+      await db.runTransaction(async function (tx) {
+        var u = await tx.get(userRef);
+        var it = await tx.get(itemRef);
+        var pts = Number((u.data() || {}).points) || 0;
+        if (it.exists) throw Object.assign(new Error('이미 가진 파츠입니다.'), { friendly: 1 });
+        if (pts < p.price) throw Object.assign(new Error('포인트가 부족합니다.'), { friendly: 1 });
+        tx.set(itemRef, { itemId: p.id, price: p.price, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+        tx.update(userRef, { points: pts - p.price, lastItemId: p.id });
+      });
+      S.owned[p.id] = true;
+      S.preview[p.slot] = p.id;
+      S.dirty = true;
+      toast(p.name + ' 구매 완료');
+      await saveChar(true);
+    } catch (e) {
+      if (e && e.friendly) banner(e.message);
+      else fail(e, '구매하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+    } finally {
+      S.busy = false;
+      renderAll();
+    }
+  }
+
+  async function saveChar(quiet) {
+    if (!S.me) return login();
+    if (sameChar(S.preview, S.saved)) { S.dirty = false; renderMe(); return; }
+    try {
+      await db.collection('users').doc(S.me.uid).update({ char: C.norm(S.preview) });
+      S.saved = C.norm(S.preview);
+      S.dirty = false;
+      if (!quiet) toast('저장했습니다.');
+    } catch (e) {
+      fail(e, '캐릭터를 저장하지 못했습니다.');
+    }
+    renderAll();
+  }
+
+  function equip(p) {
+    if (!S.me) return login();
+    if (!owns(p.id)) return buy(p);
+    S.preview[p.slot] = p.id;
+    S.dirty = !sameChar(S.preview, S.saved);
+    renderAll();
+    saveChar(true);
+  }
+
+  function pickSlot(slot) {
+    if (!slot || slot === S.slot) return;
+    S.slot = slot;
+    renderCats(); renderGrid();
+  }
+
+  /* ── 로그인·데이터 연결 ─────────────────────────────────── */
+  function watchUser(u) {
+    S.me = u;
+    S.owned = {};
+    S.saved = C.norm(null);
+    S.preview = C.norm(null);
+    S.dirty = false;
+    S.rulesMissing = false;
+    if (S.userUnsub) { S.userUnsub(); S.userUnsub = null; }
+    if (S.itemsUnsub) { S.itemsUnsub(); S.itemsUnsub = null; }
+    banner('');
+    if (!u) { renderAll(); return; }
+    var uid = u.uid;
+    var userRef = db.collection('users').doc(uid);
+
+    S.userUnsub = userRef.onSnapshot(function (d) {
+      var v = (d.exists && d.data()) || {};
+      S.points = Number(v.points) || 0;
+      S.nickname = v.nickname || '';
+      S.saved = C.norm(v.char);
+      // 미리보기는 저장값과 '다른 객체'여야 한다(같은 객체면 카드를 눌렀을 때 저장값까지 바뀐다).
+      if (!S.dirty) S.preview = C.norm(v.char);
+      renderMe();
+    }, function (e) { fail(e, '내 정보를 불러오지 못했습니다.'); });
+
+    S.itemsUnsub = userRef.collection('items').onSnapshot(function (s) {
+      S.owned = {};
+      s.docs.forEach(function (doc) { S.owned[doc.id] = true; });
+      renderGrid(); renderMe();
+    }, function (e) {
+      // 규칙이 아직 게시되지 않으면 보유 목록을 읽을 수 없다 — 미리보기만 되게 둔다.
+      if (String((e && e.code) || '') === 'permission-denied') { S.rulesMissing = true; banner(null, true); }
+      renderGrid();
+    });
+    renderAll();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+
+    var tab = t.closest('.st-tab');
+    if (tab) { S.tab = tab.getAttribute('data-tab') || 'char'; renderTabs(); return; }
+
+    var chip = t.closest('.sc-chip');
+    if (chip) { pickSlot(chip.getAttribute('data-slot')); return; }
+
+    var act = t.closest('.pc-act');
+    if (act) {
+      e.preventDefault();
+      var pa = part(act.getAttribute('data-act'));
+      if (pa) equip(pa);
+      return;
+    }
+
+    var card = t.closest('.part-card');
+    if (card) {
+      var p = part(card.getAttribute('data-part'));
+      if (!p) return;
+      S.preview[p.slot] = p.id;
+      S.dirty = !sameChar(S.preview, S.saved);
+      renderAll();
+      return;
+    }
+
+    if (t.closest('#shopSave')) { saveChar(false); return; }
+    if (t.closest('#shopReset')) {
+      S.preview = C.norm(S.saved);
+      S.dirty = false;
+      banner('');
+      renderAll();
+    }
+  });
+
+  renderAll();
+  if (auth) auth.onAuthStateChanged(watchUser);
+})();

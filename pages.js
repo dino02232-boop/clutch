@@ -38,9 +38,10 @@
     var name = x.nickname || x.displayName || '회원';
     var pts = metric === 'week' ? Number(x.weekProfit || 0) : Number(x.points || 0);
     var sub = '적중 ' + Number(x.winRate || 0).toFixed(1) + '% · 최고 ' + Number(x.maxOdds || 0).toFixed(2) + '배';
+    var ava = (x.char && window.VERSUS_CHAR) ? window.VERSUS_CHAR.html(x.char, 26, 'avt-sm') : '';
     return '<div class="rk-row' + (i < 3 ? ' top' + (i + 1) : '') + '">' +
       '<span class="rk-no">' + (i + 1) + '</span>' +
-      '<span class="rk-who"><span class="rk-nmline">' + rankNameHTML(uid, name) +
+      '<span class="rk-who"><span class="rk-nmline">' + ava + rankNameHTML(uid, name) +
       tierBadge(x.points) + '</span>' +
       '<span class="rk-sub">' + esc(sub) + '</span></span>' +
       '<span class="rk-pt">' + fmt(pts) + '<small>P</small></span></div>';
@@ -303,19 +304,26 @@
     profBusy[uid] = true;
     db.collection('users').doc(uid).get().then(function (d) {
       var v = (d.exists && d.data()) || {};
-      profCache[uid] = { points: v.points != null ? Number(v.points) : null, nickname: v.nickname || '' };
-    }, function () { profCache[uid] = { points: null, nickname: '' }; }).then(function () {
+      profCache[uid] = { points: v.points != null ? Number(v.points) : null, nickname: v.nickname || '', char: v.char || null };
+    }, function () { profCache[uid] = { points: null, nickname: '', char: null }; }).then(function () {
       profBusy[uid] = false;
       paintAuthors(uid);
     });
   }
   // 글쓴이·댓글쓴이 표시 — clickable 이면 닉네임을 눌러 쪽지를 보낼 수 있는 버튼으로 그린다.
   // (목록 행은 행 전체가 '글 열기' 링크라서 버튼을 넣지 않는다 — 상세·댓글에서만)
+  /* 글쓴이 닉네임 옆 작은 캐릭터 — 저장한 char 가 있는 사람만(없으면 아무것도 안 붙는다).
+     목록의 촘촘한 한 줄에서는 16px, 상세·댓글에서는 22px. */
+  function avaHTML(uid, size) {
+    var pr = uid ? profOf(uid) : null;
+    if (!pr || !pr.char || !window.VERSUS_CHAR) return '';
+    return window.VERSUS_CHAR.html(pr.char, size, size >= 22 ? 'avt-xs' : 'avt-xs');
+  }
   function authorHTML(uid, name, pts, clickable) {
     var can = !!(clickable && uid && !isMine(uid));
     var attrs = ' data-uid="' + esc(uid || '') + '" data-name="' + esc(name || '') + '"' +
       (pts != null ? ' data-pts="' + esc(pts) + '"' : '');
-    var inner = esc(name || '회원') + tierMark(pts);
+    var inner = avaHTML(uid, clickable ? 22 : 16) + esc(name || '회원') + tierMark(pts);
     return can
       ? '<button type="button" class="post-by name-msg" data-msg-to="' + esc(uid) + '"' +
           ' data-msg-name="' + esc(name || '') + '" title="' + esc(name || '회원') + '에게 쪽지 보내기"' +
@@ -335,7 +343,9 @@
       if (uid && u !== uid) continue;
       var pr = profOf(u), kept = n.getAttribute('data-pts');
       var pts = kept != null ? Number(kept) : (pr ? pr.points : null);
-      n.innerHTML = esc((pr && pr.nickname) || n.getAttribute('data-name') || '회원') + tierMark(pts);
+      var clickable = n.classList.contains('name-msg');
+      n.innerHTML = avaHTML(u, clickable ? 22 : 16) +
+        esc((pr && pr.nickname) || n.getAttribute('data-name') || '회원') + tierMark(pts);
     }
   }
 
@@ -945,7 +955,7 @@
       window.clutchNickname = v.nickname || '';
       if (!d.exists) return ref.set({ uid: u.uid, displayName: u.displayName || '회원', photoURL: u.photoURL || '', points: 10000, createdAt: firebase.firestore.FieldValue.serverTimestamp(), weekProfit: 0, totalProfit: 0, winRate: 0, maxOdds: 0 });
       // 내 정보는 이미 읽었으니 글 목록에서 다시 읽지 않고 그대로 쓴다
-      profCache[u.uid] = { points: v.points != null ? Number(v.points) : null, nickname: v.nickname || '' };
+      profCache[u.uid] = { points: v.points != null ? Number(v.points) : null, nickname: v.nickname || '', char: v.char || null };
       paintAuthors(u.uid);
     }).then(function () {
       if ($('myBetPick')) { drawBetPick(); myBets(u); }

@@ -257,5 +257,95 @@ class RealData(unittest.TestCase):
         self.assertEqual(sb.settle_bet(picks, games, BET_AT, 10000), ("lost", 0))
 
 
+class BetItems(unittest.TestCase):
+    """베팅 아이템 — 배당 부스터(×1.1)와 한폴낙 방지권(한 경기만 틀리면 stake 환불)."""
+
+    def game(self, gid, away, home, state="final"):
+        return make_game(id=gid, start="2026-11-25T05:00:00+09:00",
+                         result={"state": state, "awayScore": away, "homeScore": home})
+
+    def test_boost_multiplies_combined_odds_once(self):
+        pick = make_pick(gameId="a", odds=-200, decimal=1.5)
+        games = {"a": self.game("a", 0, 1)}
+        # 1.5 × 1.1 = 1.65 → 1,000P × 1.65 = 1,650P
+        self.assertEqual(sb.settle_bet(pick and [pick], games, BET_AT, 1000, boost=True), ("won", 1650))
+        self.assertEqual(sb.settle_bet([pick], games, BET_AT, 1000), ("won", 1500))
+
+    def test_boost_rounds_like_the_browser(self):
+        picks = [make_pick(gameId="a", odds=-200, decimal=1.5),
+                 make_pick(gameId="b", market="total", pick="under", line="2.5", odds=-110, decimal=1.91)]
+        games = {"a": self.game("a", 0, 1), "b": self.game("b", 0, 1)}
+        # 1.5 × 1.91 = 2.865 → ×1.1 = 3.1515 → 3.15 (소수 둘째 자리)
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 3150))
+
+    def test_boost_does_not_pay_a_losing_slip(self):
+        picks = [make_pick(gameId="a", pick="home", odds=-200, decimal=1.5)]
+        games = {"a": self.game("a", 2, 0)}
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("lost", 0))
+
+    def test_boost_cost(self):
+        self.assertEqual(sb.bet_cost(10000, boost=True), 11000)
+        self.assertEqual(sb.bet_cost(10000, shield=True), 20000)
+        self.assertEqual(sb.bet_cost(10000, boost=True, shield=True), 21000)
+        self.assertEqual(sb.bet_cost(10000), 10000)
+
+    def slip_one_loss(self):
+        picks = [make_pick(gameId="a", odds=-200, decimal=1.5),                 # 적중
+                 make_pick(gameId="b", pick="home", odds=-200, decimal=1.5),     # 미적중
+                 make_pick(gameId="c", market="total", pick="under", line="2.5",
+                           odds=-110, decimal=1.91)]                            # 아직 진행 중
+        games = {"a": self.game("a", 0, 1), "b": self.game("b", 1, 0),
+                 "c": self.game("c", 0, 0, state="live")}
+        return picks, games
+
+    def test_shield_refunds_stake_when_only_one_leg_loses(self):
+        picks, games = self.slip_one_loss()
+        d = sb.settle_bet_detail(picks, games, BET_AT, 5000, shield=True)
+        self.assertEqual(d["status"], "lost")
+        self.assertTrue(d["refund"])
+        self.assertEqual(d["payout"], 5000)          # stake 전액 환불
+        self.assertEqual(d["losses"], 1)
+
+    def test_shield_off_keeps_zero_payout(self):
+        picks, games = self.slip_one_loss()
+        d = sb.settle_bet_detail(picks, games, BET_AT, 5000, shield=False)
+        self.assertFalse(d["refund"])
+        self.assertEqual(d["payout"], 0)
+
+    def test_shield_no_refund_when_two_legs_lose(self):
+        picks, games = self.slip_one_loss()
+        games["c"] = self.game("c", 0, 3)            # 언오버 언더 2.5 → 합계 3 → 미적중
+        d = sb.settle_bet_detail(picks, games, BET_AT, 5000, shield=True)
+        self.assertEqual(d["losses"], 2)
+        self.assertFalse(d["refund"])
+        self.assertEqual(d["payout"], 0)
+
+    def test_shield_needs_two_games(self):
+        # 같은 경기의 두 마켓만 담은 슬립은 '2경기 이상'이 아니므로 환불 없음
+        picks = [make_pick(gameId="a", odds=-200, decimal=1.5),
+                 make_pick(gameId="a", market="total", pick="over", line="2.5", odds=-110, decimal=1.91)]
+        games = {"a": self.game("a", 0, 1)}
+        d = sb.settle_bet_detail(picks, games, BET_AT, 5000, shield=True)
+        self.assertEqual(d["games"], 1)
+        self.assertEqual(d["status"], "lost")
+        self.assertFalse(d["refund"])
+
+    def test_shield_not_used_on_win(self):
+        picks = [make_pick(gameId="a", odds=-200, decimal=1.5),
+                 make_pick(gameId="b", market="total", pick="under", line="2.5", odds=-110, decimal=1.91)]
+        games = {"a": self.game("a", 0, 1), "b": self.game("b", 0, 1)}
+        d = sb.settle_bet_detail(picks, games, BET_AT, 1000, shield=True)
+        self.assertEqual(d["status"], "won")
+        self.assertFalse(d["refund"])
+        self.assertEqual(d["payout"], 2863)
+
+    def test_shield_with_boost_both(self):
+        picks, games = self.slip_one_loss()
+        d = sb.settle_bet_detail(picks, games, BET_AT, 3000, boost=True, shield=True)
+        self.assertTrue(d["refund"])
+        self.assertEqual(d["payout"], 3000)          # 환불은 건 금액만(부스터 1,000P 는 돌려주지 않는다)
+        self.assertEqual(sb.bet_cost(3000, boost=True, shield=True), 7000)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

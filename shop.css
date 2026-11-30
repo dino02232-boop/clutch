@@ -1,0 +1,162 @@
+/* =============================================================
+   VERSUS — 상점 · 캐릭터 꾸미기
+   -------------------------------------------------------------
+   shop.html 전용 스타일 + 캐릭터 아바타(.avt) 공통 스타일.
+   .avt 는 랭킹·자유게시판에서도 작게 쓰므로 다른 페이지도 이 파일을 읽는다.
+   색·라운드는 styles.css 의 토큰(--accent, --line, --card)을 그대로 쓴다.
+   ============================================================= */
+
+/* ── 캐릭터 아바타(공통) ───────────────────────────────────── */
+.avt {
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 9px;
+  line-height: 0;
+  flex: 0 0 auto;
+  background: #EDF0F6;
+  box-shadow: 0 0 0 1px rgba(17, 24, 39, .06) inset;
+  vertical-align: -6px;
+}
+.avt .char-svg { display: block; width: 100%; height: 100%; }
+.avt-lg { border-radius: 26px; box-shadow: 0 8px 22px rgba(11, 122, 84, .16), 0 0 0 1px rgba(17, 24, 39, .06); }
+.avt-sm { width: 26px; height: 26px; border-radius: 9px; }
+.avt-xs { width: 22px; height: 22px; border-radius: 7px; }
+
+/* ── 페이지 뼈대 ──────────────────────────────────────────── */
+.shop-page { max-width: 620px; }
+.shop-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 2px; min-height: 32px; font-size: 12px;
+}
+.shop-back { color: var(--text-2); text-decoration: none; font-weight: 700; }
+.shop-pts {
+  color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums;
+  background: var(--accent-dim); border-radius: 999px; padding: 4px 11px;
+}
+.shop-hero { margin: 14px 0 12px; }
+.shop-hero h1 { margin: 6px 0 4px; font-size: 24px; letter-spacing: -.02em; }
+.shop-hero p { margin: 0; font-size: 12.5px; color: var(--text-3); line-height: 1.55; }
+.shop-kicker {
+  display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .14em;
+  color: var(--accent); background: var(--accent-dim); padding: 4px 10px; border-radius: 999px;
+}
+
+/* ── 내 캐릭터 카드 ───────────────────────────────────────── */
+.shop-me {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F3FAF6 100%);
+  border: 1px solid var(--line); border-radius: 18px; padding: 14px;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, .05);
+}
+.shop-ava { flex: 0 0 auto; line-height: 0; }
+.shop-me-txt { min-width: 0; display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
+.shop-name { font-size: 15px; font-weight: 800; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shop-bal { font-size: 12px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.shop-bal b { color: var(--accent); font-size: 14px; }
+.shop-me-acts { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.shop-save {
+  border: 0; border-radius: 999px; background: var(--accent); color: #fff;
+  font: inherit; font-size: 12px; font-weight: 800; padding: 8px 14px; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(11, 122, 84, .22);
+}
+.shop-save[disabled] { background: #DDE5E1; color: #8A968F; box-shadow: none; cursor: default; }
+.shop-reset {
+  border: 1px solid var(--line-2); border-radius: 999px; background: #fff;
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--text-2); padding: 8px 12px; cursor: pointer;
+}
+
+/* 규칙 게시 안내 */
+.shop-banner {
+  margin: 10px 0 0; padding: 10px 12px; font-size: 12px; line-height: 1.55;
+  background: rgba(194, 65, 12, .07); border: 1px solid rgba(194, 65, 12, .22);
+  color: #8A3A0E; border-radius: 12px;
+}
+.shop-banner a { color: #8A3A0E; font-weight: 800; }
+.shop-banner[hidden] { display: none; }
+
+/* ── 탭 ──────────────────────────────────────────────────── */
+.shop-tabs { display: flex; gap: 6px; margin: 14px 0 12px; }
+.st-tab {
+  flex: 1 1 0; min-height: 40px; border: 1px solid var(--line); background: #fff;
+  border-radius: 12px; font: inherit; font-size: 13px; font-weight: 800; color: var(--text-2);
+  cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+}
+.st-tab.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 3px 10px rgba(11, 122, 84, .2); }
+
+/* ── 파츠 카테고리 칩 ─────────────────────────────────────── */
+.shop-cats {
+  display: flex; gap: 6px; margin: 0 0 10px; overflow-x: auto; overflow-y: hidden;
+  flex-wrap: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.shop-cats::-webkit-scrollbar { display: none; }
+.sc-chip {
+  flex: 0 0 auto; min-height: 32px; padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--text-2);
+  font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.sc-chip.on { background: #EAF6F0; border-color: rgba(11, 122, 84, .35); color: var(--accent); }
+
+/* ── 파츠 그리드 ──────────────────────────────────────────── */
+.shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+@media (min-width: 460px) { .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 620px) { .shop-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.part-card {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 7px 8px; background: #fff; border: 1px solid var(--line);
+  border-radius: 14px; cursor: pointer; text-align: center;
+  transition: border-color .15s, box-shadow .15s, transform .12s;
+}
+.part-card:active { transform: scale(.985); }
+.part-card.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(11, 122, 84, .14); }
+.part-card.previewing { border-style: dashed; border-color: rgba(11, 122, 84, .55); }
+.pc-img { line-height: 0; margin-bottom: 2px; }
+.pc-img .char-svg { border-radius: 12px; }
+.pc-name { font-size: 11.5px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pc-price { font-size: 10.5px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.pc-price.free { color: var(--accent); }
+.pc-act {
+  width: 100%; margin-top: 5px; min-height: 28px; border: 0; border-radius: 8px;
+  background: var(--accent); color: #fff; font: inherit; font-size: 11px; font-weight: 800;
+  cursor: pointer; padding: 5px 4px;
+}
+.pc-act.owned { background: #EAF6F0; color: var(--accent); }
+.pc-act:disabled { background: #EEF1F3; color: #98A2AC; cursor: default; }
+.pc-act[hidden] { display: none; }
+
+.shop-note { margin: 10px 2px 24px; font-size: 11.5px; line-height: 1.6; color: var(--text-3); }
+.shop-note b { color: var(--text-2); }
+
+/* ── 아이템 탭 ────────────────────────────────────────────── */
+.shop-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.item-card {
+  display: flex; gap: 13px; align-items: flex-start;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, .04);
+}
+.item-ico {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 13px; display: flex;
+  align-items: center; justify-content: center; font-size: 23px; background: #F1F8F4;
+}
+.item-body { min-width: 0; flex: 1 1 auto; }
+.item-h { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+.item-h b { font-size: 14.5px; font-weight: 800; letter-spacing: -.01em; }
+.item-price { font-size: 11px; font-weight: 800; color: var(--accent); background: var(--accent-dim); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.item-desc { margin: 6px 0 0; font-size: 12px; color: var(--text-2); line-height: 1.6; }
+.item-desc b { color: var(--text); }
+.item-foot { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.item-go {
+  border: 1px solid var(--line-2); background: #fff; border-radius: 999px;
+  font: inherit; font-size: 11.5px; font-weight: 800; color: var(--text); padding: 7px 13px; cursor: pointer;
+  text-decoration: none;
+}
+.item-go:hover { border-color: var(--accent); color: var(--accent); }
+.item-tag { font-size: 10.5px; font-weight: 700; color: var(--text-3); }
+.item-note { margin: 2px 2px 0; font-size: 11px; color: var(--text-3); line-height: 1.6; }
+
+/* ── 랭킹·게시판의 작은 아바타 ─────────────────────────────── */
+.rk-nmline { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
+.rk-nmline .avt-sm { box-shadow: 0 0 0 1px rgba(17, 24, 39, .07) inset; }
+.post-by { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+.detail-meta .post-by { max-width: 55%; }
+.bl-meta .post-by { min-width: 0; }

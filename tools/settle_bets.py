@@ -266,12 +266,42 @@ def settle_pick(pick, game, bet_created):
     return outcome
 
 
-def settle_bet(picks, games, created, stake):
-    """슬립 하나를 정산한다. (status, payout) 또는 아직 기다려야 하면 None.
+# ── 베팅 아이템 ───────────────────────────────────────────────
+# 배당 부스터: 베팅할 때 +1,000P 정액을 더 내고 합산 배당 ×1.1 (shop-items.js 의 BOOST_PRICE 와 같아야 함)
+BOOST_PRICE = 1000
+BOOST_MULT = 1.1
+# 한폴낙 방지권: 베팅할 때 건 금액(stake)과 같은 금액을 더 내고, 한 경기만 틀려 낙첨되면 stake 환불
+SHIELD_RATIO = 1        # shop-items.js 의 SHIELD_RATIO 와 같아야 함
+
+
+def round_half_up(value, digits=2):
+    """JS Math.round 처럼 0.5 를 위로 올리는 반올림(파이썬 round 는 짝수 반올림)."""
+    factor = 10 ** digits
+    return math.floor(value * factor + 0.5) / factor
+
+
+def bet_cost(stake, boost=False, shield=False):
+    """이 베팅에서 실제로 나간 포인트(스테이크 + 아이템 결제)."""
+    cost = int(stake)
+    if boost:
+        cost += BOOST_PRICE
+    if shield:
+        cost += int(round(stake * SHIELD_RATIO))
+    return cost
+
+
+def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
+    """슬립 하나를 정산한다. dict 또는 아직 기다려야 하면 None.
+
+    돌려주는 값:
+      status  'won' | 'lost' | 'push'
+      payout  획득 포인트(방지권 환불이면 stake)
+      losses  미적중 leg 수
+      games   서로 다른 경기 수(방지권은 2경기 이상일 때만)
+      refund  한폴낙 방지권으로 stake 를 돌려줬는지
 
     다폴에서 한 leg 라도 미적중이 확정되면 다른 경기가 아직 안 끝났어도 바로 lost 다
-    (그 슬립은 더 볼 것 없이 획득 0). 반대로 아직 끝나지 않은 경기가 있고 미적중이
-    없으면 결과를 기다린다.
+    (그 슬립은 더 볼 것 없이 획득 0). 그래서 환불 판정은 '미적중 leg 가 정확히 1개'다.
     """
     if not isinstance(picks, list) or not picks:
         return None
@@ -281,16 +311,33 @@ def settle_bet(picks, games, created, stake):
     if len(leg_keys) != len(picks):
         return None            # 완전히 같은 leg 를 두 번 담은 문서는 정산하지 않는다
     outcomes = [settle_pick(p, games[p["gameId"]], created) for p in picks]
-    if "loss" in outcomes:
-        return "lost", 0
+    losses = sum(1 for o in outcomes if o == "loss")
+    ngames = len({str(p.get("gameId") or "") for p in picks})
+    stake = int(stake)
+    if losses:
+        # 한 경기만 틀렸고 2경기 이상 조합이면 방지권이 자동으로 쓰여 stake 를 돌려준다.
+        refund = bool(shield) and losses == 1 and ngames >= 2 and stake > 0
+        return {"status": "lost", "payout": stake if refund else 0, "losses": losses,
+                "games": ngames, "refund": refund}
     if any(o is None for o in outcomes):
         return None
     mult = 1.0
     for pick, outcome in zip(picks, outcomes):
         mult *= 1.0 if outcome == "push" else decimal(pick["odds"])
-    payout = int(stake * mult)
+    if boost:
+        # 화면(betting.js)과 같은 순서로 계산한다: 합산 배당 ×1.1 → 소수 둘째 자리.
+        mult = round_half_up(mult * BOOST_MULT, 2)
+    payout = int(math.floor(stake * mult + 1e-9))
     status = "push" if all(o == "push" for o in outcomes) else "won"
-    return status, payout
+    return {"status": status, "payout": payout, "losses": 0, "games": ngames, "refund": False}
+
+
+def settle_bet(picks, games, created, stake, boost=False):
+    """(status, payout) 만 필요할 때 — 단위 테스트가 쓰던 예전 모양을 그대로 둔다."""
+    d = settle_bet_detail(picks, games, created, stake, boost=boost)
+    if d is None:
+        return None
+    return d["status"], d["payout"]
 
 
 def kst_week_start(now):
@@ -325,24 +372,33 @@ def main():
             continue
         if not isinstance(stake, int) or isinstance(stake, bool) or stake < 0:
             continue
+        boost = bet.get("boost") is True
+        shield = bet.get("shield") is True
         try:
-            settled = settle_bet(picks, games, bet.get("createdAt"), stake)
+            detail = settle_bet_detail(picks, games, bet.get("createdAt"), stake, boost=boost, shield=shield)
         except (KeyError, TypeError, ValueError):
             # Do not pay malformed or forged client documents.
             unverified += 1
             continue
-        if settled is None:
+        if detail is None:
             waiting += 1
             continue
-        status, payout = settled
+        status, payout = detail["status"], detail["payout"]
+        refund = bool(detail.get("refund"))
         user_ref = db.collection("users").document(uid)
 
         @firestore.transactional
-        def finalize(transaction, doc=doc, user_ref=user_ref, status=status, payout=payout):
+        def finalize(transaction, doc=doc, user_ref=user_ref, status=status, payout=payout, refund=refund):
+            # status 가 아직 open 일 때만 바꾼다 — 환불(포인트 지급)도 이 안에서 한 번만 일어난다.
             current = doc.reference.get(transaction=transaction)
             if not current.exists or current.get("status") != "open":
                 return False
-            transaction.update(doc.reference, {"status": status, "payout": payout, "settledAt": firestore.SERVER_TIMESTAMP})
+            fields = {"status": status, "payout": payout, "settledAt": firestore.SERVER_TIMESTAMP}
+            if refund:
+                # 한폴낙 방지권 — 결제는 베팅할 때 이미 했고, 지금은 stake 만 돌려준다.
+                fields["refund"] = True
+                fields["refundAt"] = firestore.SERVER_TIMESTAMP
+            transaction.update(doc.reference, fields)
             if payout:
                 transaction.update(user_ref, {"points": firestore.Increment(payout)})
             return True
@@ -361,7 +417,9 @@ def main():
         if not uid:
             continue
         t = totals.setdefault(uid, {"profit": 0, "week": 0, "won": 0, "settled": 0, "max": 0.0})
-        profit = int(b.get("payout", 0)) - int(b.get("stake", 0))
+        # 아이템 결제까지 실제로 나간 포인트로 셈한다(부스터 정액·방지권 stake 비율).
+        cost = bet_cost(b.get("stake", 0), boost=b.get("boost") is True, shield=b.get("shield") is True)
+        profit = int(b.get("payout", 0)) - cost
         t["profit"] += profit
         t["settled"] += 1
         t["won"] += 1 if b.get("status") == "won" else 0

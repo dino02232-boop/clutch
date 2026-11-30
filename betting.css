@@ -488,3 +488,40 @@
 .bl-bet.won{color:#fff;background:#0B7A54;padding:0 4px}
 @media(max-width:600px){.board-tabs{margin-left:0;margin-right:0;padding:0 2px}}
 @media(max-width:360px){.bt-tab{padding:6px 10px;font-size:12px;gap:3px}}
+
+/* ── 상점 내비 활성 표시(지금 보는 페이지) ───────────────── */
+.bet-nav a.on { color: var(--accent); font-weight: 800; }
+
+/* ── Bet 창의 베팅 아이템(부스터·한폴낙 방지권) ─────────────────
+   재고 개념이 아니라 '이 베팅에서 함께 결제'하는 옵션이라, 켜면
+   추가로 나가는 금액과 총 결제액이 바로 보이게 한다. */
+.bet-items { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; }
+.bet-item {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff;
+  font-size: 12px; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.bet-item.on { border-color: rgba(11, 122, 84, .45); background: #EAF6F0; }
+.bet-item input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
+.bet-item .bi-t { font-weight: 700; color: var(--text); min-width: 0; }
+.bet-item .bi-t b { color: var(--accent); font-weight: 800; }
+.bet-item .bi-cost {
+  margin-left: auto; font-style: normal; font-weight: 800; color: var(--text-2);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.bet-item:has(input:disabled) { opacity: .5; cursor: default; }
+.bet-item-note { margin: 0 2px; font-size: 10.5px; line-height: 1.5; color: var(--text-3); }
+.bet-item-note:empty { display: none; }
+.bet-pay { margin: 7px 0 0; font-size: 11.5px; color: var(--text-2); }
+.bet-pay[hidden] { display: none; }
+.bet-pay b { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums; }
+.bet-pay span { display: block; font-size: 10.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.bet-pay + .bet-submit { margin-top: 7px; }
+
+/* 베팅 카드의 아이템 배지 */
+.bh-item-badge {
+  flex: 0 0 auto; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+  background: rgba(11, 122, 84, .12); color: var(--accent); white-space: nowrap;
+}
+.bh-item-badge.shield { background: rgba(37, 99, 235, .12); color: #1D4ED8; }
+.bh-refund { margin: 6px 0 0; font-size: 11px; font-weight: 700; color: #1D4ED8; }

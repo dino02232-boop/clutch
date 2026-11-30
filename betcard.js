@@ -172,16 +172,23 @@
         '<span class="bp-meta">' + esc(pickLabel(x, gm[x.gameId])) +
         (dec > 0 ? ' · ' + dec.toFixed(2) + '배' : '') + '</span></li>';
     }).join('');
+    // 베팅 아이템 — 부스터(배당 ×1.1)·한폴낙 방지권(한 경기만 틀리면 환불)을 썼는지
+    var boost = !!b.boost, shield = !!b.shield, refund = !!b.refund;
     var footRight = st !== 'open'
-      ? '획득 ' + fmt(b.payout != null ? b.payout : 0) + 'P'
+      ? (refund ? '환불 ' + fmt(b.payout != null ? b.payout : 0) + 'P'
+                : '획득 ' + fmt(b.payout != null ? b.payout : 0) + 'P')
       : (anyLost ? '미적중 확정 · 정산 대기' : (allDone ? '적중 확정 · 정산 대기' : '결과 기다리는 중'));
     var label = opts.label ? '<div class="bh-label">' + esc(opts.label) + '</div>' : '';
+    var itemBadges =
+      (boost ? '<span class="bh-item-badge" title="합산 배당 ×1.1 (베팅 시 1,000P 추가 결제)">🚀 부스터 +10%</span>' : '') +
+      (shield ? '<span class="bh-item-badge shield" title="한 경기만 틀리면 건 금액 환불">🛡 방지권</span>' : '');
     return '<article class="bet-hist ' + esc(st) + (st === 'open' && anyLost ? ' settled-lost' : '') + '">' + label +
-      '<div class="bh-top"><span class="bh-st ' + esc(st) + '">' + esc(statusKo(st)) + '</span>' + flag +
+      '<div class="bh-top"><span class="bh-st ' + esc(st) + '">' + esc(statusKo(st)) + '</span>' + flag + itemBadges +
       '<b class="bh-stake">' + fmt(stake) + 'P</b>' +
       '<span class="bh-odds">' + odds.toFixed(2) + '배</span>' +
       (when ? '<span class="bh-when">' + esc(when) + '</span>' : '') + '</div>' +
       '<ul class="bh-picks">' + picksHTML + '</ul>' +
+      (refund ? '<p class="bh-refund">🛡 한폴낙 방지권으로 ' + fmt(b.payout != null ? b.payout : 0) + 'P 환불되었습니다.</p>' : '') +
       '<div class="bh-foot"><span>예상 ' + fmt(expect) + 'P</span>' +
       '<span>' + esc(footRight) + '</span></div>' +
       '</article>';
