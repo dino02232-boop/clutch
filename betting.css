@@ -471,3 +471,20 @@
 /* 가상 포인트 안내 — Bet 확정 버튼 바로 아래(입력 직전에 읽히게), 작은 글씨로 */
 .bet-money-note{flex:0 0 auto;margin:7px 0 0;font-size:10.5px;line-height:1.45;color:var(--text-3);letter-spacing:-.005em}
 .pager[hidden]{display:none}
+
+/* ── 자유게시판 탭 필터(전체·적중·픽공유·자유) ─────────────────────
+   글 목록 바로 위 한 줄 pill. 분류는 글에 붙은 베팅으로 자동 판정한다(글쓸 때 고르는 칸 없음).
+   390px·360px 에서도 한 줄로 들어가고, 넘칠 때만 가로로 밀린다. */
+.board-tabs{display:flex;align-items:center;gap:6px;margin:2px 0 10px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-tap-highlight-color:transparent}
+.board-tabs::-webkit-scrollbar{display:none}
+.board-tabs[hidden]{display:none}
+.bt-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;line-height:1;letter-spacing:-.01em;color:var(--text-2);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.bt-tab b{font-size:10.5px;font-weight:800;color:var(--text-3);font-variant-numeric:tabular-nums}
+.bt-tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(11,122,84,.18)}
+.bt-tab.on b{color:rgba(255,255,255,.8)}
+.bt-tab:not(.on):active{background:#F1F5F4;border-color:#CBD8D3}
+@media(hover:hover){.bt-tab:not(.on):hover{border-color:var(--accent);color:var(--accent)}.bt-tab:not(.on):hover b{color:var(--accent)}}
+/* 적중 인증 글 — 목록 제목 앞 뱃지를 '픽' 대신 진한 에메랄드 '적중'으로 */
+.bl-bet.won{color:#fff;background:#0B7A54;padding:0 4px}
+@media(max-width:600px){.board-tabs{margin-left:0;margin-right:0;padding:0 2px}}
+@media(max-width:360px){.bt-tab{padding:6px 10px;font-size:12px;gap:3px}}

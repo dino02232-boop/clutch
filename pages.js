@@ -167,6 +167,62 @@
     }).join('') + '</div>';
   }
 
+  /* ── 탭 분류(전체·적중·픽공유·자유) ─────────────────────────
+     글쓸 때 분류를 고르게 하지 않고, 글에 붙은 베팅으로 자동 판정한다(이미 쓴 글에도 바로 적용).
+       픽공유 = 글에 베팅(🎟)이 붙어 있다
+       적중   = 붙은 베팅 중 하나라도 적중이다
+       자유   = 베팅이 없는 글
+     글에 저장된 베팅 상태는 글을 쓴 그 때의 값이라, 그 뒤에 정산된 베팅은 'open' 으로 남아 있다.
+     그래서 저장된 상태가 won 이 아니어도 경기 결과(data.js)로 모든 픽이 적중·적특이면 적중으로 본다
+     (betcard.js 가 카드에 '적중 확정' 을 붙이는 것과 같은 기준). data.js 는 목록을 그린 뒤
+     뒤에서 한 번만 받아 온다 — 받기 전에는 저장된 상태만으로 센다. */
+  var TABS = [{ k: 'all', t: '전체' }, { k: 'won', t: '적중' }, { k: 'pick', t: '픽공유' }, { k: 'free', t: '자유' }];
+  var curTab = 'all', catCache = {}, catGen = 0, gmapCache = null, outcomeKick = false;
+
+  function gamesMap() {
+    if (!window.CLUTCH_DATA) return null;
+    if (!gmapCache && window.clutchGameMap) gmapCache = window.clutchGameMap();
+    return gmapCache;
+  }
+  // 베팅 한 묶음(같은 betId 의 픽들)이 적중인가 — 저장된 상태가 won 이거나, 결과로 확정 적중
+  function groupWon(g) {
+    var st = String((g && g.status) || 'open');
+    if (st === 'won') return true;
+    if (st !== 'open') return false;
+    var fn = window.clutchPickOutcome, gm = gamesMap();
+    if (!fn || !gm) return false;
+    var legs = (g && g.legs) || [], seen = 0;
+    for (var i = 0; i < legs.length; i++) {
+      var o = fn(legs[i], gm[legs[i].gameId]);
+      var kind = o && o.kind;
+      if (kind === 'lost') return false;               // 하나라도 미적중이면 그 베팅은 적중이 아니다
+      if (kind !== 'won' && kind !== 'push') return false;  // 경기 전·진행 중 → 아직 적중 아님
+      seen++;
+    }
+    return seen > 0;
+  }
+  function postCats(p) {
+    var gs = slipGroups(p && p.slip), won = false;
+    for (var i = 0; i < gs.length; i++) { if (groupWon(gs[i])) { won = true; break; } }
+    return { hasPick: gs.length > 0, won: won };
+  }
+  // 글마다 한 번만 계산해 둔다(추천 수가 바뀌어도 슬립은 그대로). data.js 가 오면 catGen 으로 다시 계산.
+  function cats(p, id) {
+    var c = id && catCache[id];
+    if (c && c.gen === catGen) return c.v;
+    var v = postCats(p);
+    if (id) catCache[id] = { gen: catGen, v: v };
+    return v;
+  }
+  // 경기 결과(data.js)가 도착하면 적중 분류를 다시 계산해 목록·탭을 한 번 더 그린다
+  function loadOutcomes() {
+    ensureGameData().then(function (ok) {
+      if (!ok) return;
+      gmapCache = null; catGen++;
+      paintList();
+    });
+  }
+
   /* 경기 결과(data.js)는 무거워서 게시판에서는 베팅 카드를 처음 열 때 한 번만 받는다. */
   function ensureGameData() {
     if (window.CLUTCH_DATA) return Promise.resolve(true);
@@ -320,6 +376,7 @@
     }).then(function () { return ref.delete(); }).then(function () {
       // 목록에서도 바로 빼고 상세를 닫는다(스냅샷이 오기 전에 화면이 먼저 정리된다).
       listDocs = listDocs.filter(function (d) { return d.id !== id; });
+      allDocs = allDocs.filter(function (d) { return d.id !== id; });
       delete postMap[id];
       closeDetail();
       if (window.clutchBoard) window.clutchBoard.refresh();
@@ -478,11 +535,17 @@
     var hasSlip = !!(p.slip && p.slip.length);
     var sum = hasSlip ? slipSummary(p.slip) : '';
     var full = fmtFull(p.createdAt);
+    // 제목 앞 뱃지 — 적중 인증 글은 진한 에메랄드 '적중', 그 밖의 베팅 글은 연한 '픽'
+    var badge = hasSlip
+      ? (cats(p, id).won
+          ? '<span class="bl-bet won" title="적중 인증" aria-label="적중">적중</span>'
+          : '<span class="bl-bet" title="베팅 공유" aria-label="베팅 공유">픽</span>')
+      : '';
     return '<a class="bl-row' + (read ? '' : ' unread') + '" href="#post=' + encodeURIComponent(id) + '" data-post="' + esc(id) + '"' +
       (read ? '' : ' aria-label="안 읽음, ' + esc(p.title || '') + '"') + '>' +
       '<span class="bl-titlerow">' +
         '<span class="bl-dot" aria-hidden="true"></span>' +
-        (hasSlip ? '<span class="bl-bet" title="베팅 공유" aria-label="베팅 공유">픽</span>' : '') +
+        badge +
         '<span class="bl-title">' + esc(p.title) + '</span>' +
         '<span class="bl-cmt" data-cmt="' + esc(id) + '"' + (n ? '' : ' hidden') +
           (n ? ' aria-label="댓글 ' + n + '개"' : '') + '>' + (n || '') + '</span>' +
@@ -494,17 +557,23 @@
       '</span></a>';
   }
 
-  /* ── 목록 페이지 나누기(한 페이지 20개) ──────────────────
-     전체 글 수는 posts count() 집계(clutchBoard)로 받고, 페이지는 최신순으로 PAGE_SIZE*page
-     개를 받아 끝의 20개만 그린다. 글이 수십 개 수준이라 이 방식이 가장 단순하고,
-     한 페이지를 넘길 때마다 20개씩만 더 읽는다. */
-  var PAGE_SIZE = 20, listPage = 1, listDocs = [], postsUnsub = null;
+  /* ── 목록 페이지 나누기(한 페이지 20개) ──────────────────────
+     글은 최신순으로 한 번에(최대 MAX_POSTS=300개) 받아 두고, 지금 탭에 맞는 글만 골라
+     20개씩 그린다. 글이 수십~수백 개 수준이라 이 방식이 가장 단순하고,
+     탭을 바꾸거나 페이지를 넘길 때 Firestore 를 다시 읽지 않는다. */
+  var PAGE_SIZE = 20, MAX_POSTS = 300, listPage = 1, listDocs = [], allDocs = [], postsUnsub = null;
 
-  function totalPosts() {
-    return window.clutchBoard ? window.clutchBoard.total() : 0;
+  // 지금 탭에 맞는 글만 (최신순 그대로)
+  function filteredDocs() {
+    if (curTab === 'all') return allDocs;
+    return allDocs.filter(function (d) {
+      var c = cats(d.data() || {}, d.id);
+      if (curTab === 'won') return c.won;
+      if (curTab === 'pick') return c.hasPick;
+      return !c.hasPick;
+    });
   }
-  function pagerHTML() {
-    var total = totalPosts();
+  function pagerHTML(total) {
     var max = Math.max(1, Math.ceil(total / PAGE_SIZE));
     if (max <= 1) return '';
     var cur = Math.min(listPage, max), out = [];
@@ -519,44 +588,80 @@
     out.push('<button type="button" class="pg-btn" data-pg="' + (cur + 1) + '"' + (cur >= max ? ' disabled' : '') + ' aria-label="다음 페이지">›</button>');
     return out.join('');
   }
-  function paintPager() {
+  function paintPager(total) {
     var box = $('boardPager');
     if (!box) return;
-    box.innerHTML = pagerHTML();
+    box.innerHTML = pagerHTML(total);
     box.hidden = !box.innerHTML;
+  }
+  // 탭 한 줄 — 전체·적중·픽공유·자유 + 각 탭 글 수(지금 받아 둔 글 기준)
+  function paintTabs() {
+    var box = $('boardTabs');
+    if (!box) return;
+    if (!allDocs.length) { box.hidden = true; return; }
+    var c = { all: allDocs.length, won: 0, pick: 0, free: 0 };
+    allDocs.forEach(function (d) {
+      var cat = cats(d.data() || {}, d.id);
+      if (cat.hasPick) c.pick++;
+      if (cat.won) c.won++;
+      if (!cat.hasPick) c.free++;
+    });
+    box.innerHTML = TABS.map(function (t) {
+      var on = t.k === curTab;
+      return '<button type="button" class="bt-tab' + (on ? ' on' : '') + '" data-tab="' + t.k + '"' +
+        ' role="tab" aria-selected="' + (on ? 'true' : 'false') + '">' + t.t +
+        '<b>' + fmt(c[t.k]) + '</b></button>';
+    }).join('');
+    box.hidden = false;
+  }
+  function emptyHTML() {
+    if (curTab === 'won') return '아직 적중 인증 글이 없습니다. 픽을 공유한 글은 정산되면 여기로 모입니다.';
+    if (curTab === 'pick') return '아직 픽을 공유한 글이 없습니다.';
+    if (curTab === 'free') return '아직 자유 글이 없습니다.';
+    return '아직 글이 없습니다. 첫 글을 남겨 보세요.';
   }
   function paintRows() {
     var node = $('postList');
     if (!node || $('postDetail') && !$('postDetail').hidden) return;
     node.innerHTML = listDocs.length
       ? listDocs.map(function (d) { return rowHTML(d.id, d.data() || {}); }).join('')
-      : '<p class="bl-empty">아직 글이 없습니다. 첫 글을 남겨 보세요.</p>';
+      : '<p class="bl-empty">' + esc(emptyHTML()) + '</p>';
+  }
+  // 목록·탭·페이지 번호를 지금 탭·페이지에 맞춰 한 번에 그린다
+  function paintList() {
+    var docs = filteredDocs();
+    var max = Math.max(1, Math.ceil(docs.length / PAGE_SIZE));
+    if (listPage > max) listPage = 1;
+    listDocs = docs.slice((listPage - 1) * PAGE_SIZE, listPage * PAGE_SIZE);
+    paintRows();
+    paintPager(docs.length);
+    paintTabs();
+    // 댓글 수는 화면에 보이는 20개만, 한 번도 안 센 글만 센다
+    listDocs.forEach(function (d) { if (countCache[d.id] == null) countComments(d.id); });
   }
 
   function loadPosts(page) {
-    var want = Math.max(1, page || 1);
-    if (postsUnsub) { try { postsUnsub(); } catch (_) {} postsUnsub = null; }
+    listPage = Math.max(1, page || 1);
     var node = $('postList');
     if (!node) return;
-    if (want !== listPage || !node.innerHTML) node.innerHTML = '<p class="bl-empty">불러오는 중…</p>';
-    postsUnsub = db.collection('posts').orderBy('createdAt', 'desc').limit(PAGE_SIZE * want).onSnapshot(function (s) {
-      listPage = want;
-      listDocs = s.docs.slice((want - 1) * PAGE_SIZE, want * PAGE_SIZE);
+    if (postsUnsub) { paintList(); return; }   // 이미 받고 있으면 그리기만
+    if (!node.innerHTML) node.innerHTML = '<p class="bl-empty">불러오는 중…</p>';
+    postsUnsub = db.collection('posts').orderBy('createdAt', 'desc').limit(MAX_POSTS).onSnapshot(function (s) {
+      allDocs = s.docs;
       postMap = {};
-      s.docs.forEach(function (d) {
+      allDocs.forEach(function (d) {
         var p = d.data() || {};
         postMap[d.id] = p;
         if (p.points == null) profFetch(p.uid);
       });
       // 글 상세를 보고 있을 때는 목록을 드러내지 않는다(추천 수만 바뀌어도 스냅샷이 오므로)
       if (!$('postDetail') || $('postDetail').hidden) node.hidden = false;
-      paintRows();
-      s.docs.forEach(function (d) { countComments(d.id); });
+      paintList();
       paintAuthors();
-      paintPager();
       // 열어 둔 글의 추천 수가 다른 사람 손에 바뀌면 버튼도 따라 바뀌게
       if (curDetailId && postMap[curDetailId] && $('postDetail') && !$('postDetail').hidden) paintLikeBar(curDetailId);
-      if (want > 1 && !listDocs.length) { listPage = 1; loadPosts(1); }
+      // 경기 결과(data.js)가 오면 '적중' 분류가 정확해진다 — 목록을 먼저 그리고 뒤에서 한 번만 받는다
+      if (!outcomeKick && allDocs.length) { outcomeKick = true; setTimeout(loadOutcomes, 600); }
     }, function () {
       node.innerHTML = '<p class="bl-empty">글을 불러오지 못했습니다.</p>';
       node.hidden = false;
@@ -588,6 +693,7 @@
     curDetailId = id;
     var list = $('postList'), det = $('postDetail');
     if (list) list.hidden = true;
+    if ($('boardTabs')) $('boardTabs').hidden = true;   // 글 하나를 보는 동안에는 탭을 감춘다
     if (det) {
       det.hidden = false;
       $('detailTitle').textContent = p.title || '';
@@ -614,6 +720,7 @@
       // 목록 스냅샷보다 먼저 해시로 들어온 경우(새로고침·링크 공유) 직접 한 번 읽는다
       var list = $('postList'), det = $('postDetail');
       if (list) list.hidden = true;
+      if ($('boardTabs')) $('boardTabs').hidden = true;
       if (det) {
         det.hidden = false;
         $('detailTitle').textContent = '';
@@ -645,8 +752,7 @@
     if (det) det.hidden = true;
     if (list) list.hidden = false;
     paintLikeBar('');
-    paintRows();
-    paintPager();
+    paintList();
   }
   // '← 목록으로' — 해시 기록만 지우고 목록으로 (뒤로 가기 기록을 남기지 않는다)
   function closeDetail() {
@@ -814,7 +920,7 @@
     // 처음 들어온 주소에 #post=id 가 붙어 있으면 그 글로 바로 연다
     route();
     // 읽음 기록·전체 글 수가 준비되면 목록의 점과 페이지 번호를 다시 그린다
-    if (window.clutchBoard) window.clutchBoard.onChange(function () { paintRows(); paintPager(); });
+    if (window.clutchBoard) window.clutchBoard.onChange(function () { paintRows(); });
   }
   if (auth) auth.onAuthStateChanged(function (u) {
     user = u;
@@ -857,6 +963,20 @@
     if (e.target.id === 'writeCancel') toggleCompose(false);
     if (e.target.id === 'submitPost') addPost();
     if (e.target.id === 'detailBack' || (e.target.closest && e.target.closest('#detailBack'))) closeDetail();
+    /* 탭(전체·적중·픽공유·자유) — 고른 탭의 첫 페이지로 돌아간다.
+       '적중' 은 경기 결과가 있어야 정확해서, 아직 안 받았으면 지금 받아 온다. */
+    var tb = e.target.closest && e.target.closest('#boardTabs [data-tab]');
+    if (tb) {
+      var tk = tb.getAttribute('data-tab');
+      if (tk && tk !== curTab) {
+        curTab = tk; listPage = 1;
+        if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (_) { location.hash = ''; } }
+        showList();
+        if (tk === 'won' && !window.CLUTCH_DATA) loadOutcomes();
+        try { window.scrollTo(0, 0); } catch (_) {}
+      }
+      return;
+    }
     var pg = e.target.closest && e.target.closest('#boardPager [data-pg]');
     if (pg && !pg.disabled) {
       var n = Number(pg.getAttribute('data-pg')) || 1;
