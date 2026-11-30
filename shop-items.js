@@ -59,44 +59,69 @@
 
   var TORSO = 'M45 91 Q60 85 75 91 L76 113 Q60 118 44 113 Z';
 
-  // 목·다리·팔(피부). 옷을 입히기 전에 깔아 둔다.
-  function base() {
-    return '<rect x="54" y="74" width="12" height="18" rx="5" fill="' + SKIN_SH + '"/>' +
-      '<rect x="49" y="110" width="10" height="30" rx="5" fill="' + SKIN + '"/>' +
-      '<rect x="61" y="110" width="10" height="30" rx="5" fill="' + SKIN + '"/>' +
-      '<path d="M46 96 L39 118" stroke="' + SKIN + '" stroke-width="9" stroke-linecap="round" fill="none"/>' +
-      '<path d="M74 96 L81 118" stroke="' + SKIN + '" stroke-width="9" stroke-linecap="round" fill="none"/>';
+  /* ── 체형 (남자 m / 여자 f) ──────────────────────────────
+     여자 몸은 어깨를 좁히고 허리를 안으로 넣은 뒤 골반에서 다시 살짝 퍼진다.
+       남자  어깨 30.0 → 밑단 32.0  (아래로 넓어지는 A라인)
+       여자  어깨 26.4 · 허리 24.0 · 골반 26.8  (허리가 들어간 모래시계)
+     얼굴·머리·키·신발은 두 체형이 완전히 같다 — 몸통·팔·다리만 다르다.
+     g 를 넘기지 않는 기존 호출은 전부 남자(m)로 그린다(남자 화면 픽셀 변화 0). */
+  var TORSO_F = 'M46.8 91 Q60 85.6 73.2 91 C74.6 96.4 73.4 100.6 71.4 104.4 ' +
+    'C70.2 108.2 71.8 111 73.4 113.6 Q60 118.4 46.6 113.6 ' +
+    'C48.2 111 49.8 108.2 48.6 104.4 C46.6 100.6 45.4 96.4 46.8 91 Z';
+
+  function isF(g) { return g === 'f'; }
+  function TF(g) { return isF(g) ? TORSO_F : TORSO; }
+  /* 옷에 그려 넣는 무늬·깃·주름은 남자 좌표로 그려져 있다. 여자 몸에서는
+     중심(60) 기준 0.885 배로 가로만 줄여 얹는다 — 선 두께와 높이는 그대로. */
+  function ins(g, svg) {
+    return isF(g) ? '<g transform="translate(60 0) scale(.885 1) translate(-60 0)">' + svg + '</g>' : svg;
   }
-  function hands() {
-    return '<circle cx="38" cy="121" r="4.6" fill="' + SKIN + '"/>' +
-      '<circle cx="82" cy="121" r="4.6" fill="' + SKIN + '"/>';
+
+  // 목·다리·팔(피부). 옷을 입히기 전에 깔아 둔다.
+  function base(g) {
+    var f = isF(g);
+    return '<rect x="' + (f ? 54.4 : 54) + '" y="74" width="' + (f ? 11.2 : 12) + '" height="18" rx="' + (f ? 4.8 : 5) + '" fill="' + SKIN_SH + '"/>' +
+      '<rect x="' + (f ? 48.8 : 49) + '" y="110" width="' + (f ? 8.6 : 10) + '" height="30" rx="' + (f ? 4.3 : 5) + '" fill="' + SKIN + '"/>' +
+      '<rect x="' + (f ? 62.6 : 61) + '" y="110" width="' + (f ? 8.6 : 10) + '" height="30" rx="' + (f ? 4.3 : 5) + '" fill="' + SKIN + '"/>' +
+      '<path d="' + (f ? 'M46.6 96 L40.2 118' : 'M46 96 L39 118') + '" stroke="' + SKIN + '" stroke-width="' + (f ? 7.8 : 9) + '" stroke-linecap="round" fill="none"/>' +
+      '<path d="' + (f ? 'M73.4 96 L79.8 118' : 'M74 96 L81 118') + '" stroke="' + SKIN + '" stroke-width="' + (f ? 7.8 : 9) + '" stroke-linecap="round" fill="none"/>';
+  }
+  function hands(g) {
+    var f = isF(g);
+    return '<circle cx="' + (f ? 39.4 : 38) + '" cy="' + (f ? 120.6 : 121) + '" r="' + (f ? 4 : 4.6) + '" fill="' + SKIN + '"/>' +
+      '<circle cx="' + (f ? 80.6 : 82) + '" cy="' + (f ? 120.6 : 121) + '" r="' + (f ? 4 : 4.6) + '" fill="' + SKIN + '"/>';
   }
   // 바지(다리 + 허리). hip 색을 다르게 주면 벨트처럼 보인다.
-  function legs(fill, hip) {
-    return '<rect x="46" y="106" width="28" height="13" rx="5" fill="' + (hip || fill) + '"/>' +
-      '<rect x="47" y="110" width="12" height="29" rx="5" fill="' + fill + '"/>' +
-      '<rect x="61" y="110" width="12" height="29" rx="5" fill="' + fill + '"/>';
+  function legs(fill, hip, g) {
+    var f = isF(g);
+    return '<rect x="' + (f ? 46.6 : 46) + '" y="106" width="' + (f ? 26.8 : 28) + '" height="13" rx="5" fill="' + (hip || fill) + '"/>' +
+      '<rect x="' + (f ? 47.8 : 47) + '" y="110" width="' + (f ? 10.6 : 12) + '" height="29" rx="' + (f ? 4.6 : 5) + '" fill="' + fill + '"/>' +
+      '<rect x="' + (f ? 61.6 : 61) + '" y="110" width="' + (f ? 10.6 : 12) + '" height="29" rx="' + (f ? 4.6 : 5) + '" fill="' + fill + '"/>';
   }
   // 반바지·치마
-  function shorts(fill, toY) {
+  function shorts(fill, toY, g) {
+    var f = isF(g);
     var y = toY || 126;
-    return '<rect x="46" y="106" width="28" height="13" rx="5" fill="' + fill + '"/>' +
-      '<rect x="46" y="114" width="12" height="' + (y - 114) + '" rx="4" fill="' + fill + '"/>' +
-      '<rect x="62" y="114" width="12" height="' + (y - 114) + '" rx="4" fill="' + fill + '"/>';
+    return '<rect x="' + (f ? 46.6 : 46) + '" y="106" width="' + (f ? 26.8 : 28) + '" height="13" rx="5" fill="' + fill + '"/>' +
+      '<rect x="' + (f ? 47.8 : 46) + '" y="114" width="' + (f ? 10.6 : 12) + '" height="' + (y - 114) + '" rx="4" fill="' + fill + '"/>' +
+      '<rect x="' + (f ? 61.6 : 62) + '" y="114" width="' + (f ? 10.6 : 12) + '" height="' + (y - 114) + '" rx="4" fill="' + fill + '"/>';
   }
-  function skirt(fill, edge) {
-    return '<path d="M45 105 H75 L81 129 Q60 133 39 129 Z" fill="' + fill + '"/>' +
-      (edge ? '<path d="M39 129 Q60 133 81 129" fill="none" stroke="' + edge + '" stroke-width="2"/>' : '');
+  function skirt(fill, edge, g) {
+    var f = isF(g);
+    return '<path d="' + (f ? 'M46.6 105 H73.4 L78.4 128.8 Q60 132.8 41.6 128.8 Z' : 'M45 105 H75 L81 129 Q60 133 39 129 Z') + '" fill="' + fill + '"/>' +
+      (edge ? '<path d="' + (f ? 'M41.6 128.8 Q60 132.8 78.4 128.8' : 'M39 129 Q60 133 81 129') + '" fill="none" stroke="' + edge + '" stroke-width="2"/>' : '');
   }
   // 소매: 팔 좌표를 따라 굵은 선 하나. 길이를 줄이면 반소매.
   function sleeve(color, path, w) {
     return '<path d="' + path + '" stroke="' + color + '" stroke-width="' + (w || 10.5) +
       '" stroke-linecap="round" fill="none"/>';
   }
-  function sleeves(color, w, short) {
-    var L = short ? 'M46 95 L43 104' : 'M46 95 L40 116';
-    var R = short ? 'M74 95 L77 104' : 'M74 95 L80 116';
-    return sleeve(color, L, w) + sleeve(color, R, w);
+  function sleeves(color, w, short, g) {
+    var f = isF(g);
+    var L = f ? (short ? 'M47.4 95 L45 104' : 'M47.4 95 L40.8 116') : (short ? 'M46 95 L43 104' : 'M46 95 L40 116');
+    var R = f ? (short ? 'M72.6 95 L75 104' : 'M72.6 95 L79.2 116') : (short ? 'M74 95 L77 104' : 'M74 95 L80 116');
+    var ww = f ? (w ? w - 1.4 : 9.1) : w;
+    return sleeve(color, L, ww) + sleeve(color, R, ww);
   }
   function shoe(fill, stroke, extra) {
     return '<rect x="44" y="135" width="14" height="14" rx="6" fill="' + fill + '"' +
@@ -257,87 +282,86 @@
 
   /* ── 옷 (상의 + 하의 한 벌) ───────────────────────────────── */
   var BODY = {
-    'body-tee': function () {
-      return legs('#4A6FA5', '#3F608F') +
-        sleeves('#FFFFFF', 11) + sleeves('#FFFFFF', 11) +
-        '<path d="' + TORSO + '" fill="#FFFFFF" stroke="#DCE4EC" stroke-width="1.6"/>' +
-        '<path d="M54 89 q6 6 12 0" fill="none" stroke="#DCE4EC" stroke-width="1.6"/>' +
-        '<path d="M46 104 q14 4 28 0" fill="none" stroke="#EDF2F7" stroke-width="1.4"/>';
+    'body-tee': function (g) {
+      return legs('#4A6FA5', '#3F608F', g) +
+        sleeves('#FFFFFF', 11, false, g) + sleeves('#FFFFFF', 11, false, g) +
+        '<path d="' + TF(g) + '" fill="#FFFFFF" stroke="#DCE4EC" stroke-width="1.6"/>' +
+        ins(g, '<path d="M54 89 q6 6 12 0" fill="none" stroke="#DCE4EC" stroke-width="1.6"/>' +
+          '<path d="M46 104 q14 4 28 0" fill="none" stroke="#EDF2F7" stroke-width="1.4"/>');
     },
-    'body-stripe': function () {
-      return shorts('#3F4A5A', 122) +
-        sleeves('#F7F9FB', 11) +
-        '<path d="' + TORSO + '" fill="#F7F9FB" stroke="#D5DFE8" stroke-width="1.6"/>' +
-        '<path d="M46 97 H74 M46 103 H74 M45 109 H75" stroke="#0B7A54" stroke-width="4"/>' +
-        '<path d="M54 89 q6 5 12 0" fill="none" stroke="#D5DFE8" stroke-width="1.6"/>';
+    'body-stripe': function (g) {
+      return shorts('#3F4A5A', 122, g) +
+        sleeves('#F7F9FB', 11, false, g) +
+        '<path d="' + TF(g) + '" fill="#F7F9FB" stroke="#D5DFE8" stroke-width="1.6"/>' +
+        ins(g, '<path d="M46 97 H74 M46 103 H74 M45 109 H75" stroke="#0B7A54" stroke-width="4"/>' +
+          '<path d="M54 89 q6 5 12 0" fill="none" stroke="#D5DFE8" stroke-width="1.6"/>');
     },
-    'body-hoodie': function () {
-      return legs('#3B4A66', '#33415A') +
-        sleeves('#11966A', 12) +
-        '<path d="' + TORSO + '" fill="#11966A"/>' +
-        '<path d="M45 91 q15 -12 30 0 q-5 9 -15 9 q-10 0 -15 -9 Z" fill="#0B7A54"/>' +
-        '<path d="M53 98 v13 M67 98 v13" stroke="#EAF7F1" stroke-width="2" stroke-linecap="round"/>' +
-        '<circle cx="53" cy="112" r="1.7" fill="#EAF7F1"/><circle cx="67" cy="112" r="1.7" fill="#EAF7F1"/>' +
-        '<path d="M50 106 h20" stroke="#0B7A54" stroke-width="1.6"/>';
+    'body-hoodie': function (g) {
+      return legs('#3B4A66', '#33415A', g) +
+        sleeves('#11966A', 12, false, g) +
+        '<path d="' + TF(g) + '" fill="#11966A"/>' +
+        ins(g, '<path d="M45 91 q15 -12 30 0 q-5 9 -15 9 q-10 0 -15 -9 Z" fill="#0B7A54"/>' +
+          '<path d="M53 98 v13 M67 98 v13" stroke="#EAF7F1" stroke-width="2" stroke-linecap="round"/>' +
+          '<circle cx="53" cy="112" r="1.7" fill="#EAF7F1"/><circle cx="67" cy="112" r="1.7" fill="#EAF7F1"/>' +
+          '<path d="M50 106 h20" stroke="#0B7A54" stroke-width="1.6"/>');
     },
-    'body-jersey': function () {
-      return shorts('#0B7A54', 122) +
-        sleeves('#FFFFFF', 10, true) +
-        '<path d="' + TORSO + '" fill="#FFFFFF" stroke="#CEDAE2" stroke-width="1.6"/>' +
-        '<path d="M51 89 q9 9 18 0" fill="none" stroke="#0B7A54" stroke-width="3"/>' +
-        '<path d="M45 91 C38 94 38 110 44 113" fill="none" stroke="#0B7A54" stroke-width="2.6"/>' +
-        '<path d="M75 91 C82 94 82 110 76 113" fill="none" stroke="#0B7A54" stroke-width="2.6"/>' +
-        '<text x="60" y="110" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" fill="#0B7A54">77</text>';
+    'body-jersey': function (g) {
+      return shorts('#0B7A54', 122, g) +
+        sleeves('#FFFFFF', 10, true, g) +
+        '<path d="' + TF(g) + '" fill="#FFFFFF" stroke="#CEDAE2" stroke-width="1.6"/>' +
+        ins(g, '<path d="M51 89 q9 9 18 0" fill="none" stroke="#0B7A54" stroke-width="3"/>' +
+          '<path d="M45 91 C38 94 38 110 44 113" fill="none" stroke="#0B7A54" stroke-width="2.6"/>' +
+          '<path d="M75 91 C82 94 82 110 76 113" fill="none" stroke="#0B7A54" stroke-width="2.6"/>' +
+          '<text x="60" y="110" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="16" font-weight="800" fill="#0B7A54">77</text>');
     },
-    'body-school': function () {
-      return skirt('#455066', '#37404F') +
-        sleeves('#2B3444', 11) +
-        '<path d="' + TORSO + '" fill="#2B3444"/>' +
-        '<path d="M52 90 L60 104 L68 90 Z" fill="#F7F9FB"/>' +
-        '<path d="M57 89 h6 l-3 9 Z" fill="#D63B33"/>' +
-        '<path d="M60 99 l-4 10 h8 Z" fill="#D63B33"/>' +
-        '<path d="M46 92 L52 112" stroke="#1D2531" stroke-width="1.8"/>' +
-        '<path d="M74 92 L68 112" stroke="#1D2531" stroke-width="1.8"/>' +
-        '<circle cx="62" cy="106" r="1.5" fill="#C9A227"/>';
+    'body-school': function (g) {
+      return skirt('#455066', '#37404F', g) +
+        sleeves('#2B3444', 11, false, g) +
+        '<path d="' + TF(g) + '" fill="#2B3444"/>' +
+        ins(g, '<path d="M52 90 L60 104 L68 90 Z" fill="#F7F9FB"/>' +
+          '<path d="M57 89 h6 l-3 9 Z" fill="#D63B33"/>' +
+          '<path d="M60 99 l-4 10 h8 Z" fill="#D63B33"/>' +
+          '<path d="M46 92 L52 112" stroke="#1D2531" stroke-width="1.8"/>' +
+          '<path d="M74 92 L68 112" stroke="#1D2531" stroke-width="1.8"/>' +
+          '<circle cx="62" cy="106" r="1.5" fill="#C9A227"/>');
     },
-    'body-suit': function () {
-      return legs('#222B3A', '#1B2330') +
-        sleeves('#2B3444', 11.5) +
-        '<path d="' + TORSO + '" fill="#2B3444"/>' +
-        '<path d="M52 90 L60 105 L68 90 Z" fill="#F7F9FB"/>' +
-        '<path d="M57 89 l3 6 l3 -6 l-1 5 h-4 Z" fill="#0B7A54"/>' +
-        '<path d="M60 96 l-3 11 h6 Z" fill="#0B7A54"/>' +
-        '<path d="M46 92 L54 110 M74 92 L66 110" stroke="#1D2531" stroke-width="2"/>' +
-        '<circle cx="60" cy="112" r="1.6" fill="#C9A227"/>';
+    'body-suit': function (g) {
+      return legs('#222B3A', '#1B2330', g) +
+        sleeves('#2B3444', 11.5, false, g) +
+        '<path d="' + TF(g) + '" fill="#2B3444"/>' +
+        ins(g, '<path d="M52 90 L60 105 L68 90 Z" fill="#F7F9FB"/>' +
+          '<path d="M57 89 l3 6 l3 -6 l-1 5 h-4 Z" fill="#0B7A54"/>' +
+          '<path d="M60 96 l-3 11 h6 Z" fill="#0B7A54"/>' +
+          '<path d="M46 92 L54 110 M74 92 L66 110" stroke="#1D2531" stroke-width="2"/>' +
+          '<circle cx="60" cy="112" r="1.6" fill="#C9A227"/>');
     },
-    'body-dragon': function () {
-      return legs('#1A1B26', '#2A1620') +
-        sleeves('#1A1B26', 12) +
-        '<path d="' + TORSO + '" fill="#1A1B26"/>' +
-        '<path d="M45 91 q15 -9 30 0 q-4 8 -15 8 q-11 0 -15 -8 Z" fill="#2A1620"/>' +
-        '<path d="M47 96 L54 100 L47 104 M73 96 L66 100 L73 104" fill="none" stroke="#C0392B" stroke-width="2"/>' +
-        '<path d="M50 106 L58 100 L62 108 L66 100 L72 106" fill="none" stroke="#C0392B" stroke-width="2"/>' +
-        '<path d="M42 93 l-5 -7 l8 2 Z" fill="#C0392B"/>' +
-        '<path d="M78 93 l5 -7 l-8 2 Z" fill="#C0392B"/>' +
-        '<circle cx="60" cy="99" r="3.4" fill="#E0503A"/>' +
-        '<circle class="vs-spark" cx="60" cy="99" r="5.6" fill="none" stroke="#E0503A" stroke-width="1.4"/>';
+    'body-dragon': function (g) {
+      return legs('#1A1B26', '#2A1620', g) +
+        sleeves('#1A1B26', 12, false, g) +
+        '<path d="' + TF(g) + '" fill="#1A1B26"/>' +
+        ins(g, '<path d="M45 91 q15 -9 30 0 q-4 8 -15 8 q-11 0 -15 -8 Z" fill="#2A1620"/>' +
+          '<path d="M47 96 L54 100 L47 104 M73 96 L66 100 L73 104" fill="none" stroke="#C0392B" stroke-width="2"/>' +
+          '<path d="M50 106 L58 100 L62 108 L66 100 L72 106" fill="none" stroke="#C0392B" stroke-width="2"/>' +
+          '<path d="M42 93 l-5 -7 l8 2 Z" fill="#C0392B"/>' +
+          '<path d="M78 93 l5 -7 l-8 2 Z" fill="#C0392B"/>' +
+          '<circle cx="60" cy="99" r="3.4" fill="#E0503A"/>' +
+          '<circle class="vs-spark" cx="60" cy="99" r="5.6" fill="none" stroke="#E0503A" stroke-width="1.4"/>');
     },
-    'body-gold': function () {
+    'body-gold': function (g) {
       var shine = '<g class="vs-spark" fill="#FFF6C9">' +
         '<path d="M30 72 l1.4 3.2 3.4 .4 -2.6 2.3 .8 3.4 -3 -1.8 -3 1.8 .8 -3.4 -2.6 -2.3 3.4 -.4 Z"/>' +
         '<path d="M90 84 l1.1 2.6 2.8 .3 -2.1 1.9 .6 2.8 -2.4 -1.5 -2.4 1.5 .6 -2.8 -2.1 -1.9 2.8 -.3 Z"/>' +
         '<path d="M66 132 l1 2.3 2.5 .3 -1.9 1.7 .6 2.5 -2.2 -1.3 -2.2 1.3 .6 -2.5 -1.9 -1.7 2.5 -.3 Z"/>' +
         '</g>';
-      return legs('#C99A12', '#B08A0F') +
-        sleeves('#E8B923', 12.5) +
-        '<path d="' + TORSO + '" fill="#E8B923" stroke="#B08A0F" stroke-width="1.6"/>' +
-        '<circle cx="45" cy="93" r="7" fill="#F2CE55" stroke="#B08A0F" stroke-width="1.4"/>' +
-        '<circle cx="75" cy="93" r="7" fill="#F2CE55" stroke="#B08A0F" stroke-width="1.4"/>' +
-        '<path d="M60 91 L66 99 L60 109 L54 99 Z" fill="#FFF2BC" stroke="#B08A0F" stroke-width="1.2"/>' +
-        '<path d="M45 110 H75" stroke="#B08A0F" stroke-width="3"/>' +
-        '<rect x="56" y="108" width="8" height="6" rx="1.6" fill="#8A6A08"/>' +
-        '<path d="M48 116 h24" stroke="#F2CE55" stroke-width="2"/>' +
-        shine;
+      return legs('#C99A12', '#B08A0F', g) +
+        sleeves('#E8B923', 12.5, false, g) +
+        '<path d="' + TF(g) + '" fill="#E8B923" stroke="#B08A0F" stroke-width="1.6"/>' +
+        ins(g, '<circle cx="45" cy="93" r="7" fill="#F2CE55" stroke="#B08A0F" stroke-width="1.4"/>' +
+          '<circle cx="75" cy="93" r="7" fill="#F2CE55" stroke="#B08A0F" stroke-width="1.4"/>' +
+          '<path d="M60 91 L66 99 L60 109 L54 99 Z" fill="#FFF2BC" stroke="#B08A0F" stroke-width="1.2"/>' +
+          '<path d="M45 110 H75" stroke="#B08A0F" stroke-width="3"/>' +
+          '<rect x="56" y="108" width="8" height="6" rx="1.6" fill="#8A6A08"/>' +
+          '<path d="M48 116 h24" stroke="#F2CE55" stroke-width="2"/>') + shine;
     }
   };
 
@@ -563,6 +587,15 @@
     { key: 'back',  name: '등 장식' }
   ];
 
+  /* 체형 — char.gender 에 담는다. 슬롯(파츠)과 달리 소유·구매 개념이 없고 언제든 바꾼다.
+     기본값은 남자(m). 남자는 키를 아예 저장하지 않는다 — 그래서 기존 저장값(char 8칸)과
+     이미 게시된 Firestore 규칙에서도 그대로 동작하고, 여자(f)만 9번째 키를 쓴다. */
+  var GENDERS = [
+    { key: 'm', name: '남자' },
+    { key: 'f', name: '여자' }
+  ];
+  function genderOf(c) { return (c && c.gender === 'f') ? 'f' : 'm'; }
+
   var DEFAULT = {
     bg: 'bg-mint', hair: 'hair-short', face: 'face-smile', body: 'body-tee',
     shoes: 'shoes-sneak', hat: 'hat-none', acc: 'acc-none', back: 'back-none'
@@ -583,6 +616,8 @@
       var p = part(id);
       out[s.key] = (p && p.slot === s.key) ? id : DEFAULT[s.key];
     });
+    // 여자일 때만 키를 넣는다 — 남자는 8칸 그대로(기존 저장값·규칙과 호환).
+    if (c.gender === 'f') out.gender = 'f';
     return out;
   }
 
@@ -592,12 +627,13 @@
   }
 
   function layer(c) {
+    var g = genderOf(c);
     var out = '';
     out += BG[c.bg] ? BG[c.bg]() : BG[DEFAULT.bg]();
     out += BACK[c.back] ? BACK[c.back]() : '';
-    out += base();
-    out += BODY[c.body] ? BODY[c.body]() : BODY[DEFAULT.body]();
-    out += hands();
+    out += base(g);
+    out += BODY[c.body] ? BODY[c.body](g) : BODY[DEFAULT.body](g);
+    out += hands(g);
     out += SHOES[c.shoes] ? SHOES[c.shoes]() : SHOES[DEFAULT.shoes]();
     // 머리
     out += '<ellipse cx="60" cy="50" rx="33" ry="34" fill="' + SKIN + '"/>' +
@@ -636,6 +672,8 @@
     parts: PARTS,
     partsOf: partsOf,
     part: part,
+    genders: GENDERS,
+    genderOf: genderOf,
     freeIds: PARTS.filter(function (p) { return !p.price; }).map(function (p) { return p.id; }),
     DEFAULT: DEFAULT,
     TIERS: TIERS,

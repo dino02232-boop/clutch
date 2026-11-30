@@ -78,12 +78,15 @@ service cloud.firestore {
     }
     /* 캐릭터 저장값(char) — 여덟 칸(bg·hair·face·body·shoes·hat·acc·back)이 모두 있고,
        각 칸이 그 슬롯의 알려진 파츠이며 (무료이거나 구매한) 파츠일 때만 통과한다.
+       체형은 gender('f' 여자)를 덧붙이는 9번째 키다. 남자는 키를 쓰지 않으므로
+       예전에 저장한 8칸 값도 그대로 유효하다.
        포인트·다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
     function validChar(uid) {
       let c = request.resource.data.char;
       return c is map
-        && c.keys().hasOnly(['bg','hair','face','body','shoes','hat','acc','back'])
-        && c.size() == 8
+        && c.keys().hasOnly(['bg','hair','face','body','shoes','hat','acc','back','gender'])
+        && (c.size() == 8 || c.size() == 9)
+        && c.get('gender', 'm') in ['m', 'f']
         && c.bg is string && ownsPart(uid, 'bg', c.bg)
         && c.hair is string && ownsPart(uid, 'hair', c.hair)
         && c.face is string && ownsPart(uid, 'face', c.face)

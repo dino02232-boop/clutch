@@ -78,6 +78,18 @@
   font: inherit; font-size: 12px; font-weight: 700; color: var(--text-2); padding: 8px 12px; cursor: pointer;
 }
 
+/* 체형 선택 — 남자 / 여자. 파츠가 아니라 캐릭터 자체의 값이라 구매 없이 바꾼다. */
+.shop-gender { display: flex; align-items: center; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+.sg-lb { font-size: 11px; font-weight: 800; color: var(--text-3, #93A0AF); margin-right: 1px; }
+.sg-btn {
+  border: 1px solid var(--line-2); border-radius: 999px; background: #fff;
+  font: inherit; font-size: 12px; font-weight: 700; color: var(--text-2); padding: 6px 13px; cursor: pointer;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.sg-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(11, 122, 84, .2); }
+.shop-gender-tip { margin: 6px 0 0; font-size: 11px; line-height: 1.5; color: var(--text-3, #93A0AF); }
+.shop-gender-tip[hidden] { display: none; }
+
 /* 규칙 게시 안내 */
 .shop-banner {
   margin: 10px 0 0; padding: 10px 12px; font-size: 12px; line-height: 1.55;

@@ -44,7 +44,10 @@
   function part(id) { return C.part(id); }
   function freePart(id) { var p = part(id); return !!p && !p.price; }
   function owns(id) { return freePart(id) || !!S.owned[id]; }
-  function sameChar(a, b) { var x = C.norm(a), y = C.norm(b); return C.slots.every(function (s) { return x[s.key] === y[s.key]; }); }
+  function sameChar(a, b) {
+    var x = C.norm(a), y = C.norm(b);
+    return C.slots.every(function (s) { return x[s.key] === y[s.key]; }) && x.gender === y.gender;
+  }
   function toast(t) { if (window.clutchToast) window.clutchToast(t); }
 
   function banner(text, isRules) {
@@ -92,6 +95,18 @@
     }
     var pts = $('shopPts');
     if (pts) { pts.hidden = !S.me; pts.textContent = S.me ? fmt(S.points) + 'P' : ''; }
+    var gbox = $('shopGender');
+    if (gbox) {
+      var cur = C.genderOf(S.preview);
+      var gbs = gbox.querySelectorAll('.sg-btn');
+      for (var gi = 0; gi < gbs.length; gi++) {
+        var gon = gbs[gi].getAttribute('data-gender') === cur;
+        gbs[gi].classList.toggle('on', gon);
+        gbs[gi].setAttribute('aria-pressed', gon ? 'true' : 'false');
+      }
+    }
+    var gtip = $('shopGenderTip');
+    if (gtip) gtip.hidden = C.genderOf(S.preview) !== 'f';
     var save = $('shopSave'), reset = $('shopReset');
     if (save) {
       save.hidden = !S.me;
@@ -239,6 +254,17 @@
     saveChar(true);
   }
 
+  /* 체형 바꾸기 — 파츠가 아니라 char.gender 값이다. 남자(m)는 키를 빼고 저장한다. */
+  function setGender(g) {
+    var next = g === 'f' ? 'f' : 'm';
+    if (C.genderOf(S.preview) === next) return;
+    if (next === 'f') S.preview.gender = 'f';
+    else delete S.preview.gender;
+    S.dirty = !sameChar(S.preview, S.saved);
+    renderAll();
+    if (S.me) saveChar(true);
+  }
+
   function pickSlot(slot) {
     if (!slot || slot === S.slot) return;
     S.slot = slot;
@@ -288,6 +314,9 @@
 
     var tab = t.closest('.st-tab');
     if (tab) { S.tab = tab.getAttribute('data-tab') || 'char'; renderTabs(); return; }
+
+    var gbtn = t.closest('.sg-btn');
+    if (gbtn) { setGender(gbtn.getAttribute('data-gender')); return; }
 
     var chip = t.closest('.sc-chip');
     if (chip) { pickSlot(chip.getAttribute('data-slot')); return; }
