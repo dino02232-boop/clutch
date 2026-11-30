@@ -22,10 +22,7 @@
 
   /* ── DOM ───────────────────────────────────────────── */
   var elDates = document.getElementById("dates");
-  var elWeekTitle = document.getElementById("weekTitle");
   var elWeek = document.querySelector(".week");
-  var elWeekPrev = document.getElementById("weekPrev");
-  var elWeekNext = document.getElementById("weekNext");
   var elTabs = document.getElementById("tabs");
   var elList = document.getElementById("list");
   var elPanel = document.getElementById("panel");
@@ -401,10 +398,8 @@
     favorites: false,
     allSports: false,
     league: null,   // 리그 필터(그날·그 종목 안에서만 유효)
-    openId: null,  // 펼친 경기 id
-    weekStart: null // 날짜 스트립에 보이는 주의 월요일(YYYY-MM-DD)
+    openId: null   // 펼친 경기 id
   };
-  state.weekStart = mondayOf(state.day);
 
   /* ── 텍스트 헬퍼 ───────────────────────────────────── */
   function esc(s) {
@@ -491,49 +486,88 @@
       "</span>";
   }
 
-  /* ── 주 단위 날짜 스트립 (월요일 시작 7칸) ───────────────
-     주차 규칙: 그 달 1일이 들어 있는 7일 묶음(1~7일)을 1주차로 센다.
-       예) 2026-11-01(일) → 11/1~11/7 = 1주차, 11/16~11/22 = 3주차, 11/23~11/29 = 4주차
-     스트립은 월요일부터 7칸이라, 셋째 주 칸은 11/16(월)~11/22(일) 입니다. */
+  /* ── 날짜 스트립 (모든 날짜를 하나로 이은 가로 스크롤) ─────
+     data.js 에 있는 날짜 전부를 한 줄로 이어 놓고, 손가락 스와이프·마우스 드래그·
+     가로 휠로 스르륵 밀어서 본다. 주 단위로 끊어 넘기지 않는다.
+     · 스트립을 미는 것만으로는 보고 있는 날짜가 바뀌지 않는다(아래 목록 그대로).
+     · 날짜 칸을 직접 눌렀을 때만 그 날짜로 넘어간다.
+     · 드래그 끝에 손가락·마우스가 튀어 칸이 눌리는 일이 없도록, 임계값 넘게
+       움직인 뒤의 클릭은 한 번 삼킨다. */
   var VS_MARK = 'VS';
 
   var WEEKDAY_LABELS = ["월", "화", "수", "목", "금", "토", "일"];
-  var WEEK_ORDINAL = ["첫째", "둘째", "셋째", "넷째", "다섯째"];
+  var STRIP_DRAG_SLOP = 8;      // 이만큼(px) 넘게 움직이면 드래그로 보고 클릭은 무시
 
-  function mondayOf(dateStr) {
-    var wd = new Date(dateStr + "T00:00:00Z").getUTCDay();
-    var back = (wd + 6) % 7; // 월=0 … 일=6
-    return addDays(dateStr, -back);
+  function weekdayIndexOf(dateStr) {
+    return (new Date(dateStr + "T00:00:00Z").getUTCDay() + 6) % 7; // 월=0 … 일=6
   }
 
-  function weekLabel(mondayStr) {
-    var mid = addDays(mondayStr, 3); // 목요일 기준으로 그 주의 달·주차를 정한다
-    var m = Number(mid.slice(5, 7));
-    var n = Math.floor((Number(mid.slice(8, 10)) - 1) / 7) + 1;
-    return m + "월 " + (WEEK_ORDINAL[n - 1] || n + "째") + " 주";
+  function dayCellHTML(ds, first) {
+    var t = todayStr();
+    var on = ds === state.day;
+    var past = ds < t;
+    var isToday = ds === t;
+    var firstOfMonth = ds.slice(8, 10) === "01";
+    // 첫 칸 글자: 오늘은 '오늘', 스트립 첫 칸·달이 바뀌는 날은 '12월', 그 밖엔 요일
+    var top = isToday ? "오늘"
+      : ((first || firstOfMonth) ? Number(ds.slice(5, 7)) + "월" : WEEKDAY_LABELS[weekdayIndexOf(ds)]);
+    return '<button class="day-cell' + (on ? " on" : "") + (past ? " past" : "") + (isToday ? " today" : "") + '"' +
+      ' type="button" data-date="' + ds + '" aria-pressed="' + on + '"' +
+      (isToday ? ' aria-current="date"' : "") +
+      ' aria-label="' + longDate(ds) + '">' +
+      '<span class="w">' + top + "</span>" +
+      '<span class="d">' + Number(ds.slice(8, 10)) + "</span>" +
+      "</button>";
   }
 
-  function renderWeek() {
-    var monday = state.weekStart || mondayOf(state.day);
-    if (elWeekTitle) elWeekTitle.textContent = weekLabel(monday);
+  // 스트립 안에서 그 칸의 왼쪽 끝 위치(px)
+  function stripLeftOf(btn) {
+    var box = elDates.getBoundingClientRect();
+    var cell = btn.getBoundingClientRect();
+    return cell.left - box.left + elDates.scrollLeft;
+  }
 
-    var cells = [];
-    for (var i = 0; i < 7; i++) {
-      var ds = addDays(monday, i);
-      var on = ds === state.day;
-      var past = ds < todayStr();
-      cells.push('<button class="day-cell' + (on ? " on" : "") + (past ? " past" : "") + '" type="button"' +
-        ' data-date="' + ds + '" aria-pressed="' + on + '" aria-label="' + longDate(ds) + '">' +
-        '<span class="w">' + WEEKDAY_LABELS[i] + "</span>" +
-        '<span class="d">' + Number(ds.slice(8, 10)) + "</span>" +
-        "</button>");
+  function scrollStripTo(left, smooth) {
+    var max = Math.max(0, elDates.scrollWidth - elDates.clientWidth);
+    left = Math.max(0, Math.min(max, Math.round(left)));
+    if (smooth) {
+      try { elDates.scrollTo({ left: left, behavior: "smooth" }); return; } catch (e) { /* scrollTo 미지원 */ }
     }
-    elDates.innerHTML = cells.join("");
+    elDates.scrollLeft = left;
+  }
 
+  // 선택한 날짜가 스트립 밖으로 잘려 있을 때만 안쪽으로 부드럽게 들어오게 한다.
+  function revealStripDate(dateStr, smooth) {
+    if (!elDates) return;
+    var btn = elDates.querySelector('.day-cell[data-date="' + dateStr + '"]');
+    if (!btn) return;
+    var pad = 10;
+    var left = stripLeftOf(btn);
+    var right = left + btn.offsetWidth;
+    var view = elDates.clientWidth;
+    var now = elDates.scrollLeft;
+    if (left - pad < now) scrollStripTo(left - pad, smooth);
+    else if (right + pad > now + view) scrollStripTo(right + pad - view, smooth);
+  }
+
+  // 처음 그리거나 자정·홈 복귀처럼 날짜가 저절로 바뀌었을 때: 선택 칸을 가운데쯤에 둔다.
+  function centerStripDate(dateStr, smooth) {
+    if (!elDates) return;
+    var btn = elDates.querySelector('.day-cell[data-date="' + dateStr + '"]');
+    if (!btn) return;
+    scrollStripTo(stripLeftOf(btn) + btn.offsetWidth / 2 - elDates.clientWidth / 2, smooth);
+  }
+
+  var stripSignature = "";      // 지금 그려 둔 날짜 목록(같으면 다시 그리지 않고 선택 표시만 바꾼다)
+  var stripPaintedDay = null;   // 마지막으로 위치를 맞춘 날짜
+
+  function bindDayCells() {
     Array.prototype.forEach.call(elDates.querySelectorAll(".day-cell"), function (btn) {
       btn.addEventListener("click", function () {
+        if (stripSuppressClick) return;   // 드래그가 끝난 직후의 클릭은 날짜 선택이 아니다
+        var ds = btn.dataset.date;
         // 지금 보고 있는 날짜를 다시 누르면 펼친 경기를 접고 목록 맨 위로 돌아간다.
-        if (state.day === btn.dataset.date && state.allSports && !state.favorites) {
+        if (state.day === ds && state.allSports && !state.favorites) {
           if (!state.openId) return;
           state.openId = null;
           writeHash("all", true);
@@ -541,8 +575,7 @@
           try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); }
           return;
         }
-        state.day = btn.dataset.date;
-        state.weekStart = mondayOf(state.day);
+        state.day = ds;
         state.sport = null;
         state.favorites = false;
         state.allSports = true;
@@ -554,20 +587,86 @@
     });
   }
 
-  // 주 이동: 그 주에서 경기가 있는 첫 날(없으면 월요일)로 선택을 옮긴다.
-  function shiftWeek(delta) {
-    var monday = addDays(state.weekStart || mondayOf(state.day), delta * 7);
-    state.weekStart = monday;
-    var pick = null;
-    for (var i = 0; i < 7 && !pick; i++) {
-      var ds = addDays(monday, i);
-      if (gamesOf(ds).length) pick = ds;
+  function renderStrip() {
+    if (!elDates) return;
+    var sig = DAYS.map(function (d) { return d.date; }).join(",");
+    var rebuilt = false;
+    if (sig !== stripSignature) {
+      stripSignature = sig;
+      elDates.innerHTML = DAYS.map(function (d, i) { return dayCellHTML(d.date, i === 0); }).join("");
+      bindDayCells();
+      rebuilt = true;
     }
-    state.day = pick || monday;
-    state.league = null;
-    state.openId = null;
-    writeHash(stateRoutePrefix(), true);
-    render();
+    Array.prototype.forEach.call(elDates.querySelectorAll(".day-cell"), function (btn) {
+      var on = btn.dataset.date === state.day;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (rebuilt) {
+      stripPaintedDay = state.day;
+      window.requestAnimationFrame(function () { centerStripDate(state.day, false); });
+    } else if (stripPaintedDay !== state.day) {
+      // 날짜가 바뀌었을 때(칸을 눌렀거나 자정·홈 복귀): 잘려 있으면 안쪽으로.
+      stripPaintedDay = state.day;
+      window.requestAnimationFrame(function () { revealStripDate(state.day, true); });
+    }
+  }
+
+  /* 데스크톱은 마우스로 잡고 밀어서, 터치는 브라우저 기본 가로 스크롤로 넘긴다.
+     포인터 캡처는 '실제로 끌기 시작한 뒤'에만 잡는다. 누르자마자 잡으면
+     클릭 이벤트가 칸이 아니라 스트립 컨테이너로 가서 날짜가 선택되지 않는다. */
+  var stripDrag = { on: false, started: false, id: null, startX: 0, startLeft: 0 };
+  var stripSuppressClick = false;
+  var stripSuppressTimer = 0;
+
+  function stripEndDrag() {
+    if (!stripDrag.on) return;
+    var dragged = stripDrag.started;
+    if (dragged) {
+      try { elDates.releasePointerCapture(stripDrag.id); } catch (err) { /* 캡처 없음 */ }
+    }
+    stripDrag.on = false;
+    stripDrag.started = false;
+    stripDrag.id = null;
+    elDates.classList.remove("dragging");
+    if (!dragged) return;
+    // 끌기가 끝난 직후의 클릭 한 번은 날짜 선택이 아니라 끌기의 잔향이다.
+    stripSuppressClick = true;
+    window.clearTimeout(stripSuppressTimer);
+    stripSuppressTimer = window.setTimeout(function () { stripSuppressClick = false; }, 300);
+  }
+
+  function bindStripDrag() {
+    if (!elDates) return;
+    elDates.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      stripDrag.on = true;
+      stripDrag.started = false;
+      stripDrag.id = e.pointerId;
+      stripDrag.startX = e.clientX;
+      stripDrag.startLeft = elDates.scrollLeft;
+    });
+    elDates.addEventListener("pointermove", function (e) {
+      if (!stripDrag.on || e.pointerId !== stripDrag.id) return;
+      var dx = e.clientX - stripDrag.startX;
+      if (!stripDrag.started) {
+        if (Math.abs(dx) < STRIP_DRAG_SLOP) return;   // 아직은 그냥 누른 것
+        stripDrag.started = true;
+        elDates.classList.add("dragging");
+        try { elDates.setPointerCapture(e.pointerId); } catch (err) { /* 캡처 미지원 */ }
+      }
+      elDates.scrollLeft = stripDrag.startLeft - dx;
+      if (e.cancelable) e.preventDefault();
+    });
+    window.addEventListener("pointerup", stripEndDrag);
+    window.addEventListener("pointercancel", stripEndDrag);
+    // 혹시 남은 클릭이 칸까지 닿지 않도록 캡처 단계에서 한 번 더 막는다.
+    elDates.addEventListener("click", function (e) {
+      if (!stripSuppressClick) return;
+      stripSuppressClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
   }
 
   /* ── 종목 탭 ───────────────────────────────────────── */
@@ -700,7 +799,6 @@
       // 새로고침이 막히더라도 어제 탭에 머물지 않게 먼저 화면을 오늘로 맞춘다.
       // 처음 여는 화면과 같게 홈(오늘)으로 돌리고, 어제 보던 필터·펼친 경기는 접는다.
       state.day = defaultDay();
-      state.weekStart = mondayOf(state.day);
       state.sport = null;
       state.favorites = false;
       state.allSports = false;
@@ -737,7 +835,6 @@
     state.openId = null;
     // 홈으로 돌아오면 보던 날짜가 아니라 오늘(가장 가까운 브리핑 날)로 돌아간다.
     state.day = defaultDay();
-    state.weekStart = mondayOf(state.day);
     if (!same) writeHash("", false);
     render();
     window.scrollTo(0, 0);
@@ -757,7 +854,6 @@
       var e = gameEntry(r.openId);
       if (e) state.day = e.date;
     }
-    state.weekStart = mondayOf(state.day);
     render();
     if (state.openId) {
       // 펼친 경기의 맨 윗줄이 상단 고정 헤더 바로 아래에 오게 맞춘다.
@@ -3840,7 +3936,7 @@
     elBrandDate.textContent = state.day.replace(/-/g, ".") + " " + weekdayOf(state.day);
     renderDataChip();
 
-    renderWeek();
+    renderStrip();
     renderTabs();
 
     // 패널의 이름표(접근성): 홈 = 종목 선택 영역, 목록 = 선택된 탭
@@ -6060,18 +6156,7 @@
     }
   })();
 
-  if (elWeekPrev) elWeekPrev.addEventListener("click", function () { shiftWeek(-1); });
-  if (elWeekNext) elWeekNext.addEventListener("click", function () { shiftWeek(1); });
-  var elDateStrip = document.getElementById("dates");
-  if (elDateStrip) {
-    var swipeX = null;
-    elDateStrip.addEventListener("touchstart", function (e) { swipeX = e.touches[0].clientX; }, { passive: true });
-    elDateStrip.addEventListener("touchend", function (e) {
-      if (swipeX === null) return;
-      var dx = e.changedTouches[0].clientX - swipeX; swipeX = null;
-      if (Math.abs(dx) > 40) shiftWeek(dx < 0 ? 1 : -1);
-    });
-  }
+  bindStripDrag();
 
   elList.addEventListener("click", function (e) {
     var teamButton = e.target.closest ? e.target.closest(".team-link") : null;

@@ -148,7 +148,8 @@ header.top {
 }
 .brand-date b { display: block; color: var(--text-2); font-weight: 600; font-size: 11px; }
 
-/* 주 단위 날짜 스트립 — 소제목(주차) + 월~일 7칸, 360px에서도 넘치지 않게 균등 분할 */
+/* 날짜 스트립 — 데이터에 있는 날짜를 한 줄로 이어 가로로 스르륵 민다.
+   스크롤바는 감추고, 터치는 관성 스크롤, 마우스는 잡고 끌기(JS)로 넘긴다. */
 .week { margin-top: 12px; }
 .week[hidden] { display: none; }
 
@@ -192,21 +193,39 @@ header.top {
 .wk-nav:focus-visible { outline: 2px solid rgba(14, 159, 110, .7); outline-offset: 2px; }
 
 .dates {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 1px 4px;
+  cursor: grab;
+}
+.dates::-webkit-scrollbar { display: none; }
+.dates.dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;      /* 끌고 있는 동안은 손끝을 그대로 따라온다 */
+  user-select: none;
+  -webkit-user-select: none;
 }
 .dates[hidden] { display: none; }
 
 .day-cell {
   appearance: none;
   -webkit-appearance: none;
-  min-width: 0;
+  flex: 0 0 auto;
+  width: 47px;
+  min-width: 47px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1px;
-  padding: 6px 0 7px;
+  padding: 7px 0 8px;
   border-radius: 11px;
   border: 1px solid var(--line);
   background: #FFFFFF;
@@ -232,6 +251,9 @@ header.top {
 /* 지난 날짜는 흐리게 */
 .day-cell.past .d { color: var(--text-3); }
 .day-cell.past { background: #FAFBFC; }
+/* 오늘 칸 — 골라 두지 않아도 지금이 어디인지 보이게 */
+.day-cell.today { border-color: rgba(14, 159, 110, 0.32); }
+.day-cell.today .w { color: var(--accent); }
 .day-cell[aria-pressed="true"] {
   background: linear-gradient(180deg, rgba(14, 159, 110, 0.12), rgba(14, 159, 110, 0.04));
   border-color: rgba(14, 159, 110, 0.55);
