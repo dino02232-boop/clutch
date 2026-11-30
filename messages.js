@@ -436,6 +436,11 @@
   /* ── 진입점 ──────────────────────────────────────────── */
   function mountPill() {
     var nav = document.getElementById('betNav');
+    // 자유게시판은 머리에 쪽지 버튼(#msgOpen)이 따로 있어, 상단 메뉴에 또 넣으면 두 개가 겹친다.
+    if (document.getElementById('msgOpen')) {
+      paintBadges();
+      return;
+    }
     if (nav && !document.getElementById('msgPill')) {
       var pill = document.createElement('button');
       pill.type = 'button';

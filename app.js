@@ -1721,15 +1721,48 @@
   }
 
   /* ── 농구: 흐름 + 승패 원인 + 영향력 1위/최악 + 팀 지표 ── */
+  function pgBasketballLiteHTML(g, entry) {
+    /* ESPN 박스스코어를 못 받았을 때의 결과 요약.
+       data.js 의 result(점수·쿼터·상위 선수 기록)만으로 쓰고, 없는 값은 비운다. */
+    var r = g.result || {};
+    var awayPts = toNum(r.awayScore), homePts = toNum(r.homeScore);
+    var hasScore = isFinite(awayPts) && isFinite(homePts);
+    var winSide = hasScore ? (awayPts > homePts ? "away" : (homePts > awayPts ? "home" : null)) : null;
+    var line = "";
+    if (hasScore) {
+      line = winSide
+        ? pgJosa(g[winSide].name, "이", "가") + " " + Math.max(awayPts, homePts) + "-" +
+          Math.min(awayPts, homePts) + "로 이겼습니다."
+        : awayPts + "-" + homePts + "로 비겼습니다.";
+    }
+    var top = Array.isArray(r.top) ? r.top : [];
+    // 카드 본문에 이미 '주요 선수 기록' 목록이 있으니, 여기서는 득점 1위 한 줄만 더한다.
+    var lead = "";
+    if (top.length && top[0] && top[0].name) {
+      var t0 = top[0];
+      var lb = [toNum(t0.pts) + "점"];
+      if (toNum(t0.reb)) lb.push(toNum(t0.reb) + "리바운드");
+      if (toNum(t0.ast)) lb.push(toNum(t0.ast) + "어시스트");
+      lead = "이 경기 득점 1위는 " + t0.name + "(" + lb.join(" · ") + ")입니다.";
+    }
+    var note = (entry && entry.err)
+      ? "실시간 박스스코어를 받지 못해 자동 갱신 때 저장한 기록으로 보여 줍니다."
+      : "실시간 박스스코어를 불러오는 중이라 자동 갱신 때 저장한 기록으로 먼저 보여 줍니다.";
+    return '<section class="postgame"><div class="postgame-head"><b>경기 후 브리핑</b><span>결과 요약</span></div>' +
+      (line ? '<p class="pg-game-line">' + esc(line) + "</p>" : "") +
+      (lead ? '<p class="pg-game-line">' + esc(lead) + "</p>" : "") +
+      pregVsResultHTML(g) +
+      '<p class="postgame-note">' + esc(note) + "</p></section>";
+  }
+
   function pgBasketballHTML(g) {
     var entry = summaryEntry(g);
     var boxes = entry && entry.data && Array.isArray(entry.data.box) ? entry.data.box : [];
     if (!boxes.length) {
-      return '<section class="postgame"><div class="postgame-head"><b>경기 후 브리핑</b></div>' +
-        pregVsResultHTML(g) +
-        '<p class="postgame-note">' +
-        (entry && entry.err ? "선수별 박스스코어를 불러오지 못했습니다." : "최종 선수 기록을 불러오는 중입니다.") +
-        "</p></section>";
+      // ESPN 박스스코어(브라우저에서 직접 받는 요청)가 안 오거나 실패하면 예전에는
+      // '최종 선수 기록을 불러오는 중입니다.'만 남아 카드가 빈 채로 굳었다.
+      // 자동 갱신 때 data.js 에 저장한 결과(result.top·쿼터 점수)로 바로 채운다.
+      return pgBasketballLiteHTML(g, entry);
     }
 
     var r = g.result;
