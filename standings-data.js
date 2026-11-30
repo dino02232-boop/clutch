@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-01T06:46:00+09:00
+   생성 시각(기준): 2026-12-01T07:58:12+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-01T06:46:00+09:00",
+  "updated": "2026-12-01T07:58:12+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1010,6 +1010,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 11,
+              "team": "에스파뇰",
+              "abbr": "ESP",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+              "played": 14,
+              "win": 4,
+              "draw": 4,
+              "loss": 6,
+              "points": 16,
+              "diff": 0,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 12,
               "team": "오사수나",
               "abbr": "OSA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
@@ -1019,21 +1034,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 6,
               "points": 16,
               "diff": -10,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 12,
-              "team": "에스파뇰",
-              "abbr": "ESP",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-              "played": 13,
-              "win": 4,
-              "draw": 3,
-              "loss": 6,
-              "points": 15,
-              "diff": 0,
               "pct": null,
               "gb": null,
               "zone": null
@@ -1100,6 +1100,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 17,
+              "team": "헤타페",
+              "abbr": "GET",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+              "played": 14,
+              "win": 3,
+              "draw": 4,
+              "loss": 7,
+              "points": 13,
+              "diff": -13,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 18,
               "team": "레반테",
               "abbr": "LEV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
@@ -1109,21 +1124,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 6,
               "points": 12,
               "diff": -7,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 18,
-              "team": "헤타페",
-              "abbr": "GET",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-              "played": 13,
-              "win": 3,
-              "draw": 3,
-              "loss": 7,
-              "points": 12,
-              "diff": -13,
               "pct": null,
               "gb": null,
               "zone": {

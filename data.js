@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-01T06:46:00+09:00",
+  updatedAt: "2026-12-01T07:58:13+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -33837,7 +33837,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 1승 6패·7위·승점 2, 우리카드(원정) 3승 4패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 06:45 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 07:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -34143,7 +34143,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 2승 5패·6위·승점 6, 현대건설(원정) 3승 4패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 06:45 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 07:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-01 END */,
@@ -35373,6 +35373,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "칼리아리 0-1 AC 밀란: 무자비한 라비오가 카프릴 재난을 처벌하다",
+              "description": "아드리앙 라비오는 월요일 세리에A 칼리아리와의 경기에서 엘리아 카프릴레의 치명적인 실수를 이용하여 AC 밀란을 1-0으로 승리했습니다.",
+              "titleEn": "Cagliari 0-1 AC Milan: Ruthless Rabiot punishes Caprile calamity",
+              "descriptionEn": "Adrien Rabiot capitalised on a calamitous error from Elia Caprile to hand AC Milan a 1-0 win in Monday's Serie A clash with Cagliari.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1cabe3p5oig2p1usw1qev4o6x8-cagliari-0-1-ac-milan-ruthless-rabiot-punishes-caprile-calamity",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-11-30T21:59:31Z"
+            },
             "playerOfTheMatch": {
               "name": "Diego Moreira",
               "teamEn": "Milan",
@@ -35424,7 +35435,7 @@ window.CLUTCH_DATA = {
             }
           }
         },
-        {
+                {
           "id": "soccer-get-esp-20261201",
           "espnId": "401882792",
           "sport": "soccer",
@@ -35507,6 +35518,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 에스파뇰이 12위(승점 15, 득실 0)로 중위권, 헤타페가 18위(승점 12, 득실 -13)로 하위권입니다. 홈에서 에스파뇰은 1승 2무 3패, 원정에서 헤타페는 6전 전패이고, 최근 5경기는 에스파뇰 2승 1무 2패, 헤타페 1승 4패입니다. 두 팀 평균 득점을 합치면 1.7골, 평균 실점은 2.7골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -35625,7 +35653,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 시점 미정"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "David Soria",
+                    "rating": 7.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sebastián Boselli",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrés García",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Orel Mangala",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ramón Terrats",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Johan Mojica",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Zaid Abner Romero",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Enes Ünal",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nemanja Gudelj",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Martín Satriano",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iván Azón",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mario Martín",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Francho Serrano",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "ESP",
@@ -35738,7 +35846,99 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Ángel Fortuño",
+                    "rating": 7.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leandro Cabrera",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Omar El Hilali",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Edu Expósito",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pol Lozano",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Quilindschy Hartman",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rafel Bauzà",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roger Hinojo",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roberto Fernández",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tyrhys Dolan",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alejandro Santiago",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bryan Zaragoza",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Puado",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jofre Carreras",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Javi Hernández",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -35783,6 +35983,36 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868145,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "David Soria",
+              "teamEn": "Getafe",
+              "team": "헤타페",
+              "side": "away",
+              "rating": 7.9
+            },
+            "carry": {
+              "name": "David Soria",
+              "team": "헤타페",
+              "side": "away",
+              "tag": "top",
+              "line": "David Soria의 평점 7.9가 양 팀 통틀어 가장 높았습니다. 경기는 0-0 무승부였습니다.",
+              "facts": [
+                "평점 7.9",
+                "선방 3",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 7.9,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 3,
+              "conceded": 0
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-01 END */,
