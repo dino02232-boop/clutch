@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-01T04:58:57+09:00
+   생성 시각(기준): 2026-12-01T06:46:00+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-01T04:58:57+09:00",
+  "updated": "2026-12-01T06:46:00+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -2485,15 +2485,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 4,
-              "team": "코모",
-              "abbr": "COMO",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+              "team": "AC 밀란",
+              "abbr": "MIL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
               "played": 13,
               "win": 9,
-              "draw": 2,
-              "loss": 2,
-              "points": 29,
-              "diff": 13,
+              "draw": 3,
+              "loss": 1,
+              "points": 30,
+              "diff": 15,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2504,15 +2504,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
-              "team": "AC 밀란",
-              "abbr": "MIL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-              "played": 12,
-              "win": 8,
-              "draw": 3,
-              "loss": 1,
-              "points": 27,
-              "diff": 14,
+              "team": "코모",
+              "abbr": "COMO",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+              "played": 13,
+              "win": 9,
+              "draw": 2,
+              "loss": 2,
+              "points": 29,
+              "diff": 13,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2606,21 +2606,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 11,
-              "team": "칼리아리",
-              "abbr": "CAG",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
-              "played": 12,
-              "win": 5,
-              "draw": 1,
-              "loss": 6,
-              "points": 16,
-              "diff": -7,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 12,
               "team": "제노아",
               "abbr": "GEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
@@ -2630,6 +2615,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 7,
               "points": 16,
               "diff": -7,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 12,
+              "team": "칼리아리",
+              "abbr": "CAG",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+              "played": 13,
+              "win": 5,
+              "draw": 1,
+              "loss": 7,
+              "points": 16,
+              "diff": -8,
               "pct": null,
               "gb": null,
               "zone": null
