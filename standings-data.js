@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T17:32:56+09:00
+   생성 시각(기준): 2026-11-30T19:08:58+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T17:32:56+09:00",
+  "updated": "2026-11-30T19:08:58+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1981,8 +1981,8 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/212330.png",
               "team": "바이어 레버쿠젠",
               "teamAbbr": "B04",
-              "value": 9.0,
-              "display": "9골",
+              "value": 10.0,
+              "display": "10골",
               "played": 11
             },
             {
@@ -2031,6 +2031,28 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 7,
+              "name": "Felix Nmecha",
+              "id": "281122",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/281122.png",
+              "team": "도르트문트",
+              "teamAbbr": "DOR",
+              "value": 6.0,
+              "display": "6골",
+              "played": 11
+            },
+            {
+              "rank": 8,
+              "name": "Igor Matanovic",
+              "id": "310883",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/310883.png",
+              "team": "프라이부르크",
+              "teamAbbr": "SCF",
+              "value": 6.0,
+              "display": "6골",
+              "played": 11
+            },
+            {
+              "rank": 9,
               "name": "Michael Olise",
               "id": "286831",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/286831.png",
@@ -2041,7 +2063,7 @@ window.CLUTCH_STANDINGS = {
               "played": 10
             },
             {
-              "rank": 8,
+              "rank": 10,
               "name": "Rômulo",
               "id": "324766",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/324766.png",
@@ -2052,7 +2074,29 @@ window.CLUTCH_STANDINGS = {
               "played": 9
             },
             {
-              "rank": 9,
+              "rank": 11,
+              "name": "Christopher Nkunku",
+              "id": "222176",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/222176.png",
+              "team": "RB 라이프치히",
+              "teamAbbr": "RBL",
+              "value": 6.0,
+              "display": "6골",
+              "played": 9
+            },
+            {
+              "rank": 12,
+              "name": "Antonio Nusa",
+              "id": "319368",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/319368.png",
+              "team": "RB 라이프치히",
+              "teamAbbr": "RBL",
+              "value": 5.0,
+              "display": "5골",
+              "played": 11
+            },
+            {
+              "rank": 13,
               "name": "Stefano Marino",
               "id": "332543",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/332543.png",
@@ -2063,7 +2107,7 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 10,
+              "rank": 14,
               "name": "Ermedin Demirovic",
               "id": "269136",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/269136.png",
@@ -2074,7 +2118,7 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 11,
+              "rank": 15,
               "name": "Said El Mala",
               "id": "380795",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/380795.png",
@@ -2085,40 +2129,7 @@ window.CLUTCH_STANDINGS = {
               "played": 10
             },
             {
-              "rank": 12,
-              "name": "Felix Nmecha",
-              "id": "281122",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/281122.png",
-              "team": "도르트문트",
-              "teamAbbr": "DOR",
-              "value": 5.0,
-              "display": "5골",
-              "played": 11
-            },
-            {
-              "rank": 13,
-              "name": "Antonio Nusa",
-              "id": "319368",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/319368.png",
-              "team": "RB 라이프치히",
-              "teamAbbr": "RBL",
-              "value": 5.0,
-              "display": "5골",
-              "played": 10
-            },
-            {
-              "rank": 14,
-              "name": "Igor Matanovic",
-              "id": "310883",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/310883.png",
-              "team": "프라이부르크",
-              "teamAbbr": "SCF",
-              "value": 5.0,
-              "display": "5골",
-              "played": 11
-            },
-            {
-              "rank": 15,
+              "rank": 16,
               "name": "Yuito Suzuki",
               "id": "303031",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/303031.png",
@@ -2129,18 +2140,18 @@ window.CLUTCH_STANDINGS = {
               "played": 10
             },
             {
-              "rank": 16,
-              "name": "Christopher Nkunku",
-              "id": "222176",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/222176.png",
-              "team": "RB 라이프치히",
-              "teamAbbr": "RBL",
-              "value": 5.0,
-              "display": "5골",
-              "played": 9
+              "rank": 17,
+              "name": "Maximilian Eggestein",
+              "id": "214203",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/214203.png",
+              "team": "프라이부르크",
+              "teamAbbr": "SCF",
+              "value": 4.0,
+              "display": "4골",
+              "played": 11
             },
             {
-              "rank": 17,
+              "rank": 18,
               "name": "Anthony Caci",
               "id": "241297",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/241297.png",
@@ -2151,7 +2162,7 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 18,
+              "rank": 19,
               "name": "Eren Dinkci",
               "id": "312112",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/312112.png",
@@ -2162,23 +2173,12 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 19,
+              "rank": 20,
               "name": "Marius Bulter",
               "id": "275797",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/275797.png",
               "team": "쾰른",
               "teamAbbr": "KOE",
-              "value": 4.0,
-              "display": "4골",
-              "played": 11
-            },
-            {
-              "rank": 20,
-              "name": "Maurice Krattenmacher",
-              "id": "358496",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/358496.png",
-              "team": "엘버스베르크",
-              "teamAbbr": "ELV",
               "value": 4.0,
               "display": "4골",
               "played": 11
@@ -2211,10 +2211,21 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "RBL",
               "value": 7.0,
               "display": "7도움",
-              "played": 10
+              "played": 11
             },
             {
               "rank": 3,
+              "name": "Fabian Rieder",
+              "id": "308908",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/308908.png",
+              "team": "아우크스부르크",
+              "teamAbbr": "FCA",
+              "value": 6.0,
+              "display": "6도움",
+              "played": 11
+            },
+            {
+              "rank": 4,
               "name": "Marco Grüll",
               "id": "305853",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/305853.png",
@@ -2225,17 +2236,6 @@ window.CLUTCH_STANDINGS = {
               "played": 9
             },
             {
-              "rank": 4,
-              "name": "Fabian Rieder",
-              "id": "308908",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/308908.png",
-              "team": "아우크스부르크",
-              "teamAbbr": "FCA",
-              "value": 5.0,
-              "display": "5도움",
-              "played": 11
-            },
-            {
               "rank": 5,
               "name": "Brajan Gruda",
               "id": "357683",
@@ -2244,21 +2244,10 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "RBL",
               "value": 5.0,
               "display": "5도움",
-              "played": 8
+              "played": 9
             },
             {
               "rank": 6,
-              "name": "Sheraldo Becker",
-              "id": "195027",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/195027.png",
-              "team": "마인츠",
-              "teamAbbr": "M05",
-              "value": 4.0,
-              "display": "4도움",
-              "played": 11
-            },
-            {
-              "rank": 7,
               "name": "Miguel Gutiérrez",
               "id": "290044",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/290044.png",
@@ -2269,7 +2258,40 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
+              "rank": 7,
+              "name": "Derry Scherhant",
+              "id": "346619",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/346619.png",
+              "team": "프라이부르크",
+              "teamAbbr": "SCF",
+              "value": 4.0,
+              "display": "4도움",
+              "played": 11
+            },
+            {
               "rank": 8,
+              "name": "Sheraldo Becker",
+              "id": "195027",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/195027.png",
+              "team": "마인츠",
+              "teamAbbr": "M05",
+              "value": 4.0,
+              "display": "4도움",
+              "played": 11
+            },
+            {
+              "rank": 9,
+              "name": "Tidiam Gomis",
+              "id": "366911",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/366911.png",
+              "team": "RB 라이프치히",
+              "teamAbbr": "RBL",
+              "value": 4.0,
+              "display": "4도움",
+              "played": 11
+            },
+            {
+              "rank": 10,
               "name": "Albert Grønbaek",
               "id": "297750",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/297750.png",
@@ -2278,28 +2300,6 @@ window.CLUTCH_STANDINGS = {
               "value": 4.0,
               "display": "4도움",
               "played": 10
-            },
-            {
-              "rank": 9,
-              "name": "Nadiem Amiri",
-              "id": "210818",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/210818.png",
-              "team": "마인츠",
-              "teamAbbr": "M05",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 11
-            },
-            {
-              "rank": 10,
-              "name": "Anthony Caci",
-              "id": "241297",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/241297.png",
-              "team": "마인츠",
-              "teamAbbr": "M05",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 11
             },
             {
               "rank": 11,
@@ -2314,61 +2314,39 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 12,
-              "name": "Michael Olise",
-              "id": "286831",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/286831.png",
-              "team": "바이에른 뮌헨",
-              "teamAbbr": "MUN",
+              "name": "Aleix García",
+              "id": "219294",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/219294.png",
+              "team": "바이어 레버쿠젠",
+              "teamAbbr": "B04",
               "value": 3.0,
               "display": "3도움",
-              "played": 10
+              "played": 11
             },
             {
               "rank": 13,
-              "name": "Joshua Kimmich",
-              "id": "190161",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/190161.png",
-              "team": "바이에른 뮌헨",
-              "teamAbbr": "MUN",
+              "name": "Nadiem Amiri",
+              "id": "210818",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/210818.png",
+              "team": "마인츠",
+              "teamAbbr": "M05",
               "value": 3.0,
               "display": "3도움",
-              "played": 10
+              "played": 11
             },
             {
               "rank": 14,
-              "name": "Derry Scherhant",
-              "id": "346619",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/346619.png",
-              "team": "프라이부르크",
-              "teamAbbr": "SCF",
+              "name": "Anthony Caci",
+              "id": "241297",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/241297.png",
+              "team": "마인츠",
+              "teamAbbr": "M05",
               "value": 3.0,
               "display": "3도움",
               "played": 11
             },
             {
               "rank": 15,
-              "name": "Tidiam Gomis",
-              "id": "366911",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/366911.png",
-              "team": "RB 라이프치히",
-              "teamAbbr": "RBL",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 10
-            },
-            {
-              "rank": 16,
-              "name": "Tom Bischof",
-              "id": "324660",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/324660.png",
-              "team": "바이에른 뮌헨",
-              "teamAbbr": "MUN",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 10
-            },
-            {
-              "rank": 17,
               "name": "Ibrahim Maza",
               "id": "361212",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/361212.png",
@@ -2379,7 +2357,40 @@ window.CLUTCH_STANDINGS = {
               "played": 10
             },
             {
+              "rank": 16,
+              "name": "Michael Olise",
+              "id": "286831",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/286831.png",
+              "team": "바이에른 뮌헨",
+              "teamAbbr": "MUN",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 10
+            },
+            {
+              "rank": 17,
+              "name": "Joshua Kimmich",
+              "id": "190161",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/190161.png",
+              "team": "바이에른 뮌헨",
+              "teamAbbr": "MUN",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 10
+            },
+            {
               "rank": 18,
+              "name": "Tom Bischof",
+              "id": "324660",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/324660.png",
+              "team": "바이에른 뮌헨",
+              "teamAbbr": "MUN",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 10
+            },
+            {
+              "rank": 19,
               "name": "Christopher Nkunku",
               "id": "222176",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/222176.png",
@@ -2390,26 +2401,15 @@ window.CLUTCH_STANDINGS = {
               "played": 9
             },
             {
-              "rank": 19,
-              "name": "Lukas Petkov",
-              "id": "310692",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/310692.png",
-              "team": "엘버스베르크",
-              "teamAbbr": "ELV",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 11
-            },
-            {
               "rank": 20,
-              "name": "Kaishu Sano",
-              "id": "357030",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/357030.png",
-              "team": "마인츠",
-              "teamAbbr": "M05",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 11
+              "name": "Konstantinos Karetsas",
+              "id": "357801",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/357801.png",
+              "team": "도르트문트",
+              "teamAbbr": "DOR",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 9
             }
           ]
         }
