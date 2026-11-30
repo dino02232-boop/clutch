@@ -558,6 +558,12 @@
     scrollStripTo(stripLeftOf(btn) + btn.offsetWidth / 2 - elDates.clientWidth / 2, smooth);
   }
 
+  // 날짜 칸을 누르면 그 날짜 화면의 맨 위부터 보이게 페이지를 올린다.
+  // (목록을 한참 내려 본 상태에서 위쪽 날짜를 눌러도 이전 스크롤 위치에 머물지 않도록)
+  function scrollPageTop() {
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); }
+  }
+
   var stripSignature = "";      // 지금 그려 둔 날짜 목록(같으면 다시 그리지 않고 선택 표시만 바꾼다)
   var stripPaintedDay = null;   // 마지막으로 위치를 맞춘 날짜
 
@@ -568,11 +574,12 @@
         var ds = btn.dataset.date;
         // 지금 보고 있는 날짜를 다시 누르면 펼친 경기를 접고 목록 맨 위로 돌아간다.
         if (state.day === ds && state.allSports && !state.favorites) {
-          if (!state.openId) return;
-          state.openId = null;
-          writeHash("all", true);
-          render();
-          try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { window.scrollTo(0, 0); }
+          if (state.openId) {
+            state.openId = null;
+            writeHash("all", true);
+            render();
+          }
+          scrollPageTop();
           return;
         }
         state.day = ds;
@@ -583,6 +590,8 @@
         state.openId = null;
         writeHash("all", true);
         render();
+        // 날짜를 바꿨으면 그 날짜 화면의 맨 위부터 보이게 한다.
+        scrollPageTop();
       });
     });
   }
