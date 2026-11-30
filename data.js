@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T12:32:23+09:00",
+  updatedAt: "2026-11-30T14:04:11+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -22589,7 +22589,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 12:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 14:03 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22941,7 +22941,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 12:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 14:03 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -43369,14 +43369,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-30 10:06 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-lac-gsw-20261130",
           "espnId": "401910059",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T10:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Chase Center",
           "odds": {
             "provider": "Draft Kings",
@@ -43441,6 +43441,83 @@ window.CLUTCH_DATA = {
               "text": "**골든스테이트 워리어스**(홈) 10승 9패(홈 8승 1패, 최근 5경기 2승 3패), **LA 클리퍼스**(원정) 4승 14패(원정 0승 9패, 최근 5경기 0승 5패, 5연패). 직전 경기(11.28) **LA 클리퍼스**는 뉴올리언스 펠리컨스에 104-105로 졌고, Darius Garland 19점·3리바운드·9어시스트, Brook Lopez 17점·6리바운드·1어시스트를 기록했습니다. 직전 경기(11.28) **골든스테이트 워리어스**는 포틀랜드 트레일블레이저스에 94-116로 졌고, Yaxel Lendeborg 18점·7리바운드·2어시스트, De'Anthony Melton 17점·7리바운드·3어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 103,
+            "homeScore": 105,
+            "lines": {
+              "away": [
+                "31",
+                "28",
+                "25",
+                "19"
+              ],
+              "home": [
+                "22",
+                "28",
+                "30",
+                "25"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Yaxel Lendeborg",
+                "team": "GS",
+                "min": "38",
+                "pts": 26,
+                "reb": "8",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+              },
+              {
+                "name": "Brandin Podziemski",
+                "team": "GS",
+                "min": "34",
+                "pts": 24,
+                "reb": "2",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
+              },
+              {
+                "name": "Rui Hachimura",
+                "team": "LAC",
+                "min": "33",
+                "pts": 19,
+                "reb": "7",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png"
+              },
+              {
+                "name": "Charles Bassey",
+                "team": "GS",
+                "min": "23",
+                "pts": 17,
+                "reb": "12",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397886.png"
+              },
+              {
+                "name": "Derrick Jones Jr.",
+                "team": "LAC",
+                "min": "26",
+                "pts": 16,
+                "reb": "7",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936099.png"
+              },
+              {
+                "name": "Brook Lopez",
+                "team": "LAC",
+                "min": "28",
+                "pts": 14,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -43673,14 +43750,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-30 10:06 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-min-sac-20261130",
           "espnId": "401910060",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T11:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Golden 1 Center",
           "odds": {
             "provider": "Draft Kings",
@@ -43745,6 +43822,83 @@ window.CLUTCH_DATA = {
               "text": "**새크라멘토 킹스**(홈) 2승 16패(홈 1승 10패, 최근 5경기 1승 4패, 2연패), **미네소타 팀버울브스**(원정) 14승 6패(원정 5승 2패, 최근 5경기 3승 2패). 직전 경기(11.28) **미네소타 팀버울브스**는 멤피스 그리즐리스에 109-114로 졌고, Ayo Dosunmu 27점·4리바운드·8어시스트, Jonathan Kuminga 19점·6리바운드·1어시스트를 기록했습니다. 직전 경기(11.26) **새크라멘토 킹스**는 골든스테이트 워리어스에 110-129로 졌고, Domantas Sabonis 27점·10리바운드·6어시스트, Darius Acuff Jr. 22점·4리바운드·9어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 116,
+            "homeScore": 98,
+            "lines": {
+              "away": [
+                "25",
+                "36",
+                "26",
+                "29"
+              ],
+              "home": [
+                "27",
+                "20",
+                "23",
+                "28"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Ayo Dosunmu",
+                "team": "MIN",
+                "min": "38",
+                "pts": 34,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+              },
+              {
+                "name": "Darius Acuff Jr.",
+                "team": "SAC",
+                "min": "38",
+                "pts": 31,
+                "reb": "6",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
+              },
+              {
+                "name": "Precious Achiuwa",
+                "team": "SAC",
+                "min": "20",
+                "pts": 18,
+                "reb": "4",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431679.png"
+              },
+              {
+                "name": "Rudy Gobert",
+                "team": "MIN",
+                "min": "26",
+                "pts": 15,
+                "reb": "11",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
+              },
+              {
+                "name": "Bones Hyland",
+                "team": "MIN",
+                "min": "24",
+                "pts": 15,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png"
+              },
+              {
+                "name": "Malik Monk",
+                "team": "SAC",
+                "min": "27",
+                "pts": 15,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066262.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
