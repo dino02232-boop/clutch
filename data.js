@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-11-30T10:10:00+09:00",
+  updatedAt: "2026-11-30T10:36:23+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -22589,7 +22589,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, 현대캐피탈(원정) 5승 3패·2위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 10:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 10:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22941,7 +22941,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 도로공사(원정) 6승 2패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 10:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-11-30 10:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-11-29 END */,
@@ -41844,14 +41844,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-30 10:06 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-orl-det-20261130",
           "espnId": "401910055",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Little Caesars Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -41917,72 +41917,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "6:36 - 4th Quarter",
-            "awayScore": 95,
-            "homeScore": 89,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 108,
+            "homeScore": 101,
             "lines": {
               "away": [
                 "29",
                 "23",
                 "29",
-                "14"
+                "27"
               ],
               "home": [
                 "18",
                 "34",
                 "23",
-                "14"
+                "26"
               ]
             },
+            "winner": "away",
             "top": [
               {
                 "name": "Franz Wagner",
                 "team": "ORL",
-                "min": "30",
-                "pts": 23,
-                "reb": "6",
-                "ast": "7"
+                "min": "37",
+                "pts": 31,
+                "reb": "7",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png"
               },
               {
                 "name": "Desmond Bane",
                 "team": "ORL",
-                "min": "27",
-                "pts": 23,
-                "reb": "4",
-                "ast": "2"
+                "min": "34",
+                "pts": 27,
+                "reb": "6",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
               },
               {
                 "name": "Isaiah Joe",
                 "team": "DET",
-                "min": "27",
-                "pts": 17,
-                "reb": "1",
-                "ast": "3"
+                "min": "33",
+                "pts": 23,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png"
               },
               {
                 "name": "Paul Reed",
                 "team": "DET",
-                "min": "24",
+                "min": "28",
                 "pts": 16,
                 "reb": "4",
-                "ast": "2"
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
               },
               {
                 "name": "Ronald Holland II",
                 "team": "DET",
-                "min": "19",
+                "min": "20",
                 "pts": 16,
                 "reb": "3",
-                "ast": "0"
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683771.png"
               },
               {
-                "name": "Jalen Suggs",
-                "team": "ORL",
-                "min": "26",
-                "pts": 11,
-                "reb": "8",
-                "ast": "5"
+                "name": "Kevin Huerter",
+                "team": "DET",
+                "min": "27",
+                "pts": 14,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png"
               }
             ]
           },
@@ -42236,14 +42243,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-30 10:06 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-atl-nyk-20261130",
           "espnId": "401910056",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Madison Square Garden",
           "odds": {
             "provider": "Draft Kings",
@@ -42309,48 +42316,61 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "6:53 - 4th Quarter",
-            "awayScore": 116,
-            "homeScore": 90,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 132,
+            "homeScore": 108,
             "lines": {
               "away": [
                 "37",
                 "34",
                 "32",
-                "13"
+                "29"
               ],
               "home": [
                 "22",
                 "30",
                 "23",
-                "15"
+                "33"
               ]
             },
+            "winner": "away",
             "top": [
               {
                 "name": "Karl-Anthony Towns",
                 "team": "NY",
-                "min": "31",
+                "min": "33",
                 "pts": 27,
-                "reb": "9",
-                "ast": "3"
+                "reb": "11",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
               },
               {
                 "name": "Jalen Johnson",
                 "team": "ATL",
-                "min": "25",
-                "pts": 23,
+                "min": "29",
+                "pts": 26,
                 "reb": "12",
-                "ast": "7"
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png"
+              },
+              {
+                "name": "Jalen Brunson",
+                "team": "NY",
+                "min": "31",
+                "pts": 20,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
               },
               {
                 "name": "Nickeil Alexander-Walker",
                 "team": "ATL",
-                "min": "24",
-                "pts": 17,
+                "min": "27",
+                "pts": 19,
                 "reb": "2",
-                "ast": "2"
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png"
               },
               {
                 "name": "Dyson Daniels",
@@ -42358,23 +42378,17 @@ window.CLUTCH_DATA = {
                 "min": "29",
                 "pts": 17,
                 "reb": "9",
-                "ast": "6"
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
               },
               {
-                "name": "Jalen Brunson",
-                "team": "NY",
-                "min": "29",
-                "pts": 17,
-                "reb": "2",
-                "ast": "2"
-              },
-              {
-                "name": "Aaron Wiggins",
+                "name": "Luguentz Dort",
                 "team": "ATL",
-                "min": "22",
-                "pts": 15,
-                "reb": "1",
-                "ast": "4"
+                "min": "28",
+                "pts": 16,
+                "reb": "6",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png"
               }
             ]
           },
@@ -42612,14 +42626,14 @@ window.CLUTCH_DATA = {
             "note": "출전 여부는 ESPN 2026-11-30 10:06 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
-        {
+                {
           "id": "nba-den-tor-20261130",
           "espnId": "401910057",
           "sport": "basketball",
           "league": "NBA",
           "source": "espn",
           "start": "2026-11-30T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Scotiabank Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -42685,72 +42699,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "8:44 - 4th Quarter",
-            "awayScore": 95,
-            "homeScore": 93,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 105,
+            "homeScore": 118,
             "lines": {
               "away": [
                 "27",
                 "25",
                 "35",
-                "8"
+                "18"
               ],
               "home": [
                 "30",
                 "22",
                 "35",
-                "6"
+                "31"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Scottie Barnes",
                 "team": "TOR",
-                "min": "30",
-                "pts": 31,
-                "reb": "8",
-                "ast": "3"
-              },
-              {
-                "name": "Jamal Murray",
-                "team": "DEN",
-                "min": "26",
-                "pts": 18,
-                "reb": "2",
-                "ast": "4"
+                "min": "38",
+                "pts": 41,
+                "reb": "10",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png"
               },
               {
                 "name": "Nikola Jokic",
                 "team": "DEN",
-                "min": "31",
-                "pts": 16,
-                "reb": "7",
-                "ast": "4"
+                "min": "39",
+                "pts": 24,
+                "reb": "8",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
               },
               {
-                "name": "Ja'Kobe Walter",
+                "name": "Jamal Murray",
+                "team": "DEN",
+                "min": "34",
+                "pts": 18,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
+              },
+              {
+                "name": "Immanuel Quickley",
                 "team": "TOR",
-                "min": "29",
-                "pts": 15,
-                "reb": "4",
-                "ast": "2"
+                "min": "33",
+                "pts": 18,
+                "reb": "1",
+                "ast": "14",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
               },
               {
                 "name": "Collin Murray-Boyles",
                 "team": "TOR",
-                "min": "18",
-                "pts": 15,
-                "reb": "4",
-                "ast": "0"
+                "min": "27",
+                "pts": 18,
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
               },
               {
-                "name": "Julian Strawther",
-                "team": "DEN",
-                "min": "16",
-                "pts": 12,
-                "reb": "1",
-                "ast": "2"
+                "name": "Ja'Kobe Walter",
+                "team": "TOR",
+                "min": "36",
+                "pts": 15,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684272.png"
               }
             ]
           },
