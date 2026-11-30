@@ -191,5 +191,7 @@
 .rk-nmline:has(.avt-sm) .tier-badge.has-mark { padding: 0 7px 0 2px; gap: 3px; font-size: 10px; }
 .rk-nmline:has(.avt-sm) .tier-badge .tier-emblem { width: 26px; height: 26px; }
 .post-by { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
+/* 아바타(22px)와 티어 엠블럼 크기를 맞춘다 — 상세·댓글에서 엠블럼만 커 보이지 않게 */
+.detail-meta .tier-badge .tier-emblem, .cmt-h .tier-badge .tier-emblem { width: 20px; height: 20px; }
 .detail-meta .post-by { max-width: 55%; }
 .bl-meta .post-by { min-width: 0; }
