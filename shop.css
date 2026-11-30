@@ -154,9 +154,15 @@
 .item-tag { font-size: 10.5px; font-weight: 700; color: var(--text-3); }
 .item-note { margin: 2px 2px 0; font-size: 11px; color: var(--text-3); line-height: 1.6; }
 
-/* ── 랭킹·게시판의 작은 아바타 ─────────────────────────────── */
-.rk-nmline { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; }
-.rk-nmline .avt-sm { box-shadow: 0 0 0 1px rgba(17, 24, 39, .07) inset; }
+/* ── 랭킹·게시판의 작은 아바타 ───────────────────────────────
+   아바타가 이름 앞에 붙어도 한 줄이 무너지지 않게: 이름만 말줄임되고
+   티어 배지는 줄어들지 않는다(배지가 줄면 엠블럼이 글자를 덮는다). */
+.rk-nmline { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; overflow: hidden; }
+.rk-nmline > .rk-name, .rk-nmline > .name-msg { flex: 0 1 auto; min-width: 0; }
+.rk-nmline > .tier-badge { flex: 0 0 auto; }
+.rk-nmline .avt-sm { flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(17, 24, 39, .07) inset; }
+.rk-nmline:has(.avt-sm) .tier-badge.has-mark { padding: 0 7px 0 2px; gap: 3px; font-size: 10px; }
+.rk-nmline:has(.avt-sm) .tier-badge .tier-emblem { width: 26px; height: 26px; }
 .post-by { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; }
 .detail-meta .post-by { max-width: 55%; }
 .bl-meta .post-by { min-width: 0; }
