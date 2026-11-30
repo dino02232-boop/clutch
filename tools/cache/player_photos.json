@@ -171,6 +171,15 @@
    "espnId": "319167",
    "checked": "2026-11-20T23:34:03+09:00"
   },
+  "andy robertson": {
+   "name": "Andy Robertson",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg/120px-Andy_Robertson_Scotland_v_Bolivia_6_June_2026-43.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Andy Robertson",
+   "espnId": "104943",
+   "checked": "2026-12-01T06:17:18+09:00"
+  },
   "angelo stiller": {
    "name": "Angelo Stiller",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Angelo_Stiller_Ecuador_v_Germany_25_June_2026-233_%28cropped%29.jpg/120px-Angelo_Stiller_Ecuador_v_Germany_25_June_2026-233_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -530,6 +539,15 @@
    "title": "Deniz Undav",
    "espnId": "273300",
    "checked": "2026-11-20T23:33:28+09:00"
+  },
+  "derry scherhant": {
+   "name": "Derry Scherhant",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ckwafa1674562385.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": "Derry Scherhant",
+   "espnId": "346619",
+   "checked": "2026-12-01T06:17:31+09:00"
   },
   "dion drena beljo": {
    "name": "Dion Drena Beljo",
@@ -999,6 +1017,15 @@
    "espnId": "336530",
    "checked": "2026-11-26T09:25:35+09:00"
   },
+  "james maddison": {
+   "name": "James Maddison",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/James_Maddison_pre-match_training_%28cropped%29.jpg/120px-James_Maddison_pre-match_training_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "James Maddison",
+   "espnId": "194450",
+   "checked": "2026-12-01T06:17:17+09:00"
+  },
   "james tarkowski": {
    "name": "James Tarkowski",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/James_Tarkowski_%28Oct_2017%29.jpg/120px-James_Tarkowski_%28Oct_2017%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1224,6 +1251,24 @@
    "espnId": "270817",
    "checked": "2026-11-20T23:28:02+09:00"
   },
+  "jørgen strand larsen": {
+   "name": "Jørgen Strand Larsen",
+   "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F252747.png&w=120&h=120&scale=crop",
+   "src": "espn",
+   "conf": "espn",
+   "title": null,
+   "espnId": "252747",
+   "checked": "2026-12-01T06:17:12+09:00"
+  },
+  "kai havertz": {
+   "name": "Kai Havertz",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Kai_Havertz_Ecuador_v_Germany_25_June_2026-118.jpg/120px-Kai_Havertz_Ecuador_v_Germany_25_June_2026-118.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Kai Havertz",
+   "espnId": "231182",
+   "checked": "2026-12-01T06:17:14+09:00"
+  },
   "kasper jørgensen": {
    "name": "Kasper Jørgensen",
    "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/FC_RB_Salzburg_gegen_LASK_%282026-05-10_Bundesliga_%29_20.jpg?width=120",
@@ -1304,6 +1349,15 @@
    "title": "Kodai Sano (footballer)",
    "espnId": "341715",
    "checked": "2026-11-20T23:32:09+09:00"
+  },
+  "konstantinos karetsas": {
+   "name": "Konstantinos Karetsas",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/jni9wi1717948084.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": "Konstantinos Karetsas",
+   "espnId": "357801",
+   "checked": "2026-12-01T06:17:34+09:00"
   },
   "kostas tsimikas": {
    "name": "Kostas Tsimikas",
@@ -2052,6 +2106,15 @@
    "espnId": "323813",
    "checked": "2026-11-26T09:25:42+09:00"
   },
+  "rodrigo muniz": {
+   "name": "Rodrigo Muniz",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Rodrigo_Muniz_with_a_fan_%28cropped%29.jpg/120px-Rodrigo_Muniz_with_a_fan_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Rodrigo Muniz (Brazilian footballer)",
+   "espnId": "301525",
+   "checked": "2026-12-01T06:17:20+09:00"
+  },
   "rodrigo riquelme": {
    "name": "Rodrigo Riquelme",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Rodrigo_Riquelme_2020.png/120px-Rodrigo_Riquelme_2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2394,6 +2457,15 @@
    "espnId": "332354",
    "checked": "2026-11-24T06:17:05+09:00"
   },
+  "williot swedberg": {
+   "name": "Williot Swedberg",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Cropped%2C_Williot_Swedberg%2C_Hammarby_IF_-_Brage_2021-02-07_30.jpg/120px-Cropped%2C_Williot_Swedberg%2C_Hammarby_IF_-_Brage_2021-02-07_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Williot Swedberg",
+   "espnId": "322652",
+   "checked": "2026-12-01T06:17:25+09:00"
+  },
   "yan couto": {
    "name": "Yan Couto",
    "photo": "https://r2.thesportsdb.com/images/media/player/thumb/fg52xa1716706821.jpg",
@@ -2494,5 +2566,5 @@
    "checked": "2026-11-20T23:22:31+09:00"
   }
  },
- "updatedAt": "2026-12-01T04:58:40+09:00"
+ "updatedAt": "2026-12-01T06:17:58+09:00"
 }
