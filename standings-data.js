@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-11-30T09:46:06+09:00
+   생성 시각(기준): 2026-11-30T10:10:39+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-11-30T09:46:06+09:00",
+  "updated": "2026-11-30T10:10:39+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -3260,7 +3260,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
-              "team": "Paris Saint-Germain",
+              "team": "파리 생제르맹",
               "abbr": "PSG",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
               "played": 5,
@@ -3393,7 +3393,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "team": "Sporting CP",
+              "team": "스포르팅 CP",
               "abbr": "SCP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
               "played": 5,
@@ -3469,7 +3469,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 13,
-              "team": "Club Brugge",
+              "team": "클럽 브뤼헤",
               "abbr": "BRU",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
               "played": 5,
@@ -3526,7 +3526,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 16,
-              "team": "Fenerbahce",
+              "team": "페네르바체",
               "abbr": "FEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
               "played": 5,
@@ -3716,7 +3716,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 26,
-              "team": "Shakhtar Donetsk",
+              "team": "샤흐타르 도네츠크",
               "abbr": "SHK",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
               "played": 5,
@@ -3735,7 +3735,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 27,
-              "team": "Viking FK",
+              "team": "바이킹",
               "abbr": "VFK",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
               "played": 5,
@@ -3773,7 +3773,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 29,
-              "team": "Lille",
+              "team": "릴",
               "abbr": "LILL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
               "played": 5,
@@ -3849,7 +3849,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 33,
-              "team": "Sabah FK",
+              "team": "사바흐",
               "abbr": "SAB",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
               "played": 5,
@@ -3887,7 +3887,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 35,
-              "team": "Slavia Prague",
+              "team": "슬라비아 프라하",
               "abbr": "SLP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
               "played": 5,
@@ -3949,7 +3949,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Luis Suárez",
               "id": "272722",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/272722.png",
-              "team": "Sporting CP",
+              "team": "스포르팅 CP",
               "teamAbbr": "SCP",
               "value": 6.0,
               "display": "6골",
@@ -3971,7 +3971,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Nicolo Tresoldi",
               "id": "335201",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/335201.png",
-              "team": "Club Brugge",
+              "team": "클럽 브뤼헤",
               "teamAbbr": "BRU",
               "value": 5.0,
               "display": "5골",
@@ -4004,7 +4004,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Fabián Ruiz",
               "id": "214596",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/214596.png",
-              "team": "Paris Saint-Germain",
+              "team": "파리 생제르맹",
               "teamAbbr": "PSG",
               "value": 4.0,
               "display": "4골",
@@ -4081,7 +4081,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Ousmane Dembélé",
               "id": "229744",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/229744.png",
-              "team": "Paris Saint-Germain",
+              "team": "파리 생제르맹",
               "teamAbbr": "PSG",
               "value": 4.0,
               "display": "4골",
@@ -4210,7 +4210,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Zlatko Tripic",
               "id": "164279",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/164279.png",
-              "team": "Viking FK",
+              "team": "바이킹",
               "teamAbbr": "VFK",
               "value": 3.0,
               "display": "3도움",
@@ -4232,7 +4232,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Maghnes Akliouche",
               "id": "329690",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/329690.png",
-              "team": "Paris Saint-Germain",
+              "team": "파리 생제르맹",
               "teamAbbr": "PSG",
               "value": 3.0,
               "display": "3도움",
@@ -4298,7 +4298,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Ousmane Dembélé",
               "id": "229744",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/229744.png",
-              "team": "Paris Saint-Germain",
+              "team": "파리 생제르맹",
               "teamAbbr": "PSG",
               "value": 3.0,
               "display": "3도움",
@@ -4342,7 +4342,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Joaquin Seys",
               "id": "363068",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/363068.png",
-              "team": "Club Brugge",
+              "team": "클럽 브뤼헤",
               "teamAbbr": "BRU",
               "value": 2.0,
               "display": "2도움",
@@ -4364,7 +4364,7 @@ window.CLUTCH_STANDINGS = {
               "name": "Carlos Forbs",
               "id": "78836",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/78836.png",
-              "team": "Club Brugge",
+              "team": "클럽 브뤼헤",
               "teamAbbr": "BRU",
               "value": 2.0,
               "display": "2도움",
