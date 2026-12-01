@@ -12086,6 +12086,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T00:00:00+09:00",
           "venue": "Old Trafford",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:22+09:00",
+            "moneyline": {
+              "away": 205,
+              "draw": 275,
+              "home": 120
+            },
+            "spread": {
+              "homeLine": "-0.5",
+              "awayLine": "+0.5",
+              "home": 110,
+              "away": -155
+            },
+            "total": {
+              "line": "2.5",
+              "over": -175,
+              "under": 140
+            },
+            "implied": {
+              "away": 31.3,
+              "draw": 25.4,
+              "home": 43.3
+            }
+          },
           "away": {
             "name": "브렌트퍼드",
             "abbr": "BRE",
@@ -12681,6 +12706,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T00:00:00+09:00",
           "venue": "Elland Road",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:22+09:00",
+            "moneyline": {
+              "away": 550,
+              "draw": 360,
+              "home": -205
+            },
+            "spread": {
+              "homeLine": "-1.5",
+              "awayLine": "+1.5",
+              "home": 130,
+              "away": -180
+            },
+            "total": {
+              "line": "2.5",
+              "over": -150,
+              "under": 120
+            },
+            "implied": {
+              "away": 14.8,
+              "draw": 20.9,
+              "home": 64.4
+            }
+          },
           "away": {
             "name": "코번트리 시티",
             "abbr": "COV",
@@ -13284,6 +13334,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T00:15:00+09:00",
           "venue": "La Rosaleda",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:28+09:00",
+            "moneyline": {
+              "away": -135,
+              "draw": 285,
+              "home": 370
+            },
+            "spread": {
+              "homeLine": "+0.5",
+              "awayLine": "-0.5",
+              "home": 110,
+              "away": -150
+            },
+            "total": {
+              "line": "2.5",
+              "over": -120,
+              "under": 100
+            },
+            "implied": {
+              "away": 54.9,
+              "draw": 24.8,
+              "home": 20.3
+            }
+          },
           "away": {
             "name": "아틀레틱 빌바오",
             "abbr": "ATH",
@@ -13873,6 +13948,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T02:00:00+09:00",
           "venue": "Stadio Olimpico Grande Torino",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:36+09:00",
+            "moneyline": {
+              "away": 110,
+              "draw": 230,
+              "home": 225
+            },
+            "spread": {
+              "homeLine": "+0.5",
+              "awayLine": "-0.5",
+              "home": -150,
+              "away": 105
+            },
+            "total": {
+              "line": "2.5",
+              "over": -115,
+              "under": -110
+            },
+            "implied": {
+              "away": 43.8,
+              "draw": 27.9,
+              "home": 28.3
+            }
+          },
           "away": {
             "name": "라치오",
             "abbr": "LAZ",
@@ -14458,6 +14558,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T02:30:00+09:00",
           "venue": "Estadio Martínez Valero",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:28+09:00",
+            "moneyline": {
+              "away": -215,
+              "draw": 380,
+              "home": 550
+            },
+            "spread": {
+              "homeLine": "+1.5",
+              "awayLine": "-1.5",
+              "home": -165,
+              "away": 120
+            },
+            "total": {
+              "line": "2.5",
+              "over": -165,
+              "under": 135
+            },
+            "implied": {
+              "away": 65.3,
+              "draw": 20.0,
+              "home": 14.8
+            }
+          },
           "away": {
             "name": "아틀레티코 마드리드",
             "abbr": "ATM",
@@ -15052,6 +15177,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T02:30:00+09:00",
           "venue": "Portman Road",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:22+09:00",
+            "moneyline": {
+              "away": 100,
+              "draw": 280,
+              "home": 250
+            },
+            "spread": {
+              "homeLine": "+0.5",
+              "awayLine": "-0.5",
+              "home": -125,
+              "away": -110
+            },
+            "total": {
+              "line": "2.5",
+              "over": -175,
+              "under": 140
+            },
+            "implied": {
+              "away": 47.7,
+              "draw": 25.1,
+              "home": 27.2
+            }
+          },
           "away": {
             "name": "애스턴 빌라",
             "abbr": "AVL",
@@ -15595,6 +15745,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-29T02:30:00+09:00",
           "venue": "MHPArena",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-28T06:25:32+09:00",
+            "moneyline": {
+              "away": 235,
+              "draw": 330,
+              "home": -125
+            },
+            "spread": {
+              "homeLine": "-0.5",
+              "awayLine": "+0.5",
+              "home": -130,
+              "away": -110
+            },
+            "total": {
+              "line": "3.5",
+              "over": -140,
+              "under": 110
+            },
+            "implied": {
+              "away": 27.5,
+              "draw": 21.4,
+              "home": 51.1
+            }
+          },
           "away": {
             "name": "아인트라흐트 프랑크푸르트",
             "abbr": "SGE",
@@ -25089,6 +25264,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-30T00:15:00+09:00",
           "venue": "Riazor",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-29T06:15:19+09:00",
+            "moneyline": {
+              "away": -450,
+              "draw": 650,
+              "home": 900
+            },
+            "spread": {
+              "homeLine": "+2.5",
+              "awayLine": "-2.5",
+              "home": -175,
+              "away": 125
+            },
+            "total": {
+              "line": "3.5",
+              "over": -160,
+              "under": 130
+            },
+            "implied": {
+              "away": 77.8,
+              "draw": 12.7,
+              "home": 9.5
+            }
+          },
           "away": {
             "name": "바르셀로나",
             "abbr": "BAR",
@@ -25686,6 +25886,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-30T01:30:00+09:00",
           "venue": "PreZero Arena",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-29T06:15:22+09:00",
+            "moneyline": {
+              "away": 290,
+              "draw": 350,
+              "home": -150
+            },
+            "spread": {
+              "homeLine": "-0.5",
+              "awayLine": "+0.5",
+              "home": -155,
+              "away": 115
+            },
+            "total": {
+              "line": "3.5",
+              "over": -130,
+              "under": 100
+            },
+            "implied": {
+              "away": 23.8,
+              "draw": 20.6,
+              "home": 55.6
+            }
+          },
           "away": {
             "name": "아우크스부르크",
             "abbr": "FCA",
@@ -26303,6 +26528,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-30T01:30:00+09:00",
           "venue": "Emirates Stadium",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-29T06:15:14+09:00",
+            "moneyline": {
+              "away": 255,
+              "draw": 275,
+              "home": 100
+            },
+            "spread": {
+              "homeLine": "-0.5",
+              "awayLine": "+0.5",
+              "home": -110,
+              "away": -125
+            },
+            "total": {
+              "line": "2.5",
+              "over": -155,
+              "under": 125
+            },
+            "implied": {
+              "away": 26.9,
+              "draw": 25.4,
+              "home": 47.7
+            }
+          },
           "away": {
             "name": "맨체스터 시티",
             "abbr": "MNC",
@@ -26862,6 +27112,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-30T02:00:00+09:00",
           "venue": "Olimpico",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-29T06:15:25+09:00",
+            "moneyline": {
+              "away": 1000,
+              "draw": 600,
+              "home": -550
+            },
+            "spread": {
+              "homeLine": "-2.5",
+              "awayLine": "+2.5",
+              "home": 120,
+              "away": -165
+            },
+            "total": {
+              "line": "3.5",
+              "over": -120,
+              "under": -105
+            },
+            "implied": {
+              "away": 8.4,
+              "draw": 13.2,
+              "home": 78.4
+            }
+          },
           "away": {
             "name": "몬차",
             "abbr": "MON",
@@ -27431,6 +27706,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-30T02:30:00+09:00",
           "venue": "Balaidos",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-29T06:15:19+09:00",
+            "moneyline": {
+              "away": 150,
+              "draw": 255,
+              "home": 175
+            },
+            "spread": {
+              "homeLine": "+0.5",
+              "awayLine": "-0.5",
+              "home": -190,
+              "away": 135
+            },
+            "total": {
+              "line": "2.5",
+              "over": -130,
+              "under": 105
+            },
+            "implied": {
+              "away": 38.3,
+              "draw": 26.9,
+              "home": 34.8
+            }
+          },
           "away": {
             "name": "비야레알",
             "abbr": "VIL",
@@ -28015,6 +28315,31 @@ window.CLUTCH_DATA = {
           "source": "espn",
           "start": "2026-11-30T03:30:00+09:00",
           "venue": "Signal Iduna Park",
+          "odds": {
+            "provider": "DraftKings",
+            "at": "2026-11-29T06:15:22+09:00",
+            "moneyline": {
+              "away": 200,
+              "draw": 280,
+              "home": 105
+            },
+            "spread": {
+              "homeLine": "-0.5",
+              "awayLine": "+0.5",
+              "home": 105,
+              "away": -145
+            },
+            "total": {
+              "line": "3.5",
+              "over": 115,
+              "under": -145
+            },
+            "implied": {
+              "away": 30.7,
+              "draw": 24.3,
+              "home": 45.0
+            }
+          },
           "away": {
             "name": "바이어 레버쿠젠",
             "abbr": "B04",
