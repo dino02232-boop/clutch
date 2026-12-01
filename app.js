@@ -1229,13 +1229,50 @@
   }
   window.clutchBetLocked = betLocked;
   window.clutchBetCloseText = "베팅 마감";
+  /* ── 끝난 경기: 어느 선택지가 적중했는지 ──────────────────────
+     판정 규칙은 settle.js 한 곳에 있다(tools/settle_bets.py 와 같은 기준).
+     베팅 내역·공유한 베팅 카드도 같은 함수를 써서, 화면마다 답이 갈리지 않는다. */
+  function oddsOutcome(market, pick, line, g) {
+    return window.clutchOddsOutcome ? window.clutchOddsOutcome(market, pick, line, g) : "";
+  }
+  var ODDS_RES_KO = { won: "적중", lost: "미적중", push: "적특" };
   function oddsRowHTML(label, ml, game, market, pick, line, team) {
     if (ml == null) return '';
     var closed = betLocked(game);
-    return '<li><button type="button" class="o-pick' + (closed ? ' is-closed' : '') + '" data-bet-game="' + esc(game.id) + '" data-bet-market="' + market + '" data-bet-pick="' + pick + '" data-bet-line="' + esc(line || '') + '" data-bet-odds="' + esc(String(ml)) + '"' +
-      (closed ? ' disabled aria-disabled="true" data-bet-closed="1"' : '') + '><span class="o-lab">' + esc(label) + "</span>" +
+    var res = oddsOutcome(market, pick, line, game);
+    return '<li' + (res ? ' class="has-res is-' + res + '"' : '') + '><button type="button" class="o-pick' + (closed ? ' is-closed' : '') + '" data-bet-game="' + esc(game.id) + '" data-bet-market="' + market + '" data-bet-pick="' + pick + '" data-bet-line="' + esc(line || '') + '" data-bet-odds="' + esc(String(ml)) + '"' +
+      (closed ? ' disabled aria-disabled="true" data-bet-closed="1"' : '') +
+      (res === "won" ? ' aria-label="' + esc(label + " " + decText(ml) + "배 · 적중") + '"' : '') +
+      '><span class="o-lab">' + (res === "won" ? '<i class="o-tick" aria-hidden="true">✓</i>' : "") + esc(label) + "</span>" +
       (team ? '<span class="o-team">' + esc(team) + "</span>" : "") +
       '<span class="o-val"><b>' + decText(ml) + "배</b></span></button></li>";
+  }
+  // 한 마켓(승부식·핸디캡·언오버) = 제목 줄 + 선택지 줄. 끝난 경기면 제목 줄에
+  // 어느 선택지가 적중(또는 적특)했는지 이름을 붙여, 좁은 화면에서도 한눈에 읽히게 한다.
+  function oddsMarketHTML(g, title, items) {
+    var rows = "", hitLabel = "", hitKind = "";
+    items.forEach(function (it) {
+      if (it.odds == null) return;
+      rows += oddsRowHTML(it.label, it.odds, g, it.market, it.pick, it.line, it.team);
+      var res = oddsOutcome(it.market, it.pick, it.line, g);
+      if (!res) return;
+      if (res === "won" && !hitKind) { hitKind = "won"; hitLabel = it.label; }
+      else if (res === "push" && hitKind !== "won") { hitKind = "push"; hitLabel = it.label; }
+    });
+    if (!rows) return "";
+    var tag = hitKind
+      ? '<em class="o-res ' + hitKind + '">' + esc(ODDS_RES_KO[hitKind] + (hitKind === "won" ? " " + hitLabel : "")) + '</em>'
+      : "";
+    return '<div class="o-line o-select-lines">' + '<span>' + esc(title) + '</span>' + tag +
+      '<ul class="o-list">' + rows + '</ul></div>';
+  }
+  // 끝난 경기의 최종 스코어 — 배당 판이 접힌 '경기 전 브리핑' 안에 있어도 결과가 바로 보이게.
+  function oddsFinalHTML(g) {
+    var r = g.result || {};
+    if (r.state !== "final" || r.awayScore == null || r.homeScore == null) return "";
+    var away = (g.away && g.away.name) || "원정", home = (g.home && g.home.name) || "홈";
+    return '<p class="o-final"><b>종료</b> ' + esc(home) + " <b class=\"o-final-sc\">" + esc(String(r.homeScore)) +
+      " : " + esc(String(r.awayScore)) + "</b> " + esc(away) + "</p>";
   }
   function oddsHTML(g) {
     var o = g.odds;
@@ -1246,7 +1283,8 @@
         : "이 경기의 배당이 ESPN 응답에 아직 없습니다.";
       if (g.sport === "volleyball") why = "KOVO 공식 데이터에는 배당 정보가 없습니다.";
       if (g.sport === "baseball") why = "야구는 비시즌이라 실제 경기가 없습니다.";
-      return '<section class="obox none"><div class="o-head"><b>배당</b></div>' +
+      var finalLine = oddsFinalHTML(g);
+      return '<section class="obox none"><div class="o-head"><b>배당</b></div>' + finalLine +
         '<p class="o-none">배당 정보 없음 — ' + esc(why) + "</p></section>";
     }
     var ml = o.moneyline || {};
@@ -1254,18 +1292,24 @@
     var lines = [];
     if (ml.away != null || ml.home != null || ml.draw != null) {
       // 홈을 먼저, 그다음 무승부, 원정 순. 핸디캡·언오버와 같은 칸 모양으로 맞춘다.
-      var mlRows = oddsRowHTML("홈 승", ml.home, g, "moneyline", "home");
-      if (ml.draw != null) mlRows += oddsRowHTML("무승부", ml.draw, g, "moneyline", "draw");
-      mlRows += oddsRowHTML("원정 승", ml.away, g, "moneyline", "away");
-      lines.push('<span>승부식</span><ul class="o-list">' + mlRows + '</ul>');
+      var mlItems = [{ label: "홈 승", odds: ml.home, market: "moneyline", pick: "home" }];
+      if (ml.draw != null) mlItems.push({ label: "무승부", odds: ml.draw, market: "moneyline", pick: "draw" });
+      mlItems.push({ label: "원정 승", odds: ml.away, market: "moneyline", pick: "away" });
+      lines.push(oddsMarketHTML(g, "승부식", mlItems));
     }
     if (o.spread && (o.spread.homeLine || o.spread.awayLine)) {
-      var sp = "핸디캡";
-      lines.push('<span>' + esc(sp) + '</span><ul class="o-list">' + oddsRowHTML("홈 " + o.spread.homeLine, o.spread.home, g, "spread", "home", o.spread.homeLine) + oddsRowHTML("원정 " + o.spread.awayLine, o.spread.away, g, "spread", "away", o.spread.awayLine) + '</ul>');
+      lines.push(oddsMarketHTML(g, "핸디캡", [
+        { label: "홈 " + o.spread.homeLine, odds: o.spread.home, market: "spread", pick: "home", line: o.spread.homeLine },
+        { label: "원정 " + o.spread.awayLine, odds: o.spread.away, market: "spread", pick: "away", line: o.spread.awayLine }
+      ]));
     }
     if (o.total && (o.total.line || o.total.over != null)) {
-      lines.push('<span>언오버 ' + esc(o.total.line || '—') + '</span><ul class="o-list">' + oddsRowHTML("오버 " + o.total.line, o.total.over, g, "total", "over", o.total.line) + oddsRowHTML("언더 " + o.total.line, o.total.under, g, "total", "under", o.total.line) + '</ul>');
+      lines.push(oddsMarketHTML(g, "언오버 " + (o.total.line || "—"), [
+        { label: "오버 " + o.total.line, odds: o.total.over, market: "total", pick: "over", line: o.total.line },
+        { label: "언더 " + o.total.line, odds: o.total.under, market: "total", pick: "under", line: o.total.line }
+      ]));
     }
+    lines = lines.filter(Boolean);
     var imp = o.implied;
     var impLine = "";
     if (imp) {
@@ -1282,8 +1326,9 @@
         (o.provider ? '<span class="o-prov">' + esc(o.provider) + "</span>" : "") +
         (at ? '<span class="o-at">' + esc(at) + " 기준</span>" : "") +
       "</div>" +
+      oddsFinalHTML(g) +
       (rows ? '<ul class="o-list">' + rows + "</ul>" : "") +
-      (lines.length ? lines.map(function (l) { return '<div class="o-line o-select-lines">' + l + "</div>"; }).join("") : "") +
+      (lines.length ? lines.join("") : "") +
       "</section>";
   }
 

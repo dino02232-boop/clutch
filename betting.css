@@ -525,3 +525,36 @@
 }
 .bh-item-badge.shield { background: rgba(37, 99, 235, .12); color: #1D4ED8; }
 .bh-refund { margin: 6px 0 0; font-size: 11px; font-weight: 700; color: #1D4ED8; }
+
+/* ── 종료 경기: 어느 배당이 적중했는지 ────────────────────────────
+   경기가 끝나면 배당 칸은 잠겨 회색이 된다(.o-pick[disabled] opacity .45).
+   그 위에서 적중한 선택지만 초록으로 되살려, 좁은 화면에서도 결과가 먼저 읽히게 한다.
+   미적중은 원래의 차분한 회색을 그대로 둔다. */
+.obox .o-final { margin: 5px 0 0; font-size: 10.5px; line-height: 1.5; color: #374151; overflow-wrap: anywhere; }
+.obox .o-final > b:first-child {
+  font-size: 9px; font-weight: 800; letter-spacing: .02em; color: #fff; background: #6B7280;
+  border-radius: 4px; padding: 1px 4px; margin-right: 2px; vertical-align: 1px;
+}
+.obox .o-final .o-final-sc { font-size: 12px; font-weight: 900; color: #0B7A54; font-variant-numeric: tabular-nums; }
+.obox .o-select-lines .o-res {
+  font-style: normal; font-size: 9.5px; font-weight: 800; letter-spacing: -.01em;
+  border-radius: 5px; padding: 1px 6px; white-space: nowrap; max-width: 100%; overflow: hidden;
+  text-overflow: ellipsis; flex: 0 1 auto;
+}
+.obox .o-res.won { color: #fff; background: #0B7A54; }
+.obox .o-res.push { color: #92400E; background: #FDE68A; }
+.obox .o-list li.is-won .o-pick,
+.obox .o-list li.is-push .o-pick { opacity: 1; cursor: default; }
+.obox .o-list li.is-won .o-pick {
+  background: rgba(14, 159, 110, .14); border-color: rgba(14, 159, 110, .5);
+  box-shadow: inset 0 0 0 1px rgba(14, 159, 110, .1);
+}
+.obox .o-list li.is-won .o-pick:hover,
+.obox .o-list li.is-push .o-pick:hover { background: rgba(14, 159, 110, .14); border-color: rgba(14, 159, 110, .5); }
+.obox .o-list li.is-won .o-lab { color: #065F46; font-weight: 800; }
+.obox .o-list li.is-won .o-val b { color: #0B7A54; font-weight: 900; }
+.obox .o-list li.is-push .o-pick { background: rgba(217, 119, 6, .1); border-color: rgba(217, 119, 6, .38); }
+.obox .o-list li.is-push .o-pick:hover { background: rgba(217, 119, 6, .1); border-color: rgba(217, 119, 6, .38); }
+.obox .o-list li.is-push .o-lab { color: #92400E; font-weight: 700; }
+.obox .o-list li.is-push .o-val b { color: #B45309; }
+.obox .o-tick { font-style: normal; font-weight: 900; font-size: 10px; color: #0B7A54; margin-right: 3px; }

@@ -89,12 +89,6 @@
     return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + two(d.getHours()) + ':' + two(d.getMinutes());
   }
 
-  function pickNum(v) {
-    if (v == null) return NaN;
-    var n = parseFloat(String(v).replace(/^\s*\+/, '').trim());
-    return isFinite(n) ? n : NaN;
-  }
-  var PICK_EPS = 1e-9;
   function pickOutcome(x, g) {
     // → { kind: won | lost | push | live | pre | unknown, score: '4:0' }
     // 표기는 경기 줄과 같게 홈:원정 순서로 적는다(판정은 아래에서 away·home 값으로 한다).
@@ -109,29 +103,8 @@
     var state = r ? String(r.state || '') : '';
     if (state === 'live') return { kind: 'live', score: score };
     if (state !== 'final') return { kind: 'pre', score: '' };
-    var away = Number(r.awayScore), home = Number(r.homeScore);
-    if (!isFinite(away) || !isFinite(home)) return { kind: 'pre', score: '' };
-    var market = String(x.market || ''), side = String(x.pick || ''), line = pickNum(x.line);
-    var kind = '';
-    if (market === 'moneyline' || market === 'h2h' || market === '1x2') {
-      if (side === 'draw') {
-        kind = away === home ? 'won' : 'lost';
-      } else if (away === home) {
-        // 경기 뒤 data.js 배당이 내려가도, 무승부가 있는 종목(축구)이면 홈·원정은 미적중이다.
-        var drawOdds = (g.odds && g.odds.moneyline) ? g.odds.moneyline.draw : null;
-        kind = (drawOdds != null || String(g.sport || '') === 'soccer') ? 'lost' : 'push';
-      } else {
-        kind = ((side === 'away') === (away > home)) ? 'won' : 'lost';
-      }
-    } else if (market === 'spread' || market === 'handicap') {
-      if (!isFinite(line) || (side !== 'home' && side !== 'away')) return { kind: 'unknown', score: score };
-      var margin = side === 'home' ? (home + line - away) : (away + line - home);
-      kind = Math.abs(margin) < PICK_EPS ? 'push' : (margin > 0 ? 'won' : 'lost');
-    } else if (market === 'total' || market === 'ou') {
-      if (!isFinite(line) || (side !== 'over' && side !== 'under')) return { kind: 'unknown', score: score };
-      var total = away + home;
-      kind = Math.abs(total - line) < PICK_EPS ? 'push' : (((side === 'over') === (total > line)) ? 'won' : 'lost');
-    }
+    // 판정 규칙은 app.js 의 한 함수(종료 경기 배당 판의 적중 표시와 같은 함수)를 쓴다.
+    var kind = window.clutchOddsOutcome ? window.clutchOddsOutcome(x.market, x.pick, x.line, g) : '';
     return { kind: kind || 'unknown', score: score };
   }
   var OUT_BADGE = { won: ['won', '✅ 적중'], lost: ['lost', '❌ 미적중'], push: ['push', '적특'], live: ['live', 'LIVE'], pre: ['pre', '경기 전'] };
