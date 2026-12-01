@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-01T12:28:43+09:00
+   생성 시각(기준): 2026-12-01T14:41:53+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-01T12:28:43+09:00",
+  "updated": "2026-12-01T14:41:53+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5618,14 +5618,14 @@ window.CLUTCH_STANDINGS = {
               "team": "보스턴 셀틱스",
               "abbr": "BOS",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
-              "played": 20,
-              "win": 12,
+              "played": 21,
+              "win": 13,
               "draw": null,
               "loss": 8,
               "points": null,
-              "diff": 148,
-              "pct": ".600",
-              "gb": "3.5",
+              "diff": 172,
+              "pct": ".619",
+              "gb": "3",
               "zone": null
             },
             {
@@ -5878,14 +5878,14 @@ window.CLUTCH_STANDINGS = {
               "team": "댈러스 매버릭스",
               "abbr": "DAL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-              "played": 19,
+              "played": 20,
               "win": 12,
               "draw": null,
-              "loss": 7,
+              "loss": 8,
               "points": null,
-              "diff": 22,
-              "pct": ".632",
-              "gb": "3.5",
+              "diff": -2,
+              "pct": ".600",
+              "gb": "4",
               "zone": null
             },
             {
@@ -5953,14 +5953,14 @@ window.CLUTCH_STANDINGS = {
               "team": "뉴올리언스 펠리컨스",
               "abbr": "NO",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-              "played": 21,
-              "win": 6,
+              "played": 22,
+              "win": 7,
               "draw": null,
               "loss": 15,
               "points": null,
-              "diff": -154,
-              "pct": ".286",
-              "gb": "10.5",
+              "diff": -146,
+              "pct": ".318",
+              "gb": "10",
               "zone": null
             },
             {
@@ -5998,14 +5998,14 @@ window.CLUTCH_STANDINGS = {
               "team": "새크라멘토 킹스",
               "abbr": "SAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
-              "played": 19,
+              "played": 20,
               "win": 2,
               "draw": null,
-              "loss": 17,
+              "loss": 18,
               "points": null,
-              "diff": -250,
-              "pct": ".105",
-              "gb": "13.5",
+              "diff": -258,
+              "pct": ".100",
+              "gb": "14",
               "zone": null
             }
           ]

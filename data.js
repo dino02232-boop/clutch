@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-01T12:28:44+09:00",
+  updatedAt: "2026-12-01T14:41:53+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -34162,7 +34162,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 1승 6패·7위·승점 2, 우리카드(원정) 3승 4패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 12:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 14:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -34468,7 +34468,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 2승 5패·6위·승점 6, 현대건설(원정) 3승 4패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 12:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-01 14:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-01 END */,
@@ -37862,7 +37862,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-01T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "American Airlines Center",
           "odds": {
             "provider": "DraftKings",
@@ -37927,6 +37927,83 @@ window.CLUTCH_DATA = {
               "text": "**댈러스 매버릭스**(홈) 12승 7패(홈 7승 2패, 최근 5경기 5승 0패, 5연승), **보스턴 셀틱스**(원정) 12승 8패(원정 6승 6패, 최근 5경기 1승 4패, 2연패). 직전 경기(11.29) **보스턴 셀틱스**는 샌안토니오 스퍼스에 105-126로 졌고, Jayson Tatum 23점·7리바운드·7어시스트, Derrick White 14점·5리바운드·5어시스트를 기록했습니다. 직전 경기(11.28) **댈러스 매버릭스**는 피닉스 선즈에 113-109로 이겼고, Cooper Flagg 34점·7리바운드·8어시스트, Max Christie 16점·3리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 125,
+            "homeScore": 101,
+            "lines": {
+              "away": [
+                "26",
+                "33",
+                "36",
+                "30"
+              ],
+              "home": [
+                "23",
+                "26",
+                "22",
+                "30"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Jayson Tatum",
+                "team": "BOS",
+                "min": "33",
+                "pts": 22,
+                "reb": "7",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+              },
+              {
+                "name": "Baylor Scheierman",
+                "team": "BOS",
+                "min": "21",
+                "pts": 19,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593841.png"
+              },
+              {
+                "name": "Jordan Walsh",
+                "team": "BOS",
+                "min": "17",
+                "pts": 17,
+                "reb": "3",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png"
+              },
+              {
+                "name": "Payton Pritchard",
+                "team": "BOS",
+                "min": "27",
+                "pts": 17,
+                "reb": "1",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png"
+              },
+              {
+                "name": "Cooper Flagg",
+                "team": "DAL",
+                "min": "31",
+                "pts": 17,
+                "reb": "7",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+              },
+              {
+                "name": "Max Christie",
+                "team": "DAL",
+                "min": "22",
+                "pts": 17,
+                "reb": "4",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432582.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -38562,7 +38639,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-01T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Golden 1 Center",
           "odds": {
             "provider": "DraftKings",
@@ -38627,6 +38704,83 @@ window.CLUTCH_DATA = {
               "text": "**새크라멘토 킹스**(홈) 2승 17패(홈 1승 11패, 최근 5경기 1승 4패, 3연패), **뉴올리언스 펠리컨스**(원정) 6승 15패(원정 2승 7패, 최근 5경기 1승 4패). 직전 경기(11.29) **뉴올리언스 펠리컨스**는 포틀랜드 트레일블레이저스에 109-112로 졌고, Trey Murphy III 30점·5리바운드·3어시스트, Jordan Poole 23점·1리바운드·0어시스트를 기록했습니다. 직전 경기(11.30) **새크라멘토 킹스**는 미네소타 팀버울브스에 98-116로 졌고, Darius Acuff Jr. 31점·6리바운드·5어시스트, Precious Achiuwa 18점·4리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 113,
+            "homeScore": 105,
+            "lines": {
+              "away": [
+                "30",
+                "22",
+                "27",
+                "34"
+              ],
+              "home": [
+                "22",
+                "21",
+                "28",
+                "34"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Zion Williamson",
+                "team": "NO",
+                "min": "38",
+                "pts": 34,
+                "reb": "12",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+              },
+              {
+                "name": "Darius Acuff Jr.",
+                "team": "SAC",
+                "min": "40",
+                "pts": 32,
+                "reb": "2",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
+              },
+              {
+                "name": "Jeremiah Fears",
+                "team": "NO",
+                "min": "37",
+                "pts": 21,
+                "reb": "3",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
+              },
+              {
+                "name": "Bryce McGowens",
+                "team": "NO",
+                "min": "34",
+                "pts": 18,
+                "reb": "2",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576086.png"
+              },
+              {
+                "name": "Precious Achiuwa",
+                "team": "SAC",
+                "min": "35",
+                "pts": 14,
+                "reb": "8",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431679.png"
+              },
+              {
+                "name": "Keegan Murray",
+                "team": "SAC",
+                "min": "34",
+                "pts": 14,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4594327.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
