@@ -74,10 +74,15 @@ def fetch(url):
 
 
 def game_spans(src):
-    """data.js 안의 경기 객체(JSON) 위치를 찾는다. (start, end) 목록."""
+    """data.js 안의 경기 객체(JSON) 위치를 찾는다. (start, end) 목록.
+
+    카드 들여쓰기는 만든 도구마다 다를 수 있어(auto_update·fotmob_postgame),
+    공백을 고정하지 않고 찾는다. 예전에는 8칸 고정이라 이 스크립트가 직접 쓴 카드
+    (앞 중괄호가 16칸이 된 카드)를 다시 찾지 못했다.
+    """
     spans = []
-    for m in re.finditer(r'\n        \{\n          "id": "', src):
-        start = m.start() + 9
+    for m in re.finditer(r'\n[ \t]*\{\n[ \t]*"id": "', src):
+        start = src.index("{", m.start())
         depth = 0
         i = start
         in_str = False
@@ -100,6 +105,53 @@ def game_spans(src):
                     break
             i += 1
     return spans
+
+
+def card_text(game, chunk):
+    """경기 객체를 data.js 카드 모양으로 만든다.
+
+    chunk 는 그 자리에 있던 카드 텍스트 — 그 카드의 들여쓰기를 그대로 쓴다.
+    돌려주는 텍스트는 '{' 로 시작한다(앞의 들여쓰기는 호출한 쪽이 갖고 있다).
+    """
+    nl = chunk.find("\n")
+    inner = "  "
+    if nl >= 0:
+        i = nl + 1
+        while i < len(chunk) and chunk[i] in " \t":
+            i += 1
+        inner = chunk[nl + 1:i]
+    pad = inner[:-2] if len(inner) >= 2 else ""
+    lines = json.dumps(game, ensure_ascii=False, indent=2).splitlines()
+    return "\n".join([lines[0]] + [pad + ln for ln in lines[1:]])
+
+
+def needs_ratings(g):
+    """끝난 축구 경기인데 FotMob 경기 평점이 아직 비어 있는가.
+
+    FotMob 은 경기 종료 뒤 평점을 조금 늦게 올린다. 결과 갱신기는 이미 끝난 경기를
+    다시 보지 않아서(final 은 건너뛰었다), 평점이 늦게 뜬 경기는 다음 날 일일 재생성까지
+    비어 있었다. 이 조건에 맞는 경기만 다시 확인한다.
+    """
+    if g.get("sport") != "soccer":
+        return False
+    details = g.get("details") or {}
+    if not details.get("fotmobId"):  # FotMob 경기를 짝지은 적이 없으면 다시 받을 수 없다
+        return False
+    for team in details.get("teams") or []:
+        if isinstance(team, dict) and team.get("players"):
+            return False
+    return True
+
+
+def _in_window(g, now_kst, args):
+    """이미 시작했고(15분 여유) --max-age-hours 안에 시작한 경기인가."""
+    try:
+        kick = datetime.fromisoformat(g["start"])
+    except (KeyError, ValueError):
+        return False
+    if kick > now_kst + timedelta(minutes=15):
+        return False
+    return now_kst - kick <= timedelta(hours=args.max_age_hours)
 
 
 def main():
@@ -130,18 +182,26 @@ def main():
         out.append(src[last:a]); last = b
         status = g.get("status")
         eid = g.get("espnId")
-        if status == "final" or not eid or g.get("sport") not in SUM:
+        if status == "final":
+            # FotMob 평점이 늦게 뜬 경기는 여기서 한 번 더 확인한다(결과는 그대로).
+            if needs_ratings(g) and _in_window(g, now_kst, args):
+                try:
+                    rated = add_fotmob_ratings(g)
+                except Exception as e:
+                    rated = 0
+                    print("! %s 평점 재확인 실패: %s" % (g["id"], e))
+                if rated:
+                    out.append(card_text(g, chunk))
+                    changed += 1
+                    print("· %s → 평점 %d명 (FotMob, 늦게 도착)" % (g["id"], rated))
+                    continue
+            out.append(chunk)
+            continue
+        if not eid or g.get("sport") not in SUM:
             out.append(chunk)
             continue
         if args.started_only:
-            try:
-                kick = datetime.fromisoformat(g["start"])
-            except (KeyError, ValueError):
-                kick = None
-            if kick is None or kick > now_kst + timedelta(minutes=15):
-                out.append(chunk)
-                continue
-            if now_kst - kick > timedelta(hours=args.max_age_hours):
+            if not _in_window(g, now_kst, args):
                 stale += 1
                 out.append(chunk)
                 continue
@@ -235,8 +295,7 @@ def main():
         if "details" not in g:
             ordered["result"] = res
         g = ordered
-        body = json.dumps(g, ensure_ascii=False, indent=2)
-        body = "\n".join("        " + ln for ln in body.splitlines())
+        body = card_text(g, chunk)
         out.append(body)
         changed += 1
         print("· %s → 종료 %d-%d (%s)" % (g["id"], a_sc, h_sc, res["detail"]))

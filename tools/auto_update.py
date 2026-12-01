@@ -13,6 +13,10 @@
     파일을 쓰고 커밋하므로 30분마다 같은 내용을 다시 커밋하지 않습니다.
   · 끝난 축구 경기의 경기 후 리뷰(postGame)는 fotmob_postgame.py 가 채웁니다.
     results 모드는 방금 끝난 경기(4시간 안), daily 모드는 최근 3일을 봅니다.
+  · 이미 있던 배당(odds)은 새 응답에 없어도 지우지 않습니다. ESPN 은 경기가 끝나면
+    scoreboard 에서 배당을 내리기 때문에, 일일 재생성이 방금 끝난 경기를 다시 만들면
+    배당 판이 통째로 비어 버립니다(2026-11-30 06:17 KST 재생성에서 13경기).
+    preserve_odds() 가 같은 id 의 예전 카드에 있던 odds 를 새 카드에 그대로 다시 넣습니다.
   · 내용이 실제로 바뀐 경우에만 data.js 를 씁니다(updatedAt 만 바뀌면 커밋하지 않음).
   · data.js 구조(스키마)는 건드리지 않고 값만 갱신합니다.
 
@@ -137,6 +141,62 @@ def preserve_finished(before_src, after_src):
         restored += 1
     return out, restored
 
+
+
+def _inner_indent(chunk):
+    """경기 객체 텍스트(chunk)의 첫 멤버 줄 들여쓰기. 예: data.js 안 카드면 10칸."""
+    nl = chunk.find("\n")
+    if nl < 0:
+        return "  "
+    i = nl + 1
+    while i < len(chunk) and chunk[i] in " \t":
+        i += 1
+    return chunk[nl + 1:i]
+
+
+def card_text(obj, chunk):
+    """경기 객체를 data.js 안 카드 모양(들여쓰기 그대로)의 텍스트로 만든다.
+
+    chunk 는 같은 자리에 있던 기존 카드 텍스트 — 그 카드의 들여쓰기를 그대로 쓴다.
+    돌려주는 텍스트는 '{' 로 시작한다(앞의 들여쓰기는 호출한 쪽이 이미 갖고 있다).
+    """
+    inner = _inner_indent(chunk)
+    pad = inner[:-2] if len(inner) >= 2 else ""
+    lines = json.dumps(obj, ensure_ascii=False, indent=2).splitlines()
+    return "\n".join([lines[0]] + [pad + ln for ln in lines[1:]])
+
+
+def preserve_odds(before_src, after_src):
+    """새로 만든 카드에 배당이 없으면 예전 카드의 odds 를 그대로 다시 넣는다.
+
+    ESPN 은 경기가 끝나면 scoreboard 응답에서 배당을 빼므로, 끝난 경기를 다시 만든 카드는
+    배당이 비어 버린다. 화면은 그 자리에 '경기가 끝나 ESPN이 배당을 내렸습니다'만 띄우고,
+    끝난 경기 배당 판(적중·적특 표시)도 함께 사라진다. 그래서 같은 id 의 예전 카드에
+    odds 가 있으면 새 카드의 odds 로 되돌린다(다른 값은 새 카드 것을 그대로 쓴다).
+    이미 odds 가 있는 카드는 건드리지 않는다.
+    """
+    old = {}
+    for _s, _e, obj in game_spans(before_src):
+        if obj.get("id") and obj.get("odds"):
+            old[obj["id"]] = obj["odds"]
+    if not old:
+        return after_src, 0
+    out, restored = after_src, 0
+    for start, end, obj in reversed(game_spans(after_src)):
+        if obj.get("odds"):
+            continue
+        odds = old.get(obj.get("id"))
+        if not odds:
+            continue
+        merged = {}
+        for k, v in obj.items():
+            if k in ("away", "home") and "odds" not in merged:
+                merged["odds"] = odds  # fetch_* 가 넣는 자리와 같게 팀 블록 앞
+            merged[k] = v
+        merged.setdefault("odds", odds)
+        out = out[:start] + card_text(merged, after_src[start:end]) + out[end:]
+        restored += 1
+    return out, restored
 
 
 def games_of(src):
@@ -503,6 +563,11 @@ def main():
         cur, restored = preserve_finished(original, cur)
         if restored:
             log("· 일일 재생성에서 사라진 결과 %d경기를 예전 카드로 되돌렸습니다" % restored)
+
+    # 새 카드에 배당이 없으면(끝난 경기를 ESPN 이 배당 없이 보낼 때) 예전 카드의 배당을 살린다.
+    cur, kept_odds = preserve_odds(original, cur)
+    if kept_odds:
+        log("· 새 응답에 배당이 없던 %d경기에 예전 배당을 그대로 넣었습니다" % kept_odds)
 
     # 앞날 NBA 일정이 비어 있으면 그 날만 다시 받아 채운다(ESPN 이 늦게 올린 일정).
     if args.mode == "results":
