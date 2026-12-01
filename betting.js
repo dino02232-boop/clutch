@@ -313,7 +313,7 @@
       '<em class="bets-next">' + esc(hint) + '</em>';
   }
   /* ── 픽별 적중·미적중 판정 ─────────────────────────────
-     판정 규칙은 app.js 의 oddsOutcome(window.clutchOddsOutcome) 한 곳에만 있다 —
+     판정 규칙은 settle.js 의 window.clutchOddsOutcome 한 곳에만 있다 —
      종료 경기 배당 판의 적중 표시와 베팅 내역이 같은 답을 내야 한다.
      서버 정산값(pick.status)이 있으면 그 값을 먼저 쓰고, 아직 정산 전이면 페이지에 실린
      경기 결과(window.CLUTCH_DATA 의 game.result — app.js 가 실시간 점수까지 덮어쓴다)로 판정한다. */

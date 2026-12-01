@@ -103,7 +103,7 @@
     var state = r ? String(r.state || '') : '';
     if (state === 'live') return { kind: 'live', score: score };
     if (state !== 'final') return { kind: 'pre', score: '' };
-    // 판정 규칙은 app.js 의 한 함수(종료 경기 배당 판의 적중 표시와 같은 함수)를 쓴다.
+    // 판정 규칙은 settle.js 의 한 함수(종료 경기 배당 판의 적중 표시와 같은 함수)를 쓴다.
     var kind = window.clutchOddsOutcome ? window.clutchOddsOutcome(x.market, x.pick, x.line, g) : '';
     return { kind: kind || 'unknown', score: score };
   }
