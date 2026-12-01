@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-02T02:43:45+09:00
+   생성 시각(기준): 2026-12-02T04:45:17+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-02T02:43:45+09:00",
+  "updated": "2026-12-02T04:45:17+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6569,9 +6569,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
               "team": "새크라멘토 킹스",
               "teamAbbr": "SAC",
-              "value": 7.1578946,
+              "value": 7.15,
               "display": "7.2어시스트",
-              "played": 19
+              "played": 20
             },
             {
               "rank": 10,
@@ -6619,17 +6619,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 14,
-              "name": "Cooper Flagg",
-              "id": "5041939",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
-              "team": "댈러스 매버릭스",
-              "teamAbbr": "DAL",
-              "value": 6.7777777,
-              "display": "6.8어시스트",
-              "played": 18
-            },
-            {
-              "rank": 15,
               "name": "Jalen Johnson",
               "id": "4701230",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
@@ -6638,6 +6627,17 @@ window.CLUTCH_STANDINGS = {
               "value": 6.6875,
               "display": "6.7어시스트",
               "played": 16
+            },
+            {
+              "rank": 15,
+              "name": "Cooper Flagg",
+              "id": "5041939",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
+              "team": "댈러스 매버릭스",
+              "teamAbbr": "DAL",
+              "value": 6.6842103,
+              "display": "6.7어시스트",
+              "played": 19
             },
             {
               "rank": 16,
