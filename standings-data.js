@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-02T04:45:17+09:00
+   생성 시각(기준): 2026-12-02T08:33:46+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-02T04:45:17+09:00",
+  "updated": "2026-12-02T08:33:46+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -238,6 +238,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 14,
+              "team": "코번트리 시티",
+              "abbr": "COV",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+              "played": 13,
+              "win": 5,
+              "draw": 0,
+              "loss": 8,
+              "points": 15,
+              "diff": -9,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 15,
               "team": "노팅엄 포리스트",
               "abbr": "NFO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
@@ -252,31 +267,16 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 15,
+              "rank": 16,
               "team": "입스위치 타운",
               "abbr": "IPS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-              "played": 12,
+              "played": 13,
               "win": 3,
               "draw": 3,
-              "loss": 6,
+              "loss": 7,
               "points": 12,
-              "diff": -7,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 16,
-              "team": "코번트리 시티",
-              "abbr": "COV",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-              "played": 12,
-              "win": 4,
-              "draw": 0,
-              "loss": 8,
-              "points": 12,
-              "diff": -11,
+              "diff": -9,
               "pct": null,
               "gb": null,
               "zone": null
