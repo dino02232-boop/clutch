@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-02T13:05:18+09:00
+   생성 시각(기준): 2026-12-02T15:36:21+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-02T13:05:18+09:00",
+  "updated": "2026-12-02T15:36:21+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5905,21 +5905,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "team": "골든스테이트 워리어스",
-              "abbr": "GS",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
-              "played": 20,
-              "win": 11,
-              "draw": null,
-              "loss": 9,
-              "points": null,
-              "diff": -15,
-              "pct": ".550",
-              "gb": "5",
-              "zone": null
-            },
-            {
-              "rank": 10,
               "team": "오클라호마시티 썬더",
               "abbr": "OKC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
@@ -5934,18 +5919,33 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
+              "rank": 10,
+              "team": "골든스테이트 워리어스",
+              "abbr": "GS",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+              "played": 21,
+              "win": 11,
+              "draw": null,
+              "loss": 10,
+              "points": null,
+              "diff": -19,
+              "pct": ".524",
+              "gb": "5.5",
+              "zone": null
+            },
+            {
               "rank": 11,
               "team": "피닉스 선즈",
               "abbr": "PHX",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
-              "played": 19,
+              "played": 20,
               "win": 9,
               "draw": null,
-              "loss": 10,
+              "loss": 11,
               "points": null,
-              "diff": -32,
-              "pct": ".474",
-              "gb": "6.5",
+              "diff": -42,
+              "pct": ".450",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5968,14 +5968,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 클리퍼스",
               "abbr": "LAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
-              "played": 19,
-              "win": 4,
+              "played": 20,
+              "win": 5,
               "draw": null,
               "loss": 15,
               "points": null,
-              "diff": -130,
-              "pct": ".211",
-              "gb": "11.5",
+              "diff": -120,
+              "pct": ".250",
+              "gb": "11",
               "zone": null
             },
             {
@@ -5983,14 +5983,14 @@ window.CLUTCH_STANDINGS = {
               "team": "유타 재즈",
               "abbr": "UTAH",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-              "played": 21,
-              "win": 4,
+              "played": 22,
+              "win": 5,
               "draw": null,
               "loss": 17,
               "points": null,
-              "diff": -149,
-              "pct": ".190",
-              "gb": "12.5",
+              "diff": -145,
+              "pct": ".227",
+              "gb": "12",
               "zone": null
             },
             {
