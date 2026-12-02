@@ -558,3 +558,10 @@
 .obox .o-list li.is-push .o-lab { color: #92400E; font-weight: 700; }
 .obox .o-list li.is-push .o-val b { color: #B45309; }
 .obox .o-tick { font-style: normal; font-weight: 900; font-size: 10px; color: #0B7A54; margin-right: 3px; }
+
+/* 상단 알약 안의 내 도트 캐릭터 — 닉네임 앞에 동그랗게 */
+.bet-nav #betBalance .bet-pill-ava{
+  flex:0 0 auto;border-radius:50%;overflow:hidden;background:#E8F7F1;
+  box-shadow:0 0 0 1px rgba(17,24,39,.10);
+}
+.bet-nav #betBalance .bet-pill-ava .char-svg{display:block;width:100%;height:100%}

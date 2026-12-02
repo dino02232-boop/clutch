@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var db = window.clutchDb, auth = window.clutchAuth, slip = [], me = null, balance = 0, userUnsub = null;
+  var db = window.clutchDb, auth = window.clutchAuth, slip = [], me = null, balance = 0, userUnsub = null, myChar = null;
   // 베팅 아이템 — 재고가 아니라 '이 베팅에서 함께 결제'하는 옵션이다.
   //   boost : +1,000P 정액, 합산 배당 ×1.1
   //   shield: 건 금액만큼 추가, 한 경기만 틀려 낙첨되면 정산 때 stake 환불
@@ -140,7 +140,7 @@
     });
     document.addEventListener('click', function(e){
       if(e.target.id==='betDockTitle'||e.target.id==='betDockToggle'){toggleDock();}
-      if(e.target.closest&&e.target.closest('#betBalance')) openBets();
+      if(e.target.closest&&e.target.closest('#betBalance')) openMyChar();
       if(e.target.id==='betLogin') login();
       if(e.target.id==='betSubmit') submitBet();
       if(e.target.id==='betSupport') support();
@@ -171,12 +171,15 @@
   function paintNav() {
     // 알약 안은 [닉네임][· 포인트] 두 조각으로 나눠 둔다. 폭이 모자라면 닉네임만 말줄임되고
     // 포인트 숫자(1,000,000P)는 끝까지 보인다.
-    if(el('betBalance')){var pill=el('betBalance');pill.hidden=!me;pill.innerHTML=me?((window.clutchTierBadge?window.clutchTierBadge(balance,{label:false,cls:'pill'}):'')+'<span class="bet-pill-txt"><span class="bet-pill-name">'+esc(window.clutchNickname||me.displayName||'회원')+'</span><span class="bet-pill-pt">'+fmt(balance)+'P</span></span>'):'';}
+    if(el('betBalance')){var pill=el('betBalance');pill.hidden=!me;
+      // [내 도트 캐릭터] [티어] 닉네임 · 포인트 — 알약을 누르면 내 캐릭터가 크게 뜬다.
+      var ava=window.VERSUS_CHAR?window.VERSUS_CHAR.html(myChar,26,'avt-xs bet-pill-ava',{crop:'bust'}):'';
+      pill.innerHTML=me?(ava+(window.clutchTierBadge?window.clutchTierBadge(balance,{label:false,cls:'pill'}):'')+'<span class="bet-pill-txt"><span class="bet-pill-name">'+esc(window.clutchNickname||me.displayName||'회원')+'</span><span class="bet-pill-pt">'+fmt(balance)+'P</span></span>'):'';}
     if(el('betSupport'))el('betSupport').hidden=!(me&&balance<100);
     if(el('betSupport'))el('betSupport').textContent=fmt(ITEM.SUPPORT_POINTS)+'P 지원';
     var authstate=el('betAuthState'); if(authstate)authstate.textContent=me?((window.clutchNickname||me.displayName||'회원'))+' · '+fmt(balance)+'P':'로그인하면 10,000P 지급';
     var loginBtn=el('betLogin'); if(loginBtn)loginBtn.hidden=!!me;
-    var bal=el('betBalance'); if(bal){bal.title=me?'내 베팅 내역 보기':'로그인';}
+    var bal=el('betBalance'); if(bal){bal.title=me?'내 캐릭터 보기':'로그인';}
     if(el('betDockTitle'))el('betDockTitle').textContent='🧾 Bet'+(slip.length?' ('+slip.length+')':'');
   }
   function paint() {
@@ -239,7 +242,7 @@
     try{return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
     catch(e){say('로그인에 실패했습니다: '+e.message);}
   }
-  async function onUser(user){me=user;if(userUnsub){userUnsub();userUnsub=null;}if(!user){balance=0;window.clutchNickname='';closeBets();paint();return;}var ref=db.collection('users').doc(user.uid);try{await db.runTransaction(async function(tx){var d=await tx.get(ref);if(!d.exists)tx.set(ref,{uid:user.uid,displayName:user.displayName||'회원',photoURL:user.photoURL||'',points:10000,createdAt:firebase.firestore.FieldValue.serverTimestamp(),weekProfit:0,totalProfit:0,winRate:0,maxOdds:0});});}catch(e){say('회원 정보를 불러오지 못했습니다: '+e.message);}userUnsub=ref.onSnapshot(function(d){if(d.exists){var v=d.data()||{};balance=Number(v.points)||0;window.clutchNickname=v.nickname||'';if(!v.nickname&&me&&!sessionStorage.getItem('clutchNickSkip')&&!document.getElementById('nickModal'))openNick();paint();}});paint();}
+  async function onUser(user){me=user;if(userUnsub){userUnsub();userUnsub=null;}if(!user){balance=0;window.clutchNickname='';closeBets();paint();return;}var ref=db.collection('users').doc(user.uid);try{await db.runTransaction(async function(tx){var d=await tx.get(ref);if(!d.exists)tx.set(ref,{uid:user.uid,displayName:user.displayName||'회원',photoURL:user.photoURL||'',points:10000,createdAt:firebase.firestore.FieldValue.serverTimestamp(),weekProfit:0,totalProfit:0,winRate:0,maxOdds:0});});}catch(e){say('회원 정보를 불러오지 못했습니다: '+e.message);}userUnsub=ref.onSnapshot(function(d){if(d.exists){var v=d.data()||{};balance=Number(v.points)||0;myChar=v.char||null;window.clutchNickname=v.nickname||'';if(!v.nickname&&me&&!sessionStorage.getItem('clutchNickSkip')&&!document.getElementById('nickModal'))openNick();paint();}});paint();}
   function openNick(){
     if(!me)return; var wrap=document.createElement('div'); wrap.id='nickModal'; wrap.className='nick-modal';
     wrap.innerHTML='<div class="nick-box"><h2>닉네임 정하기</h2><p>랭킹과 게시판에 이 이름으로 보입니다.</p><input id="nickInput" maxlength="20" placeholder="2~20자"><p id="nickNotice" class="nick-notice"></p><div class="nick-actions"><button id="nickSave">저장</button><button id="nickClose">나중에</button></div></div>';
@@ -479,6 +482,15 @@
       toast('로그아웃하지 못했습니다: ' + ((e && e.message) || '다시 시도해 주세요.'));
     });
   }
+  /* 상단 알약을 누르면 내 도트 캐릭터를 크게 — 모달 안에서 베팅 내역·상점으로 갈 수 있다. */
+  function openMyChar() {
+    if (!me) return login();
+    if (window.VERSUS_CHAR_MODAL) {
+      window.VERSUS_CHAR_MODAL.open(myChar, { nickname: window.clutchNickname || me.displayName || '회원', points: balance, isMe: true });
+      return;
+    }
+    openBets();
+  }
   function openBets() {
     if (!me) return login();
     closeBets();
@@ -512,6 +524,8 @@
     });
   }
 
+  // 캐릭터 모달의 [내 베팅 내역] 버튼이 부르는 문 (charmodal.js)
+  window.clutchOpenBets = function () { openBets(); };
   window.clutchSlipShare=function(){return slip.map(function(x){return {gameId:x.gameId,away:x.away,home:x.home,market:x.market,pick:x.pick,line:x.line,decimal:x.decimal};});};
   window.addEventListener('DOMContentLoaded',mount); if(document.readyState!=='loading')mount();
 })();

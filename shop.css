@@ -207,3 +207,43 @@
 .detail-meta .tier-badge .tier-emblem, .cmt-h .tier-badge .tier-emblem { width: 20px; height: 20px; }
 .detail-meta .post-by { max-width: 55%; }
 .bl-meta .post-by { min-width: 0; }
+
+/* ── 캐릭터 크게 보기 모달 (charmodal.js) ────────────────────
+   상단 닉네임·랭킹 아바타를 누르면 뜬다. 배경을 눌러도 닫힌다. */
+.cm-modal {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(15, 23, 42, .42);
+  animation: cmFade .16s ease-out;
+}
+@keyframes cmFade { from { opacity: 0; } to { opacity: 1; } }
+.cm-box {
+  position: relative; width: min(340px, 100%); max-height: calc(100vh - 40px);
+  overflow: auto; text-align: center; background: #fff;
+  border-radius: 22px; padding: 16px 18px 14px;
+  box-shadow: 0 18px 48px rgba(11, 18, 32, .28);
+}
+.cm-close {
+  position: absolute; right: 8px; top: 8px; width: 32px; height: 32px;
+  border: 0; border-radius: 50%; background: #F1F4F9; color: var(--text-2);
+  font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer;
+}
+.cm-close:hover { background: #E6EBF3; }
+.cm-figure { display: flex; justify-content: center; line-height: 0; margin: 6px 0 10px; }
+.cm-figure .avt { border-radius: 18px; background: #E8F7F1; }
+.cm-name { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.01em; }
+.cm-meta {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 3px;
+  font-size: 12px; font-weight: 700; color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.cm-meta .tier-badge { box-shadow: none; }
+.cm-acts { display: flex; gap: 8px; margin-top: 14px; }
+.cm-acts > * {
+  flex: 1 1 0; min-height: 42px; display: inline-flex; align-items: center;
+  justify-content: center; border-radius: 12px; font-size: 13px; font-weight: 800;
+  text-decoration: none; cursor: pointer; border: 1px solid var(--line-2);
+  background: #fff; color: var(--text-2);
+}
+.cm-acts .cm-shop { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cm-note { margin: 10px 0 0; font-size: 10.5px; color: var(--text-3); }

@@ -1,24 +1,22 @@
 /* =============================================================
    VERSUS — 캐릭터 파츠 + 상점 아이템 정의 (한 곳에서 관리)
    -------------------------------------------------------------
-   캐릭터는 외부 그림 파일 없이 인라인 SVG 조각을 겹쳐 그린다.
-   메이플스토리풍 SD 전신: 머리가 전체 키의 40% 넘게 차지하는 치비 비율.
+   캐릭터는 외부 그림 파일 없이 인라인 SVG 픽셀(<path>)을 겹쳐 그린다.
+   v8 도트 시안 그대로 16×32 논리 해상도 — 작은 아바타부터 상점 큰 미리보기까지
+   같은 벡터를 키워 쓰므로 도트가 흐려지지 않는다.
 
    그리는 순서 (아래에서 위로)
-     배경 → 바닥 그림자 → 등 장식(back: 망토·날개·오라) → 목·팔다리(피부)
-     → 옷(body) → 신발 → 머리 → 표정 → 헤어 → 모자 → 장신구(acc)
+     배경 → 등 장식(back: 망토·날개·오라) → 맨몸(피부·속옷)
+     → 옷(body) → 신발 → 표정 → 헤어 → 모자 → 장신구(acc)
 
-   좌표계 120 × 160 (viewBox 0 0 120 160)
-     머리  cx60 cy50 rx33 ry34      (16~84)
-     목    54..66 × 74..90
-     몸통  44..76 × 90..114
-     팔    (47,94)→(36,116) / (73,94)→(84,116)   손 (38,121)·(82,121)
-     다리  47..57 · 63..73 × 104..140
-     신발  44..76 × 135..149
-   → 머리 68 / 전체 140 ≈ 48% 가 머리인 SD 비율.
+   좌표계 16 × 32 (viewBox 0 0 16 32)
+     머리   0~13행 (정수리 1~7 · 얼굴 8~13)
+     목     14행
+     몸통   15~23행 (어깨 15 · 상의 15~19 · 아래옷 20~23)
+     다리   24~29행 · 발 30~31행
 
-   파츠 그림은 **char-parts.js**(생성 파일, versus-verify/chibi2/build_parts.py)가
-   파츠 id 별 레벨(0 큰 크기 · 1 중간 · 2 작은 아바타) 데이터로 담는다.
+   파츠 그림은 **char-parts.js**(생성 파일, versus-verify/dot/build_dot_parts.py)가
+   파츠 id 별 16×32 픽셀 행 데이터로 담는다(색은 VERSUS_CHAR_PAL).
    여기서는 그 조각을 순서대로 이어 붙이기만 한다. 파츠를 새로 넣으려면
    ① char-parts.js 를 다시 생성하고
    ② 아래 PARTS 에 { id, slot, name, price, tier } 를 더하고
@@ -57,48 +55,62 @@
   };
 
   /* ── 파츠 그림 (char-parts.js 가 생성) ─────────────────────
-     PARTS_SVG[id] = { m: [[레벨, SVG조각], …], f: 같은 형식 | 'm',
-                       m2?: 아주 작은 크기 전용 문자열, f2?: … }
-     레벨: 0 = 72px 이상에서만, 1 = 32~71px 까지, 2 = ~31px 에서도 그린다.
-     같은 조합은 같은 파츠 문자열을 재사용하므로 아바타를 다시 그려도 파싱 비용이 없다. */
-  var PARTS_SVG = (typeof window !== 'undefined' && window.VERSUS_CHAR_PARTS) || {};
-  var CHAR_DEFS = (typeof window !== 'undefined' && window.VERSUS_CHAR_DEFS) || '';
+     PARTS_DOT[id] = { m: [[y, x0, "행문자열"], …], f: 같은 형식 | 'm' }
+     16×32 논리 픽셀. 한 행에서 같은 색이 이어지는 칸은 <rect> 하나로 합쳐 그리고,
+     shape-rendering="crispEdges" 로 키워도 칼같은 도트를 유지한다.
+     같은 조합은 만든 문자열을 재사용하므로 아바타를 다시 그려도 파싱 비용이 없다. */
+  var PARTS_DOT = (typeof window !== 'undefined' && window.VERSUS_CHAR_PARTS) || {};
+  var PAL = (typeof window !== 'undefined' && window.VERSUS_CHAR_PAL) || {};
 
-  /* defs(그라디언트·클립)는 페이지에 한 번만 — 숨은 svg 한 개에 모아 둔다.
-     캐릭터 svg 마다 넣으면 같은 id 가 수십 번 겹치고 용량도 커진다. */
-  var defsDone = false;
-  function ensureDefs() {
-    if (defsDone || !CHAR_DEFS) return;
-    if (!document.body) {
-      document.addEventListener('DOMContentLoaded', ensureDefs);
-      return;
-    }
-    defsDone = true;
-    var host = document.createElement('div');
-    host.setAttribute('aria-hidden', 'true');
-    host.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    host.innerHTML = '<svg width="0" height="0" focusable="false" aria-hidden="true">' + CHAR_DEFS + '</svg>';
-    document.body.insertBefore(host, document.body.firstChild);
+  /* 성별에 맞는 행 데이터. 여자 전용이 없으면(f:"m") 남자 그림을 쓴다. */
+  function partRows(id, g) {
+    var e = PARTS_DOT[id];
+    if (!e || !e.m) return null;
+    return (g === 'f' && e.f && e.f !== 'm') ? e.f : e.m;
   }
 
-  /* 표시 높이 → 디테일 레벨. 작은 아바타에서는 눈·표정만 남기고 잔선을 뺀다. */
-  function lvFor(h) { return h >= 72 ? 0 : (h >= 32 ? 1 : 2); }
-
-  function partStr(id, g, lv) {
-    var e = PARTS_SVG[id];
-    if (!e) return '';
-    var useF = (g === 'f') && !!e.f;
-    if (lv === 2) {
-      var ov = useF ? (e.f2 || (e.f === 'm' ? e.m2 : '')) : e.m2;
-      if (ov) return ov === 'm2' ? e.m2 : ov;
+  /* 행 데이터 → 색깔별 <path> 목록.
+     가로로 같은 색이 이어지면 한 칸, 세로로 같은 칸이 이어지면 높이를 늘려 합친 뒤
+     같은 색은 path 하나로 묶는다 — 아바타 하나가 path 몇 개로 끝나 가볍다. */
+  function pathsOf(rows) {
+    if (!rows) return [];
+    var byRow = [], y;
+    for (y = 0; y < 32; y++) byRow[y] = null;
+    for (var i = 0; i < rows.length; i++) {
+      var ry = rows[i][0], x0 = rows[i][1], str = rows[i][2];
+      var list = byRow[ry] || (byRow[ry] = []);
+      var x = 0;
+      while (x < str.length) {
+        var ch = str.charAt(x), x1 = x + 1;
+        while (x1 < str.length && str.charAt(x1) === ch) x1++;
+        if (PAL[ch]) list.push([x0 + x, x1 - x, PAL[ch]]);
+        x = x1;
+      }
     }
-    var arr = useF ? (e.f === 'm' ? e.m : e.f) : e.m;
-    if (!arr) return '';
-    var out = '';
-    for (var i = 0; i < arr.length; i++) {
-      if (arr[i][0] >= lv) out += arr[i][1];
+    // 세로 병합
+    var live = [], boxes = [];
+    for (y = 0; y < 32; y++) {
+      var runs = byRow[y] || [], seen = [], next = [];
+      for (var j = 0; j < runs.length; j++) {
+        var r = runs[j], hit = -1;
+        for (var k = 0; k < live.length; k++) {
+          if (!seen[k] && live[k][0] === r[0] && live[k][1] === r[1] && live[k][2] === r[2]) { hit = k; break; }
+        }
+        if (hit >= 0) { seen[hit] = true; live[hit][4] = y; next.push(live[hit]); }
+        else next.push([r[0], r[1], r[2], y, y]);
+      }
+      for (var q2 = 0; q2 < live.length; q2++) if (!seen[q2]) boxes.push(live[q2]);
+      live = next;
     }
-    return out;
+    for (var m = 0; m < live.length; m++) boxes.push(live[m]);
+    // 색깔별로 path 하나에 담는다(같은 파츠 안에서 칸끼리 겹치지 않는다)
+    var order = [], byColor = {};
+    for (var b = 0; b < boxes.length; b++) {
+      var o = boxes[b], c = o[2];
+      if (!byColor[c]) { byColor[c] = ''; order.push(c); }
+      byColor[c] += 'M' + o[0] + ' ' + o[3] + 'h' + o[1] + 'v' + (o[4] - o[3] + 1) + 'h-' + o[1] + 'z';
+    }
+    return order.map(function (c) { return '<path fill="' + c + '" d="' + byColor[c] + '"/>'; }).join('');
   }
 
   /* 슬롯 정의 — 저장·규칙의 칸 순서와 같다. */
@@ -160,7 +172,7 @@
     P('face-star',   'face',  '별눈',        'high',   5000),
 
     /* 옷 */
-    P('body-tee',    'body',  '흰 티 + 청바지', 'basic', 0),
+    P('body-tee',    'body',  '흰 민소매',    'basic', 0),
     P('body-stripe', 'body',  '줄무늬 셔츠', 'normal', 1000),
     P('body-hoodie', 'body',  '초록 후디',   'normal', 1500),
     P('body-jersey', 'body',  'VERSUS 저지', 'high',   3000),
@@ -221,29 +233,29 @@
     return out;
   }
 
-  /* 화면(viewBox) — 전신은 120×160, 게시판용 상반신은 머리 근처를 정사각으로 자른다. */
+  /* 화면(viewBox) — 전신 16×32, 상반신은 머리·어깨를 정사각으로 자른다. */
   function viewBox(crop) {
-    return crop === 'bust' ? '18 6 84 84' : '0 0 120 160';
+    return crop === 'bust' ? '1 0 14 14' : '0 0 16 32';
   }
 
   /* 조립 — 같은 조합은 한 번만 만든다(게시판 목록 20개 아바타가 같은 기본 조합). */
   var cache = {}, cacheN = 0;
-  function layer(c, lv) {
+  function layer(c, crop) {
     var g = genderOf(c);
     var key = c.bg + '|' + c.back + '|' + c.body + '|' + c.shoes + '|' +
-      c.face + '|' + c.hair + '|' + c.hat + '|' + c.acc + '|' + g + lv;
+      c.face + '|' + c.hair + '|' + c.hat + '|' + c.acc + '|' + g + crop;
     var hit = cache[key];
     if (hit !== undefined) return hit;
-    var out = partStr('core-ground', g, lv) +
-      partStr(c.back, g, lv) +
-      partStr('core-base', g, lv) +
-      partStr(c.body, g, lv) +
-      partStr(c.shoes, g, lv) +
-      partStr('core-head', g, lv) +
-      partStr(c.face, g, lv) +
-      partStr(c.hair, g, lv) +
-      partStr(c.hat, g, lv) +
-      partStr(c.acc, g, lv);
+    // 아래에서 위로: 배경 → 등 장식 → 맨몸 → 옷 → 신발 → 표정 → 헤어 → 모자 → 장신구
+    var out = pathsOf(partRows(c.bg, g)) +
+      pathsOf(partRows(c.back, g)) +
+      pathsOf(partRows('core', g)) +
+      pathsOf(partRows(c.body, g)) +
+      pathsOf(partRows(c.shoes, g)) +
+      pathsOf(partRows(c.face, g)) +
+      pathsOf(partRows(c.hair, g)) +
+      pathsOf(partRows(c.hat, g)) +
+      pathsOf(partRows(c.acc, g));
     if (cacheN > 400) { cache = {}; cacheN = 0; }   // 오래 켜 둔 탭 대비 상한
     cache[key] = out;
     cacheN++;
@@ -255,18 +267,17 @@
     var c = norm(char);
     var bust = opt.crop === 'bust';
     var h = Number(size) || (bust ? 96 : 160);
-    var w = bust ? h : Math.round(h * 0.75);
-    ensureDefs();
+    var w = bust ? h : Math.round(h * 0.5);
     return '<svg class="char-svg" viewBox="' + viewBox(opt.crop) + '" width="' + w + '" height="' + h + '" ' +
-      'preserveAspectRatio="xMidYMid meet" role="img" aria-label="VERSUS 캐릭터" focusable="false">' +
-      layer(c, lvFor(h)) + '</svg>';
+      'shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VERSUS 캐릭터" focusable="false">' +
+      layer(c, bust ? 'bust' : 'full') + '</svg>';
   }
 
   function html(char, size, cls, opt) {
     opt = opt || {};
     var h = Number(size) || 96;
     var bust = opt.crop === 'bust';
-    var w = bust ? h : Math.round(h * 0.75);
+    var w = bust ? h : Math.round(h * 0.5);
     return '<span class="avt' + (bust ? ' avt-bust' : ' avt-full') + (cls ? ' ' + cls : '') +
       '" style="width:' + w + 'px;height:' + h + 'px">' + svg(char, h, opt) + '</span>';
   }
