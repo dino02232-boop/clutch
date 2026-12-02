@@ -178,6 +178,7 @@ def aggregate(bets, games, users):
     stat = {}                     # uid → {win:{}, settled:{}, profit:{}}
     unknown = 0                   # 여섯 리그 leg 중 결과를 몰라 못 센 것
     unknown_by_league = {}
+    unknown_samples = []          # 로그용: 결과를 못 찾은 경기 id 몇 개
     cache = {}                    # ESPN 결과 조회 캐시(리그·날짜별 한 번)
     for bet in bets:
         if bet.get("status") not in ("won", "lost", "push"):
@@ -206,6 +207,8 @@ def aggregate(bets, games, users):
             if outcome is None:
                 missed += 1
                 unknown_by_league[lid] = unknown_by_league.get(lid, 0) + 1
+                if len(unknown_samples) < 24:
+                    unknown_samples.append("%s/%s" % (lid, pick.get("gameId")))
                 continue
             s["settled"][lid] = s["settled"].get(lid, 0) + 1
             if outcome == "win":
@@ -251,7 +254,8 @@ def aggregate(bets, games, users):
         "leagues": leagues_out,
         "meta": {"slips": sum(1 for b in bets if b.get("status") in ("won", "lost", "push")),
                  "unreadLegs": unknown,
-                 "unreadByLeague": unknown_by_league},
+                 "unreadByLeague": unknown_by_league,
+                 "unreadSamples": unknown_samples},
     }
 
 
@@ -312,7 +316,7 @@ def empty_payload():
                           "tone": LEAGUE_BY_ID[lid]["tone"],
                           "wins": 0, "challengers": 0, "standings": []}
                     for lid in LEAGUE_IDS},
-        "meta": {"slips": 0, "unreadLegs": 0, "unreadByLeague": {}},
+        "meta": {"slips": 0, "unreadLegs": 0, "unreadByLeague": {}, "unreadSamples": []},
     }
 
 
@@ -359,6 +363,8 @@ def main(argv=None):
         print("정산 슬립 %d · 결과 미확인 leg %d %s" % (
             agg["meta"]["slips"], agg["meta"]["unreadLegs"],
             json.dumps(agg["meta"]["unreadByLeague"], ensure_ascii=False)))
+        if agg["meta"].get("unreadSamples"):
+            print("미확인 경기:", " ".join(agg["meta"]["unreadSamples"]))
     if "--dry" in args:
         return
     changed = write_if_changed(payload)
