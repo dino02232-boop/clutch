@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-02T15:36:21+09:00
+   생성 시각(기준): 2026-12-02T18:23:34+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-02T15:36:21+09:00",
+  "updated": "2026-12-02T18:23:34+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -581,7 +581,7 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "IPS",
               "value": 3.0,
               "display": "3골",
-              "played": 12
+              "played": 13
             }
           ]
         },
@@ -692,6 +692,28 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 10,
+              "name": "Julio Enciso",
+              "id": "20975",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/20975.png",
+              "team": "입스위치 타운",
+              "teamAbbr": "IPS",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 13
+            },
+            {
+              "rank": 11,
+              "name": "Jack Rudoni",
+              "id": "286967",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/286967.png",
+              "team": "코번트리 시티",
+              "teamAbbr": "COV",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 13
+            },
+            {
+              "rank": 12,
               "name": "Oliver McBurnie",
               "id": "193010",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/193010.png",
@@ -702,7 +724,7 @@ window.CLUTCH_STANDINGS = {
               "played": 12
             },
             {
-              "rank": 11,
+              "rank": 13,
               "name": "Cole Palmer",
               "id": "296395",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/296395.png",
@@ -713,7 +735,7 @@ window.CLUTCH_STANDINGS = {
               "played": 12
             },
             {
-              "rank": 12,
+              "rank": 14,
               "name": "Daichi Kamada",
               "id": "219362",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/219362.png",
@@ -724,18 +746,7 @@ window.CLUTCH_STANDINGS = {
               "played": 12
             },
             {
-              "rank": 13,
-              "name": "Julio Enciso",
-              "id": "20975",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/20975.png",
-              "team": "입스위치 타운",
-              "teamAbbr": "IPS",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 12
-            },
-            {
-              "rank": 14,
+              "rank": 15,
               "name": "Maxim De Cuyper",
               "id": "301327",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/301327.png",
@@ -746,7 +757,7 @@ window.CLUTCH_STANDINGS = {
               "played": 12
             },
             {
-              "rank": 15,
+              "rank": 16,
               "name": "Dango Ouattara",
               "id": "315530",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/315530.png",
@@ -757,7 +768,7 @@ window.CLUTCH_STANDINGS = {
               "played": 12
             },
             {
-              "rank": 16,
+              "rank": 17,
               "name": "Morgan Gibbs-White",
               "id": "243396",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/243396.png",
@@ -768,7 +779,7 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 17,
+              "rank": 18,
               "name": "Mohamed Belloumi",
               "id": "320417",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/320417.png",
@@ -779,7 +790,7 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 18,
+              "rank": 19,
               "name": "Andy Robertson",
               "id": "104943",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/104943.png",
@@ -790,7 +801,7 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 19,
+              "rank": 20,
               "name": "Mohammed Kudus",
               "id": "266599",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/266599.png",
@@ -799,17 +810,6 @@ window.CLUTCH_STANDINGS = {
               "value": 3.0,
               "display": "3도움",
               "played": 11
-            },
-            {
-              "rank": 20,
-              "name": "Cody Gakpo",
-              "id": "249524",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/249524.png",
-              "team": "리버풀",
-              "teamAbbr": "LIV",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 8
             }
           ]
         }
@@ -5833,33 +5833,18 @@ window.CLUTCH_STANDINGS = {
               "team": "미네소타 팀버울브스",
               "abbr": "MIN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-              "played": 21,
-              "win": 15,
+              "played": 22,
+              "win": 16,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 211,
-              "pct": ".714",
-              "gb": "1.5",
+              "diff": 220,
+              "pct": ".727",
+              "gb": "1",
               "zone": null
             },
             {
               "rank": 5,
-              "team": "포틀랜드 트레일블레이저스",
-              "abbr": "POR",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-              "played": 20,
-              "win": 14,
-              "draw": null,
-              "loss": 6,
-              "points": null,
-              "diff": 140,
-              "pct": ".700",
-              "gb": "2",
-              "zone": null
-            },
-            {
-              "rank": 6,
               "team": "멤피스 그리즐리스",
               "abbr": "MEM",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
@@ -5871,6 +5856,21 @@ window.CLUTCH_STANDINGS = {
               "diff": 169,
               "pct": ".682",
               "gb": "2",
+              "zone": null
+            },
+            {
+              "rank": 6,
+              "team": "포틀랜드 트레일블레이저스",
+              "abbr": "POR",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+              "played": 21,
+              "win": 14,
+              "draw": null,
+              "loss": 7,
+              "points": null,
+              "diff": 131,
+              "pct": ".667",
+              "gb": "2.5",
               "zone": null
             },
             {
