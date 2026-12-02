@@ -137,6 +137,14 @@ class ResolveGameTest(unittest.TestCase):
         self.assertEqual(g["result"], {"state": "final", "awayScore": 4, "homeScore": 1})
         self.assertEqual(g["sport"], "soccer")
 
+    def test_finds_game_one_day_earlier(self):
+        # KST 로 넘어간 경기는 ESPN(미국 동부) 날짜가 하루 앞선다.
+        cache = {("UCL", "20261124"): {("dor", "ars"): (1, 1)}}
+        g = bm.resolve_game({"gameId": "soccer-dor-ars-20261125", "league": "UCL",
+                             "start": "2026-11-25T04:00:00Z"}, cache)
+        self.assertIsNotNone(g)
+        self.assertEqual(g["result"]["homeScore"], 1)
+
     def test_unknown_game_is_none(self):
         self.assertIsNone(bm.resolve_game({"gameId": "soccer-aaa-bbb-20260101",
                                            "league": "EPL", "start": ""}, {}))

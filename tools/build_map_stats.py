@@ -108,11 +108,19 @@ def resolve_game(pick, cache):
     m = GAME_ID_RE.match(gid)
     if not m or m.group(1) == m.group(2):
         return None
-    scores = _espn_scores(pick.get("league"), m.group(3), cache)
-    hit = scores.get((m.group(1), m.group(2)))
+    away, home, day = m.group(1), m.group(2), m.group(3)
+    # ESPN 의 경기 날짜는 미국 동부 기준이라 KST 로 넘어간 경기가 하루 앞선다(예: 04:00 KST 경기).
+    # 앞뒤 하루까지 같이 찾는다 — 이틀 안에 같은 두 팀이 두 번 만나지는 않는다.
+    base = datetime(int(day[:4]), int(day[4:6]), int(day[6:]))
+    hit = None
+    for delta in (-1, 0, 1):
+        dd = (base + timedelta(days=delta)).strftime("%Y%m%d")
+        hit = _espn_scores(pick.get("league"), dd, cache).get((away, home))
+        if hit:
+            break
     if not hit:
         return None
-    start = pick.get("start") or (m.group(3)[:4] + "-" + m.group(3)[4:6] + "-" + m.group(3)[6:] + "T00:00:00Z")
+    start = pick.get("start") or (day[:4] + "-" + day[4:6] + "-" + day[6:] + "T00:00:00Z")
     return {"id": gid, "sport": "soccer", "league": pick.get("league"), "start": start,
             "result": {"state": "final", "awayScore": hit[0], "homeScore": hit[1]}}
 
