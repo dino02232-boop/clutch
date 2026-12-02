@@ -132,7 +132,8 @@
   function pinPos(id, idx) {
     if (ISLANDS[id]) {
       var c = ISLANDS[id];
-      return { left: c.x / W * 100, top: (c.y - c.r * 0.9 - 8) / H * 100 };
+      // 섬 위에 캐릭터·이름표가 통째로 얹히도록 섬 꼭대기보다 위에 둔다(영토 라벨을 가리지 않게).
+      return { left: c.x / W * 100, top: (c.y - c.r * 0.9 - 30) / H * 100 };
     }
     var a = (GEO && GEO.anchors && GEO.anchors[id]) || [W * 0.5, H * 0.5];
     return { left: a[0] / W * 100, top: a[1] / H * 100 };
