@@ -1002,9 +1002,21 @@
       loadPosts(n);
       try { window.scrollTo(0, 0); } catch (_) {}
     }
+    /* 랭킹 줄(아바타·이름·포인트 어디든) → 그 사람 캐릭터 크게 보기.
+       닉네임 버튼(쪽지)을 누른 경우만 쪽지로 보낸다. */
+    var mto0 = e.target.closest && e.target.closest('[data-msg-to]');
+    var crow = e.target.closest && e.target.closest('[data-char-uid]');
+    if (crow && !mto0 && window.VERSUS_CHAR_MODAL) {
+      var cuid = crow.getAttribute('data-char-uid');
+      var info = rankChars[cuid];
+      if (info) {
+        window.VERSUS_CHAR_MODAL.open(info.char, { nickname: info.name, points: info.points, isMe: isMine(cuid) });
+        return;
+      }
+    }
     /* 아이디(닉네임)·✉️ 버튼 → 그 사람에게 1:1 쪽지. 내 아이디는 열지 않고,
        로그인 전이면 로그인 모달을 띄운다. */
-    var mto = e.target.closest && e.target.closest('[data-msg-to]');
+    var mto = mto0;
     if (mto) {
       e.preventDefault();
       var uid = mto.getAttribute('data-msg-to');
@@ -1013,17 +1025,6 @@
       var nm = mto.getAttribute('data-msg-name') || '';
       if (!nm) { for (var k in postMap) { if (postMap[k] && postMap[k].uid === uid) { nm = postMap[k].displayName || ''; break; } } }
       if (window.clutchMessages) window.clutchMessages.compose({ uid: uid, name: nm });
-    }
-    /* 랭킹 줄(아바타·이름·포인트 어디든) → 그 사람 캐릭터 크게 보기.
-       닉네임 버튼(쪽지)을 누른 경우는 위에서 이미 처리하고 돌아갔다. */
-    var crow = e.target.closest && e.target.closest('[data-char-uid]');
-    if (crow && window.VERSUS_CHAR_MODAL) {
-      var cuid = crow.getAttribute('data-char-uid');
-      var info = rankChars[cuid];
-      if (info) {
-        window.VERSUS_CHAR_MODAL.open(info.char, { nickname: info.name, points: info.points, isMe: isMine(cuid) });
-        return;
-      }
     }
     if (e.target.closest && e.target.closest('[data-betpick]')) pickBet(e.target.closest('[data-betpick]').getAttribute('data-betpick'));
     // '🎟 공유한 베팅' 박스 → 그 베팅의 상세 카드
