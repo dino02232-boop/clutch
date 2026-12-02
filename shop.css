@@ -167,7 +167,9 @@
 .tier-legend .pc-price { color: #C2410C; }
 .tier-legend .pc-act { background: linear-gradient(180deg, #F97316, #EA580C); box-shadow: 0 2px 8px rgba(234, 88, 12, .28); }
 .part-card:active { transform: scale(.985); }
-.part-card.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(11, 122, 84, .14); }
+/* 착용 중 — 등급 테두리는 그대로 두고 안쪽에 민트 링을 둘러 표시한다
+   (전설 카드를 입어도 주황 테두리가 민트로 덮이지 않게). */
+.part-card.on { outline: 2px solid rgba(11, 122, 84, .5); outline-offset: -2px; }
 .part-card.previewing { border-style: dashed; border-color: rgba(11, 122, 84, .55); }
 .pc-img { line-height: 0; margin-bottom: 2px; }
 .pc-img .char-svg { border-radius: 12px; }
