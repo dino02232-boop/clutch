@@ -128,6 +128,38 @@ class AggregateTest(unittest.TestCase):
         self.assertEqual(out["meta"]["slips"], 0)
 
 
+class ResolveGameTest(unittest.TestCase):
+    def test_game_id_order_and_scores(self):
+        # soccer-{away}-{home}-{YYYYMMDD} (tools/fetch_soccer.py 와 같은 형식)
+        cache = {("UCL", "20261125"): {("bar", "sab"): (4, 1)}}
+        g = bm.resolve_game({"gameId": "soccer-bar-sab-20261125", "league": "UCL",
+                             "start": "2026-11-25T21:00:00Z"}, cache)
+        self.assertEqual(g["result"], {"state": "final", "awayScore": 4, "homeScore": 1})
+        self.assertEqual(g["sport"], "soccer")
+
+    def test_unknown_game_is_none(self):
+        self.assertIsNone(bm.resolve_game({"gameId": "soccer-aaa-bbb-20260101",
+                                           "league": "EPL", "start": ""}, {}))
+        self.assertIsNone(bm.resolve_game({"gameId": "nba-123", "league": "EPL"}, {}))
+
+    def test_resolved_game_gives_leg_outcome(self):
+        # data.js 에 없는(지워진) 경기도 ESPN 점수로 적중/미적중을 가른다.
+        from datetime import datetime
+        before = datetime(2026, 11, 25, 10, 0, tzinfo=__import__("datetime").timezone.utc)
+        pick_win = dict(pick("UCL", game="soccer-bar-sab-20261125", side="away"),
+                        start="2026-11-25T21:00:00Z")
+        pick_loss = dict(pick("UCL", game="soccer-bar-sab-20261125", side="home"),
+                         start="2026-11-25T21:00:00Z")
+        cache = {("UCL", "20261125"): {("bar", "sab"): (4, 1)}}
+        self.assertEqual(bm.leg_outcomes(bet("u1", [pick_win], createdAt=before), {}, cache=cache), ["win"])
+        self.assertEqual(bm.leg_outcomes(bet("u1", [pick_loss], createdAt=before), {}, cache=cache), ["loss"])
+
+    def test_saved_outcomes_win_over_fetch(self):
+        # 정산 때 남긴 기록이 있으면 ESPN 을 부르지 않는다.
+        b = bet("u1", [pick("UCL", game="soccer-bar-sab-20261125")], outcomes=["loss"], status="lost", payout=0)
+        self.assertEqual(bm.leg_outcomes(b, {}, cache={}), ["loss"])
+
+
 class FileTest(unittest.TestCase):
     def test_placeholder_file_shape(self):
         """저장소에 있는 map-data.js 가 리그 여섯 개를 담고 문법이 맞는지(문자열 수준)."""

@@ -18,7 +18,9 @@ Admin SDK 자리(GitHub Actions 의 settle-bets 잡)에서 돌고, 결과만 map
 """
 import json
 import os
+import re
 import sys
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,10 +57,74 @@ def bet_cost(bet):
     return cost
 
 
-def _recompute_outcomes(bet, games):
-    """data.js 의 경기 결과로 leg 결과를 다시 계산한다(모르면 None)."""
+# 리그 id → ESPN 경기장 코드 — 지난 경기가 data.js 에서 지워졌을 때 결과를 다시 받아온다.
+ESPN_LEAGUE = {"EPL": "eng.1", "LALIGA": "esp.1", "BUNDES": "ger.1",
+               "SERIEA": "ita.1", "UCL": "uefa.champions", "UEL": "uefa.europa"}
+GAME_ID_RE = re.compile(r"^soccer-([a-z0-9]+)-([a-z0-9]+)-(\d{8})$")
+
+
+def _espn_scores(league, day, cache):
+    """그 날 그 리그의 끝난 경기 점수 {(away, home): (awayScore, homeScore)} (약어 소문자)."""
+    key = (league, day)
+    if key in cache:
+        return cache[key]
+    out = {}
+    code = ESPN_LEAGUE.get(league)
+    if not code:
+        cache[key] = out
+        return out
+    url = ("https://site.api.espn.com/apis/site/v2/sports/soccer/%s/scoreboard?dates=%s"
+           % (code, day))
+    try:
+        with urllib.request.urlopen(url, timeout=12) as res:
+            data = json.loads(res.read().decode("utf-8"))
+        for ev in data.get("events") or []:
+            comp = (ev.get("competitions") or [{}])[0]
+            if not ((comp.get("status") or {}).get("type") or {}).get("completed"):
+                continue
+            sides = {}
+            for team in comp.get("competitors") or []:
+                abbr = str((team.get("team") or {}).get("abbreviation") or "").lower()
+                if abbr:
+                    sides[team.get("homeAway")] = (abbr, team.get("score"))
+            if "away" in sides and "home" in sides:
+                try:
+                    out[(sides["away"][0], sides["home"][0])] = (
+                        int(float(sides["away"][1])), int(float(sides["home"][1])))
+                except (TypeError, ValueError):
+                    continue
+    except Exception as exc:                 # 네트워크·응답 문제면 그 경기는 모르는 채로 둔다
+        print("ESPN 조회 실패 %s %s: %s" % (league, day, exc), file=sys.stderr)
+    cache[key] = out
+    return out
+
+
+def resolve_game(pick, cache):
+    """data.js 에서 지워진 축구 경기를 gameId(팀 약어+날짜)로 ESPN 에서 찾아 결과를 만든다.
+
+    gameId 형식: soccer-{away}-{home}-{YYYYMMDD} (tools/fetch_soccer.py 와 같다).
+    """
+    gid = str(pick.get("gameId") or "")
+    m = GAME_ID_RE.match(gid)
+    if not m or m.group(1) == m.group(2):
+        return None
+    scores = _espn_scores(pick.get("league"), m.group(3), cache)
+    hit = scores.get((m.group(1), m.group(2)))
+    if not hit:
+        return None
+    start = pick.get("start") or (m.group(3)[:4] + "-" + m.group(3)[4:6] + "-" + m.group(3)[6:] + "T00:00:00Z")
+    return {"id": gid, "sport": "soccer", "league": pick.get("league"), "start": start,
+            "result": {"state": "final", "awayScore": hit[0], "homeScore": hit[1]}}
+
+
+def _recompute_outcomes(bet, games, cache=None):
+    """data.js 의 경기 결과로 leg 결과를 다시 계산한다(모르면 None).
+
+    지난 경기가 data.js 에서 지워졌으면 gameId 로 ESPN 에서 결과를 찾아 본다.
+    """
     picks = bet.get("picks") or []
     created = bet.get("createdAt")
+    cache = {} if cache is None else cache
     out = []
     try:
         import settle_bets as sb
@@ -66,6 +132,8 @@ def _recompute_outcomes(bet, games):
         return [None] * len(picks)
     for p in picks:
         game = games.get(str(p.get("gameId"))) if isinstance(p, dict) else None
+        if not game and isinstance(p, dict):
+            game = resolve_game(p, cache)
         if not game or created is None:
             out.append(None)
             continue
@@ -76,7 +144,7 @@ def _recompute_outcomes(bet, games):
     return out
 
 
-def leg_outcomes(bet, games):
+def leg_outcomes(bet, games, cache=None):
     """leg 별 결과 목록(win/loss/push/None).
 
     ① 정산 때 남긴 outcomes → ② 빈 칸은 data.js 경기 결과로 다시 계산 →
@@ -88,7 +156,7 @@ def leg_outcomes(bet, games):
     if not (isinstance(saved, list) and len(saved) == len(picks)):
         saved = [None] * len(picks)
     saved = [x if x in ("win", "loss", "push") else None for x in saved]
-    fresh = _recompute_outcomes(bet, games)
+    fresh = _recompute_outcomes(bet, games, cache)
     merged = [a or b for a, b in zip(saved, fresh)]
     if any(merged):
         return merged
@@ -110,6 +178,7 @@ def aggregate(bets, games, users):
     stat = {}                     # uid → {win:{}, settled:{}, profit:{}}
     unknown = 0                   # 여섯 리그 leg 중 결과를 몰라 못 센 것
     unknown_by_league = {}
+    cache = {}                    # ESPN 결과 조회 캐시(리그·날짜별 한 번)
     for bet in bets:
         if bet.get("status") not in ("won", "lost", "push"):
             continue
@@ -117,7 +186,7 @@ def aggregate(bets, games, users):
         picks = bet.get("picks") or []
         if not isinstance(uid, str) or not uid or not picks:
             continue
-        outcomes = leg_outcomes(bet, games)
+        outcomes = leg_outcomes(bet, games, cache)
         leagues = []
         for pick in picks:
             lid = pick.get("league") if isinstance(pick, dict) else None
