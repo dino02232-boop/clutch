@@ -34,7 +34,8 @@
      .tierOf(id)       파츠 등급 키
      .norm(char)       빠진 칸을 기본값으로 채운 char
      .svg(char, size)  <svg …> 문자열 (size = 높이 px)
-     .html(char, size, cls, opt)  감싼 span 문자열 (opt={crop:'bust'} 면 머리·어깨만)
+     .html(char, size, cls, opt)  감싼 span 문자열 (opt={crop:'bust'} 면 머리·어깨만,
+                                    opt={plain:true} 면 배경 파츠를 빼고 캐릭터만 — 지도 위 전신용)
    window.VERSUS_SHOP
      .DEFAULT_CHAR     기본 조합(저장 안 한 회원에게 보이는 캐릭터)
      .SHIELD_PRICE     한폴낙 방지권 가격(여기 한 곳에서 바꾼다)
@@ -240,14 +241,15 @@
 
   /* 조립 — 같은 조합은 한 번만 만든다(게시판 목록 20개 아바타가 같은 기본 조합). */
   var cache = {}, cacheN = 0;
-  function layer(c, crop) {
+  function layer(c, crop, plain) {
     var g = genderOf(c);
     var key = c.bg + '|' + c.back + '|' + c.body + '|' + c.shoes + '|' +
-      c.face + '|' + c.hair + '|' + c.hat + '|' + c.acc + '|' + g + crop;
+      c.face + '|' + c.hair + '|' + c.hat + '|' + c.acc + '|' + g + crop + (plain ? '|plain' : '');
     var hit = cache[key];
     if (hit !== undefined) return hit;
     // 아래에서 위로: 배경 → 등 장식 → 맨몸 → 옷 → 신발 → 표정 → 헤어 → 모자 → 장신구
-    var out = pathsOf(partRows(c.bg, g)) +
+    // (plain: 배경 파츠는 16×32 네모 판이라 지도 위에서는 뺀다 — 캐릭터만 서 있게)
+    var out = (plain ? '' : pathsOf(partRows(c.bg, g))) +
       pathsOf(partRows(c.back, g)) +
       pathsOf(partRows('core', g)) +
       pathsOf(partRows(c.body, g)) +
@@ -270,7 +272,7 @@
     var w = bust ? h : Math.round(h * 0.5);
     return '<svg class="char-svg" viewBox="' + viewBox(opt.crop) + '" width="' + w + '" height="' + h + '" ' +
       'shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VERSUS 캐릭터" focusable="false">' +
-      layer(c, bust ? 'bust' : 'full') + '</svg>';
+      layer(c, bust ? 'bust' : 'full', !!opt.plain) + '</svg>';
   }
 
   function html(char, size, cls, opt) {

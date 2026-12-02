@@ -50,28 +50,58 @@
 .mi-flag { font-size: 11px; }
 .map-isle.is-taken .mi-label { fill: #ffffff; }
 
-/* ── 핀 ─────────────────────────────────────────────────── */
+/* ── 핀 (영토 위에 서 있는 점령 캐릭터) ───────────────────────
+   핀의 top 은 캐릭터의 발밑 좌표다. translate(-50%, -100%) 로 그 점 위에 캐릭터를
+   세우고, 이름표는 발밑 바로 아래에 붙인다(점령한 아이템이 다 보이게 전신). */
 .map-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .map-pin {
+  --fig: 52px;
   position: absolute;
-  transform: translate(-50%, -50%);
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  transform: translate(-50%, -100%);
+  display: block;
   padding: 0; border: 0; background: none; color: inherit; font: inherit;
   cursor: pointer; pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
 }
-.map-pin:focus-visible { outline: 2px solid #8ef7cd; outline-offset: 3px; border-radius: 10px; }
-.mp-av {
-  width: 34px; height: 34px; border-radius: 50%;
-  display: grid; place-items: center; overflow: hidden;
-  background: #0d1730;
-  border: 1.6px solid var(--c, #8ea6c9);
-  box-shadow: 0 0 0 2.5px rgba(8, 14, 28, .55), 0 0 13px -1px var(--c, #8ea6c9);
+.map-pin:focus-visible { outline: 2px solid #8ef7cd; outline-offset: 4px; border-radius: 8px; }
+.mp-stand {
+  position: relative;
+  display: block;
+  width: calc(var(--fig) / 2);
+  height: var(--fig);
 }
-.mp-av .avt, .mp-av .char-svg { width: 34px; height: 34px; }
-.mp-pin.is-empty .mp-av { border-style: dashed; box-shadow: none; opacity: .75; }
-.mp-q { font-style: normal; font-weight: 800; font-size: 13px; color: #7d8bab; }
+.mp-stand .avt {
+  position: relative; z-index: 1;
+  width: 100% !important; height: 100% !important;
+  background: none; box-shadow: none; border-radius: 0;
+  overflow: visible; vertical-align: 0;
+}
+.mp-stand .avt .char-svg { width: 100%; height: 100%; filter: drop-shadow(0 1.5px 1.5px rgba(4, 8, 18, .6)); }
+.mp-disc {                             /* 발밑 발판 링 — 리그 색 */
+  position: absolute; left: 50%; bottom: -3px; z-index: 0;
+  width: calc(var(--fig) * .78); height: calc(var(--fig) * .2);
+  transform: translateX(-50%);
+  border: 1.3px solid var(--c, #8ea6c9); border-radius: 50%;
+  opacity: .5;
+  box-shadow: 0 0 7px -1px var(--c, #8ea6c9);
+}
+.mp-shadow {                          /* 발밑 그림자 */
+  position: absolute; left: 50%; bottom: -3px; z-index: 0;
+  width: calc(var(--fig) * .6); height: calc(var(--fig) * .15);
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c, #8ea6c9), transparent 80%);
+  opacity: .55;
+}
+.map-pin.is-empty .mp-disc { border-style: dashed; opacity: .45; box-shadow: none; }
+.map-pin.is-empty { --fig: 34px; }   /* 공석은 빈 자리 표시 — 캐릭터보다 작게 */
+.mp-q {
+  position: absolute; left: 0; top: 50%; width: 100%;
+  transform: translateY(-50%);
+  font-style: normal; font-weight: 800; font-size: 13px; color: #7d8bab; text-align: center;
+}
 .mp-tag {
+  position: absolute; left: 50%; top: calc(100% + 1px);
+  transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center;
   padding: 2px 6px 2.5px; border-radius: 7px;
   background: rgba(6, 11, 22, .82);
@@ -212,8 +242,7 @@ body.msheet-open { overflow: hidden; }
 }
 
 @media (min-width: 420px) {
-  .mp-av { width: 38px; height: 38px; }
-  .mp-av .avt, .mp-av .char-svg { width: 38px; height: 38px; }
+  .map-pin { --fig: 58px; }
   .mp-name { font-size: 9.5px; max-width: 84px; }
   .mp-wins { font-size: 8.5px; }
 }

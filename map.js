@@ -40,6 +40,14 @@
     }
     return '<span class="avt avt-bust ' + (cls || '') + '" style="width:' + size + 'px;height:' + size + 'px"></span>';
   }
+  /* 지도 위 점령자 — 얼굴 크롭이 아니라 전신(아이템을 끼면 갑옷·날개·모자·신발이 다 보이게).
+     배경 파츠는 네모 판이라 빼고 그린다(plain). */
+  function figure(char) {
+    if (window.VERSUS_CHAR && window.VERSUS_CHAR.html) {
+      return window.VERSUS_CHAR.html(char || null, 48, 'mp-fig-svg', { plain: true });
+    }
+    return '<span class="mp-q">?</span>';
+  }
   function openChar(row) {
     if (!row || !window.VERSUS_CHAR_MODAL) return;
     window.VERSUS_CHAR_MODAL.open(row.char || null, { nickname: row.name });
@@ -117,26 +125,38 @@
       g.addEventListener('click', function () { openSheet(id); });
       terrs.appendChild(g);
 
-      var t = svgEl('text', { x: cfg.x, y: cfg.y + 1, 'class': 'mi-label', 'text-anchor': 'middle' });
-      t.textContent = L.short || id;
-      labels.appendChild(t);
-      var f = svgEl('text', { x: cfg.x, y: cfg.y + 16, 'class': 'mi-flag', 'text-anchor': 'middle' });
-      f.textContent = L.flag || '';
-      labels.appendChild(f);
+      // 섬 이름표는 점령자가 없을 때만 그린다 — 점령자의 핀 이름표가 이미 'UCL · 적중 2' 처럼 리그를 말한다.
+      if (!top(id)) {
+        var t = svgEl('text', { x: cfg.x, y: cfg.y + cfg.r * 0.42, 'class': 'mi-label', 'text-anchor': 'middle' });
+        t.textContent = L.short || id;
+        labels.appendChild(t);
+        var f = svgEl('text', { x: cfg.x, y: cfg.y + cfg.r * 0.42 + 12, 'class': 'mi-flag', 'text-anchor': 'middle' });
+        f.textContent = L.flag || '';
+        labels.appendChild(f);
+      }
     });
     // 섬 위 장식을 지도 위에 얹는다(점 위, 라벨 아래 순서).
     terrs.parentNode.insertBefore(labels, terrs.nextSibling);
   }
 
   /* ── 핀 (영토 위 점령 캐릭터) ─────────────────────────────── */
+  /* 핀의 (left, top) 은 캐릭터의 '발밑' 자리다 — CSS 가 translate(-50%, -100%) 로
+     그 점 위에 캐릭터를 세우고, 이름표는 발밑 바로 아래에 붙인다. */
+  var PIN_NUDGE = {
+    EPL:    [-2, 2],
+    LALIGA: [0, 0],
+    BUNDES: [3, -3],
+    SERIEA: [1, -2]
+  };
   function pinPos(id, idx) {
     if (ISLANDS[id]) {
       var c = ISLANDS[id];
-      // 섬 위에 캐릭터·이름표가 통째로 얹히도록 섬 꼭대기보다 위에 둔다(영토 라벨을 가리지 않게).
-      return { left: c.x / W * 100, top: (c.y - c.r * 0.9 - 30) / H * 100 };
+      // 섬 꼭대기에서 조금 안쪽에 발을 딛고 서서, 이름표는 섬 안쪽에 걸친다.
+      return { left: c.x / W * 100, top: (c.y - c.r * 0.9 + 14) / H * 100 };
     }
     var a = (GEO && GEO.anchors && GEO.anchors[id]) || [W * 0.5, H * 0.5];
-    return { left: a[0] / W * 100, top: a[1] / H * 100 };
+    var n = PIN_NUDGE[id] || [0, 0];
+    return { left: (a[0] + n[0]) / W * 100, top: (a[1] + n[1]) / H * 100 };
   }
 
   function drawPins() {
@@ -153,7 +173,11 @@
       b.setAttribute('data-league', id);
       b.setAttribute('aria-label', L.name + ' — ' + (champ ? champ.name + ' 적중 ' + champ.wins + '회' : '공석, 순위 보기'));
       b.innerHTML =
-        '<span class="mp-av">' + (champ ? avatar(champ.char, 34) : '<i class="mp-q">?</i>') + '</span>' +
+        '<span class="mp-stand">' +
+          '<i class="mp-disc"></i>' +
+          '<i class="mp-shadow"></i>' +
+          (champ ? figure(champ.char) : '<i class="mp-q">?</i>') +
+        '</span>' +
         '<span class="mp-tag">' +
           '<b class="mp-name">' + esc(champ ? champ.name : '공석') + '</b>' +
           '<i class="mp-wins">' + (L.short || id) + ' · ' + (champ ? '적중 ' + champ.wins : '도전 가능') + '</i>' +
