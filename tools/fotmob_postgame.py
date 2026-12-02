@@ -37,7 +37,8 @@ from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from fetch_nba import KST, get_json  # noqa: E402  (공용 캐시·재시도 유틸)
+from fetch_nba import KST  # noqa: E402  (KST)
+from fotmob_common import get_json as fotmob_get_json  # noqa: E402  (x-mas 서명 헤더·캐시)
 
 ROOT = os.path.dirname(HERE)
 DATA_JS = os.environ.get("CLUTCH_DATA_JS") or os.path.join(ROOT, "data.js")
@@ -210,7 +211,7 @@ def set_member(chunk, key, value):
 
 # ── FotMob 응답 ─────────────────────────────────────────────────────
 def _details(match_id, refresh):
-    return get_json(FOTMOB_MATCH % match_id, "fotmob-match-%s" % match_id, refresh)
+    return fotmob_get_json(FOTMOB_MATCH % match_id, "fotmob-match-%s" % match_id, refresh)
 
 
 def review_of(match_facts):

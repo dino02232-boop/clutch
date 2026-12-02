@@ -18,8 +18,10 @@ ESPN 축구 응답에는 결장 명단이 없어서(빈 배열) 일정·전적�
   · 출처에 없는 값은 만들지 않습니다. 결장 명단이 비어 있으면 "결장 없음",
     경기를 못 찾으면 "FotMob 에서 이 경기를 찾지 못함"처럼 사실만 적습니다.
   · expectedReturn 은 확인된 표현만 한국어로 옮기고, 모르는 표현은 원문을 그대로 둡니다.
-  · 비공식 엔드포인트라 예고 없이 막히거나 바뀔 수 있습니다. 실패해도 생성 자체를
-    막지 않고, 그 사실을 note 에 남깁니다.
+  · 비공식 엔드포인트라 예고 없이 막히거나 바뀔 수 있습니다. 2026-12 이후 FotMob 은 서명 헤더(x-mas)를
+    요구합니다 — 서명은 fotmob_common 이 만들고, 401 이면 번들에서 비밀값을 다시 읽어
+    한 번 더 시도합니다. 그래도 실패하면 생성 자체를 막지 않고, **이미 받아 둔 명단은 지우지
+    않은 채** 그 사실을 note 에 남깁니다.
 
 tools/fetch_soccer.py 가 경기를 만든 뒤 annotate() 를 호출합니다.
 """
@@ -34,7 +36,8 @@ from difflib import SequenceMatcher
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from fetch_nba import KST, get_json  # noqa: E402  (공용 캐시·재시도 유틸)
+from fetch_nba import KST  # noqa: E402  (KST·캐시 경로)
+from fotmob_common import get_json as fotmob_get_json  # noqa: E402  (x-mas 서명 헤더·캐시)
 
 FOTMOB_DATE = "https://www.fotmob.com/api/data/matches?date=%s"
 FOTMOB_MATCH = "https://www.fotmob.com/api/data/matchDetails?matchId=%s"
@@ -201,7 +204,7 @@ def _utc_date(iso):
 
 
 def _date_list(ymd, refresh):
-    data = get_json(FOTMOB_DATE % ymd, "fotmob-date-%s" % ymd, refresh)
+    data = fotmob_get_json(FOTMOB_DATE % ymd, "fotmob-date-%s" % ymd, refresh)
     out = []
     for lg in data.get("leagues") or []:
         if lg.get("id") not in FM_LEAGUES:
@@ -238,7 +241,7 @@ def _pick(game, candidates):
 
 
 def _details(match_id, refresh):
-    return get_json(FOTMOB_MATCH % match_id, "fotmob-match-%s" % match_id, refresh)
+    return fotmob_get_json(FOTMOB_MATCH % match_id, "fotmob-match-%s" % match_id, refresh)
 
 
 # ── 카드에 반영 ────────────────────────────────────────────────────
@@ -373,13 +376,26 @@ def add_ratings(game, refresh=False):
 
 
 def _apply(game, home_rows, away_rows, stamp, kind):
-    """경기 카드의 두 팀 블록에 결장 명단을 넣는다."""
+    """경기 카드의 두 팀 블록에 결장 명단을 넣는다.
+
+    kind != "ok"(FotMob 목록·상세를 못 받음, 경기를 못 찾음, 라인업 미공개)이면 **이미 받아 둔
+    명단을 지우지 않는다.** 2026-12-02 FotMob 이 401 을 돌려주기 시작했을 때, 매 실행이
+    injuries 를 빈 배열로 덮어써서 다음 날까지 명단이 통째로 사라졌다. 처음부터 비어 있던
+    팀에만 왜 비었는지(injuryNote) 적는다.
+    """
     teams = (game.get("details") or {}).get("teams") or []
     by_side = {t.get("side"): t for t in teams if isinstance(t, dict)}
     total_outs = 0
     for side, rows in (("home", home_rows), ("away", away_rows)):
         team = by_side.get(side)
         if not team:
+            continue
+        if kind != "ok":
+            old = team.get("injuries") or []
+            total_outs += sum(1 for r in old if r.get("status") == "OUT")
+            if old or team.get("injurySummary"):
+                continue                 # 예전 명단 유지(사유 문구도 그대로)
+            team["injuryNote"] = _note(kind, stamp)
             continue
         total_outs += sum(1 for r in rows if r["status"] == "OUT")
         team["injuries"] = rows

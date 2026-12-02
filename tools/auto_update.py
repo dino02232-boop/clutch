@@ -115,6 +115,44 @@ def is_done(obj):
     return ((obj.get("result") or {}).get("state") in ("final", "live"))
 
 
+def _merge_fotmob(old, new):
+    """예전 카드(결과 포함)로 되돌릴 때, 새 카드가 FotMob 에서 받아 온 값은 가져온다.
+
+    새로 만든 카드에는 결장 명단·평점·fotmobId 가 있는데 결과가 비어 있고, 예전 카드에는 결과가
+    있는데 FotMob 값이 없는 경우가 흔하다(2026-12-03 08:20 12-02 블록 재생성). 통째로 되돌리면
+    그 실행에서 새로 받은 명단이 버려지므로, 예전 카드에 없는 FotMob 값만 채운다.
+    """
+    merged = json.loads(json.dumps(old, ensure_ascii=False))
+    old_d = merged.get("details") if isinstance(merged.get("details"), dict) else {}
+    new_d = new.get("details") if isinstance(new.get("details"), dict) else {}
+    if not old_d and new_d:
+        old_d = merged["details"] = {}
+    if new_d.get("fotmobId") and not old_d.get("fotmobId"):
+        old_d["fotmobId"] = new_d["fotmobId"]
+        old_d["fotmobSwapped"] = bool(new_d.get("fotmobSwapped"))
+    new_teams = {t.get("side"): t for t in (new_d.get("teams") or []) if isinstance(t, dict)}
+    for team in (old_d.get("teams") or []):
+        if not isinstance(team, dict):
+            continue
+        nt = new_teams.get(team.get("side")) or {}
+        if nt.get("injuries") or nt.get("injurySummary"):
+            for k in ("injuries", "injurySummary", "injuryNote"):
+                if k in nt:
+                    team[k] = nt[k]
+        if nt.get("players") and not team.get("players"):
+            team["players"] = nt["players"]
+    # 새 카드의 '결장 N명' 칩만 옮긴다(다른 칩은 예전 카드 것을 그대로).
+    old_tags = merged.get("tags") or []
+    known = {str(t.get("text", "")) for t in old_tags if isinstance(t, dict)}
+    for tag in (new.get("tags") or []):
+        if isinstance(tag, dict) and str(tag.get("text", "")).startswith("결장") \
+                and tag.get("text") not in known:
+            old_tags.append(tag)
+    if old_tags:
+        merged["tags"] = old_tags
+    return merged
+
+
 def preserve_finished(before_src, after_src):
     """일일 재생성이 이미 끝난 경기의 결과를 지우지 않게, 예전 결과를 그대로 되돌려 놓는다.
 
@@ -126,7 +164,7 @@ def preserve_finished(before_src, after_src):
     old = {}
     for start, end, obj in game_spans(before_src):
         if obj.get("id") and is_done(obj):
-            old[obj["id"]] = before_src[start:end]
+            old[obj["id"]] = (before_src[start:end], obj)
     if not old:
         return after_src, 0
     restored = 0
@@ -137,7 +175,8 @@ def preserve_finished(before_src, after_src):
         keep = old.get(obj.get("id"))
         if not keep:
             continue
-        out = out[:start] + keep + out[end:]
+        merged = _merge_fotmob(keep[1], obj)
+        out = out[:start] + card_text(merged, after_src[start:end]) + out[end:]
         restored += 1
     return out, restored
 
@@ -196,6 +235,51 @@ def preserve_odds(before_src, after_src):
         merged.setdefault("odds", odds)
         out = out[:start] + card_text(merged, after_src[start:end]) + out[end:]
         restored += 1
+    return out, restored
+
+
+def preserve_injuries(before_src, after_src):
+    """새로 만든 축구 카드에 결장 명단이 없는데 예전 카드에 있으면 그대로 살린다.
+
+    결장 명단(injurySummary·injuries)은 FotMob 에서만 받는데, FotMob 이 401·점검으로 응답하지
+    못하면 일일 재생성이 만든 새 카드에는 그 항목이 아예 없다. 2026-12-02 에는 401 이 계속되며
+    1일치 명단이 통째로 사라졌다. 예전 카드에 있던 명단을 새 카드의 같은 팀에 다시 넣는다.
+
+    새 카드에 injuries 키가 있으면(빈 배열이라도) FotMob 에서 이번에 확인한 값이므로 건드리지
+    않는다 — '지금은 결장 없음'을 예전 명단으로 틀리게 덮지 않기 위해서다.
+    """
+    old = {}
+    for _s, _e, obj in game_spans(before_src):
+        if obj.get("sport") != "soccer":
+            continue
+        keep = {}
+        for team in ((obj.get("details") or {}).get("teams") or []):
+            if not isinstance(team, dict):
+                continue
+            if team.get("injuries") or team.get("injurySummary"):
+                keep[team.get("side")] = {k: team[k] for k in
+                                          ("injuries", "injurySummary", "injuryNote") if k in team}
+        if keep:
+            old[obj.get("id")] = keep
+    if not old:
+        return after_src, 0
+    out, restored = after_src, 0
+    for start, end, obj in reversed(game_spans(after_src)):
+        keep = old.get(obj.get("id"))
+        if not keep or obj.get("sport") != "soccer":
+            continue
+        details = obj.get("details") or {}
+        changed = False
+        for team in (details.get("teams") or []):
+            if not isinstance(team, dict):
+                continue
+            saved = keep.get(team.get("side"))
+            if saved and "injuries" not in team and not team.get("injurySummary"):
+                team.update(saved)
+                changed = True
+        if changed:
+            out = out[:start] + card_text(obj, after_src[start:end]) + out[end:]
+            restored += 1
     return out, restored
 
 
@@ -516,15 +600,44 @@ def nba_gap_day(cur, today):
     return None
 
 
+def stale_unfinished(cur, today, hours=30):
+    """시작한 지 hours 가 넘었는데 아직 final 이 아닌 경기 수.
+
+    결과 갱신은 기본으로 30시간 안에 시작한 경기만 다시 본다. ESPN 이 잠시 응답하지 않아
+    상태가 비어 버린 카드는 지난 날짜 블록이라 일일 재생성도 건드리지 않으므로, 이런 카드가
+    있으면 그 실행만 확인 범위를 넓힌다.
+    """
+    now = datetime.now(KST)
+    n = 0
+    for _s, _e, obj in game_spans(cur):
+        if obj.get("status") == "final":
+            continue
+        if obj.get("sport") not in ("basketball", "soccer") or not obj.get("espnId"):
+            continue        # 결과 갱신기가 ESPN 으로 확인할 수 있는 카드만 센다
+        try:
+            kick = datetime.fromisoformat(obj["start"])
+        except (KeyError, ValueError):
+            continue
+        if now - kick >= timedelta(hours=hours):
+            n += 1
+    return n
+
+
 def mode_results(cur, today):
     log("· 끝난 경기 결과 갱신 (시작한 경기만 확인)")
+    age = 30
+    stale = stale_unfinished(cur, today, age)
+    if stale:
+        log("  · 시작한 지 %d시간이 넘도록 결과가 없는 카드 %d건 — 확인 범위를 96시간으로 넓힙니다"
+            % (age, stale))
+        age = 96
     after = run_script(cur, ["refresh_results.py", "--write", "--started-only",
-                             "--max-age-hours", "30"], "결과 갱신")
+                             "--max-age-hours", str(age)], "결과 갱신")
     if after is not None:
         cur = after
     else:
         after = run_script(cur, ["refresh_results.py", "--write", "--started-only",
-                                 "--max-age-hours", "30"], "결과 갱신 재시도")
+                                 "--max-age-hours", str(age)], "결과 갱신 재시도")
         if after is not None:
             cur = after
     # 방금 끝난 축구 경기의 풋몹 경기 후 리뷰·선수 한 줄 평(4시간 안에 시작한 경기만 본다).
@@ -568,6 +681,11 @@ def main():
     cur, kept_odds = preserve_odds(original, cur)
     if kept_odds:
         log("· 새 응답에 배당이 없던 %d경기에 예전 배당을 그대로 넣었습니다" % kept_odds)
+
+    # FotMob 이 응답하지 못한 실행에서 결장 명단이 통째로 사라지지 않게 예전 명단을 살린다.
+    cur, kept_inj = preserve_injuries(original, cur)
+    if kept_inj:
+        log("· 새 카드에 결장 명단이 없던 %d경기에 예전 명단을 그대로 넣었습니다" % kept_inj)
 
     # 앞날 NBA 일정이 비어 있으면 그 날만 다시 받아 채운다(ESPN 이 늦게 올린 일정).
     if args.mode == "results":

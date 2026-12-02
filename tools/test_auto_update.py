@@ -220,5 +220,132 @@ class RefreshResultsTest(unittest.TestCase):
         self.assertFalse(rr._in_window(g_future, now, A))
 
 
+
+def with_injuries(g, summary="결장 2명"):
+    """카드에 FotMob 결장 명단을 넣는다(예전 빌드 모양)."""
+    for team in g["details"]["teams"]:
+        team["injuries"] = [{"player": "선수A", "status": "OUT", "line": "복귀 예상 몇 주"}]
+        team["injurySummary"] = summary
+        team["injuryNote"] = "FotMob 결장 명단(2026-12-02 07:00) 기준입니다."
+    return g
+
+
+class PreserveInjuriesTest(unittest.TestCase):
+    def setUp(self):
+        self.before = data_js([
+            ("2026-12-02", [with_injuries(
+                play("soccer-bre-mun-20261202", "2026-12-02T21:00:00+09:00", result=dict(RESULT)))],
+            ),
+        ])
+
+    def test_rebuild_without_fotmob_keeps_injuries(self):
+        """FotMob 401 로 새 카드에 명단이 아예 없을 때 예전 명단을 살린다."""
+        after = data_js([
+            ("2026-12-02", [play("soccer-bre-mun-20261202", "2026-12-02T21:00:00+09:00",
+                                 status="scheduled")]),
+        ])
+        src, restored = au.preserve_injuries(self.before, after)
+        self.assertEqual(restored, 1)
+        game = {o["id"]: o for _s, _e, o in au.game_spans(src)}["soccer-bre-mun-20261202"]
+        for team in game["details"]["teams"]:
+            self.assertEqual(team["injurySummary"], "결장 2명")
+            self.assertEqual(team["injuries"][0]["player"], "선수A")
+            self.assertIn("2026-12-02 07:00", team["injuryNote"])
+
+    def test_confirmed_empty_list_is_not_overwritten(self):
+        """FotMob 이 '결장 없음'이라고 답한 카드는 예전 명단으로 되돌리지 않는다."""
+        card = play("soccer-bre-mun-20261202", "2026-12-02T21:00:00+09:00", status="scheduled")
+        for team in card["details"]["teams"]:
+            team["injuries"] = []          # 이번에 확인한 '결장 없음'
+        rebuilt = data_js([("2026-12-02", [card])])
+        src, restored = au.preserve_injuries(self.before, rebuilt)
+        self.assertEqual(restored, 0)
+        game = au.game_spans(src)[0][2]
+        self.assertEqual(game["details"]["teams"][0]["injuries"], [])
+
+    def test_non_soccer_card_is_untouched(self):
+        before = data_js([("2026-12-02", [with_injuries(
+            play("nba-a-b-20261202", "2026-12-02T09:00:00+09:00", sport="basketball"))])])
+        after = data_js([("2026-12-02", [play("nba-a-b-20261202", "2026-12-02T09:00:00+09:00",
+                                              sport="basketball")])])
+        src, restored = au.preserve_injuries(before, after)
+        self.assertEqual(restored, 0)
+
+    def test_missing_game_is_ignored(self):
+        after = data_js([("2026-12-03", [play("soccer-c-d-20261203", "2026-12-03T21:00:00+09:00",
+                                              status="scheduled")])])
+        src, restored = au.preserve_injuries(self.before, after)
+        self.assertEqual(restored, 0)
+
+
+class StaleUnfinishedTest(unittest.TestCase):
+    def test_counts_only_old_unfinished_espn_games(self):
+        src = data_js([
+            ("2026-11-29", [play("soccer-a-b-20261129", "2026-11-29T21:00:00+09:00",
+                                 status="scheduled")]),          # 오래됐고 final 아님 → 센다
+            ("2026-12-01", [play("soccer-c-d-20261201", "2026-12-01T21:00:00+09:00",
+                                 result={"state": "final"})]),     # final → 안 센다
+            ("2026-12-09", [play("soccer-e-f-20261209", "2026-12-09T21:00:00+09:00",
+                                 status="scheduled")]),           # 미래 → 안 센다
+        ])
+        # 배구 카드는 ESPN 으로 확인할 수 없으니 세지 않는다
+        vb = play("vball-kovo-99", "2026-11-29T19:00:00+09:00", status=None, sport="volleyball")
+        vb.pop("espnId", None)
+        days = [("2026-11-29", [play("soccer-a-b-20261129", "2026-11-29T21:00:00+09:00",
+                                     status="scheduled"), vb])]
+        only_old = data_js(days)
+        self.assertEqual(au.stale_unfinished(only_old, None, 30), 1)
+        self.assertEqual(au.stale_unfinished(src, None, 30), 1)
+
+    def test_recent_game_not_counted(self):
+        from datetime import datetime, timedelta
+        trip = "soccer-a-b-20261203"
+        recent = datetime.now(au.KST) - timedelta(hours=2)
+        src = data_js([(recent.date().isoformat(),
+                        [play(trip, recent.isoformat(timespec="seconds"), status="live")])])
+        self.assertEqual(au.stale_unfinished(src, None, 30), 0)
+
+
+
+class PreserveFinishedMergeTest(unittest.TestCase):
+    """결과가 있는 예전 카드로 되돌릴 때, 새 카드가 받아 온 FotMob 값은 잃지 않는다."""
+
+    def test_restored_card_keeps_new_fotmob_injuries(self):
+        old = play("soccer-ips-cov-20261202", "2026-12-02T04:00:00+09:00", result=dict(RESULT))
+        old["details"].pop("fotmobId", None)   # 예전 카드에는 FotMob 짝이 없던 상태
+        new = play("soccer-ips-cov-20261202", "2026-12-02T04:00:00+09:00", status="scheduled")
+        new["details"]["fotmobId"] = 5795539
+        new["details"]["fotmobSwapped"] = False
+        new["details"]["teams"][1]["injuries"] = [{"player": "선수B", "status": "OUT"}]
+        new["details"]["teams"][1]["injurySummary"] = "결장 1명"
+        new["details"]["teams"][1]["injuryNote"] = "FotMob 결장 명단(2026-12-03 08:20) 기준입니다."
+        new["tags"].append({"text": "결장 1명", "tone": "warn"})
+
+        src, restored = au.preserve_finished(data_js([("2026-12-02", [old])]),
+                                             data_js([("2026-12-02", [new])]))
+        self.assertEqual(restored, 1)
+        game = au.game_spans(src)[0][2]
+        self.assertEqual(game["status"], "final")                     # 결과는 예전 카드 것
+        self.assertEqual(game["result"]["awayScore"], 1)
+        self.assertEqual(game["details"]["fotmobId"], 5795539)        # FotMob 값은 새 카드 것
+        self.assertEqual(game["details"]["teams"][1]["injurySummary"], "결장 1명")
+        self.assertIn("결장 1명", [t["text"] for t in game["tags"]])
+
+    def test_new_fotmob_values_win_when_both_have_them(self):
+        """명단·평점은 새 카드(방금 FotMob 에서 받은 값)가 더 최신이다."""
+        old = play("soccer-a-b-20261202", "2026-12-02T04:00:00+09:00", result=dict(RESULT))
+        old["details"]["teams"][0]["injuries"] = [{"player": "예전", "status": "OUT"}]
+        old["details"]["fotmobId"] = 111
+        new = play("soccer-a-b-20261202", "2026-12-02T04:00:00+09:00", status="scheduled")
+        new["details"]["fotmobId"] = 222
+        new["details"]["teams"][0]["injuries"] = [{"player": "새것", "status": "OUT"}]
+
+        src, _ = au.preserve_finished(data_js([("2026-12-02", [old])]),
+                                      data_js([("2026-12-02", [new])]))
+        game = au.game_spans(src)[0][2]
+        self.assertEqual(game["details"]["fotmobId"], 111)   # 짝지은 경기는 그대로
+        self.assertEqual(game["details"]["teams"][0]["injuries"][0]["player"], "새것")
+
+
 if __name__ == "__main__":
     unittest.main()
