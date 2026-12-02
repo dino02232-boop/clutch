@@ -4292,7 +4292,7 @@
     if (!entry) return;
     var homeScored = homeNow > homeBefore;
     var team = homeScored ? entry.g.home : entry.g.away;
-    var score = awayNow + "-" + homeNow;
+    var score = homeNow + "-" + awayNow;   // 화면과 같은 홈-원정 순서
     sendFavoriteNotification(entry.g, "point-" + next.set + "-" + score,
       "🏐 배구 득점", (team && team.name || (homeScored ? "홈팀" : "원정팀")) + " 득점 · " + next.set + "세트 " + score);
   }
