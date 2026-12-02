@@ -249,11 +249,13 @@
   function notifyFavoriteGameChange(g, previous, next) {
     if (!g || !next) return;
     var sport = sportMeta(g.sport);
-    var score = String(next.awayScore == null ? "-" : next.awayScore) + " : " +
-      String(next.homeScore == null ? "-" : next.homeScore);
+    // 알림 문구도 화면과 같은 방향 — 홈 팀 점수가 앞, 팀 이름도 홈이 앞.
+    var score = String(next.homeScore == null ? "-" : next.homeScore) + " : " +
+      String(next.awayScore == null ? "-" : next.awayScore);
+    var teams = (g.home && g.home.name || "홈") + " vs " + (g.away && g.away.name || "원정");
     var prefix = sport.icon + " " + sport.name + " · ";
     if (next.state === "final" && previous && previous.state !== "final") {
-      sendFavoriteNotification(g, "final", prefix + "경기 종료", score + " · " + (g.away && g.away.name || "원정") + " vs " + (g.home && g.home.name || "홈"));
+      sendFavoriteNotification(g, "final", prefix + "경기 종료", score + " · " + teams);
       return;
     }
     if (next.state === "live" && (!previous || previous.state !== "live")) {
@@ -261,7 +263,7 @@
         var startMs = Date.parse(g.start);
         if (!isFinite(startMs) || Math.abs(Date.now() - startMs) > 2 * 60 * 1000) return;
       }
-      sendFavoriteNotification(g, "start", prefix + "경기 시작", score + " · " + (g.away && g.away.name || "원정") + " vs " + (g.home && g.home.name || "홈"));
+      sendFavoriteNotification(g, "start", prefix + "경기 시작", score + " · " + teams);
       return;
     }
     if (next.state !== "live" || !previous || g.sport === "volleyball") return;
@@ -1824,7 +1826,7 @@
     if (ls && ls.away && ls.home && ls.away.length) {
       var parts = [];
       for (var i = 0; i < Math.min(ls.away.length, ls.home.length); i++) {
-        parts.push((i + 1) + (g.sport === "volleyball" ? "세트 " : "Q ") + ls.away[i] + "-" + ls.home[i]);
+        parts.push((i + 1) + (g.sport === "volleyball" ? "세트 " : "Q ") + ls.home[i] + "-" + ls.away[i]);
       }
       if (parts.length) flow = " 세트 흐름은 " + parts.join(", ") + "입니다.";
     }
@@ -3766,7 +3768,8 @@
     var h = r.homeScore != null ? String(r.homeScore) : "-";
     // 남은 시간은 받아 둔 기준점에서 1초씩 줄여 그린다(폴링 사이에도 시계가 흐르게)
     var detail = liveDetailNow(g);
-    var label = sm.name + " " + league + ", " + away + " " + a + " 대 " + h + " " + home +
+    // 목록 줄·펼친 박스와 같은 방향 — 홈 팀(점수)이 왼쪽, 원정 팀이 오른쪽.
+    var label = sm.name + " " + league + ", " + home + " " + h + " 대 " + a + " " + away +
       (detail ? " (" + detail + ")" : "") + " — 이 경기 브리핑 열기";
     return '<li>' +
       '<a class="hl-row" data-live="' + esc(g.id) + '" href="#' + esc(g.sport) + "/" + encodeURIComponent(g.id) + '"' +
@@ -3778,9 +3781,9 @@
           '<span class="hl-go" aria-hidden="true">' + VS_MARK + " ›</span>" +
         "</span>" +
         '<span class="hl-teams">' +
-          '<span class="hl-tm away">' + crestHTML(g, "away") + '<span class="hl-name">' + esc(away) + "</span></span>" +
-          '<span class="hl-score"><b>' + esc(a) + "</b><i>:</i><b>" + esc(h) + "</b></span>" +
           '<span class="hl-tm home">' + crestHTML(g, "home") + '<span class="hl-name">' + esc(home) + "</span></span>" +
+          '<span class="hl-score"><b>' + esc(h) + "</b><i>:</i><b>" + esc(a) + "</b></span>" +
+          '<span class="hl-tm away">' + crestHTML(g, "away") + '<span class="hl-name">' + esc(away) + "</span></span>" +
         "</span>" +
       "</a></li>";
   }
@@ -5464,7 +5467,7 @@
         (s.err ? "최근 플레이를 받지 못했습니다." : "아직 표시할 플레이가 없습니다.") + "</p>";
     }
     return head + '<ul class="lb-plays">' + plays.map(function (p) {
-      var sc = (p.away != null && p.home != null) ? (p.away + "-" + p.home) : "";
+      var sc = (p.away != null && p.home != null) ? (p.home + "-" + p.away) : "";   // 홈-원정 순서
       // 선수 이름만 보고는 어느 팀 플레이인지 알 수 없으니 팀 약자를 배지로 붙인다.
       var tm = String(p.team || "").toUpperCase();
       var side = String(p.teamSide || "");
@@ -5673,7 +5676,7 @@
 
 
   function soccerEventRowHTML(e) {
-    var sc = e.score ? String(e.score.away) + "-" + String(e.score.home) : "";
+    var sc = e.score ? String(e.score.home) + "-" + String(e.score.away) : "";   // 홈-원정 순서
     var mark = e.icon
       ? '<span class="bp-mark" role="img" aria-label="' + esc(e.label || "") + '">' + e.icon + "</span>"
       : "";

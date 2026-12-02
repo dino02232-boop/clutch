@@ -2047,7 +2047,7 @@ main { padding: 18px var(--pad) calc(env(safe-area-inset-bottom) + 26px); }
   letter-spacing: -.022em;
   color: var(--text);
 }
-.hl-tm.home { justify-content: flex-end; text-align: right; }
+.hl-tm.away { justify-content: flex-end; text-align: right; }
 .hl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hl-score {
   display: inline-flex;
