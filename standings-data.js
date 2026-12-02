@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-03T01:05:16+09:00
+   생성 시각(기준): 2026-12-03T05:31:49+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-03T01:05:16+09:00",
+  "updated": "2026-12-03T05:31:49+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -847,15 +847,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
-              "team": "아틀레티코 마드리드",
-              "abbr": "ATM",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-              "played": 14,
-              "win": 11,
-              "draw": 1,
-              "loss": 2,
-              "points": 34,
-              "diff": 17,
+              "team": "레알 마드리드",
+              "abbr": "RMA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+              "played": 15,
+              "win": 12,
+              "draw": 0,
+              "loss": 3,
+              "points": 36,
+              "diff": 25,
               "pct": null,
               "gb": null,
               "zone": {
@@ -866,15 +866,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 3,
-              "team": "레알 마드리드",
-              "abbr": "RMA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+              "team": "아틀레티코 마드리드",
+              "abbr": "ATM",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
               "played": 14,
               "win": 11,
-              "draw": 0,
-              "loss": 3,
-              "points": 33,
-              "diff": 21,
+              "draw": 1,
+              "loss": 2,
+              "points": 34,
+              "diff": 17,
               "pct": null,
               "gb": null,
               "zone": {
@@ -926,12 +926,12 @@ window.CLUTCH_STANDINGS = {
               "team": "레알 소시에다드",
               "abbr": "RSO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-              "played": 14,
+              "played": 15,
               "win": 7,
               "draw": 1,
-              "loss": 6,
+              "loss": 7,
               "points": 22,
-              "diff": -2,
+              "diff": -6,
               "pct": null,
               "gb": null,
               "zone": {
