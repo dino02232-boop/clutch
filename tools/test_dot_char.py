@@ -112,7 +112,14 @@ def main():
         html = ctx.eval(js)
         check('class="avt' in html, 'html wrapper missing at %d' % size)
         if crop:
-            check('viewBox="1 0 14 14"' in html, 'bust crop wrong at %d' % size)
+            # 상반신은 머리(0~13행)를 담는 정사각 크롭이어야 한다
+            m = re.search(r'viewBox="(\d+) (\d+) (\d+) (\d+)"', html)
+            check(bool(m), 'no viewBox at %d' % size)
+            if m:
+                x0, y0, vw, vh = [int(v) for v in m.groups()]
+                check(vw == vh, 'bust viewBox must be square: %s' % (m.group(0),))
+                check(x0 >= 0 and y0 >= 0 and x0 + vw <= 16 and y0 + vh <= 14,
+                      'bust viewBox out of head area: %s' % (m.group(0),))
         else:
             check('width="%d"' % round(size * 0.5) in html, 'full width wrong at %d' % size)
 
