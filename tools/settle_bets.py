@@ -318,7 +318,7 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
         # 한 경기만 틀렸고 2경기 이상 조합이면 방지권이 자동으로 쓰여 stake 를 돌려준다.
         refund = bool(shield) and losses == 1 and ngames >= 2 and stake > 0
         return {"status": "lost", "payout": stake if refund else 0, "losses": losses,
-                "games": ngames, "refund": refund}
+                "games": ngames, "refund": refund, "outcomes": outcomes}
     if any(o is None for o in outcomes):
         return None
     mult = 1.0
@@ -329,7 +329,8 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
         mult = round_half_up(mult * BOOST_MULT, 2)
     payout = int(math.floor(stake * mult + 1e-9))
     status = "push" if all(o == "push" for o in outcomes) else "won"
-    return {"status": status, "payout": payout, "losses": 0, "games": ngames, "refund": False}
+    return {"status": status, "payout": payout, "losses": 0, "games": ngames, "refund": False,
+            "outcomes": outcomes}
 
 
 def settle_bet(picks, games, created, stake, boost=False):
@@ -388,12 +389,17 @@ def main():
         user_ref = db.collection("users").document(uid)
 
         @firestore.transactional
-        def finalize(transaction, doc=doc, user_ref=user_ref, status=status, payout=payout, refund=refund):
+        def finalize(transaction, doc=doc, user_ref=user_ref, status=status, payout=payout, refund=refund, detail=detail):
             # status 가 아직 open 일 때만 바꾼다 — 환불(포인트 지급)도 이 안에서 한 번만 일어난다.
             current = doc.reference.get(transaction=transaction)
             if not current.exists or current.get("status") != "open":
                 return False
             fields = {"status": status, "payout": payout, "settledAt": firestore.SERVER_TIMESTAMP}
+            # leg 별 결과(win/loss/push, 아직 안 끝난 경기는 빈 문자열)를 함께 남긴다.
+            # 유럽 지도(map.html)가 리그별 적중 횟수를 셀 때 data.js 의 지난 경기가
+            # 지워진 뒤에도 정확히 다시 셀 수 있게 하는 기록이다(클라이언트는 못 쓴다).
+            if detail.get("outcomes") is not None:
+                fields["outcomes"] = [o or "" for o in detail["outcomes"]]
             if refund:
                 # 한폴낙 방지권 — 결제는 베팅할 때 이미 했고, 지금은 stake 만 돌려준다.
                 fields["refund"] = True
@@ -435,6 +441,19 @@ def main():
         }, merge=True)
     # 값은 개수뿐이다(uid·픽·금액은 로그에 남기지 않는다). open 이 남았는지 이 줄로 확인한다.
     print(f"settled={changed} ranked={len(totals)} waiting={waiting} unverified={unverified}")
+
+    # ── 유럽 지도(map.html) 점령자 집계 ────────────────────────────
+    # bets/{uid}/items 는 규칙상 본인만 읽을 수 있어(firestore.rules) 이 집계만은 서버(Admin SDK)에서
+    # 한다. 결과는 map-data.js 로 저장하고, GitHub Actions 에서는 그 파일을 커밋·푸시해 둔다
+    # (방문자는 Firestore 를 읽지 않고 지도를 바로 본다). 실패해도 정산 자체는 끝난 상태다.
+    try:
+        import build_map_stats
+        build_map_stats.main([])
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            import subprocess
+            subprocess.run(["bash", "tools/commit_data.sh", "map"], check=False)
+    except (Exception, SystemExit) as exc:        # 지도 집계 실패로 정산을 되돌리지 않는다
+        print("map stats skipped:", exc, file=sys.stderr)
 
 
 if __name__ == "__main__":

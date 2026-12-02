@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPEG1H1QK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPEG1H1QK');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1224">
+<meta name="color-scheme" content="light">
+<title>VERSUS — 유럽 땅따먹기 지도</title>
+<meta name="description" content="유럽 4대 리그와 챔피언스리그·유로파리그, 리그별로 가장 많이 맞힌 사람이 그 땅의 주인이 됩니다. 개별 픽 적중 횟수 기준.">
+<meta property="og:title" content="VERSUS — 유럽 땅따먹기 지도">
+<meta property="og:description" content="리그별 적중 1위가 그 나라를 점령합니다. 영국·스페인·독일·이탈리아·UCL·UEL 여섯 영토.">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=20261122-vs2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261122-vs2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261202-hlorder2">
+<link rel="stylesheet" href="betting.css?v=20261202-dotv8">
+<link rel="stylesheet" href="messages.css?v=20261130-dmx1">
+<link rel="stylesheet" href="shop.css?v=20261202-dotv8">
+<link rel="stylesheet" href="map.css?v=20261202-map1">
+</head>
+<body>
+<div class="page-shell rank-page map-page">
+  <div class="rank-top">
+    <a class="rank-back" href="index.html">← VERSUS 홈</a>
+    <span class="rank-date" id="mapStamp">—</span>
+  </div>
+
+  <header class="rank-hero map-hero">
+    <span class="rank-kicker">EUROPE CONQUEST</span>
+    <h1>🗺️ 유럽 땅따먹기</h1>
+    <p>리그 경기를 가장 많이 맞힌 사람이 그 땅의 주인이 됩니다.<br>영토나 점령 캐릭터를 누르면 전체 순위가 열립니다.</p>
+  </header>
+
+  <section class="map-stage" aria-label="유럽 영토 지도">
+    <div class="map-frame" id="mapFrame">
+      <svg class="map-svg" id="mapSvg" viewBox="0 0 340 321.7" role="img"
+           aria-label="유럽 지도 — 영국·스페인·독일·이탈리아와 유럽 대항전 두 섬의 점령자">
+        <defs>
+          <radialGradient id="mapGlow" cx="50%" cy="42%" r="60%">
+            <stop offset="0%" stop-color="#16223f" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#070c18" stop-opacity=".85"/>
+          </radialGradient>
+        </defs>
+        <rect class="map-sea" x="0" y="0" width="340" height="321.7" rx="18"></rect>
+        <g id="mapTerrs"></g>
+        <g id="mapLand">
+          <path id="mapLandDots" class="map-land-dots"></path>
+          <path id="mapLandEdge" class="map-land-edge"></path>
+          <g id="mapCountries"></g>
+        </g>
+        <rect class="map-veil" x="0" y="0" width="340" height="321.7" rx="18" fill="url(#mapGlow)" pointer-events="none"></rect>
+        <g id="mapLabels" pointer-events="none"></g>
+      </svg>
+      <div class="map-pins" id="mapPins"></div>
+      <p class="map-loading" id="mapLoading">불러오는 중…</p>
+    </div>
+    <ul class="map-legend" aria-label="범례">
+      <li><i class="lg-lg lg-on"></i>점령</li>
+      <li><i class="lg-lg lg-off"></i>공석 (도전 가능)</li>
+      <li><i class="lg-lg lg-ucl"></i>UCL</li>
+      <li><i class="lg-lg lg-uel"></i>UEL</li>
+    </ul>
+  </section>
+
+  <section class="map-cards" id="mapCards" aria-label="리그별 점령 현황"></section>
+
+  <p class="rank-note map-note">
+    기준은 <b>베팅 슬립 안 개별 픽</b>이에요. 그 리그 경기를 맞힌 <b>횟수</b>가 1위인 사람이 점령하고,
+    같으면 <b>그 리그 적중률 → 순수익</b> 순으로 가립니다. 아직 맞힌 사람이 없으면 <b>공석</b>이에요.<br>
+    집계는 정산 결과에서 자동으로 다시 만들어집니다.
+  </p>
+</div>
+
+<!-- 영토 상세 — 전체 적중 순위 -->
+<div class="msheet" id="msheet" hidden>
+  <div class="msheet-bg" data-msheet-close></div>
+  <div class="msheet-card" role="dialog" aria-modal="true" aria-labelledby="msheetTitle">
+    <button type="button" class="msheet-x" data-msheet-close aria-label="닫기">×</button>
+    <div class="msheet-head">
+      <span class="msheet-flag" id="msheetFlag">🏴</span>
+      <div class="msheet-titles">
+        <h2 id="msheetTitle">리그</h2>
+        <p id="msheetSub">—</p>
+      </div>
+    </div>
+    <div class="msheet-my" id="msheetMy"></div>
+    <h3 class="msheet-h">전체 적중 순위 <small>개별 픽 기준</small></h3>
+    <div class="rk-list msheet-list" id="msheetList"></div>
+    <p class="msheet-note">동률이면 적중률 → 순수익 순으로 가립니다.</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="firebase.js"></script>
+<script src="tiers.js?v=20261130-tier5"></script>
+<script src="auth.js?v=20261130-ios1"></script>
+<script src="betting.js?v=20261202-map1"></script>
+<script src="char-parts.js?v=20261202-dotv8"></script>
+<script src="shop-items.js?v=20261202-dotv8"></script>
+<script src="charmodal.js?v=20261202-dotv8"></script>
+<script src="map-geo.js?v=20261202-map1"></script>
+<script src="map-data.js?v=20261202-map1"></script>
+<script src="map.js?v=20261202-map1"></script>
+</body>
+</html>
