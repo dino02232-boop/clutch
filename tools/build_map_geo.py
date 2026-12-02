@@ -198,19 +198,32 @@ def path_of(ring):
 
 
 def feature_rings(geom):
-    """GeoJSON 지오메트리 → [ (바깥 링, [구멍 링…]), … ] (화면 좌표로 투영)."""
+    """GeoJSON 지오메트리 → [ (바깥 링, [구멍 링…]), … ] (화면 좌표로 투영).
+
+    자르지 않고 그대로 투영한다. 화면 밖으로 나간 부분은 SVG 가 viewBox 에서 잘라 주고,
+    자르기(Sutherland–Hodgman)로 생기던 가는 조각·자기 겹침(다른 나라를 구멍으로 만들던
+    문제)이 아예 없어진다. 화면과 겹치지 않는 링만 버린다.
+    """
     polys = []
     if geom["type"] == "Polygon":
         polys = [geom["coordinates"]]
     elif geom["type"] == "MultiPolygon":
         polys = geom["coordinates"]
+    w = (LON1 - LON0) * math.cos(math.radians(LAT_REF)) * SCALE
+    h = (LAT1 - LAT0) * SCALE
     out = []
     for poly in polys:
         rings = []
         for ring in poly:
-            clipped = clip_ring([(float(x), float(y)) for x, y in ring])
-            pts = [project(x, y) for x, y in clipped] if len(clipped) >= 4 else []
-            rings.append(pts if pts and ring_ok(pts) else None)
+            pts = [project(float(x), float(y)) for x, y in ring]
+            if len(pts) > 1 and pts[0] != pts[-1]:
+                pts.append(pts[0])
+            xs = [p[0] for p in pts] or [0]
+            ys = [p[1] for p in pts] or [0]
+            if max(xs) < -40 or min(xs) > w + 40 or max(ys) < -40 or min(ys) > h + 40:
+                rings.append(None)
+                continue
+            rings.append(pts if ring_ok(pts) else None)
         if rings and rings[0]:
             out.append((rings[0], [r for r in rings[1:] if r]))
     return out

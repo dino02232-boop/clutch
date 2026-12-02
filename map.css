@@ -28,7 +28,7 @@
 .map-sea { fill: transparent; }
 
 .map-land-dots { fill: #5e6fa4; }
-.map-land-edge { fill: none; stroke: #3a4a74; stroke-width: .45; stroke-linejoin: round; }
+.map-land-edge { fill: none; stroke: #35446b; stroke-width: .4; stroke-linejoin: round; }
 
 .map-country { cursor: pointer; }
 .map-country .mc-dots { fill: #5b6c9b; transition: fill .18s ease; }
