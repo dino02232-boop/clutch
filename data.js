@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-03T07:38:03+09:00",
+  updatedAt: "2026-12-03T08:22:02+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -10068,15 +10068,15 @@ window.CLUTCH_DATA = {
               "team": "레체",
               "side": "home",
               "tag": "down",
-              "line": "Wladimiro Falcone의 선방 2개·2실점(평점 6.2) — 팀에서 가장 낮은 평점이었습니다.",
+              "line": "Wladimiro Falcone의 선방 2개·2실점(평점 6.0) — 팀에서 가장 낮은 평점이었습니다.",
               "facts": [
-                "평점 6.2",
+                "평점 6.0",
                 "선방 2",
                 "실점 2",
                 "90분"
               ],
               "pos": "GK",
-              "rating": 6.2,
+              "rating": 6.0,
               "min": 90,
               "goals": 0,
               "assists": 0,
@@ -14758,6 +14758,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 5명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -14886,7 +14890,87 @@ window.CLUTCH_DATA = {
                 ],
                 "focus": "입스위치 타운은 프리미어리그 16위(승점 12, 득실 -9)로 하위권이고, 선두 아스널과는 승점 17점 차입니다. 원정에서 1승 1무 5패를 기록 중이고, 최근 5경기는 3무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
                 "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuries": [],
+                "players": [
+                  {
+                    "name": "Christian Walton",
+                    "rating": 7.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dara O'Shea",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Exequiel Palacios",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abdoul Ouattara",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abdul Fatawu",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Issa Diop",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Saša Lukić",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Julio Enciso",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jaden Philogene-Bidace",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jack Clarke",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Emersonn",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leif Davis",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Zian Flemming",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "COV",
@@ -14981,8 +15065,119 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "코번트리 시티는 프리미어리그 14위(승점 15, 득실 -9)로 중위권이고, 선두 아스널과는 승점 14점 차입니다. 홈에서 4승 3패를 기록 중이고, 최근 5경기는 2승 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:20) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Caleb Yirenkyi",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Aurèle Amenda",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Luke Woolfenden",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Josh Eccles",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Haji Wright",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Taiwo Awoniyi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Brandon Thomas-Asante",
+                    "rating": 8.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jack Rudoni",
+                    "rating": 8.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Stephen Mfuni",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ethan Pinnock",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Milan van Ewijk",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Victor Torp",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bobby Thomas",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carl Rushworth",
+                    "rating": 7.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matt Grimes",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tatsuhiro Sakamoto",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yann Gboho",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ephron Mason-Clark",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Frank Onyeka",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -15024,9 +15219,69 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795539,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Coventry City 2-0 Ipswich Town: Thomas-Asante double extends home winning run",
+              "description": "Coventry City's hot streak at home continued in the Premier League as Brandon Thomas-Asante got his first goals in the competition.",
+              "titleEn": "Coventry City 2-0 Ipswich Town: Thomas-Asante double extends home winning run",
+              "descriptionEn": "Coventry City's hot streak at home continued in the Premier League as Brandon Thomas-Asante got his first goals in the competition.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1ff0p36exaewc1lfee4movujzs-coventry-city-2-0-ipswich-town-thomas-asante-double-extends-home-winning-run",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-01T22:20:13Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Jack Rudoni",
+              "teamEn": "Coventry City",
+              "team": "코번트리 시티",
+              "side": "home",
+              "rating": 8.8
+            },
+            "carry": {
+              "name": "Brandon Thomas-Asante",
+              "team": "코번트리 시티",
+              "side": "home",
+              "tag": "up",
+              "line": "Brandon Thomas-Asante의 멀티골(평점 8.8)에 힘입어 2-0 승리를 거뒀습니다.",
+              "facts": [
+                "평점 8.8",
+                "골 2",
+                "유효슈팅 3",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 8.8,
+              "min": 90,
+              "goals": 2,
+              "assists": 0,
+              "shots": 6,
+              "shotsOnTarget": 3,
+              "chancesCreated": 0
+            },
+            "low": {
+              "name": "Leif Davis",
+              "team": "입스위치 타운",
+              "side": "away",
+              "tag": "down",
+              "line": "Leif Davis의 평점 6.0이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.0",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 6.0,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
+          }
         }
         /* SOCCER-AUTO 2026-12-02 END */,
 
@@ -18407,7 +18662,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 4승 3패·4위·승점 12, 한국전력(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -18711,7 +18966,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 6승 1패·2위·승점 18, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-03 END */,
@@ -18781,6 +19036,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 9명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -18908,8 +19167,115 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "레알 마드리드는 라리가 3위(승점 33, 득실 +21)로 상위권이고, 선두 바르셀로나와는 승점 6점 차입니다. 원정에서 5승 2패를 기록 중이고, 최근 5경기는 4승 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ibrahima Konaté",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Raúl Asencio",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Jude Bellingham",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Rodrygo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Endrick",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Arda Güler",
+                    "rating": 9.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vinícius Júnior",
+                    "rating": 8.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eduardo Camavinga",
+                    "rating": 8.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yan Diomande",
+                    "rating": 8.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aurélien Tchouaméni",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Rüdiger",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Valverde",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dean Huijsen",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kylian Mbappé",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thibaut Courtois",
+                    "rating": 7.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Cucurella",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bernardo Silva",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Denzel Dumfries",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "RSO",
@@ -19004,8 +19370,132 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "레알 소시에다드는 라리가 6위(승점 22, 득실 -2)로 상위권이고, 선두 바르셀로나와는 승점 17점 차입니다. 홈에서 4승 1무 2패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Orri Óskarsson",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Álvaro Odriozola",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Jon Aramburu",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Yangel Herrera",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Ander Barrenetxea",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Héctor Fort",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sergio Gómez",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Aihen Muñoz",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luka Sučić",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Job Ochieng",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gonçalo Guedes",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pablo Marín",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Beñat Turrientes",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Remiro",
+                    "rating": 6.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arsen Zakharyan",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alex Lebarbier",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Carlos Soler",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Igor Zubeldia",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mikel Oyarzabal",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jon Martín",
+                    "rating": 5.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mamadou Sarr",
+                    "rating": 5.1,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -19093,9 +19583,75 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868239,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Real Sociedad 0-4 Real Madrid: Guler scores stunner in dominant win for Mourinho's men",
+              "description": "Arda Guler starred with a goal and two assists as Real Madrid comfortably defeated Real Sociedad to get back to winning ways in LaLiga.",
+              "titleEn": "Real Sociedad 0-4 Real Madrid: Guler scores stunner in dominant win for Mourinho's men",
+              "descriptionEn": "Arda Guler starred with a goal and two assists as Real Madrid comfortably defeated Real Sociedad to get back to winning ways in LaLiga.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/hoqfa0jpxl7r1qd45ra58tqag-real-sociedad-0-4-real-madrid-guler-scores-stunner-dominant-win-mourinhos-men",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T20:19:54Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Arda Güler",
+              "teamEn": "Real Madrid",
+              "team": "레알 마드리드",
+              "side": "away",
+              "rating": 9.5
+            },
+            "carry": {
+              "name": "Arda Güler",
+              "team": "레알 마드리드",
+              "side": "away",
+              "tag": "up",
+              "line": "Arda Güler의 골과 도움 하나씩(평점 9.5)으로 4-0 승리에 힘을 보탰습니다.",
+              "facts": [
+                "평점 9.5",
+                "골 1",
+                "도움 2",
+                "유효슈팅 1",
+                "기회창출 5",
+                "80분"
+              ],
+              "pos": "MF",
+              "rating": 9.5,
+              "min": 80,
+              "goals": 1,
+              "assists": 2,
+              "shots": 1,
+              "shotsOnTarget": 1,
+              "chancesCreated": 5,
+              "mvp": true
+            },
+            "low": {
+              "name": "Alex Remiro",
+              "team": "레알 소시에다드",
+              "side": "home",
+              "tag": "down",
+              "line": "Alex Remiro의 선방 4개·4실점(평점 6.1)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 6.1",
+                "선방 4",
+                "실점 4",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.1,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 4,
+              "conceded": 4
+            }
+          }
         },
         {
           "id": "soccer-cry-che-20261203",
@@ -19157,6 +19713,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 7명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -19284,8 +19844,110 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "크리스털 팰리스는 프리미어리그 20위(승점 7, 득실 -17)로 하위권이고, 선두 아스널과는 승점 23점 차입니다. 원정에서 1승 1무 5패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Takehiro Tomiyasu",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Chadi Riad",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 6월 말"
+                  },
+                  {
+                    "player": "Ismaïla Sarr",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Dean Henderson",
+                    "rating": 8.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jean-Philippe Mateta",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anan Khalaili",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ben Chilwell",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Chris Richards",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daichi Kamada",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dwight McNeil",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Quinten Timber",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Yéremi Pino",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jaydee Canvot",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jefferson Lerma",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tyrick Mitchell",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jørgen Strand Larsen",
+                    "rating": 5.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Adam Wharton",
+                    "rating": 5.3,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "CHE",
@@ -19380,8 +20042,121 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "첼시는 프리미어리그 8위(승점 19, 득실 0)로 중위권이고, 선두 아스널과는 승점 11점 차입니다. 홈에서 4승 1무 2패를 기록 중이고, 최근 5경기는 1승 4패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jorrel Hato",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Maxence Lacroix",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Reece James",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Jamie Gittens",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "João Pedro",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Levi Colwill",
+                    "rating": 8.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedro Neto",
+                    "rating": 8.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Estêvão",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Cole Palmer",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Morgan Rogers",
+                    "rating": 7.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Moisés Caicedo",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Josh Acheampong",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pep Chavarría",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roméo Lavia",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Emanuel Emegha",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jordan Henderson",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Malo Gusto",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Danny Welbeck",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Emiliano Martínez",
+                    "rating": 5.8,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -19423,9 +20198,73 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795538,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Chelsea 2-1 Crystal Palace: Estevao completes stunning stoppage-time turnaround",
+              "description": "Chelsea looked set to suffer a fourth straight Premier League defeat, but Levi Colwill and Estevao had other ideas against Crystal Palace.",
+              "titleEn": "Chelsea 2-1 Crystal Palace: Estevao completes stunning stoppage-time turnaround",
+              "descriptionEn": "Chelsea looked set to suffer a fourth straight Premier League defeat, but Levi Colwill and Estevao had other ideas against Crystal Palace.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/ul2vgrhq1xab1vwb08n3ms8p1-chelsea-2-1-crystal-palace-estevao-completes-stunning-stoppage-time-turnaround",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T22:08:56Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Levi Colwill",
+              "teamEn": "Chelsea",
+              "team": "첼시",
+              "side": "home",
+              "rating": 8.3
+            },
+            "carry": {
+              "name": "Levi Colwill",
+              "team": "첼시",
+              "side": "home",
+              "tag": "up",
+              "line": "Levi Colwill의 골(평점 8.3)에 힘입어 2-1 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.3",
+                "골 1",
+                "유효슈팅 2",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.3,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 2,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Adam Wharton",
+              "team": "크리스털 팰리스",
+              "side": "away",
+              "tag": "down",
+              "line": "Adam Wharton의 평점 5.3이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.3",
+                "슈팅 2",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 5.3,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
+          }
         },
         {
           "id": "soccer-lee-mnc-20261203",
@@ -19487,6 +20326,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 2명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -19614,8 +20457,118 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "리즈 유나이티드는 프리미어리그 7위(승점 20, 득실 +6)로 중위권이고, 선두 아스널과는 승점 10점 차입니다. 원정에서 2승 2무 3패를 기록 중이고, 최근 5경기는 3승 1무 1패로 3연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jayden Bogle",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Mateo Joseph",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Anton Stach",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Melvin Bard",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tarik Muharemović",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daniel James",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ethan Ampadu",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joe Rodon",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ao Tanaka",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Brenden Aaronson",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Noah Okafor",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lukas Nmecha",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nico Elvedi",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Harry Wilson",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dominic Calvert-Lewin",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sean Longstaff",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Justin",
+                    "rating": 5.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Trafford",
+                    "rating": 5.7,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "MNC",
@@ -19711,7 +20664,87 @@ window.CLUTCH_DATA = {
                 ],
                 "focus": "맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 선두 아스널과는 승점 4점 차입니다. 홈에서 5승 1무 1패를 기록 중이고, 최근 5경기는 1승 3무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
                 "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuries": [],
+                "players": [
+                  {
+                    "name": "Enzo Fernández",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Erling Haaland",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Guéhi",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matheus Nunes",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iliman Ndiaye",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joško Gvardiol",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jérémy Doku",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Elliot Anderson",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abdukodir Khusanov",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ayyoub Bouaddi",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gianluigi Donnarumma",
+                    "rating": 7.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antoine Semenyo",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mateo Kovačić",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -19753,9 +20786,74 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795542,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Manchester City 2-0 Leeds United: Haaland hits Etihad century in routine win",
+              "description": "Manchester City ended a five-match Premier League winless run thanks to goals from Enzo Fernandez and Erling Haaland.",
+              "titleEn": "Manchester City 2-0 Leeds United: Haaland hits Etihad century in routine win",
+              "descriptionEn": "Manchester City ended a five-match Premier League winless run thanks to goals from Enzo Fernandez and Erling Haaland.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1iyf91mwxxiob188f9m5qe7ej1-manchester-city-2-0-leeds-united-haaland-hits-etihad-century-routine-win",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T22:29:16Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Enzo Fernández",
+              "teamEn": "Manchester City",
+              "team": "맨체스터 시티",
+              "side": "home",
+              "rating": 8.0
+            },
+            "carry": {
+              "name": "Enzo Fernández",
+              "team": "맨체스터 시티",
+              "side": "home",
+              "tag": "up",
+              "line": "Enzo Fernández의 골(평점 8.0)에 힘입어 2-0 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.0",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 2",
+                "82분"
+              ],
+              "pos": "MF",
+              "rating": 8.0,
+              "min": 82,
+              "goals": 1,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 1,
+              "chancesCreated": 2,
+              "mvp": true
+            },
+            "low": {
+              "name": "James Trafford",
+              "team": "리즈 유나이티드",
+              "side": "away",
+              "tag": "down",
+              "line": "James Trafford의 선방 1개·2실점(평점 5.7) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 5.7",
+                "선방 1",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.7,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 1,
+              "conceded": 2
+            }
+          }
         },
         {
           "id": "soccer-nfo-hul-20261203",
@@ -19817,6 +20915,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 7명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -19944,8 +21046,100 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "노팅엄 포리스트는 프리미어리그 15위(승점 13, 득실 -5)로 하위권이고, 선두 아스널과는 승점 17점 차입니다. 원정에서 1승 3무 3패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nicolò Savona",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Nicolás Domínguez",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Ryan Yates",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Morgan Gibbs-White",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daniel Muñoz",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matz Sels",
+                    "rating": 7.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Murillo",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jair Cunha",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ousmane Diomande",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Neco Williams",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Xaver Schlager",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chris Wood",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Igor Jesus",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arnaud Kalimuendo-Muinga",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Liam Delap",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "HUL",
@@ -20040,8 +21234,131 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "헐 시티는 프리미어리그 10위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 2승 5무를 기록 중이고, 최근 5경기는 2승 2무 1패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Charlie Hughes",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Matt Targett",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Eliot Matazo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  },
+                  {
+                    "player": "Hidemasa Morita",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Joe Gelhardt",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Tim Iroegbunam",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 말"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Nobel Mendy",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oli McBurnie",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Semi Ajayi",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matt Crooks",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Herrington",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sorba Thomas",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewie Coyle",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Gourna-Douath",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mohamed Belloumi",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Konstantinos Tzolakis",
+                    "rating": 6.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Regan Slater",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Elliot Stroud",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ryan Giles",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Brooke Norton-Cuffy",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mohamed-Ali Cho",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -20083,9 +21400,53 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795540,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Hull City 1-1 Nottingham Forest: McBurnie's penalty preserves unbeaten home record",
+              "description": "Oli McBurnie's first-half penalty ensured Hull City kept their Premier League home streak intact in a pulsating draw with Nottingham Forest.",
+              "titleEn": "Hull City 1-1 Nottingham Forest: McBurnie's penalty preserves unbeaten home record",
+              "descriptionEn": "Oli McBurnie's first-half penalty ensured Hull City kept their Premier League home streak intact in a pulsating draw with Nottingham Forest.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1p2v348afpsu0132xr0zpidhab-hull-city-1-1-nottingham-forest-mcburnies-penalty-preserves-unbeaten-home-record",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T22:27:50Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Ryan Yates",
+              "teamEn": "Nottingham Forest",
+              "team": "노팅엄 포리스트",
+              "side": "away",
+              "rating": 8.2
+            },
+            "carry": {
+              "name": "Ryan Yates",
+              "team": "노팅엄 포리스트",
+              "side": "away",
+              "tag": "top",
+              "line": "Ryan Yates의 평점 8.2가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.2",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 2",
+                "82분"
+              ],
+              "pos": "MF",
+              "rating": 8.2,
+              "min": 82,
+              "goals": 1,
+              "assists": 0,
+              "shots": 4,
+              "shotsOnTarget": 1,
+              "chancesCreated": 2
+            }
+          }
         },
         {
           "id": "soccer-sun-liv-20261203",
@@ -20147,6 +21508,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 12명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -20274,8 +21639,123 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "선덜랜드는 프리미어리그 18위(승점 9, 득실 -12)로 하위권이고, 선두 아스널과는 승점 21점 차입니다. 원정에서 2무 5패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Daniel Ballard",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Omar Alderete",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Thomas Meunier",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Enzo Le Fée",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Granit Xhaka",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Habib Diarra",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Brian Brobbey",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Romaine Mundle",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 7명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Nordi Mukiele",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jules Ahoka",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Noah Sadiki",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Reinildo",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Wilson Isidor",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Trai Hume",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chris Rigg",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chemsdine Talbi",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robin Roefs",
+                    "rating": 6.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nilson Angulo",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kevin Danso",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luke O'Nien",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "LIV",
@@ -20370,8 +21850,127 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "리버풀은 프리미어리그 3위(승점 25, 득실 +9)로 상위권이고, 선두 아스널과는 승점 5점 차입니다. 홈에서 3승 2무 2패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Conor Bradley",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Giovanni Leoni",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Ryan Gravenberch",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Cody Gakpo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Hugo Ekitiké",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 중순"
+                  }
+                ],
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Florian Wirtz",
+                    "rating": 8.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Víctor Muñoz",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Virgil van Dijk",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dominik Szoboszlai",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jérémy Jacquet",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bradley Barcola",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Miloš Kerkez",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Trey Nyoni",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ronald Araujo",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rio Ngumoha",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Konstantinos Tsimikas",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alexis Mac Allister",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alexander Isak",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewis Koumas",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alisson Becker",
+                    "rating": 6.2,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -20413,9 +22012,71 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795541,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Liverpool 2-1 Sunderland: Barcola bags last-gasp winner",
+              "description": "Bradley Barcola was Liverpool's matchwinner, as he tucked home deep in second-half stoppage time to clinch a 2-1 victory over Sunderland.",
+              "titleEn": "Liverpool 2-1 Sunderland: Barcola bags last-gasp winner",
+              "descriptionEn": "Bradley Barcola was Liverpool's matchwinner, as he tucked home deep in second-half stoppage time to clinch a 2-1 victory over Sunderland.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/dlrsor2hbckl1paz3a7bfyvpq-liverpool-2-1-sunderland-barcola-bags-last-gasp-winner",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T21:56:52Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Florian Wirtz",
+              "teamEn": "Liverpool",
+              "team": "리버풀",
+              "side": "home",
+              "rating": 8.8
+            },
+            "carry": {
+              "name": "Florian Wirtz",
+              "team": "리버풀",
+              "side": "home",
+              "tag": "up",
+              "line": "Florian Wirtz의 골(평점 8.8)에 힘입어 2-1 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.8",
+                "골 1",
+                "유효슈팅 2",
+                "기회창출 5",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.8,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 2,
+              "chancesCreated": 5,
+              "mvp": true
+            },
+            "low": {
+              "name": "Luke O'Nien",
+              "team": "선덜랜드",
+              "side": "away",
+              "tag": "down",
+              "line": "Luke O'Nien의 평점 6.2가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.2",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 6.2,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
+          }
         },
         {
           "id": "soccer-ars-bre-20261203",
@@ -20477,6 +22138,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -20604,8 +22269,117 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "아스널은 프리미어리그 선두(승점 30, 득실 +10)입니다. 원정에서 4승 2무 1패를 기록 중이고, 최근 5경기는 2승 3무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Martín Zubimendi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Mikel Arteta",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Bukayo Saka",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Eberechi Eze",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Martin Ødegaard",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gabriel",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Viktor Gyökeres",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "William Saliba",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ben White",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bruno Guimarães",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Raya",
+                    "rating": 6.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Piero Hincapié",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mikel Merino",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Noni Madueke",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Declan Rice",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jurriën Timber",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Myles Lewis-Skelly",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Christos Tzolis",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "BRE",
@@ -20700,8 +22474,121 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "브렌트퍼드는 프리미어리그 6위(승점 21, 득실 +13)로 상위권이고, 선두 아스널과는 승점 9점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Aaron Hickey",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Nathan Collins",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Rico Henry",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Callum Wilson",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "Igor Thiago",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Dango Ouattara",
+                    "rating": 8.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Caoimhín Kelleher",
+                    "rating": 7.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Keane Lewis-Potter",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kristoffer Ajer",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michael Kayode",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mikkel Damsgaard",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vitaly Janelt",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sepp van den Berg",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jaidon Anthony",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kevin Schade",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mamadou Sangaré",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yehor Yarmoliuk",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Malick Diouf",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mathias Jensen",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -20743,9 +22630,41 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795537,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Eberechi Eze",
+              "teamEn": "Arsenal",
+              "team": "아스널",
+              "side": "away",
+              "rating": 8.4
+            },
+            "carry": {
+              "name": "Eberechi Eze",
+              "team": "아스널",
+              "side": "away",
+              "tag": "top",
+              "line": "Eberechi Eze의 평점 8.4가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.4",
+                "골 1",
+                "유효슈팅 2",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.4,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 5,
+              "shotsOnTarget": 2,
+              "chancesCreated": 0
+            }
+          }
         },
         {
           "id": "soccer-bha-bou-20261203",
@@ -20807,6 +22726,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 12명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -20934,8 +22857,146 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "브라이턴은 프리미어리그 4위(승점 23, 득실 +16)로 상위권이고, 선두 아스널과는 승점 7점 차입니다. 원정에서 3승 1무 3패를 기록 중이고, 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Mats Wieffer",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Lewis Dunk",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1주"
+                  },
+                  {
+                    "player": "Olivier Boscagli",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Malick Junior Yalcouyé",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Matthew O'Riley",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Evan Ferguson",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  },
+                  {
+                    "player": "Kaoru Mitoma",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Stefanos Tzimas",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "Zadok Yohanna",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  }
+                ],
+                "injurySummary": "결장 8명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Bart Verbruggen",
+                    "rating": 8.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ferdi Kadıoğlu",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Costinha",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luka Vušković",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pascal Struijk",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pascal Groß",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Gómez",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jack Hinshelwood",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chema Andrés",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Charalampos Kostoulas",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jaouen Hadjam",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Georginio Rutter",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Maxim De Cuyper",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yasin Ayari",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Femi Azeez",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "BOU",
@@ -21030,8 +23091,128 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "본머스는 프리미어리그 5위(승점 22, 득실 +5)로 상위권이고, 선두 아스널과는 승점 8점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 5연승입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Julián Araujo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Alex Tóth",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  },
+                  {
+                    "player": "Juanlu Sánchez",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Justin Kluivert",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "James Hill",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Djordje Petrović",
+                    "rating": 7.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tyler Adams",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Scott",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "António Silva",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adam Smith",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amine Adli",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrien Truffert",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rayan",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Brooks",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ryan Christie",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Junior Kroupi",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ben Gannon-Doak",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marcus Tavernier",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Álvaro Rodríguez",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Evanilson",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -21073,9 +23254,51 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795535,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Bournemouth 0-0 Brighton: Hosts' 11-game winning run comes to an end",
+              "description": "Bournemouth were held to a 0-0 draw by Brighton on Wednesday, bringing the curtain down on the Cherries' superb run of victories.",
+              "titleEn": "Bournemouth 0-0 Brighton: Hosts' 11-game winning run comes to an end",
+              "descriptionEn": "Bournemouth were held to a 0-0 draw by Brighton on Wednesday, bringing the curtain down on the Cherries' superb run of victories.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/a6usfu2mg91212o8ceql3mxey-bournemouth-0-0-brighton-hosts-11-game-winning-run-comes-end",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T22:45:03Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Bart Verbruggen",
+              "teamEn": "Brighton & Hove Albion",
+              "team": "브라이턴",
+              "side": "away",
+              "rating": 8.7
+            },
+            "carry": {
+              "name": "Bart Verbruggen",
+              "team": "브라이턴",
+              "side": "away",
+              "tag": "top",
+              "line": "Bart Verbruggen의 평점 8.7이 양 팀 통틀어 가장 높았습니다. 경기는 0-0 무승부였습니다.",
+              "facts": [
+                "평점 8.7",
+                "선방 5",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 8.7,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 5,
+              "conceded": 0
+            }
+          }
         },
         {
           "id": "soccer-eve-avl-20261203",
@@ -21137,6 +23360,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 4명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -21264,8 +23491,100 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "에버턴은 프리미어리그 13위(승점 17, 득실 -3)로 중위권이고, 선두 아스널과는 승점 13점 차입니다. 원정에서 1승 3무 3패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "James Tarkowski",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Christian Nørgaard",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Jake O'Brien",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Garner",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jack Grealish",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kiernan Dewsbury-Hall",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thierno Barry",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jarrad Branthwaite",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ainsley Maitland-Niles",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Harrison Armstrong",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Merlin Röhl",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vitaliy Mykolenko",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hayden Hackney",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michael Keane",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jordan Pickford",
+                    "rating": 5.9,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "AVL",
@@ -21360,8 +23679,112 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "애스턴 빌라는 프리미어리그 12위(승점 18, 득실 -2)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Matteo Ruggeri",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Amadou Onana",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 4월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "João Gomes",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ian Maatsen",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Emiliano Buendía",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "John McGinn",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matty Cash",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Victor Nilsson Lindelöf",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Brian Madjo",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Zion Suzuki",
+                    "rating": 7.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pau Torres",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Taylor Harwood-Bellis",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alysson Edward",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicolas Jackson",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Johan Manzambi",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Boubacar Kamara",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leon Goretzka",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -21403,9 +23826,73 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795536,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Aston Villa 2-1 Everton: Madjo makes history in comeback win",
+              "description": "Brian Madjo became Aston Villa's youngest Premier League goalscorer when he scored against Everton less than a minute after coming on.",
+              "titleEn": "Aston Villa 2-1 Everton: Madjo makes history in comeback win",
+              "descriptionEn": "Brian Madjo became Aston Villa's youngest Premier League goalscorer when he scored against Everton less than a minute after coming on.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/9lnf5roezd1x11u73r0hpycd0-aston-villa-2-1-everton-madjo-makes-history-comeback-win",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T23:10:27Z"
+            },
+            "playerOfTheMatch": {
+              "name": "João Gomes",
+              "teamEn": "Aston Villa",
+              "team": "애스턴 빌라",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "João Gomes",
+              "team": "애스턴 빌라",
+              "side": "home",
+              "tag": "up",
+              "line": "João Gomes의 골(평점 8.5)에 힘입어 2-1 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 2",
+                "74분"
+              ],
+              "pos": "MF",
+              "rating": 8.5,
+              "min": 74,
+              "goals": 1,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 2,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Jordan Pickford",
+              "team": "에버턴",
+              "side": "away",
+              "tag": "down",
+              "line": "Jordan Pickford의 선방 1개·2실점(평점 5.9) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 5.9",
+                "선방 1",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.9,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 1,
+              "conceded": 2
+            }
+          }
         },
         {
           "id": "soccer-man-new-20261203",
@@ -21467,6 +23954,10 @@ window.CLUTCH_DATA = {
             {
               "text": "EPL · 프리미어리그",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -21594,8 +24085,131 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "맨체스터 유나이티드는 프리미어리그 19위(승점 8, 득실 -14)로 하위권이고, 선두 아스널과는 승점 22점 차입니다. 원정에서 3무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Noussair Mazraoui",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Harry Maguire",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Carlos Baleba",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Manuel Ugarte",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 4월 초"
+                  },
+                  {
+                    "player": "Benjamin Šeško",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Marcus Rashford",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Luke Shaw",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leny Yoro",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kobbie Mainoo",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matthijs de Ligt",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youri Tielemans",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amad Diallo",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bryan Mbeumo",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Joshua Zirkzee",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Senne Lammens",
+                    "rating": 6.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bruno Fernandes",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lisandro Martínez",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diogo Dalot",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Patrick Dorgu",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrey Santos",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Matheus Cunha",
+                    "rating": 5.3,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "NEW",
@@ -21690,8 +24304,115 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "뉴캐슬 유나이티드는 프리미어리그 9위(승점 19, 득실 -1)로 중위권이고, 선두 아스널과는 승점 11점 차입니다. 홈에서 2승 3무 2패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Sean Steur",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Ewen Jaouen",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Joelinton",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Matias Fernandez-Pardo",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Harvey Barnes",
+                    "rating": 9.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Malick Thiaw",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anthony Elanga",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daniel Burn",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jacob Ramsey",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewis Hall",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lukás Hornícek",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amar Dedić",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joseph Willock",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewis Miley",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico González",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "William Osula",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yoane Wissa",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jacob Murphy",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -21733,9 +24454,71 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795543,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "​Newcastle United 2-1 Manchester United: Barnes brace deepens Pochettino's relegation fears",
+              "description": "Manchester United endured another chastening evening on Wednesday, as Harvey Barnes' double dropped them to a 2-1 loss at Newcastle United.",
+              "titleEn": "​Newcastle United 2-1 Manchester United: Barnes brace deepens Pochettino's relegation fears",
+              "descriptionEn": "Manchester United endured another chastening evening on Wednesday, as Harvey Barnes' double dropped them to a 2-1 loss at Newcastle United.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1i64t2c0jlthx1oy4bxy0oodpt-newcastle-united-2-1-manchester-united-barnes-brace-deepens-pochettinos-relegation-fears",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T22:45:19Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Harvey Barnes",
+              "teamEn": "Newcastle United",
+              "team": "뉴캐슬 유나이티드",
+              "side": "home",
+              "rating": 9.0
+            },
+            "carry": {
+              "name": "Harvey Barnes",
+              "team": "뉴캐슬 유나이티드",
+              "side": "home",
+              "tag": "up",
+              "line": "Harvey Barnes의 멀티골(평점 9.0)에 힘입어 2-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.0",
+                "골 2",
+                "유효슈팅 3",
+                "기회창출 2",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 9.0,
+              "min": 90,
+              "goals": 2,
+              "assists": 0,
+              "shots": 5,
+              "shotsOnTarget": 3,
+              "chancesCreated": 2,
+              "mvp": true
+            },
+            "low": {
+              "name": "Patrick Dorgu",
+              "team": "맨체스터 유나이티드",
+              "side": "away",
+              "tag": "down",
+              "line": "Patrick Dorgu의 평점 6.2가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.2",
+                "45분"
+              ],
+              "pos": "FW",
+              "rating": 6.2,
+              "min": 45,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
+          }
         },
         {
           "id": "soccer-atm-bar-20261203",
@@ -21801,6 +24584,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 11명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -21928,8 +24715,133 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "아틀레티코 마드리드는 라리가 3위(승점 34, 득실 +17)로 상위권이고, 선두 바르셀로나와는 승점 5점 차입니다. 원정에서 7승 1패를 기록 중이고, 최근 5경기는 3승 2패로 3연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jorge Domínguez",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Cristian Romero",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Marc Pubill",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Ademola Lookman",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Alexander Sørloth",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Robin Le Normand",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Grimaldo",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jan Oblak",
+                    "rating": 7.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Julián Álvarez",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Llorente",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Barrios",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giuliano Simeone",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonathan David",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dávid Hancko",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kang-In Lee",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodrigo Mendoza",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Johnny Cardoso",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Arnau Ortiz",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dani Martínez",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Álex Baena",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Koke",
+                    "rating": 5.7,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "BAR",
@@ -22024,8 +24936,130 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "바르셀로나는 라리가 선두(승점 39, 득실 +40)입니다. 홈에서 6승 1패를 기록 중이고, 최근 5경기는 5연승입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jordi Pesquer",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Hamza Abdelkarim",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Xavi Espart",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Fermín López",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Frenkie de Jong",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Marc Bernal",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Roony Bardghji",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 말"
+                  }
+                ],
+                "injurySummary": "결장 6명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Lamine Yamal",
+                    "rating": 8.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Raphinha",
+                    "rating": 8.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Olmo",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodri",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eric García",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gerard Martín",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedri",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pau Cubarsí",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anthony Gordon",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jules Koundé",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joan García",
+                    "rating": 6.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Karim Adeyemi",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Andreas Christensen",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gavi",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -22067,9 +25101,70 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868237,
+            "fotmobSwapped": false
           },
-          "status": "final"
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Barcelona 2-1 Atletico Madrid: Raphinha and Yamal on target to secure LaLiga double",
+              "description": "Barcelona and Atletico Madrid were LaLiga's top two going into the midweek slate of fixtures, and it was the champions who came out on top.",
+              "titleEn": "Barcelona 2-1 Atletico Madrid: Raphinha and Yamal on target to secure LaLiga double",
+              "descriptionEn": "Barcelona and Atletico Madrid were LaLiga's top two going into the midweek slate of fixtures, and it was the champions who came out on top.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/13odthw146tqa1tohvalgvf0e3-barcelona-2-1-atletico-madrid-raphinha-yamal-target-secure-laliga-double",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-02T23:13:06Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Lamine Yamal",
+              "teamEn": "Barcelona",
+              "team": "바르셀로나",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Lamine Yamal",
+              "team": "바르셀로나",
+              "side": "home",
+              "tag": "up",
+              "line": "Lamine Yamal의 골(평점 8.5)에 힘입어 2-1 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 2",
+                "62분"
+              ],
+              "pos": "FW",
+              "rating": 8.5,
+              "min": 62,
+              "goals": 1,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 2,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Koke",
+              "team": "아틀레티코 마드리드",
+              "side": "away",
+              "tag": "down",
+              "line": "Koke의 평점 5.7이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.7",
+                "73분"
+              ],
+              "pos": "MF",
+              "rating": 5.7,
+              "min": 73,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
+          }
         }
         /* SOCCER-AUTO 2026-12-03 END */,
 
@@ -22085,26 +25180,26 @@ window.CLUTCH_DATA = {
           "venue": "Little Caesars Arena",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
-              "away": 136,
+              "away": 131,
               "draw": null,
-              "home": -161
+              "home": -155
             },
             "spread": {
               "homeLine": "-3.5",
               "awayLine": "+3.5",
-              "home": -113,
-              "away": -107
+              "home": -108,
+              "away": -112
             },
             "total": {
-              "line": "215.5",
-              "over": -110,
-              "under": -110
+              "line": "214.5",
+              "over": -115,
+              "under": -105
             },
             "implied": {
-              "away": 40.7,
-              "home": 59.3
+              "away": 41.7,
+              "home": 58.3
             }
           },
           "away": {
@@ -22391,7 +25486,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 멤피스 그리즐리스 승 40.7% · 디트로이트 피스턴스 승 59.3%입니다.",
+              "해외 배당을 확률로 환산하면 멤피스 그리즐리스 승 41.7% · 디트로이트 피스턴스 승 58.3%입니다.",
               "시즌 평균 득점은 **디트로이트 피스턴스**(홈) 112.2점 · **멤피스 그리즐리스**(원정) 117.6점, 평균 리바운드는 홈 42.5개 · 원정 44.9개, 3점 성공률은 홈 37.0% · 원정 37.3%. 평균 득점 차 5.4점이 실제 경기 템포로 이어지는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 멤피스 그리즐리스 승률 45.3%, 디트로이트 피스턴스 54.7%.",
               "**시즌 맞대결** — 이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
@@ -22399,7 +25494,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -22413,7 +25508,7 @@ window.CLUTCH_DATA = {
           "venue": "Xfinity Mobile Arena",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": -289,
               "draw": null,
@@ -22427,8 +25522,8 @@ window.CLUTCH_DATA = {
             },
             "total": {
               "line": "227.5",
-              "over": -108,
-              "under": -112
+              "over": -113,
+              "under": -107
             },
             "implied": {
               "away": 71.3,
@@ -22459,7 +25554,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 5명",
+              "text": "결장 6명",
               "tone": "warn"
             },
             {
@@ -22655,11 +25750,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 2경기 14.0점 · 야투 33.3%"
                   }
                 ],
-                "focus": "최근 5경기 Tyrese Maxey의 평균은 22.4점·야투 43.7%·3점 29.0%입니다. 결장 4명의 시즌 평균 득점 합계는 56.7점입니다. 직전 경기에서는 Tyrese Maxey가 29점·2리바운드·4어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 2·3·6·10위) · 출전 불투명 1명",
-                "injuryOut": 4,
-                "injuryPpg": 56.7,
+                "focus": "최근 5경기 Tyrese Maxey의 평균은 22.4점·야투 43.7%·3점 29.0%입니다. 결장 5명의 시즌 평균 득점 합계는 74.2점입니다. 직전 경기에서는 Tyrese Maxey가 29점·2리바운드·4어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명(팀 득점 2·3·4·6·10위)",
+                "injuryOut": 5,
+                "injuryPpg": 74.2,
                 "injuries": [
+                  {
+                    "player": "LeBron James",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 4옵션 · 17.5점 · 6.9리바운드"
+                  },
                   {
                     "player": "Dominick Barlow",
                     "status": "OUT",
@@ -22687,13 +25789,6 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "C",
                     "line": "팀 내 3옵션 · 19.6점 · 9.2리바운드"
-                  },
-                  {
-                    "player": "LeBron James",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 4옵션 · 17.5점 · 6.9리바운드"
                   }
                 ]
               }
@@ -22707,7 +25802,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -22721,7 +25816,7 @@ window.CLUTCH_DATA = {
           "venue": "TD Garden",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": 443,
               "draw": null,
@@ -22730,8 +25825,8 @@ window.CLUTCH_DATA = {
             "spread": {
               "homeLine": "-12.5",
               "awayLine": "+12.5",
-              "home": -105,
-              "away": -115
+              "home": -111,
+              "away": -109
             },
             "total": {
               "line": "204.5",
@@ -22978,7 +26073,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -22992,7 +26087,7 @@ window.CLUTCH_DATA = {
           "venue": "American Airlines Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": -108,
               "draw": null,
@@ -23038,7 +26133,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 8명",
+              "text": "결장 9명",
               "tone": "warn"
             },
             {
@@ -23246,11 +26341,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 3경기 10.7점 · 야투 45.2%"
                   }
                 ],
-                "focus": "최근 5경기 Cooper Flagg의 평균은 25.0점·야투 44.4%·3점 37.0%입니다. 결장 4명의 시즌 평균 득점 합계는 6.1점입니다. 직전 경기에서는 Cooper Flagg가 17점·7리바운드·5어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명 · 출전 불투명 1명",
-                "injuryOut": 4,
-                "injuryPpg": 6.1,
+                "focus": "최근 5경기 Cooper Flagg의 평균은 25.0점·야투 44.4%·3점 37.0%입니다. 결장 5명의 시즌 평균 득점 합계는 12.6점입니다. 직전 경기에서는 Cooper Flagg가 17점·7리바운드·5어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명",
+                "injuryOut": 5,
+                "injuryPpg": 12.6,
                 "injuries": [
+                  {
+                    "player": "Caleb Martin",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 10옵션 · 6.5점 · 3.5리바운드"
+                  },
                   {
                     "player": "Tobi Lawal",
                     "status": "OUT",
@@ -23272,13 +26374,6 @@ window.CLUTCH_DATA = {
                     "pos": "F"
                   },
                   {
-                    "player": "Caleb Martin",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 10옵션 · 6.5점 · 3.5리바운드"
-                  },
-                  {
                     "player": "Dereck Lively II",
                     "status": "OUT",
                     "note": "결장",
@@ -23296,7 +26391,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -23310,17 +26405,17 @@ window.CLUTCH_DATA = {
           "venue": "Fiserv Forum",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
-              "away": -284,
+              "away": -298,
               "draw": null,
-              "home": 231
+              "home": 242
             },
             "spread": {
               "homeLine": "+7.5",
               "awayLine": "-7.5",
-              "home": -115,
-              "away": -106
+              "home": -106,
+              "away": -115
             },
             "total": {
               "line": "222.5",
@@ -23328,8 +26423,8 @@ window.CLUTCH_DATA = {
               "under": -107
             },
             "implied": {
-              "away": 71.0,
-              "home": 29.0
+              "away": 71.8,
+              "home": 28.2
             }
           },
           "away": {
@@ -23460,6 +26555,13 @@ window.CLUTCH_DATA = {
                 "injuryPpg": 8.6,
                 "injuries": [
                   {
+                    "player": "Josh Hart",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "G",
+                    "line": "팀 내 6옵션 · 7.1점 · 6.9리바운드"
+                  },
+                  {
                     "player": "Jordan Clarkson",
                     "status": "OUT",
                     "note": "결장",
@@ -23472,13 +26574,6 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "C",
                     "line": "팀 내 11옵션 · 3.7점 · 7.4리바운드"
-                  },
-                  {
-                    "player": "Josh Hart",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "G",
-                    "line": "팀 내 6옵션 · 7.1점 · 6.9리바운드"
                   }
                 ]
               },
@@ -23598,7 +26693,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 뉴욕 닉스 승 71.0% · 밀워키 벅스 승 29.0%입니다.",
+              "해외 배당을 확률로 환산하면 뉴욕 닉스 승 71.8% · 밀워키 벅스 승 28.2%입니다.",
               "시즌 평균 득점은 **밀워키 벅스**(홈) 110.0점 · **뉴욕 닉스**(원정) 109.7점, 평균 리바운드는 홈 45.7개 · 원정 45.6개, 3점 성공률은 홈 35.1% · 원정 36.5%. 평균 득점 차가 0.3점으로 작고, 3점 성공률 차 1.4%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 뉴욕 닉스 승률 82.5%, 밀워키 벅스 17.5%.",
               "**시즌 맞대결** — 이번 시즌 상대 전적 1-0."
@@ -23606,7 +26701,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -23620,11 +26715,11 @@ window.CLUTCH_DATA = {
           "venue": "Smoothie King Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
-              "away": -326,
+              "away": -345,
               "draw": null,
-              "home": 262
+              "home": 276
             },
             "spread": {
               "homeLine": "+8.5",
@@ -23634,12 +26729,12 @@ window.CLUTCH_DATA = {
             },
             "total": {
               "line": "230.5",
-              "over": -110,
-              "under": -110
+              "over": -111,
+              "under": -109
             },
             "implied": {
-              "away": 73.4,
-              "home": 26.6
+              "away": 74.5,
+              "home": 25.5
             }
           },
           "away": {
@@ -23890,7 +26985,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 LA 레이커스 승 73.4% · 뉴올리언스 펠리컨스 승 26.6%입니다.",
+              "해외 배당을 확률로 환산하면 LA 레이커스 승 74.5% · 뉴올리언스 펠리컨스 승 25.5%입니다.",
               "시즌 평균 득점은 **뉴올리언스 펠리컨스**(홈) 113.8점 · **LA 레이커스**(원정) 116.8점, 평균 리바운드는 홈 43.5개 · 원정 41.7개, 3점 성공률은 홈 33.3% · 원정 36.2%. 평균 득점 차 3.0점이 실제 경기 템포로 이어지는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — LA 레이커스 승률 78.1%, 뉴올리언스 펠리컨스 21.9%.",
               "**시즌 맞대결** — 이번 시즌 첫 맞대결입니다. 정규시즌 3경기 중 첫 경기입니다."
@@ -23898,7 +26993,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 3경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -23912,7 +27007,7 @@ window.CLUTCH_DATA = {
           "venue": "Paycom Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": 427,
               "draw": null,
@@ -24205,7 +27300,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:16 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -24219,7 +27314,7 @@ window.CLUTCH_DATA = {
           "venue": "State Farm Arena",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": 196,
               "draw": null,
@@ -24228,8 +27323,8 @@ window.CLUTCH_DATA = {
             "spread": {
               "homeLine": "-6.5",
               "awayLine": "+6.5",
-              "home": -101,
-              "away": -119
+              "home": -103,
+              "away": -117
             },
             "total": {
               "line": "227.5",
@@ -24524,7 +27619,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:17 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -24538,7 +27633,7 @@ window.CLUTCH_DATA = {
           "venue": "Frost Bank Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": 580,
               "draw": null,
@@ -24840,7 +27935,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -24854,7 +27949,7 @@ window.CLUTCH_DATA = {
           "venue": "Mortgage Matchup Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
               "away": 282,
               "draw": null,
@@ -25127,7 +28222,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -25141,11 +28236,11 @@ window.CLUTCH_DATA = {
           "venue": "Intuit Dome",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:48+09:00",
+            "at": "2026-12-03T08:17:41+09:00",
             "moneyline": {
-              "away": -197,
+              "away": -191,
               "draw": null,
-              "home": 164
+              "home": 160
             },
             "spread": {
               "homeLine": "+4.5",
@@ -25159,8 +28254,8 @@ window.CLUTCH_DATA = {
               "under": -112
             },
             "implied": {
-              "away": 63.6,
-              "home": 36.4
+              "away": 63.1,
+              "home": 36.9
             }
           },
           "away": {
@@ -25446,7 +28541,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 미네소타 팀버울브스 승 63.6% · LA 클리퍼스 승 36.4%입니다.",
+              "해외 배당을 확률로 환산하면 미네소타 팀버울브스 승 63.1% · LA 클리퍼스 승 36.9%입니다.",
               "시즌 평균 득점은 **LA 클리퍼스**(홈) 109.0점 · **미네소타 팀버울브스**(원정) 115.7점, 평균 리바운드는 홈 40.3개 · 원정 47.2개, 3점 성공률은 홈 37.3% · 원정 38.2%. 평균 득점 차 6.7점이 실제 경기 템포로 이어지는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 미네소타 팀버울브스 승률 70.6%, LA 클리퍼스 29.4%.",
               "**시즌 맞대결** — 이번 시즌 상대 전적 1-0."
@@ -25454,7 +28549,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-03 END */
@@ -25769,7 +28864,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·1위·승점 17, KB손해보험(원정) 1승 7패·7위·승점 2."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -26071,7 +29166,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 흥국생명(원정) 3승 5패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -26088,7 +29183,7 @@ window.CLUTCH_DATA = {
           "venue": "Tottenham Hotspur Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:28+09:00",
             "moneyline": {
               "away": 360,
               "draw": 280,
@@ -26141,6 +29236,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -26250,9 +29349,29 @@ window.CLUTCH_DATA = {
                     "comp": "카라바오컵"
                   }
                 ],
-                "focus": "풀럼은 프리미어리그 17위(승점 11, 득실 -3)로 하위권이고, 선두 아스널과는 승점 19점 차입니다. 원정에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "풀럼은 프리미어리그 17위(승점 11, 득실 -3)로 하위권이고, 선두 아스널과는 승점 19점 차입니다. 원정에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Benjamin Lecomte",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 7월 초"
+                  },
+                  {
+                    "player": "Joachim Andersen",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Emile Smith Rowe",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Oscar Bobb",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 2명"
               },
               {
                 "abbr": "TOT",
@@ -26346,9 +29465,43 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "토트넘 홋스퍼는 프리미어리그 11위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 3승 1무 2패를 기록 중이고, 최근 5경기는 4승 1패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "토트넘 홋스퍼는 프리미어리그 11위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 3승 1무 2패를 기록 중이고, 최근 5경기는 4승 1패로 2연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Lucas Bergvall",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Tosin Adarabioyo",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Xavi Simons",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Mathys Tel",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Mykhaylo Mudryk",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Sávio",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 말"
+                  },
+                  {
+                    "player": "Wilson Odobert",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 3명"
               }
             ],
             "keyPlayers": [
@@ -26401,7 +29554,7 @@ window.CLUTCH_DATA = {
               "**토트넘 홋스퍼** — 리그 11위, 승점 18, 득실 +3.",
               "**풀럼** — 리그 17위, 승점 11, 득실 -3."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -26436,7 +29589,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795544,
+            "fotmobSwapped": false
           }
         }
         /* SOCCER-AUTO 2026-12-04 END */,
@@ -26699,7 +29854,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -26978,7 +30133,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -27275,7 +30430,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-04 END */
@@ -27298,11 +30453,11 @@ window.CLUTCH_DATA = {
           "venue": "State Farm Arena",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:49+09:00",
+            "at": "2026-12-03T08:17:42+09:00",
             "moneyline": {
-              "away": -114,
+              "away": -119,
               "draw": null,
-              "home": -104
+              "home": 101
             },
             "spread": {
               "homeLine": "+1.5",
@@ -27316,8 +30471,8 @@ window.CLUTCH_DATA = {
               "under": -112
             },
             "implied": {
-              "away": 51.0,
-              "home": 49.0
+              "away": 52.2,
+              "home": 47.8
             }
           },
           "away": {
@@ -27344,7 +30499,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 9명",
+              "text": "결장 10명",
               "tone": "warn"
             },
             {
@@ -27440,11 +30595,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 2경기 14.0점 · 야투 33.3%"
                   }
                 ],
-                "focus": "최근 5경기 Tyrese Maxey의 평균은 22.4점·야투 43.7%·3점 29.0%입니다. 결장 4명의 시즌 평균 득점 합계는 56.7점입니다. 직전 경기에서는 Tyrese Maxey가 29점·2리바운드·4어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 2·3·6·10위) · 출전 불투명 1명",
-                "injuryOut": 4,
-                "injuryPpg": 56.7,
+                "focus": "최근 5경기 Tyrese Maxey의 평균은 22.4점·야투 43.7%·3점 29.0%입니다. 결장 5명의 시즌 평균 득점 합계는 74.2점입니다. 직전 경기에서는 Tyrese Maxey가 29점·2리바운드·4어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명(팀 득점 2·3·4·6·10위)",
+                "injuryOut": 5,
+                "injuryPpg": 74.2,
                 "injuries": [
+                  {
+                    "player": "LeBron James",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 4옵션 · 17.5점 · 6.9리바운드"
+                  },
                   {
                     "player": "Dominick Barlow",
                     "status": "OUT",
@@ -27472,13 +30634,6 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "C",
                     "line": "팀 내 3옵션 · 19.6점 · 9.2리바운드"
-                  },
-                  {
-                    "player": "LeBron James",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 4옵션 · 17.5점 · 6.9리바운드"
                   }
                 ]
               },
@@ -27602,7 +30757,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 필라델피아 세븐티식서스 승 51.0% · 애틀랜타 호크스 승 49.0%입니다.",
+              "해외 배당을 확률로 환산하면 필라델피아 세븐티식서스 승 52.2% · 애틀랜타 호크스 승 47.8%입니다.",
               "시즌 평균 득점은 **애틀랜타 호크스**(홈) 115.2점 · **필라델피아 세븐티식서스**(원정) 113.3점, 평균 리바운드는 홈 45.9개 · 원정 42.2개, 3점 성공률은 홈 33.9% · 원정 34.6%. 평균 득점 차가 1.9점으로 작고, 3점 성공률 차 0.7%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 필라델피아 세븐티식서스 승률 37.3%, 애틀랜타 호크스 62.7%.",
               "**시즌 맞대결** — 이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
@@ -27610,7 +30765,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -27624,7 +30779,7 @@ window.CLUTCH_DATA = {
           "venue": "American Airlines Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:49+09:00",
+            "at": "2026-12-03T08:17:42+09:00",
             "moneyline": {
               "away": -310,
               "draw": null,
@@ -27670,7 +30825,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 7명",
+              "text": "결장 8명",
               "tone": "warn"
             },
             {
@@ -27878,11 +31033,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 3경기 10.7점 · 야투 45.2%"
                   }
                 ],
-                "focus": "최근 5경기 Cooper Flagg의 평균은 25.0점·야투 44.4%·3점 37.0%입니다. 결장 4명의 시즌 평균 득점 합계는 6.1점입니다. 직전 경기에서는 Cooper Flagg가 17점·7리바운드·5어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명 · 출전 불투명 1명",
-                "injuryOut": 4,
-                "injuryPpg": 6.1,
+                "focus": "최근 5경기 Cooper Flagg의 평균은 25.0점·야투 44.4%·3점 37.0%입니다. 결장 5명의 시즌 평균 득점 합계는 12.6점입니다. 직전 경기에서는 Cooper Flagg가 17점·7리바운드·5어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명",
+                "injuryOut": 5,
+                "injuryPpg": 12.6,
                 "injuries": [
+                  {
+                    "player": "Caleb Martin",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 10옵션 · 6.5점 · 3.5리바운드"
+                  },
                   {
                     "player": "Tobi Lawal",
                     "status": "OUT",
@@ -27904,13 +31066,6 @@ window.CLUTCH_DATA = {
                     "pos": "F"
                   },
                   {
-                    "player": "Caleb Martin",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 10옵션 · 6.5점 · 3.5리바운드"
-                  },
-                  {
                     "player": "Dereck Lively II",
                     "status": "OUT",
                     "note": "결장",
@@ -27928,7 +31083,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-05 END */,
@@ -28233,7 +31388,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 4승 4패·5위·승점 12, OK저축은행(원정) 2승 6패·6위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -28537,7 +31692,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 5패·6위·승점 8, 현대건설(원정) 3승 5패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -28554,7 +31709,7 @@ window.CLUTCH_DATA = {
           "venue": "Allianz Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:26+09:00",
+            "at": "2026-12-03T08:18:40+09:00",
             "moneyline": {
               "away": 1000,
               "draw": 750,
@@ -28607,6 +31762,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 4.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 13명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -28716,9 +31875,40 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "파더보른은 분데스리가 11위(승점 13, 득실 0)로 중위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 3무 2패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "파더보른은 분데스리가 11위(승점 13, 득실 0)로 중위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 3무 2패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Laurin Ulrich",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Sebastian Klaas",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Marcel Hoffmeier",
+                    "status": "OUT",
+                    "line": "복귀 예상 몇 주"
+                  },
+                  {
+                    "player": "Nyamekye Awortwie-Grant",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Timur Gayret",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Oliver Batista Meier",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명"
               },
               {
                 "abbr": "MUN",
@@ -28812,9 +32002,55 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "바이에른 뮌헨은 분데스리가 2위(승점 23, 득실 +20)로 상위권이고, 선두 도르트문트와는 승점 1점 차입니다. 홈에서 3승 2무를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "바이에른 뮌헨은 분데스리가 2위(승점 23, 득실 +20)로 상위권이고, 선두 도르트문트와는 승점 1점 차입니다. 홈에서 3승 2무를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 8명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Dayot Upamecano",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Harry Kane",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Ismael Saibari",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  },
+                  {
+                    "player": "Manuel Neuer",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Alphonso Davies",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Konrad Laimer",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Jamal Musiala",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Joshua Kimmich",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Serge Gnabry",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 8명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -28867,7 +32103,7 @@ window.CLUTCH_DATA = {
               "**바이에른 뮌헨** — 리그 2위, 승점 23, 득실 +20.",
               "**파더보른** — 리그 11위, 승점 13, 득실 0."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -28902,7 +32138,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881244,
+            "fotmobSwapped": false
           }
         },
         {
@@ -28916,7 +32154,7 @@ window.CLUTCH_DATA = {
           "venue": "Renato Dall'Ara",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:31+09:00",
+            "at": "2026-12-03T08:18:48+09:00",
             "moneyline": {
               "away": -150,
               "draw": 295,
@@ -28969,6 +32207,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -29078,9 +32320,29 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "AS 로마는 세리에 A 2위(승점 33, 득실 +29)로 상위권이고, 선두 라치오와는 승점 2점 차입니다. 원정에서 4승 2무를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "AS 로마는 세리에 A 2위(승점 33, 득실 +29)로 상위권이고, 선두 라치오와는 승점 2점 차입니다. 원정에서 4승 2무를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Pierluigi Gollini",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Devyne Rensch",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Lorenzo Pellegrini",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Donyell Malen",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 2명"
               },
               {
                 "abbr": "BOL",
@@ -29174,9 +32436,39 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "볼로냐는 세리에 A 9위(승점 19, 득실 +2)로 중위권이고, 선두 라치오와는 승점 16점 차입니다. 홈에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3승 2무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "볼로냐는 세리에 A 9위(승점 19, 득실 +2)로 중위권이고, 선두 라치오와는 승점 16점 차입니다. 홈에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3승 2무입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ukko Happonen",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Emil Holm",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 말"
+                  },
+                  {
+                    "player": "Juan Miranda",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Lorenzo De Silvestri",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Oussama El Azzouzi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Jay Enem",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 2명"
               }
             ],
             "keyPlayers": [
@@ -29228,7 +32520,7 @@ window.CLUTCH_DATA = {
               "**볼로냐** — 리그 9위, 승점 19, 득실 +2.",
               "**AS 로마** — 리그 2위, 승점 33, 득실 +29."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -29263,7 +32555,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749771,
+            "fotmobSwapped": false
           }
         },
         {
@@ -29277,7 +32571,7 @@ window.CLUTCH_DATA = {
           "venue": "Mendizorrotza",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:22+09:00",
+            "at": "2026-12-03T08:18:33+09:00",
             "moneyline": {
               "away": 310,
               "draw": 240,
@@ -29330,6 +32624,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 7명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -29439,9 +32737,21 @@ window.CLUTCH_DATA = {
                     "comp": "코파델레이"
                   }
                 ],
-                "focus": "에스파뇰은 라리가 11위(승점 16, 득실 0)로 중위권이고, 선두 바르셀로나와는 승점 23점 차입니다. 원정에서 3승 1무 3패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "에스파뇰은 라리가 11위(승점 16, 득실 0)로 중위권이고, 선두 바르셀로나와는 승점 26점 차입니다. 원정에서 3승 1무 3패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Urko González",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Álex Calatrava",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               },
               {
                 "abbr": "ALA",
@@ -29535,9 +32845,40 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "알라베스는 라리가 9위(승점 19, 득실 +1)로 중위권이고, 선두 바르셀로나와는 승점 20점 차입니다. 홈에서 4승 1무 2패를 기록 중이고, 최근 5경기는 4승 1무로 4연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "알라베스는 라리가 9위(승점 19, 득실 +1)로 중위권이고, 선두 바르셀로나와는 승점 23점 차입니다. 홈에서 4승 1무 2패를 기록 중이고, 최근 5경기는 4승 1무로 4연승 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Lucas Boyé",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Lander Pinillos",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 말"
+                  },
+                  {
+                    "player": "Hugo Novoa",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Carlos Protesoni",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Facundo Garcés",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Mikel Rodríguez",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -29588,7 +32929,7 @@ window.CLUTCH_DATA = {
               "**알라베스** — 리그 9위, 승점 19, 득실 +1.",
               "**에스파뇰** — 리그 11위, 승점 16, 득실 0."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -29623,7 +32964,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868151,
+            "fotmobSwapped": false
           }
         },
         {
@@ -29637,7 +32980,7 @@ window.CLUTCH_DATA = {
           "venue": "Stamford Bridge",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
               "away": 105,
               "draw": 285,
@@ -29690,6 +33033,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 10명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -29799,9 +33146,36 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "리버풀은 프리미어리그 3위(승점 25, 득실 +9)로 상위권이고, 선두 아스널과는 승점 5점 차입니다. 원정에서 4승 2무를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "리버풀은 프리미어리그 3위(승점 25, 득실 +9)로 상위권이고, 선두 아스널과는 승점 5점 차입니다. 원정에서 4승 2무를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ryan Gravenberch",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Conor Bradley",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Giovanni Leoni",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Cody Gakpo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Hugo Ekitiké",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 중순"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               },
               {
                 "abbr": "CHE",
@@ -29895,9 +33269,36 @@ window.CLUTCH_DATA = {
                     "comp": "카라바오컵"
                   }
                 ],
-                "focus": "첼시는 프리미어리그 8위(승점 19, 득실 0)로 중위권이고, 선두 아스널과는 승점 11점 차입니다. 홈에서 4승 1무 2패를 기록 중이고, 최근 5경기는 1승 4패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "첼시는 프리미어리그 8위(승점 19, 득실 0)로 중위권이고, 선두 아스널과는 승점 11점 차입니다. 홈에서 4승 1무 2패를 기록 중이고, 최근 5경기는 1승 4패로 3연패 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jorrel Hato",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Maxence Lacroix",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Reece James",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Jamie Gittens",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "João Pedro",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               }
             ],
             "keyPlayers": [
@@ -29950,7 +33351,7 @@ window.CLUTCH_DATA = {
               "**첼시** — 리그 8위, 승점 19, 득실 0.",
               "**리버풀** — 리그 3위, 승점 25, 득실 +9."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -29985,7 +33386,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795548,
+            "fotmobSwapped": false
           }
         },
         {
@@ -29999,7 +33402,7 @@ window.CLUTCH_DATA = {
           "venue": "El Sardineros",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:22+09:00",
+            "at": "2026-12-03T08:18:34+09:00",
             "moneyline": {
               "away": 190,
               "draw": 275,
@@ -30052,6 +33455,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -30161,9 +33568,21 @@ window.CLUTCH_DATA = {
                     "comp": "코파델레이"
                   }
                 ],
-                "focus": "데포르티보는 라리가 13위(승점 15, 득실 -5)로 중위권이고, 선두 바르셀로나와는 승점 24점 차입니다. 원정에서 1승 3무 3패를 기록 중이고, 최근 5경기는 2승 1무 2패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "데포르티보는 라리가 13위(승점 15, 득실 -5)로 중위권이고, 선두 바르셀로나와는 승점 27점 차입니다. 원정에서 1승 3무 3패를 기록 중이고, 최근 5경기는 2승 1무 2패로 2연패 중입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Noé",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Bright Ede",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               },
               {
                 "abbr": "RAC",
@@ -30257,9 +33676,35 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "라싱 산탄데르는 라리가 7위(승점 20, 득실 -10)로 중위권이고, 선두 바르셀로나와는 승점 19점 차입니다. 홈에서 4승 2무 1패를 기록 중이고, 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "라싱 산탄데르는 라리가 7위(승점 20, 득실 -10)로 중위권이고, 선두 바르셀로나와는 승점 22점 차입니다. 홈에서 4승 2무 1패를 기록 중이고, 최근 5경기는 3승 2패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Juan Carlos Arana",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Pablo García",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Álvaro Mantilla",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Maguette Gueye",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Andrés Martín",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -30311,7 +33756,7 @@ window.CLUTCH_DATA = {
               "**라싱 산탄데르** — 리그 7위, 승점 20, 득실 -10.",
               "**데포르티보** — 리그 13위, 승점 15, 득실 -5."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -30346,7 +33791,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868157,
+            "fotmobSwapped": false
           }
         },
         {
@@ -30360,7 +33807,7 @@ window.CLUTCH_DATA = {
           "venue": "U-Power Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:31+09:00",
+            "at": "2026-12-03T08:18:48+09:00",
             "moneyline": {
               "away": -250,
               "draw": 350,
@@ -30413,6 +33860,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -30522,9 +33973,39 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "코모는 세리에 A 5위(승점 29, 득실 +13)로 상위권이고, 선두 라치오와는 승점 6점 차입니다. 원정에서 4승 1무 2패를 기록 중이고, 최근 5경기는 4승 1패로 3연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "코모는 세리에 A 5위(승점 29, 득실 +13)로 상위권이고, 선두 라치오와는 승점 6점 차입니다. 원정에서 4승 1무 2패를 기록 중이고, 최근 5경기는 4승 1패로 3연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Riccardo Cassano",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Álex Valle",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Willy Kambwala",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Luis Milla",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Jesús Rodríguez",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Moise Kean",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 2명"
               },
               {
                 "abbr": "MON",
@@ -30618,9 +34099,25 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "몬차는 세리에 A 14위(승점 10, 득실 -9)로 중위권이고, 선두 라치오와는 승점 25점 차입니다. 홈에서 3승 3패를 기록 중이고, 최근 5경기는 1승 4패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "몬차는 세리에 A 14위(승점 10, 득실 -9)로 중위권이고, 선두 라치오와는 승점 25점 차입니다. 홈에서 3승 3패를 기록 중이고, 최근 5경기는 1승 4패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Yvan Kouadio Maye",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Michael Folorunsho",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Cyril Ngonge",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -30673,7 +34170,7 @@ window.CLUTCH_DATA = {
               "**몬차** — 리그 14위, 승점 10, 득실 -9.",
               "**코모** — 리그 5위, 승점 29, 득실 +13."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -30702,7 +34199,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 4차례 맞대결"
-            }
+            },
+            "fotmobId": 5749777,
+            "fotmobSwapped": false
           }
         },
         {
@@ -30716,7 +34215,7 @@ window.CLUTCH_DATA = {
           "venue": "BayArena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:27+09:00",
+            "at": "2026-12-03T08:18:41+09:00",
             "moneyline": {
               "away": 700,
               "draw": 500,
@@ -30769,6 +34268,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -30878,9 +34381,36 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "묀헨글라트바흐는 분데스리가 18위(승점 5, 득실 -14)로 하위권이고, 선두 도르트문트와는 승점 19점 차입니다. 원정에서 1승 1무 4패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "묀헨글라트바흐는 분데스리가 18위(승점 5, 득실 -14)로 하위권이고, 선두 도르트문트와는 승점 19점 차입니다. 원정에서 1승 1무 4패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Daiki Hashioka",
+                    "status": "OUT",
+                    "line": "복귀 예상 몇 주"
+                  },
+                  {
+                    "player": "Jan Leszczyński",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Lukas Ullrich",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Enzo Leopold",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 5월 말"
+                  },
+                  {
+                    "player": "Robin Hack",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1주"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               },
               {
                 "abbr": "B04",
@@ -30974,9 +34504,26 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "바이어 레버쿠젠은 분데스리가 5위(승점 22, 득실 +8)로 상위권이고, 선두 도르트문트와는 승점 2점 차입니다. 홈에서 4승 1패를 기록 중이고, 최근 5경기는 4승 1패로 4연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "바이어 레버쿠젠은 분데스리가 5위(승점 22, 득실 +8)로 상위권이고, 선두 도르트문트와는 승점 2점 차입니다. 홈에서 4승 1패를 기록 중이고, 최근 5경기는 4승 1패로 4연승 중입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Robert Andrich",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Lucas Vázquez",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1주"
+                  },
+                  {
+                    "player": "Martin Terrier",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 3명"
               }
             ],
             "keyPlayers": [
@@ -31022,7 +34569,7 @@ window.CLUTCH_DATA = {
               "**바이어 레버쿠젠** — 리그 5위, 승점 22, 득실 +8.",
               "**묀헨글라트바흐** — 리그 18위, 승점 5, 득실 -14."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -31057,7 +34604,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881243,
+            "fotmobSwapped": false
           }
         },
         {
@@ -31071,7 +34620,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadion An der Alten Försterei",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:27+09:00",
+            "at": "2026-12-03T08:18:41+09:00",
             "moneyline": {
               "away": 180,
               "draw": 230,
@@ -31124,6 +34673,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 12명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -31233,9 +34786,36 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "함부르크는 분데스리가 14위(승점 13, 득실 -14)로 하위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 1승 5패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "함부르크는 분데스리가 14위(승점 13, 득실 -14)로 하위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 1승 5패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Miro Muheim",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Bilal Nadir",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Nicolai Remberg",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 6월 말"
+                  },
+                  {
+                    "player": "Albert Sambi Lokonga",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Yussuf Poulsen",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               },
               {
                 "abbr": "FCU",
@@ -31329,9 +34909,46 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "우니온 베를린은 분데스리가 17위(승점 7, 득실 -19)로 하위권이고, 선두 도르트문트와는 승점 17점 차입니다. 홈에서 1승 3무 2패를 기록 중이고, 최근 5경기는 1무 4패로 4연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "우니온 베를린은 분데스리가 17위(승점 7, 득실 -19)로 하위권이고, 선두 도르트문트와는 승점 17점 차입니다. 홈에서 1승 3무 2패를 기록 중이고, 최근 5경기는 1무 4패로 4연패 중입니다. FotMob 기준 결장 7명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Josip Juranović",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Andrik Markgraf",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Felix Uduokhai",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Robert Skov",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Stanley N'Soki",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Rani Khedira",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Livan Burcu",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 7명"
               }
             ],
             "keyPlayers": [
@@ -31383,7 +35000,7 @@ window.CLUTCH_DATA = {
               "**우니온 베를린** — 리그 17위, 승점 7, 득실 -19.",
               "**함부르크** — 리그 14위, 승점 13, 득실 -14."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -31412,7 +35029,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 4차례 맞대결"
-            }
+            },
+            "fotmobId": 5881250,
+            "fotmobSwapped": false
           }
         },
         {
@@ -31426,7 +35045,7 @@ window.CLUTCH_DATA = {
           "venue": "WWK Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:27+09:00",
+            "at": "2026-12-03T08:18:41+09:00",
             "moneyline": {
               "away": 210,
               "draw": 280,
@@ -31479,6 +35098,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 12명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -31588,9 +35211,41 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "쾰른은 분데스리가 10위(승점 13, 득실 +1)로 중위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 2무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "쾰른은 분데스리가 10위(승점 13, 득실 +1)로 중위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 2무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ellyes Skhiri",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Alessio Castro-Montes",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Rav van den Berg",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Timo Hübers",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Imad Rondić",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Thijs Dallinga",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 6월 말"
+                  }
+                ],
+                "injurySummary": "결장 6명"
               },
               {
                 "abbr": "FCA",
@@ -31684,9 +35339,41 @@ window.CLUTCH_DATA = {
                     "comp": "2026-27 German Cup"
                   }
                 ],
-                "focus": "아우크스부르크는 분데스리가 8위(승점 15, 득실 +6)로 중위권이고, 선두 도르트문트와는 승점 9점 차입니다. 홈에서 2승 3무 1패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "아우크스부르크는 분데스리가 8위(승점 15, 득실 +6)로 중위권이고, 선두 도르트문트와는 승점 9점 차입니다. 홈에서 2승 3무 1패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Faik Sakar",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Chrislain Matsima",
+                    "status": "OUT",
+                    "line": "복귀 예상 몇 주"
+                  },
+                  {
+                    "player": "Jeffrey Gouweleeuw",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Noahkai Banks",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Han-Noah Massengo",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Steve Mounié",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 6명"
               }
             ],
             "keyPlayers": [
@@ -31737,7 +35424,7 @@ window.CLUTCH_DATA = {
               "**아우크스부르크** — 리그 8위, 승점 15, 득실 +6.",
               "**쾰른** — 리그 10위, 승점 13, 득실 +1."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -31772,7 +35459,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881242,
+            "fotmobSwapped": false
           }
         },
         {
@@ -31786,7 +35475,7 @@ window.CLUTCH_DATA = {
           "venue": "Red Bull Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:27+09:00",
+            "at": "2026-12-03T08:18:41+09:00",
             "moneyline": {
               "away": 390,
               "draw": 370,
@@ -31839,6 +35528,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -31948,9 +35641,35 @@ window.CLUTCH_DATA = {
                     "comp": "2026-27 German Cup"
                   }
                 ],
-                "focus": "마인츠는 분데스리가 12위(승점 13, 득실 -2)로 중위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 3승 2패를 기록 중이고, 최근 5경기는 1승 4패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "마인츠는 분데스리가 12위(승점 13, 득실 -2)로 중위권이고, 선두 도르트문트와는 승점 11점 차입니다. 원정에서 3승 2패를 기록 중이고, 최근 5경기는 1승 4패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Dominik Kohr",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Kacper Potulski",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Otto Ruoppi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Phillipp Mwene",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Silas Katompa Mvumpa",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               },
               {
                 "abbr": "RBL",
@@ -32044,9 +35763,21 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "RB 라이프치히는 분데스리가 4위(승점 22, 득실 +18)로 상위권이고, 선두 도르트문트와는 승점 2점 차입니다. 홈에서 5전 전승를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "RB 라이프치히는 분데스리가 4위(승점 22, 득실 +18)로 상위권이고, 선두 도르트문트와는 승점 2점 차입니다. 홈에서 5전 전승를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Assan Ouédraogo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Marc Guiu",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               }
             ],
             "keyPlayers": [
@@ -32098,7 +35829,7 @@ window.CLUTCH_DATA = {
               "**RB 라이프치히** — 리그 4위, 승점 22, 득실 +18.",
               "**마인츠** — 리그 12위, 승점 13, 득실 -2."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -32133,7 +35864,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881248,
+            "fotmobSwapped": false
           }
         },
         {
@@ -32147,7 +35880,7 @@ window.CLUTCH_DATA = {
           "venue": "Europa-Park Stadion",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:27+09:00",
+            "at": "2026-12-03T08:18:41+09:00",
             "moneyline": {
               "away": 260,
               "draw": 295,
@@ -32200,6 +35933,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -32309,9 +36046,46 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "호펜하임은 분데스리가 15위(승점 12, 득실 -6)로 하위권이고, 선두 도르트문트와는 승점 12점 차입니다. 원정에서 1승 4패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "호펜하임은 분데스리가 15위(승점 12, 득실 -6)로 하위권이고, 선두 도르트문트와는 승점 12점 차입니다. 원정에서 1승 4패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. FotMob 기준 결장 7명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Albian Hajdari",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Mats Rots",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Ozan Kabak",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Robin Hranác",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Valentin Gendrey",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Nathan De Cat",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Wouter Burger",
+                    "status": "OUT",
+                    "line": "복귀 예상 몇 주"
+                  }
+                ],
+                "injurySummary": "결장 7명"
               },
               {
                 "abbr": "SCF",
@@ -32405,9 +36179,16 @@ window.CLUTCH_DATA = {
                     "comp": "UECL"
                   }
                 ],
-                "focus": "프라이부르크는 분데스리가 3위(승점 23, 득실 +11)로 상위권이고, 선두 도르트문트와는 승점 1점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 4승 1무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "프라이부르크는 분데스리가 3위(승점 23, 득실 +11)로 상위권이고, 선두 도르트문트와는 승점 1점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 4승 1무입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Florent Muslija",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 1명"
               }
             ],
             "keyPlayers": [
@@ -32453,7 +36234,7 @@ window.CLUTCH_DATA = {
               "**프라이부르크** — 리그 3위, 승점 23, 득실 +11.",
               "**호펜하임** — 리그 15위, 승점 12, 득실 -6."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -32488,7 +36269,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881247,
+            "fotmobSwapped": false
           }
         }
         /* SOCCER-AUTO 2026-12-05 END */
@@ -32511,7 +36294,7 @@ window.CLUTCH_DATA = {
           "venue": "Little Caesars Arena",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:49+09:00",
+            "at": "2026-12-03T08:17:42+09:00",
             "moneyline": {
               "away": -135,
               "draw": null,
@@ -32788,7 +36571,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -32802,7 +36585,7 @@ window.CLUTCH_DATA = {
           "venue": "Moda Center",
           "odds": {
             "provider": "Draft Kings",
-            "at": "2026-12-03T07:16:49+09:00",
+            "at": "2026-12-03T08:17:42+09:00",
             "moneyline": {
               "away": 180,
               "draw": null,
@@ -33116,7 +36899,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-06 END */,
@@ -33421,7 +37204,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·2위·승점 17, 대한항공(원정) 4승 3패·4위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -33723,7 +37506,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 6승 1패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -33740,27 +37523,27 @@ window.CLUTCH_DATA = {
           "venue": "Old Trafford",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
-              "away": 500,
-              "draw": 400,
-              "home": -215
+              "away": 475,
+              "draw": 390,
+              "home": -205
             },
             "spread": {
               "homeLine": "-1.5",
               "awayLine": "+1.5",
-              "home": 115,
-              "away": -160
+              "home": 125,
+              "away": -175
             },
             "total": {
               "line": "3.5",
-              "over": 115,
+              "over": 120,
               "under": -145
             },
             "implied": {
-              "away": 15.9,
-              "draw": 19.1,
-              "home": 65.0
+              "away": 16.6,
+              "draw": 19.5,
+              "home": 64.0
             }
           },
           "away": {
@@ -33793,6 +37576,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 9명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -33804,7 +37591,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **맨체스터 유나이티드**(홈) 1.2골 · **코번트리 시티**(원정) 1.2골, 평균 실점은 홈 2.2골 · 원정 1.8골. 해외 배당을 확률로 환산하면 맨체스터 유나이티드 승 65.0% · 무 19.1% · 코번트리 시티 승 15.9%."
+              "text": "두 팀 평균 득점은 **맨체스터 유나이티드**(홈) 1.2골 · **코번트리 시티**(원정) 1.2골, 평균 실점은 홈 2.2골 · 원정 1.8골. 해외 배당을 확률로 환산하면 맨체스터 유나이티드 승 64.0% · 무 19.5% · 코번트리 시티 승 16.6%."
             }
           ],
           "preview": "프리미어리그에서는 맨체스터 유나이티드가 19위(승점 8, 득실 -14)로 하위권, 코번트리 시티가 14위(승점 15, 득실 -9)로 중위권입니다. 홈에서 맨체스터 유나이티드는 1승 2무 3패, 원정에서 코번트리 시티는 1승 5패이고, 최근 5경기는 맨체스터 유나이티드 1승 2무 2패, 코번트리 시티 3승 2패입니다. 두 팀 평균 득점을 합치면 2.4골, 평균 실점은 4.0골입니다.",
@@ -33902,9 +37689,40 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "코번트리 시티는 프리미어리그 14위(승점 15, 득실 -9)로 중위권이고, 선두 아스널과는 승점 15점 차입니다. 원정에서 1승 5패를 기록 중이고, 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "코번트리 시티는 프리미어리그 14위(승점 15, 득실 -9)로 중위권이고, 선두 아스널과는 승점 15점 차입니다. 원정에서 1승 5패를 기록 중이고, 최근 5경기는 3승 2패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Aurèle Amenda",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Luke Woolfenden",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Caleb Yirenkyi",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Josh Eccles",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Haji Wright",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Taiwo Awoniyi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명"
               },
               {
                 "abbr": "MAN",
@@ -33998,9 +37816,35 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "맨체스터 유나이티드는 프리미어리그 19위(승점 8, 득실 -14)로 하위권이고, 선두 아스널과는 승점 22점 차입니다. 홈에서 1승 2무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "맨체스터 유나이티드는 프리미어리그 19위(승점 8, 득실 -14)로 하위권이고, 선두 아스널과는 승점 22점 차입니다. 홈에서 1승 2무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Noussair Mazraoui",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Carlos Baleba",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Marcus Rashford",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Manuel Ugarte",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 4월 초"
+                  },
+                  {
+                    "player": "Benjamin Šeško",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -34046,7 +37890,7 @@ window.CLUTCH_DATA = {
               "**맨체스터 유나이티드** — 리그 19위, 승점 8, 득실 -14.",
               "**코번트리 시티** — 리그 14위, 승점 15, 득실 -9."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -34063,7 +37907,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 2차례 맞대결"
-            }
+            },
+            "fotmobId": 5795551,
+            "fotmobSwapped": false
           }
         },
         {
@@ -34077,7 +37923,7 @@ window.CLUTCH_DATA = {
           "venue": "Villa Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
               "away": 370,
               "draw": 320,
@@ -34130,6 +37976,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 4명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -34144,7 +37994,7 @@ window.CLUTCH_DATA = {
               "text": "두 팀 평균 득점은 **애스턴 빌라**(홈) 1.4골 · **크리스털 팰리스**(원정) 1.2골, 평균 실점은 홈 1.5골 · 원정 2.5골. 해외 배당을 확률로 환산하면 애스턴 빌라 승 56.8% · 무 22.8% · 크리스털 팰리스 승 20.4%."
             }
           ],
-          "preview": "프리미어리그에서는 애스턴 빌라가 12위(승점 18, 득실 -2)로 중위권, 크리스털 팰리스가 20위(승점 7, 득실 -17)로 하위권입니다. 홈에서 애스턴 빌라는 1승 3무 2패, 원정에서 크리스털 팰리스는 1승 1무 5패이고, 최근 5경기는 애스턴 빌라 3무 2패, 크리스털 팰리스 1승 1무 3패입니다. 두 팀 평균 득점을 합치면 2.6골, 평균 실점은 4.0골입니다.",
+          "preview": "프리미어리그에서는 애스턴 빌라가 12위(승점 18, 득실 -2)로 중위권, 크리스털 팰리스가 20위(승점 7, 득실 -17)로 하위권입니다. 홈에서 애스턴 빌라는 2승 3무 2패, 원정에서 크리스털 팰리스는 1승 1무 5패이고, 최근 5경기는 애스턴 빌라 3무 2패, 크리스털 팰리스 1승 1무 3패입니다. 두 팀 평균 득점을 합치면 2.6골, 평균 실점은 4.0골입니다.",
           "details": {
             "teams": [
               {
@@ -34239,16 +38089,32 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "크리스털 팰리스는 프리미어리그 20위(승점 7, 득실 -17)로 하위권이고, 선두 아스널과는 승점 23점 차입니다. 원정에서 1승 1무 5패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "크리스털 팰리스는 프리미어리그 20위(승점 7, 득실 -17)로 하위권이고, 선두 아스널과는 승점 23점 차입니다. 원정에서 1승 1무 5패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Chadi Riad",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 6월 말"
+                  },
+                  {
+                    "player": "Takehiro Tomiyasu",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Ismaïla Sarr",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 1명"
               },
               {
                 "abbr": "AVL",
                 "name": "애스턴 빌라",
                 "side": "home",
                 "record": "4승 6무 3패",
-                "venueRecord": "홈 1승 3무 2패",
+                "venueRecord": "홈 2승 3무 2패",
                 "badges": [
                   {
                     "text": "리그 12위",
@@ -34335,9 +38201,21 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "애스턴 빌라는 프리미어리그 12위(승점 18, 득실 -2)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "애스턴 빌라는 프리미어리그 12위(승점 18, 득실 -2)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 2승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Matteo Ruggeri",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Amadou Onana",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 4월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               }
             ],
             "keyPlayers": [
@@ -34390,7 +38268,7 @@ window.CLUTCH_DATA = {
               "**애스턴 빌라** — 리그 12위, 승점 18, 득실 -2.",
               "**크리스털 팰리스** — 리그 20위, 승점 7, 득실 -17."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -34425,7 +38303,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795546,
+            "fotmobSwapped": false
           }
         },
         {
@@ -34439,7 +38319,7 @@ window.CLUTCH_DATA = {
           "venue": "Vitality Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
               "away": 650,
               "draw": 425,
@@ -34492,6 +38372,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -34601,9 +38485,44 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "헐 시티는 프리미어리그 10위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 2승 2무 1패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "헐 시티는 프리미어리그 10위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 2승 2무 1패로 2연승 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Lewie Coyle",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Charlie Hughes",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Matt Targett",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Eliot Matazo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  },
+                  {
+                    "player": "Hidemasa Morita",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Joe Gelhardt",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Tim Iroegbunam",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 말"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 2명"
               },
               {
                 "abbr": "BOU",
@@ -34697,9 +38616,30 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "본머스는 프리미어리그 5위(승점 22, 득실 +5)로 상위권이고, 선두 아스널과는 승점 8점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 5연승입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "본머스는 프리미어리그 5위(승점 22, 득실 +5)로 상위권이고, 선두 아스널과는 승점 8점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 5연승입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ben Gannon-Doak",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Julián Araujo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Alex Tóth",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  },
+                  {
+                    "player": "Juanlu Sánchez",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -34745,7 +38685,7 @@ window.CLUTCH_DATA = {
               "**본머스** — 리그 5위, 승점 22, 득실 +5.",
               "**헐 시티** — 리그 10위, 승점 18, 득실 +3."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -34780,7 +38720,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795545,
+            "fotmobSwapped": false
           }
         },
         {
@@ -34794,7 +38736,7 @@ window.CLUTCH_DATA = {
           "venue": "Elland Road",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
               "away": 550,
               "draw": 360,
@@ -34847,6 +38789,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 1명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -34956,8 +38902,8 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "입스위치 타운은 프리미어리그 16위(승점 12, 득실 -9)로 하위권이고, 선두 아스널과는 승점 18점 차입니다. 원정에서 1승 1무 5패를 기록 중이고, 최근 5경기는 2무 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
+                "focus": "입스위치 타운은 프리미어리그 16위(승점 12, 득실 -9)로 하위권이고, 선두 아스널과는 승점 18점 차입니다. 원정에서 1승 1무 5패를 기록 중이고, 최근 5경기는 2무 3패입니다. FotMob 결장 명단에 올라온 선수가 없습니다.",
+                "injuryNote": "FotMob 결장 명단에 올라온 선수가 없습니다.",
                 "injuries": []
               },
               {
@@ -35052,9 +38998,16 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "리즈 유나이티드는 프리미어리그 7위(승점 20, 득실 +6)로 중위권이고, 선두 아스널과는 승점 10점 차입니다. 홈에서 3승 3무를 기록 중이고, 최근 5경기는 3승 1무 1패로 3연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "리즈 유나이티드는 프리미어리그 7위(승점 20, 득실 +6)로 중위권이고, 선두 아스널과는 승점 10점 차입니다. 홈에서 3승 3무를 기록 중이고, 최근 5경기는 3승 1무 1패로 3연승 중입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Mateo Joseph",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 1명"
               }
             ],
             "keyPlayers": [
@@ -35107,7 +39060,7 @@ window.CLUTCH_DATA = {
               "**리즈 유나이티드** — 리그 7위, 승점 20, 득실 +6.",
               "**입스위치 타운** — 리그 16위, 승점 12, 득실 -9."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -35142,7 +39095,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795550,
+            "fotmobSwapped": false
           }
         },
         {
@@ -35156,7 +39111,7 @@ window.CLUTCH_DATA = {
           "venue": "Estadio de Vallecas",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:22+09:00",
+            "at": "2026-12-03T08:18:34+09:00",
             "moneyline": {
               "away": 350,
               "draw": 290,
@@ -35209,6 +39164,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -35318,9 +39277,34 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "레반테는 라리가 18위(승점 12, 득실 -7)로 하위권이고, 선두 바르셀로나와는 승점 27점 차입니다. 원정에서 4무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "레반테는 라리가 18위(승점 12, 득실 -7)로 하위권이고, 선두 바르셀로나와는 승점 30점 차입니다. 원정에서 4무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패로 2연패 중입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Petar Ratkov",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Jeremy Toljan",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Manuel Sánchez",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Oriol Rey",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Iván Romero",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 2명"
               },
               {
                 "abbr": "RAY",
@@ -35414,9 +39398,30 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "라요 바예카노는 라리가 14위(승점 15, 득실 -6)로 중위권이고, 선두 바르셀로나와는 승점 24점 차입니다. 홈에서 3승 1무 2패를 기록 중이고, 최근 5경기는 2승 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "라요 바예카노는 라리가 14위(승점 15, 득실 -6)로 중위권이고, 선두 바르셀로나와는 승점 27점 차입니다. 홈에서 3승 1무 2패를 기록 중이고, 최근 5경기는 2승 3패입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Randy Nteka",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Augusto Batalla",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Luiz Felipe",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Sergio Camello",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -35469,7 +39474,7 @@ window.CLUTCH_DATA = {
               "**라요 바예카노** — 리그 14위, 승점 15, 득실 -6.",
               "**레반테** — 리그 18위, 승점 12, 득실 -7."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -35504,7 +39509,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868158,
+            "fotmobSwapped": false
           }
         },
         {
@@ -35518,7 +39525,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Benito Stirpe",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:31+09:00",
+            "at": "2026-12-03T08:18:48+09:00",
             "moneyline": {
               "away": -210,
               "draw": 400,
@@ -35571,6 +39578,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -35680,9 +39691,31 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "인터 밀란은 세리에 A 3위(승점 32, 득실 +19)로 상위권이고, 선두 라치오와는 승점 3점 차입니다. 원정에서 3승 2무 1패를 기록 중이고, 최근 5경기는 4승 1무로 3연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "인터 밀란은 세리에 A 3위(승점 32, 득실 +19)로 상위권이고, 선두 라치오와는 승점 3점 차입니다. 원정에서 3승 2무 1패를 기록 중이고, 최근 5경기는 4승 1무로 3연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Josep Martínez",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Alessandro Bastoni",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Hakan Çalhanoğlu",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Ange-Yoan Bonny",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               },
               {
                 "abbr": "FRO",
@@ -35776,9 +39809,21 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "프로시노네는 세리에 A 6위(승점 23, 득실 +8)로 상위권이고, 선두 라치오와는 승점 12점 차입니다. 홈에서 6승 1패를 기록 중이고, 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "프로시노네는 세리에 A 6위(승점 23, 득실 +8)로 상위권이고, 선두 라치오와는 승점 12점 차입니다. 홈에서 6승 1패를 기록 중이고, 최근 5경기는 3승 2패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Daniel Bîrligea",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Giorgi Kvernadze",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               }
             ],
             "keyPlayers": [
@@ -35830,7 +39875,7 @@ window.CLUTCH_DATA = {
               "**프로시노네** — 리그 6위, 승점 23, 득실 +8.",
               "**인터 밀란** — 리그 3위, 승점 32, 득실 +19."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -35865,7 +39910,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749773,
+            "fotmobSwapped": false
           }
         },
         {
@@ -35879,10 +39926,10 @@ window.CLUTCH_DATA = {
           "venue": "The City Ground",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
-              "away": 145,
-              "draw": 250,
+              "away": 150,
+              "draw": 240,
               "home": 185
             },
             "spread": {
@@ -35893,12 +39940,12 @@ window.CLUTCH_DATA = {
             },
             "total": {
               "line": "2.5",
-              "over": -125,
-              "under": 100
+              "over": -120,
+              "under": -105
             },
             "implied": {
-              "away": 39.1,
-              "draw": 27.3,
+              "away": 38.3,
+              "draw": 28.1,
               "home": 33.6
             }
           },
@@ -35932,6 +39979,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 9명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -35943,7 +39994,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **노팅엄 포리스트**(홈) 1.0골 · **브라이턴**(원정) 2.0골, 평균 실점은 홈 1.4골 · 원정 0.8골. 해외 배당을 확률로 환산하면 노팅엄 포리스트 승 33.6% · 무 27.3% · 브라이턴 승 39.1%."
+              "text": "두 팀 평균 득점은 **노팅엄 포리스트**(홈) 1.0골 · **브라이턴**(원정) 2.0골, 평균 실점은 홈 1.4골 · 원정 0.8골. 해외 배당을 확률로 환산하면 노팅엄 포리스트 승 33.6% · 무 28.1% · 브라이턴 승 38.3%."
             }
           ],
           "preview": "프리미어리그에서는 노팅엄 포리스트가 15위(승점 13, 득실 -5)로 하위권, 브라이턴이 4위(승점 23, 득실 +16)로 상위권입니다. 홈에서 노팅엄 포리스트는 2승 1무 3패, 원정에서 브라이턴은 3승 1무 3패이고, 최근 5경기는 노팅엄 포리스트 2승 1무 2패, 브라이턴 3승 2패입니다. 두 팀 평균 득점을 합치면 3.0골, 평균 실점은 2.2골입니다.",
@@ -36041,9 +40092,50 @@ window.CLUTCH_DATA = {
                     "comp": "UECL"
                   }
                 ],
-                "focus": "브라이턴은 프리미어리그 4위(승점 23, 득실 +16)로 상위권이고, 선두 아스널과는 승점 7점 차입니다. 원정에서 3승 1무 3패를 기록 중이고, 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "브라이턴은 프리미어리그 4위(승점 23, 득실 +16)로 상위권이고, 선두 아스널과는 승점 7점 차입니다. 원정에서 3승 1무 3패를 기록 중이고, 최근 5경기는 3승 2패입니다. FotMob 기준 결장 7명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Mats Wieffer",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Lewis Dunk",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1주"
+                  },
+                  {
+                    "player": "Malick Junior Yalcouyé",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Matthew O'Riley",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Evan Ferguson",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  },
+                  {
+                    "player": "Kaoru Mitoma",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Stefanos Tzimas",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "Zadok Yohanna",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  }
+                ],
+                "injurySummary": "결장 7명 · 불확실 1명"
               },
               {
                 "abbr": "NFO",
@@ -36137,9 +40229,21 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "노팅엄 포리스트는 프리미어리그 15위(승점 13, 득실 -5)로 하위권이고, 선두 아스널과는 승점 17점 차입니다. 홈에서 2승 1무 3패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "노팅엄 포리스트는 프리미어리그 15위(승점 13, 득실 -5)로 하위권이고, 선두 아스널과는 승점 17점 차입니다. 홈에서 2승 1무 3패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nicolò Savona",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Nicolás Domínguez",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               }
             ],
             "keyPlayers": [
@@ -36178,7 +40282,7 @@ window.CLUTCH_DATA = {
               "**노팅엄 포리스트** — 리그 15위, 승점 13, 득실 -5.",
               "**브라이턴** — 리그 4위, 승점 23, 득실 +16."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -36213,7 +40317,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795553,
+            "fotmobSwapped": false
           }
         },
         {
@@ -36227,7 +40333,7 @@ window.CLUTCH_DATA = {
           "venue": "Estadio de la Cerámica",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:22+09:00",
+            "at": "2026-12-03T08:18:34+09:00",
             "moneyline": {
               "away": 295,
               "draw": 340,
@@ -36280,6 +40386,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -36389,9 +40499,30 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "레알 소시에다드는 라리가 6위(승점 22, 득실 -6)로 상위권이고, 선두 바르셀로나와는 승점 17점 차입니다. 원정에서 3승 4패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "레알 소시에다드는 라리가 6위(승점 22, 득실 -6)로 상위권이고, 선두 바르셀로나와는 승점 20점 차입니다. 원정에서 3승 4패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Orri Óskarsson",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Ander Barrenetxea",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Álvaro Odriozola",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Yangel Herrera",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               },
               {
                 "abbr": "VIL",
@@ -36485,9 +40616,36 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "비야레알은 라리가 10위(승점 18, 득실 +2)로 중위권이고, 선두 바르셀로나와는 승점 21점 차입니다. 홈에서 2승 1무 3패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "비야레알은 라리가 10위(승점 18, 득실 +2)로 중위권이고, 선두 바르셀로나와는 승점 24점 차입니다. 홈에서 2승 1무 3패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Juan Foyth",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Renato Veiga",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Alassane Diatta",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Nathan Saliba",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Ilias Akhomach",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               }
             ],
             "keyPlayers": [
@@ -36540,7 +40698,7 @@ window.CLUTCH_DATA = {
               "**비야레알** — 리그 10위, 승점 18, 득실 +2.",
               "**레알 소시에다드** — 리그 6위, 승점 22, 득실 -6."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -36575,7 +40733,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868160,
+            "fotmobSwapped": false
           }
         },
         {
@@ -36589,7 +40749,7 @@ window.CLUTCH_DATA = {
           "venue": "Deutsche Bank Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:27+09:00",
+            "at": "2026-12-03T08:18:41+09:00",
             "moneyline": {
               "away": 200,
               "draw": 280,
@@ -36642,6 +40802,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -36751,9 +40915,50 @@ window.CLUTCH_DATA = {
                     "comp": "2026-27 German Cup"
                   }
                 ],
-                "focus": "베르더 브레멘은 분데스리가 6위(승점 19, 득실 +6)로 상위권이고, 선두 도르트문트와는 승점 5점 차입니다. 원정에서 1승 2무 2패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "베르더 브레멘은 분데스리가 6위(승점 19, 득실 +6)로 상위권이고, 선두 도르트문트와는 승점 5점 차입니다. 원정에서 1승 2무 2패를 기록 중이고, 최근 5경기는 2승 1무 2패입니다. FotMob 기준 결장 7명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Marco Grüll",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Moussa N'Diaye",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Felix Agu",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Jens Stage",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Skelly Alvero",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Justin Njinmah",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Keke Topp",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Salim Musah",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 7명 · 불확실 1명"
               },
               {
                 "abbr": "SGE",
@@ -36847,9 +41052,20 @@ window.CLUTCH_DATA = {
                     "comp": "2026-27 German Cup"
                   }
                 ],
-                "focus": "아인트라흐트 프랑크푸르트는 분데스리가 7위(승점 16, 득실 -4)로 중위권이고, 선두 도르트문트와는 승점 8점 차입니다. 홈에서 3승 1무 1패를 기록 중이고, 최근 5경기는 3승 2무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "아인트라흐트 프랑크푸르트는 분데스리가 7위(승점 16, 득실 -4)로 중위권이고, 선두 도르트문트와는 승점 8점 차입니다. 홈에서 3승 1무 1패를 기록 중이고, 최근 5경기는 3승 2무입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Can Uzun",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Jessic Ngankam",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 1명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -36901,7 +41117,7 @@ window.CLUTCH_DATA = {
               "**아인트라흐트 프랑크푸르트** — 리그 7위, 승점 16, 득실 -4.",
               "**베르더 브레멘** — 리그 6위, 승점 19, 득실 +6."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -36936,7 +41152,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881245,
+            "fotmobSwapped": false
           }
         },
         {
@@ -36950,7 +41168,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Diego Armando Maradona",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:31+09:00",
+            "at": "2026-12-03T08:18:48+09:00",
             "moneyline": {
               "away": 700,
               "draw": 400,
@@ -37003,6 +41221,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 10명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -37112,9 +41334,36 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "레체는 세리에 A 15위(승점 10, 득실 -14)로 하위권이고, 선두 라치오와는 승점 25점 차입니다. 원정에서 2승 1무 4패를 기록 중이고, 최근 5경기는 1무 4패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "레체는 세리에 A 15위(승점 10, 득실 -14)로 하위권이고, 선두 라치오와는 승점 25점 차입니다. 원정에서 2승 1무 4패를 기록 중이고, 최근 5경기는 1무 4패로 2연패 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ivan Ilić",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Danilo Veiga",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Mohamed Kaba",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Amar Fatah",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Santiago Pierotti",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               },
               {
                 "abbr": "NAP",
@@ -37208,9 +41457,40 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "나폴리는 세리에 A 8위(승점 19, 득실 +5)로 중위권이고, 선두 라치오와는 승점 16점 차입니다. 홈에서 3승 2무 1패를 기록 중이고, 최근 5경기는 1승 3무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "나폴리는 세리에 A 8위(승점 19, 득실 +5)로 중위권이고, 선두 라치오와는 승점 16점 차입니다. 홈에서 3승 2무 1패를 기록 중이고, 최근 5경기는 1승 3무 1패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Alex Meret",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Alessandro Buongiorno",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Alisson Santos",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Antonio Vergara",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Kevin De Bruyne",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Stanislav Lobotka",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -37263,7 +41543,7 @@ window.CLUTCH_DATA = {
               "**나폴리** — 리그 8위, 승점 19, 득실 +5.",
               "**레체** — 리그 15위, 승점 10, 득실 -14."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -37298,7 +41578,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749778,
+            "fotmobSwapped": false
           }
         },
         {
@@ -37312,7 +41594,7 @@ window.CLUTCH_DATA = {
           "venue": "Spotify Camp Nou",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:22+09:00",
+            "at": "2026-12-03T08:18:34+09:00",
             "moneyline": {
               "away": 1300,
               "draw": 900,
@@ -37349,7 +41631,7 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "바르셀로나",
             "abbr": "BAR",
-            "record": "13승 0무 1패",
+            "record": "14승 0무 1패",
             "badges": [
               {
                 "text": "리그 1위",
@@ -37365,21 +41647,25 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 4.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**바르셀로나**(홈) 13승 0무 1패(리그 1위), 5연승, **셀타 비고**(원정) 2승 7무 5패(리그 15위), 3연패. 최근 맞대결은 2026.04.22에 열린 바르셀로나 1-0 셀타 비고 경기입니다."
+              "text": "**바르셀로나**(홈) 14승 0무 1패(리그 1위), 5연승, **셀타 비고**(원정) 2승 7무 5패(리그 15위), 3연패. 최근 맞대결은 2026.04.22에 열린 바르셀로나 1-0 셀타 비고 경기입니다."
             },
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **바르셀로나**(홈) 4.0골 · **셀타 비고**(원정) 0.9골, 평균 실점은 홈 1.1골 · 원정 1.0골. 해외 배당을 확률로 환산하면 바르셀로나 승 83.7% · 무 9.5% · 셀타 비고 승 6.8%."
+              "text": "두 팀 평균 득점은 **바르셀로나**(홈) 3.9골 · **셀타 비고**(원정) 0.9골, 평균 실점은 홈 1.1골 · 원정 1.0골. 해외 배당을 확률로 환산하면 바르셀로나 승 83.7% · 무 9.5% · 셀타 비고 승 6.8%."
             }
           ],
-          "preview": "라리가에서는 바르셀로나가 1위(승점 39, 득실 +40)로 상위권, 셀타 비고가 15위(승점 13, 득실 -2)로 하위권입니다. 홈에서 바르셀로나는 6승 1패, 원정에서 셀타 비고는 4무 2패이고, 최근 5경기는 바르셀로나 5연승, 셀타 비고 1승 1무 3패입니다. 두 팀 평균 득점을 합치면 4.9골, 평균 실점은 2.1골입니다.",
+          "preview": "라리가에서는 바르셀로나가 1위(승점 42, 득실 +41)로 상위권, 셀타 비고가 15위(승점 13, 득실 -2)로 하위권입니다. 홈에서 바르셀로나는 7승 1패, 원정에서 셀타 비고는 4무 2패이고, 최근 5경기는 바르셀로나 5연승, 셀타 비고 1승 1무 3패입니다. 두 팀 평균 득점을 합치면 4.8골, 평균 실점은 2.1골입니다.",
           "details": {
             "teams": [
               {
@@ -37474,16 +41760,33 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "셀타 비고는 라리가 15위(승점 13, 득실 -2)로 하위권이고, 선두 바르셀로나와는 승점 26점 차입니다. 원정에서 4무 2패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "셀타 비고는 라리가 15위(승점 13, 득실 -2)로 하위권이고, 선두 바르셀로나와는 승점 29점 차입니다. 원정에서 4무 2패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Abdoulaye Faye",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "Miguel Román",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Hugo González",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 3명"
               },
               {
                 "abbr": "BAR",
                 "name": "바르셀로나",
                 "side": "home",
-                "record": "13승 0무 1패",
-                "venueRecord": "홈 6승 0무 1패",
+                "record": "14승 0무 1패",
+                "venueRecord": "홈 7승 0무 1패",
                 "badges": [
                   {
                     "text": "리그 1위",
@@ -37493,7 +41796,7 @@ window.CLUTCH_DATA = {
                 "cells": [
                   {
                     "label": "시즌 전적",
-                    "value": "13승 0무 1패"
+                    "value": "14승 0무 1패"
                   },
                   {
                     "label": "리그 순위",
@@ -37501,11 +41804,11 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "승점",
-                    "value": "39"
+                    "value": "42"
                   },
                   {
                     "label": "득실차",
-                    "value": "+40"
+                    "value": "+41"
                   },
                   {
                     "label": "최근 흐름",
@@ -37515,7 +41818,7 @@ window.CLUTCH_DATA = {
                 "nums": [
                   {
                     "label": "평균 득점",
-                    "value": "4.0골"
+                    "value": "3.9골"
                   },
                   {
                     "label": "평균 실점",
@@ -37523,7 +41826,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "득실차",
-                    "value": "+40"
+                    "value": "+41"
                   }
                 ],
                 "streak": "5연승",
@@ -37570,9 +41873,44 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "바르셀로나는 라리가 선두(승점 39, 득실 +40)입니다. 홈에서 6승 1패를 기록 중이고, 최근 5경기는 5연승입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "바르셀로나는 라리가 선두(승점 42, 득실 +41)입니다. 홈에서 7승 1패를 기록 중이고, 최근 5경기는 5연승입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jordi Pesquer",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Andreas Christensen",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Frenkie de Jong",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Hamza Abdelkarim",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Xavi Espart",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Marc Bernal",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Roony Bardghji",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 말"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 2명"
               }
             ],
             "keyPlayers": [
@@ -37622,10 +41960,10 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "**바르셀로나** — 리그 1위, 승점 39, 득실 +40.",
+              "**바르셀로나** — 리그 1위, 승점 42, 득실 +41.",
               "**셀타 비고** — 리그 15위, 승점 13, 득실 -2."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -37660,7 +41998,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868154,
+            "fotmobSwapped": false
           }
         },
         {
@@ -37674,7 +42014,7 @@ window.CLUTCH_DATA = {
           "venue": "Gtech Community Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:19+09:00",
+            "at": "2026-12-03T08:18:29+09:00",
             "moneyline": {
               "away": 110,
               "draw": 290,
@@ -37727,6 +42067,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 5명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -37741,7 +42085,7 @@ window.CLUTCH_DATA = {
               "text": "두 팀 평균 득점은 **브렌트퍼드**(홈) 1.9골 · **맨체스터 시티**(원정) 2.0골, 평균 실점은 홈 0.9골 · 원정 1.2골. 해외 배당을 확률로 환산하면 브렌트퍼드 승 29.9% · 무 24.5% · 맨체스터 시티 승 45.6%."
             }
           ],
-          "preview": "프리미어리그에서는 브렌트퍼드가 6위(승점 21, 득실 +13)로 상위권, 맨체스터 시티가 2위(승점 26, 득실 +10)로 상위권입니다. 홈에서 브렌트퍼드는 4승 1무 1패, 원정에서 맨체스터 시티는 3승 1무 2패이고, 최근 5경기는 브렌트퍼드 3승 2패, 맨체스터 시티 1승 3무 1패입니다. 두 팀 평균 득점을 합치면 3.9골, 평균 실점은 2.1골입니다.",
+          "preview": "프리미어리그에서는 브렌트퍼드가 6위(승점 21, 득실 +13)로 상위권, 맨체스터 시티가 2위(승점 26, 득실 +10)로 상위권입니다. 홈에서 브렌트퍼드는 4승 2무 1패, 원정에서 맨체스터 시티는 3승 1무 2패이고, 최근 5경기는 브렌트퍼드 3승 2패, 맨체스터 시티 1승 3무 1패입니다. 두 팀 평균 득점을 합치면 3.9골, 평균 실점은 2.1골입니다.",
           "details": {
             "teams": [
               {
@@ -37836,16 +42180,27 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 선두 아스널과는 승점 4점 차입니다. 원정에서 3승 1무 2패를 기록 중이고, 최근 5경기는 1승 3무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 선두 아스널과는 승점 4점 차입니다. 원정에서 3승 1무 2패를 기록 중이고, 최근 5경기는 1승 3무 1패입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Rayan Cherki",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Antoine Semenyo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 1명 · 불확실 1명"
               },
               {
                 "abbr": "BRE",
                 "name": "브렌트퍼드",
                 "side": "home",
                 "record": "5승 6무 2패",
-                "venueRecord": "홈 4승 1무 1패",
+                "venueRecord": "홈 4승 2무 1패",
                 "badges": [
                   {
                     "text": "리그 6위",
@@ -37932,9 +42287,35 @@ window.CLUTCH_DATA = {
                     "comp": "카라바오컵"
                   }
                 ],
-                "focus": "브렌트퍼드는 프리미어리그 6위(승점 21, 득실 +13)로 상위권이고, 선두 아스널과는 승점 9점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "브렌트퍼드는 프리미어리그 6위(승점 21, 득실 +13)로 상위권이고, 선두 아스널과는 승점 9점 차입니다. 홈에서 4승 2무 1패를 기록 중이고, 최근 5경기는 3승 2패로 2연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Callum Wilson",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "Yehor Yarmoliuk",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Aaron Hickey",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Nathan Collins",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Rico Henry",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -37987,7 +42368,7 @@ window.CLUTCH_DATA = {
               "**브렌트퍼드** — 리그 6위, 승점 21, 득실 +13.",
               "**맨체스터 시티** — 리그 2위, 승점 26, 득실 +10."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -38022,7 +42403,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795547,
+            "fotmobSwapped": false
           }
         },
         {
@@ -38036,7 +42419,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Luigi Ferraris",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:33+09:00",
+            "at": "2026-12-03T08:18:50+09:00",
             "moneyline": {
               "away": 230,
               "draw": 205,
@@ -38089,6 +42472,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 5명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -38198,9 +42585,30 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "토리노는 세리에 A 13위(승점 14, 득실 -4)로 중위권이고, 선두 라치오와는 승점 21점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 1무 4패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "토리노는 세리에 A 13위(승점 14, 득실 -4)로 중위권이고, 선두 라치오와는 승점 21점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 1무 4패로 2연패 중입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Alessio Cacciamani",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Ricardo Rodríguez",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Rafik Belghali",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Ardian Ismajli",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               },
               {
                 "abbr": "GEN",
@@ -38294,9 +42702,25 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "제노아는 세리에 A 11위(승점 16, 득실 -7)로 중위권이고, 선두 라치오와는 승점 19점 차입니다. 홈에서 3승 1무 3패를 기록 중이고, 최근 5경기는 2승 3패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "제노아는 세리에 A 11위(승점 16, 득실 -7)로 중위권이고, 선두 라치오와는 승점 19점 차입니다. 홈에서 3승 1무 3패를 기록 중이고, 최근 5경기는 2승 3패로 2연패 중입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Tommaso Baldanzi",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Leo Østigård",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  },
+                  {
+                    "player": "Lorenzo Colombo",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -38349,7 +42773,7 @@ window.CLUTCH_DATA = {
               "**제노아** — 리그 11위, 승점 16, 득실 -7.",
               "**토리노** — 리그 13위, 승점 14, 득실 -4."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -38384,7 +42808,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749774,
+            "fotmobSwapped": false
           }
         },
         {
@@ -38398,7 +42824,7 @@ window.CLUTCH_DATA = {
           "venue": "El Sadar",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:24+09:00",
+            "at": "2026-12-03T08:18:36+09:00",
             "moneyline": {
               "away": 250,
               "draw": 250,
@@ -38451,6 +42877,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 5명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -38560,9 +42990,29 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "엘체는 라리가 19위(승점 11, 득실 -7)로 하위권이고, 선두 바르셀로나와는 승점 28점 차입니다. 원정에서 2승 4무 1패를 기록 중이고, 최근 5경기는 1무 4패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "엘체는 라리가 19위(승점 11, 득실 -7)로 하위권이고, 선두 바르셀로나와는 승점 31점 차입니다. 원정에서 2승 4무 1패를 기록 중이고, 최근 5경기는 1무 4패로 2연패 중입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Adam Boayar",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Rubén Sánchez",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Thomas Lemar",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Yago Santiago",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 2명"
               },
               {
                 "abbr": "OSA",
@@ -38656,9 +43106,30 @@ window.CLUTCH_DATA = {
                     "comp": "코파델레이"
                   }
                 ],
-                "focus": "오사수나는 라리가 12위(승점 16, 득실 -10)로 중위권이고, 선두 바르셀로나와는 승점 23점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "오사수나는 라리가 12위(승점 16, 득실 -10)로 중위권이고, 선두 바르셀로나와는 승점 26점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Asier Bonel",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Aitor Fernández",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Abel Bretones",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Rockson Yeboah",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -38710,7 +43181,7 @@ window.CLUTCH_DATA = {
               "**오사수나** — 리그 12위, 승점 16, 득실 -10.",
               "**엘체** — 리그 19위, 승점 11, 득실 -7."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -38745,7 +43216,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868156,
+            "fotmobSwapped": false
           }
         },
         {
@@ -38759,7 +43232,7 @@ window.CLUTCH_DATA = {
           "venue": "Olimpico",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:33+09:00",
+            "at": "2026-12-03T08:18:50+09:00",
             "moneyline": {
               "away": 215,
               "draw": 275,
@@ -38812,6 +43285,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -38921,9 +43398,39 @@ window.CLUTCH_DATA = {
                     "comp": "UECL"
                   }
                 ],
-                "focus": "아탈란타는 세리에 A 10위(승점 18, 득실 -2)로 중위권이고, 선두 라치오와는 승점 17점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 3승 2무로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "아탈란타는 세리에 A 10위(승점 18, 득실 -2)로 중위권이고, 선두 라치오와는 승점 17점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 3승 2무로 2연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nikola Krstović",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Giacomo Raspadori",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Marco Carnesecchi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 말"
+                  },
+                  {
+                    "player": "Thomas Pompei",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Isak Hien",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Odilon Kossounou",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 2명"
               },
               {
                 "abbr": "LAZ",
@@ -39017,9 +43524,31 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "라치오는 세리에 A 선두(승점 35, 득실 +20)입니다. 홈에서 5승 1무를 기록 중이고, 최근 5경기는 4승 1무로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "라치오는 세리에 A 선두(승점 35, 득실 +20)입니다. 홈에서 5승 1무를 기록 중이고, 최근 5경기는 4승 1무로 2연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Adam Marušić",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Josip Šutalo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Nuno Tavares",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Kenneth Taylor",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               }
             ],
             "keyPlayers": [
@@ -39072,7 +43601,7 @@ window.CLUTCH_DATA = {
               "**라치오** — 리그 1위, 승점 35, 득실 +20.",
               "**아탈란타** — 리그 10위, 승점 18, 득실 -2."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -39107,7 +43636,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749776,
+            "fotmobSwapped": false
           }
         },
         {
@@ -39121,7 +43652,7 @@ window.CLUTCH_DATA = {
           "venue": "Hill Dickinson Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:20+09:00",
+            "at": "2026-12-03T08:18:31+09:00",
             "moneyline": {
               "away": 190,
               "draw": 240,
@@ -39174,6 +43705,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 4명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -39283,9 +43818,29 @@ window.CLUTCH_DATA = {
                     "comp": "카라바오컵"
                   }
                 ],
-                "focus": "풀럼은 프리미어리그 17위(승점 11, 득실 -3)로 하위권이고, 선두 아스널과는 승점 19점 차입니다. 원정에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "풀럼은 프리미어리그 17위(승점 11, 득실 -3)로 하위권이고, 선두 아스널과는 승점 19점 차입니다. 원정에서 1승 3무 2패를 기록 중이고, 최근 5경기는 3무 2패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Oscar Bobb",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Benjamin Lecomte",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 7월 초"
+                  },
+                  {
+                    "player": "Joachim Andersen",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Emile Smith Rowe",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 2명"
               },
               {
                 "abbr": "EVE",
@@ -39379,9 +43934,21 @@ window.CLUTCH_DATA = {
                     "comp": "카라바오컵"
                   }
                 ],
-                "focus": "에버턴은 프리미어리그 13위(승점 17, 득실 -3)로 중위권이고, 선두 아스널과는 승점 13점 차입니다. 홈에서 3승 2무 1패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "에버턴은 프리미어리그 13위(승점 17, 득실 -3)로 중위권이고, 선두 아스널과는 승점 13점 차입니다. 홈에서 3승 2무 1패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Christian Nørgaard",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "James Tarkowski",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               }
             ],
             "keyPlayers": [
@@ -39434,7 +44001,7 @@ window.CLUTCH_DATA = {
               "**에버턴** — 리그 13위, 승점 17, 득실 -3.",
               "**풀럼** — 리그 17위, 승점 11, 득실 -3."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -39469,7 +44036,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795549,
+            "fotmobSwapped": false
           }
         },
         {
@@ -39483,7 +44052,7 @@ window.CLUTCH_DATA = {
           "venue": "St. James' Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:20+09:00",
+            "at": "2026-12-03T08:18:31+09:00",
             "moneyline": {
               "away": 360,
               "draw": 280,
@@ -39492,7 +44061,7 @@ window.CLUTCH_DATA = {
             "spread": {
               "homeLine": "-0.5",
               "awayLine": "+0.5",
-              "home": -150,
+              "home": -155,
               "away": 105
             },
             "total": {
@@ -39536,6 +44105,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 10명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -39645,9 +44218,50 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "선덜랜드는 프리미어리그 18위(승점 9, 득실 -12)로 하위권이고, 선두 아스널과는 승점 21점 차입니다. 원정에서 2무 5패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "선덜랜드는 프리미어리그 18위(승점 9, 득실 -12)로 하위권이고, 선두 아스널과는 승점 21점 차입니다. 원정에서 2무 5패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 7명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Thomas Meunier",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Omar Alderete",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Enzo Le Fée",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Daniel Ballard",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Granit Xhaka",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Habib Diarra",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Brian Brobbey",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Romaine Mundle",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 7명 · 불확실 1명"
               },
               {
                 "abbr": "NEW",
@@ -39741,9 +44355,30 @@ window.CLUTCH_DATA = {
                     "comp": "카라바오컵"
                   }
                 ],
-                "focus": "뉴캐슬 유나이티드는 프리미어리그 9위(승점 19, 득실 -1)로 중위권이고, 선두 아스널과는 승점 11점 차입니다. 홈에서 2승 3무 2패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "뉴캐슬 유나이티드는 프리미어리그 9위(승점 19, 득실 -1)로 중위권이고, 선두 아스널과는 승점 11점 차입니다. 홈에서 2승 3무 2패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Matias Fernandez-Pardo",
+                    "status": "OUT",
+                    "line": "복귀 예상 며칠"
+                  },
+                  {
+                    "player": "Sean Steur",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Ewen Jaouen",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Joelinton",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -39782,7 +44417,7 @@ window.CLUTCH_DATA = {
               "**뉴캐슬 유나이티드** — 리그 9위, 승점 19, 득실 -1.",
               "**선덜랜드** — 리그 18위, 승점 9, 득실 -12."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -39817,7 +44452,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795552,
+            "fotmobSwapped": false
           }
         },
         {
@@ -39831,7 +44468,7 @@ window.CLUTCH_DATA = {
           "venue": "Veltins Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:29+09:00",
+            "at": "2026-12-03T08:18:46+09:00",
             "moneyline": {
               "away": -170,
               "draw": 310,
@@ -39884,6 +44521,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 12명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -39993,9 +44634,45 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "도르트문트는 분데스리가 선두(승점 24, 득실 +9)입니다. 원정에서 3승 2무를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "도르트문트는 분데스리가 선두(승점 24, 득실 +9)입니다. 원정에서 3승 2무를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Alexander Meyer",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Marcel Sabitzer",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1주"
+                  },
+                  {
+                    "player": "Konstantinos Karetsas",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1주"
+                  },
+                  {
+                    "player": "Samuele Inácio",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Justin Lerma",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Giannis Konstantelias",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 5월 말"
+                  },
+                  {
+                    "player": "Emre Can",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 6명 · 불확실 1명"
               },
               {
                 "abbr": "S04",
@@ -40089,9 +44766,41 @@ window.CLUTCH_DATA = {
                     "comp": "2026-27 German Cup"
                   }
                 ],
-                "focus": "샬케 04는 분데스리가 16위(승점 7, 득실 -13)로 하위권이고, 선두 도르트문트와는 승점 17점 차입니다. 홈에서 3무 2패를 기록 중이고, 최근 5경기는 1무 4패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "샬케 04는 분데스리가 16위(승점 7, 득실 -13)로 하위권이고, 선두 도르트문트와는 승점 17점 차입니다. 홈에서 3무 2패를 기록 중이고, 최근 5경기는 1무 4패입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Junior Dina Ebimbe",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Bryan Lasme",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Timo Becker",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Maximilian Wöber",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Ron Schallenberg",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Ayman Gülasi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 6명"
               }
             ],
             "keyPlayers": [
@@ -40144,7 +44853,7 @@ window.CLUTCH_DATA = {
               "**샬케 04** — 리그 16위, 승점 7, 득실 -13.",
               "**도르트문트** — 리그 1위, 승점 24, 득실 +9."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -40179,7 +44888,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5881249,
+            "fotmobSwapped": false
           }
         }
         /* SOCCER-AUTO 2026-12-06 END */
@@ -40202,7 +44913,7 @@ window.CLUTCH_DATA = {
           "venue": "San Mamés",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:24+09:00",
+            "at": "2026-12-03T08:18:36+09:00",
             "moneyline": {
               "away": -160,
               "draw": 340,
@@ -40255,6 +44966,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 9명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -40364,9 +45079,31 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "레알 마드리드는 라리가 2위(승점 36, 득실 +25)로 상위권이고, 선두 바르셀로나와는 승점 3점 차입니다. 원정에서 6승 2패를 기록 중이고, 최근 5경기는 4승 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "레알 마드리드는 라리가 2위(승점 36, 득실 +25)로 상위권이고, 선두 바르셀로나와는 승점 6점 차입니다. 원정에서 6승 2패를 기록 중이고, 최근 5경기는 4승 1패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Ibrahima Konaté",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Raúl Asencio",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Rodrygo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Endrick",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               },
               {
                 "abbr": "ATH",
@@ -40460,9 +45197,40 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "아틀레틱 빌바오는 라리가 8위(승점 19, 득실 +4)로 중위권이고, 선두 바르셀로나와는 승점 20점 차입니다. 홈에서 3승 2무 2패를 기록 중이고, 최근 5경기는 3승 1무 1패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "아틀레틱 빌바오는 라리가 8위(승점 19, 득실 +4)로 중위권이고, 선두 바르셀로나와는 승점 23점 차입니다. 홈에서 3승 2무 2패를 기록 중이고, 최근 5경기는 3승 1무 1패로 2연승 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Iñigo Ruiz de Galarreta",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Yuri Berchiche",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Daniel Vivian",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Maroan Sannadi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Gorka Guruzeta",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Unai Eguiluz",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -40508,7 +45276,7 @@ window.CLUTCH_DATA = {
               "**아틀레틱 빌바오** — 리그 8위, 승점 19, 득실 +4.",
               "**레알 마드리드** — 리그 2위, 승점 36, 득실 +25."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -40543,7 +45311,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868152,
+            "fotmobSwapped": false
           }
         },
         {
@@ -40557,17 +45327,17 @@ window.CLUTCH_DATA = {
           "venue": "Tottenham Hotspur Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:20+09:00",
+            "at": "2026-12-03T08:18:31+09:00",
             "moneyline": {
-              "away": 100,
+              "away": 105,
               "draw": 250,
-              "home": 270
+              "home": 255
             },
             "spread": {
               "homeLine": "+0.5",
               "awayLine": "-0.5",
-              "home": -130,
-              "away": -110
+              "home": -135,
+              "away": -105
             },
             "total": {
               "line": "2.5",
@@ -40575,9 +45345,9 @@ window.CLUTCH_DATA = {
               "under": -110
             },
             "implied": {
-              "away": 47.3,
+              "away": 46.2,
               "draw": 27.1,
-              "home": 25.6
+              "home": 26.7
             }
           },
           "away": {
@@ -40610,6 +45380,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -40621,7 +45395,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **토트넘 홋스퍼**(홈) 1.2골 · **아스널**(원정) 1.5골, 평균 실점은 홈 0.9골 · 원정 0.8골. 해외 배당을 확률로 환산하면 토트넘 홋스퍼 승 25.6% · 무 27.1% · 아스널 승 47.3%."
+              "text": "두 팀 평균 득점은 **토트넘 홋스퍼**(홈) 1.2골 · **아스널**(원정) 1.5골, 평균 실점은 홈 0.9골 · 원정 0.8골. 해외 배당을 확률로 환산하면 토트넘 홋스퍼 승 26.7% · 무 27.1% · 아스널 승 46.2%."
             }
           ],
           "preview": "프리미어리그에서는 토트넘 홋스퍼가 11위(승점 18, 득실 +3)로 중위권, 아스널이 1위(승점 30, 득실 +10)로 상위권입니다. 홈에서 토트넘 홋스퍼는 3승 1무 2패, 원정에서 아스널은 4승 2무 1패이고, 최근 5경기는 토트넘 홋스퍼 4승 1패, 아스널 2승 3무입니다. 두 팀 평균 득점을 합치면 2.7골, 평균 실점은 1.7골입니다.",
@@ -40719,9 +45493,25 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "아스널은 프리미어리그 선두(승점 30, 득실 +10)입니다. 원정에서 4승 2무 1패를 기록 중이고, 최근 5경기는 2승 3무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "아스널은 프리미어리그 선두(승점 30, 득실 +10)입니다. 원정에서 4승 2무 1패를 기록 중이고, 최근 5경기는 2승 3무입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Declan Rice",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Martín Zubimendi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Bukayo Saka",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 1명"
               },
               {
                 "abbr": "TOT",
@@ -40815,9 +45605,43 @@ window.CLUTCH_DATA = {
                     "comp": "EPL"
                   }
                 ],
-                "focus": "토트넘 홋스퍼는 프리미어리그 11위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 3승 1무 2패를 기록 중이고, 최근 5경기는 4승 1패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "토트넘 홋스퍼는 프리미어리그 11위(승점 18, 득실 +3)로 중위권이고, 선두 아스널과는 승점 12점 차입니다. 홈에서 3승 1무 2패를 기록 중이고, 최근 5경기는 4승 1패로 2연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Lucas Bergvall",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Tosin Adarabioyo",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Xavi Simons",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Mathys Tel",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Mykhaylo Mudryk",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Sávio",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 말"
+                  },
+                  {
+                    "player": "Wilson Odobert",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 3명"
               }
             ],
             "keyPlayers": [
@@ -40870,7 +45694,7 @@ window.CLUTCH_DATA = {
               "**토트넘 홋스퍼** — 리그 11위, 승점 18, 득실 +3.",
               "**아스널** — 리그 1위, 승점 30, 득실 +10."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -40905,7 +45729,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5795554,
+            "fotmobSwapped": false
           }
         },
         {
@@ -40919,7 +45745,7 @@ window.CLUTCH_DATA = {
           "venue": "URSAPHARM-Arena an der Kaiserlinde",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:29+09:00",
+            "at": "2026-12-03T08:18:46+09:00",
             "moneyline": {
               "away": -120,
               "draw": 310,
@@ -40972,6 +45798,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 3명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -41081,9 +45911,21 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "슈투트가르트는 분데스리가 9위(승점 14, 득실 0)로 중위권이고, 선두 도르트문트와는 승점 10점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "슈투트가르트는 분데스리가 9위(승점 14, 득실 0)로 중위권이고, 선두 도르트문트와는 승점 10점 차입니다. 원정에서 2승 1무 3패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Justin Diehl",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Yanik Spalt",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               },
               {
                 "abbr": "ELV",
@@ -41177,9 +46019,20 @@ window.CLUTCH_DATA = {
                     "comp": "2026-27 German Cup"
                   }
                 ],
-                "focus": "엘버스베르크는 분데스리가 13위(승점 13, 득실 -7)로 하위권이고, 선두 도르트문트와는 승점 11점 차입니다. 홈에서 3승 2패를 기록 중이고, 최근 5경기는 1승 4패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "엘버스베르크는 분데스리가 13위(승점 13, 득실 -7)로 하위권이고, 선두 도르트문트와는 승점 11점 차입니다. 홈에서 3승 2패를 기록 중이고, 최근 5경기는 1승 4패로 3연패 중입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nicholas Mickelson",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Noah Darvich",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 1명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -41232,7 +46085,9 @@ window.CLUTCH_DATA = {
               "**엘버스베르크** — 리그 13위, 승점 13, 득실 -7.",
               "**슈투트가르트** — 리그 9위, 승점 14, 득실 0."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다."
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
+            "fotmobId": 5881246,
+            "fotmobSwapped": false
           }
         },
         {
@@ -41246,7 +46101,7 @@ window.CLUTCH_DATA = {
           "venue": "Allianz Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:33+09:00",
+            "at": "2026-12-03T08:18:50+09:00",
             "moneyline": {
               "away": 550,
               "draw": 330,
@@ -41299,6 +46154,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 10명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -41408,9 +46267,35 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "우디네세는 세리에 A 17위(승점 9, 득실 -12)로 하위권이고, 선두 라치오와는 승점 26점 차입니다. 원정에서 1승 2무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "우디네세는 세리에 A 17위(승점 9, 득실 -12)로 하위권이고, 선두 라치오와는 승점 26점 차입니다. 원정에서 1승 2무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Matteo Palma",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Jakub Piotrowski",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Nicolò Bertola",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Idrissa Gueye",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Keinan Davis",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               },
               {
                 "abbr": "JUV",
@@ -41504,9 +46389,41 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "유벤투스는 세리에 A 7위(승점 21, 득실 +4)로 중위권이고, 선두 라치오와는 승점 14점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "유벤투스는 세리에 A 7위(승점 21, 득실 +4)로 중위권이고, 선두 라치오와는 승점 14점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Randal Kolo Muani",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Lloyd Kelly",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Kamil Grabara",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Khéphren Thuram-Ulien",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Manuel Locatelli",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 말"
+                  },
+                  {
+                    "player": "Kenan Yıldız",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 6명"
               }
             ],
             "keyPlayers": [
@@ -41559,7 +46476,7 @@ window.CLUTCH_DATA = {
               "**유벤투스** — 리그 7위, 승점 21, 득실 +4.",
               "**우디네세** — 리그 17위, 승점 9, 득실 -12."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -41594,7 +46511,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749775,
+            "fotmobSwapped": false
           }
         },
         {
@@ -41608,7 +46527,7 @@ window.CLUTCH_DATA = {
           "venue": "Estadio Coliseum",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:24+09:00",
+            "at": "2026-12-03T08:18:36+09:00",
             "moneyline": {
               "away": 215,
               "draw": 195,
@@ -41661,6 +46580,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 1.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 10명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -41770,9 +46693,41 @@ window.CLUTCH_DATA = {
                     "comp": "라리가"
                   }
                 ],
-                "focus": "발렌시아는 라리가 16위(승점 13, 득실 -11)로 하위권이고, 선두 바르셀로나와는 승점 26점 차입니다. 원정에서 3승 1무 2패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "발렌시아는 라리가 16위(승점 13, 득실 -11)로 하위권이고, 선두 바르셀로나와는 승점 29점 차입니다. 원정에서 3승 1무 2패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Guido Rodríguez",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Umar Sadiq",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Jesús Vázquez",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Dimitri Foulquier",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Diego López",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 중순"
+                  },
+                  {
+                    "player": "Sergi Canós",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 6명"
               },
               {
                 "abbr": "GET",
@@ -41866,9 +46821,31 @@ window.CLUTCH_DATA = {
                     "comp": "UECL"
                   }
                 ],
-                "focus": "헤타페는 라리가 17위(승점 13, 득실 -13)로 하위권이고, 선두 바르셀로나와는 승점 26점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 1무 4패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "헤타페는 라리가 17위(승점 13, 득실 -13)로 하위권이고, 선두 바르셀로나와는 승점 29점 차입니다. 홈에서 3승 3무 1패를 기록 중이고, 최근 5경기는 1무 4패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Mario Martín",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Daniel Carvajal",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Christantus Uche",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Juanmi",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               }
             ],
             "keyPlayers": [
@@ -41913,7 +46890,7 @@ window.CLUTCH_DATA = {
               "**헤타페** — 리그 17위, 승점 13, 득실 -13.",
               "**발렌시아** — 리그 16위, 승점 13, 득실 -11."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -41948,7 +46925,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868155,
+            "fotmobSwapped": false
           }
         },
         {
@@ -41962,7 +46941,7 @@ window.CLUTCH_DATA = {
           "venue": "San Siro",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:33+09:00",
+            "at": "2026-12-03T08:18:50+09:00",
             "moneyline": {
               "away": 1000,
               "draw": 500,
@@ -42015,6 +46994,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 11명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -42124,9 +47107,31 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "파르마는 세리에 A 19위(승점 8, 득실 -15)로 하위권이고, 선두 라치오와는 승점 27점 차입니다. 원정에서 1승 5패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "파르마는 세리에 A 19위(승점 8, 득실 -15)로 하위권이고, 선두 라치오와는 승점 27점 차입니다. 원정에서 1승 5패를 기록 중이고, 최근 5경기는 1승 1무 3패로 3연패 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Djibril Diallo",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Sascha Britschgi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Dominik Drobnič",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "David Romero",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               },
               {
                 "abbr": "MIL",
@@ -42220,9 +47225,54 @@ window.CLUTCH_DATA = {
                     "comp": "UEL"
                   }
                 ],
-                "focus": "AC 밀란은 세리에 A 4위(승점 30, 득실 +15)로 상위권이고, 선두 라치오와는 승점 5점 차입니다. 홈에서 5승 1패를 기록 중이고, 최근 5경기는 4승 1패로 4연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "AC 밀란은 세리에 A 4위(승점 30, 득실 +15)로 상위권이고, 선두 라치오와는 승점 5점 차입니다. 홈에서 5승 1패를 기록 중이고, 최근 5경기는 4승 1패로 4연승 중입니다. FotMob 기준 결장 7명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nirash Perera",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Pietro Terracciano",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Matteo Gabbia",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Strahinja Pavlović",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Alexis Saelemaekers",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Davide Bartesaghi",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Luka Modrić",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Ruben Loftus-Cheek",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Samuel Chukwueze",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  }
+                ],
+                "injurySummary": "결장 7명 · 불확실 2명"
               }
             ],
             "keyPlayers": [
@@ -42267,7 +47317,7 @@ window.CLUTCH_DATA = {
               "**AC 밀란** — 리그 4위, 승점 30, 득실 +15.",
               "**파르마** — 리그 19위, 승점 8, 득실 -15."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -42302,7 +47352,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749770,
+            "fotmobSwapped": false
           }
         },
         {
@@ -42316,7 +47368,7 @@ window.CLUTCH_DATA = {
           "venue": "Riyadh Air Metropolitano",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:24+09:00",
+            "at": "2026-12-03T08:18:36+09:00",
             "moneyline": {
               "away": 380,
               "draw": 330,
@@ -42353,7 +47405,7 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "아틀레티코 마드리드",
             "abbr": "ATM",
-            "record": "11승 1무 2패",
+            "record": "11승 1무 3패",
             "badges": [
               {
                 "text": "리그 3위",
@@ -42369,21 +47421,25 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 5명",
+              "tone": "warn"
             }
           ],
           "rows": [
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**아틀레티코 마드리드**(홈) 11승 1무 2패(리그 3위), 3연승, **레알 베티스**(원정) 8승 3무 3패(리그 4위), 최근 5경기 3승 1무 1패. 최근 맞대결은 2026.02.08에 열린 아틀레티코 마드리드 0-1 레알 베티스 경기입니다."
+              "text": "**아틀레티코 마드리드**(홈) 11승 1무 3패(리그 3위), 3연승, **레알 베티스**(원정) 8승 3무 3패(리그 4위), 최근 5경기 3승 1무 1패. 최근 맞대결은 2026.02.08에 열린 아틀레티코 마드리드 0-1 레알 베티스 경기입니다."
             },
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **아틀레티코 마드리드**(홈) 2.1골 · **레알 베티스**(원정) 1.5골, 평균 실점은 홈 0.9골 · 원정 1.2골. 해외 배당을 확률로 환산하면 아틀레티코 마드리드 승 58.3% · 무 22.0% · 레알 베티스 승 19.7%."
+              "text": "두 팀 평균 득점은 **아틀레티코 마드리드**(홈) 2.0골 · **레알 베티스**(원정) 1.5골, 평균 실점은 홈 0.9골 · 원정 1.2골. 해외 배당을 확률로 환산하면 아틀레티코 마드리드 승 58.3% · 무 22.0% · 레알 베티스 승 19.7%."
             }
           ],
-          "preview": "라리가에서는 아틀레티코 마드리드가 3위(승점 34, 득실 +17)로 상위권, 레알 베티스가 4위(승점 27, 득실 +4)로 상위권입니다. 홈에서 아틀레티코 마드리드는 4승 1무 1패, 원정에서 레알 베티스는 3승 3무 1패이고, 최근 5경기는 아틀레티코 마드리드 3승 2패, 레알 베티스 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 3.6골, 평균 실점은 2.1골입니다.",
+          "preview": "라리가에서는 아틀레티코 마드리드가 3위(승점 34, 득실 +16)로 상위권, 레알 베티스가 4위(승점 27, 득실 +4)로 상위권입니다. 홈에서 아틀레티코 마드리드는 4승 1무 1패, 원정에서 레알 베티스는 3승 3무 1패이고, 최근 5경기는 아틀레티코 마드리드 3승 2패, 레알 베티스 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 3.5골, 평균 실점은 2.1골입니다.",
           "details": {
             "teams": [
               {
@@ -42478,15 +47534,22 @@ window.CLUTCH_DATA = {
                     "comp": "코파델레이"
                   }
                 ],
-                "focus": "레알 베티스는 라리가 4위(승점 27, 득실 +4)로 상위권이고, 선두 바르셀로나와는 승점 12점 차입니다. 원정에서 3승 3무 1패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "레알 베티스는 라리가 4위(승점 27, 득실 +4)로 상위권이고, 선두 바르셀로나와는 승점 15점 차입니다. 원정에서 3승 3무 1패를 기록 중이고, 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Giovani Lo Celso",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  }
+                ],
+                "injurySummary": "결장 1명"
               },
               {
                 "abbr": "ATM",
                 "name": "아틀레티코 마드리드",
                 "side": "home",
-                "record": "11승 1무 2패",
+                "record": "11승 1무 3패",
                 "venueRecord": "홈 4승 1무 1패",
                 "badges": [
                   {
@@ -42497,7 +47560,7 @@ window.CLUTCH_DATA = {
                 "cells": [
                   {
                     "label": "시즌 전적",
-                    "value": "11승 1무 2패"
+                    "value": "11승 1무 3패"
                   },
                   {
                     "label": "리그 순위",
@@ -42509,17 +47572,17 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "득실차",
-                    "value": "+17"
+                    "value": "+16"
                   },
                   {
                     "label": "최근 흐름",
-                    "value": "승-승-승-패-패"
+                    "value": "패-승-승-승-패"
                   }
                 ],
                 "nums": [
                   {
                     "label": "평균 득점",
-                    "value": "2.1골"
+                    "value": "2.0골"
                   },
                   {
                     "label": "평균 실점",
@@ -42527,7 +47590,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "득실차",
-                    "value": "+17"
+                    "value": "+16"
                   }
                 ],
                 "streak": "3연승",
@@ -42574,9 +47637,31 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "아틀레티코 마드리드는 라리가 3위(승점 34, 득실 +17)로 상위권이고, 선두 바르셀로나와는 승점 5점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 3승 2패로 3연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "아틀레티코 마드리드는 라리가 3위(승점 34, 득실 +16)로 상위권이고, 선두 바르셀로나와는 승점 8점 차입니다. 홈에서 4승 1무 1패를 기록 중이고, 최근 5경기는 3승 2패로 3연승 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jorge Domínguez",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Cristian Romero",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Ademola Lookman",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Alexander Sørloth",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               }
             ],
             "keyPlayers": [
@@ -42619,10 +47704,10 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "**아틀레티코 마드리드** — 리그 3위, 승점 34, 득실 +17.",
+              "**아틀레티코 마드리드** — 리그 3위, 승점 34, 득실 +16.",
               "**레알 베티스** — 리그 4위, 승점 27, 득실 +4."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -42657,7 +47742,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868153,
+            "fotmobSwapped": false
           }
         }
         /* SOCCER-AUTO 2026-12-07 END */,
@@ -42922,7 +48009,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -43212,7 +48299,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 3경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -43497,7 +48584,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -43750,6 +48837,13 @@ window.CLUTCH_DATA = {
                 "injuryPpg": 8.6,
                 "injuries": [
                   {
+                    "player": "Josh Hart",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "G",
+                    "line": "팀 내 6옵션 · 7.1점 · 6.9리바운드"
+                  },
+                  {
                     "player": "Jordan Clarkson",
                     "status": "OUT",
                     "note": "결장",
@@ -43762,13 +48856,6 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "C",
                     "line": "팀 내 11옵션 · 3.7점 · 7.4리바운드"
-                  },
-                  {
-                    "player": "Josh Hart",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "G",
-                    "line": "팀 내 6옵션 · 7.1점 · 6.9리바운드"
                   }
                 ]
               }
@@ -43781,7 +48868,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -44083,7 +49170,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -44350,7 +49437,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -44612,7 +49699,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-07 END */
@@ -44923,7 +50010,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 1승 7패·7위·승점 2, 한국전력(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -45225,7 +50312,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 3승 5패·4위·승점 9, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -45242,7 +50329,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Pier Luigi Penzo",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:34+09:00",
+            "at": "2026-12-03T08:18:53+09:00",
             "moneyline": {
               "away": 195,
               "draw": 230,
@@ -45295,6 +50382,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 7명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -45404,9 +50495,35 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "사수올로는 세리에 A 18위(승점 9, 득실 -15)로 하위권이고, 선두 라치오와는 승점 26점 차입니다. 원정에서 1무 5패를 기록 중이고, 최근 5경기는 1무 4패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "사수올로는 세리에 A 18위(승점 9, 득실 -15)로 하위권이고, 선두 라치오와는 승점 26점 차입니다. 원정에서 1무 5패를 기록 중이고, 최근 5경기는 1무 4패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Cristian Volpato",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Vasilije Adžić",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Fedde Leysen",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Daniel Boloca",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Ismaël Koné",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               },
               {
                 "abbr": "VEN",
@@ -45500,9 +50617,30 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "베네치아는 세리에 A 20위(승점 7, 득실 -17)로 하위권이고, 선두 라치오와는 승점 28점 차입니다. 홈에서 2승 1무 4패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "베네치아는 세리에 A 20위(승점 7, 득실 -17)로 하위권이고, 선두 라치오와는 승점 28점 차입니다. 홈에서 2승 1무 4패를 기록 중이고, 최근 5경기는 1승 1무 3패입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Matías Moreno",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Thierry Correia",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Bartol Franjić",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Marin Šverko",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  }
+                ],
+                "injurySummary": "결장 3명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -45548,7 +50686,7 @@ window.CLUTCH_DATA = {
               "**베네치아** — 리그 20위, 승점 7, 득실 -17.",
               "**사수올로** — 리그 18위, 승점 9, 득실 -15."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -45565,7 +50703,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 2차례 맞대결"
-            }
+            },
+            "fotmobId": 5749779,
+            "fotmobSwapped": false
           }
         },
         {
@@ -45579,7 +50719,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Artemio Franchi",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:34+09:00",
+            "at": "2026-12-03T08:18:53+09:00",
             "moneyline": {
               "away": 370,
               "draw": 280,
@@ -45632,6 +50772,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -45741,9 +50885,31 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "칼리아리는 세리에 A 12위(승점 16, 득실 -8)로 중위권이고, 선두 라치오와는 승점 19점 차입니다. 원정에서 3승 4패를 기록 중이고, 최근 5경기는 1승 4패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "칼리아리는 세리에 A 12위(승점 16, 득실 -8)로 중위권이고, 선두 라치오와는 승점 19점 차입니다. 원정에서 3승 4패를 기록 중이고, 최근 5경기는 1승 4패로 2연패 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Yerry Mina",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Raphael Kofler",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Joseph Liteta",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  },
+                  {
+                    "player": "Mattia Felici",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               },
               {
                 "abbr": "FIO",
@@ -45837,9 +51003,35 @@ window.CLUTCH_DATA = {
                     "comp": "세리에A"
                   }
                 ],
-                "focus": "피오렌티나는 세리에 A 16위(승점 9, 득실 -12)로 하위권이고, 선두 라치오와는 승점 26점 차입니다. 홈에서 3무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "피오렌티나는 세리에 A 16위(승점 9, 득실 -12)로 하위권이고, 선두 라치오와는 승점 26점 차입니다. 홈에서 3무 3패를 기록 중이고, 최근 5경기는 1승 2무 2패로 2연패 중입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Federico Croci",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "David de Gea",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Viery",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Marin Pongračić",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Fabiano Parisi",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -45892,7 +51084,7 @@ window.CLUTCH_DATA = {
               "**피오렌티나** — 리그 16위, 승점 9, 득실 -12.",
               "**칼리아리** — 리그 12위, 승점 16, 득실 -8."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -45927,7 +51119,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5749772,
+            "fotmobSwapped": false
           }
         },
         {
@@ -45941,7 +51135,7 @@ window.CLUTCH_DATA = {
           "venue": "Ramón Sánchez Pizjuán Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:26+09:00",
+            "at": "2026-12-03T08:18:39+09:00",
             "moneyline": {
               "away": 600,
               "draw": 350,
@@ -45994,6 +51188,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 2.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -46103,9 +51301,29 @@ window.CLUTCH_DATA = {
                     "comp": "코파델레이"
                   }
                 ],
-                "focus": "말라가는 라리가 20위(승점 5, 득실 -16)로 하위권이고, 선두 바르셀로나와는 승점 34점 차입니다. 원정에서 2무 5패를 기록 중이고, 최근 5경기는 1승 4패로 4연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "말라가는 라리가 20위(승점 5, 득실 -16)로 하위권이고, 선두 바르셀로나와는 승점 37점 차입니다. 원정에서 2무 5패를 기록 중이고, 최근 5경기는 1승 4패로 4연패 중입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Joaquín Muñoz",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Rafita",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Julen Lobete",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Aarón Ochoa",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 2명"
               },
               {
                 "abbr": "SEV",
@@ -46199,9 +51417,31 @@ window.CLUTCH_DATA = {
                     "comp": "코파델레이"
                   }
                 ],
-                "focus": "세비야는 라리가 5위(승점 22, 득실 0)로 상위권이고, 선두 바르셀로나와는 승점 17점 차입니다. 홈에서 3승 2무 2패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "세비야는 라리가 5위(승점 22, 득실 0)로 상위권이고, 선두 바르셀로나와는 승점 20점 차입니다. 홈에서 3승 2무 2패를 기록 중이고, 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "José Ángel Carmona",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Alfon González",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Miguel Sierra",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Marcão",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 4명"
               }
             ],
             "keyPlayers": [
@@ -46253,7 +51493,7 @@ window.CLUTCH_DATA = {
               "**세비야** — 리그 5위, 승점 22, 득실 0.",
               "**말라가** — 리그 20위, 승점 5, 득실 -16."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -46288,7 +51528,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 5868159,
+            "fotmobSwapped": false
           }
         }
         /* SOCCER-AUTO 2026-12-08 END */,
@@ -46552,7 +51794,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -46833,7 +52075,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -47099,7 +52341,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -47392,7 +52634,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-03 07:17 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-03 08:18 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-08 END */
@@ -47703,7 +52945,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 6패·6위·승점 9, 삼성화재(원정) 6승 2패·1위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -48005,7 +53247,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 5패·6위·승점 8, SOOP(원정) 1승 7패·7위·승점 4."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 07:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 08:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-09 END */,
@@ -48022,17 +53264,17 @@ window.CLUTCH_DATA = {
           "venue": "Viking Stadion",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
-              "away": 135,
-              "draw": 290,
-              "home": 170
+              "away": 140,
+              "draw": 285,
+              "home": 165
             },
             "spread": {
               "homeLine": "+0.5",
               "awayLine": "-0.5",
-              "home": -175,
-              "away": 120
+              "home": -180,
+              "away": 125
             },
             "total": {
               "line": "3.5",
@@ -48040,9 +53282,9 @@ window.CLUTCH_DATA = {
               "under": -115
             },
             "implied": {
-              "away": 40.4,
-              "draw": 24.4,
-              "home": 35.2
+              "away": 39.5,
+              "draw": 24.6,
+              "home": 35.8
             }
           },
           "away": {
@@ -48075,6 +53317,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 8명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -48086,7 +53332,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **바이킹**(홈) 1.8골 · **페예노르트**(원정) 0.8골, 평균 실점은 홈 2.4골 · 원정 2.4골. 해외 배당을 확률로 환산하면 바이킹 승 35.2% · 무 24.4% · 페예노르트 승 40.4%."
+              "text": "두 팀 평균 득점은 **바이킹**(홈) 1.8골 · **페예노르트**(원정) 0.8골, 평균 실점은 홈 2.4골 · 원정 2.4골. 해외 배당을 확률로 환산하면 바이킹 승 35.8% · 무 24.6% · 페예노르트 승 39.5%."
             }
           ],
           "preview": "바이킹은 노르웨이 엘리테세리엔 2위(승점 65, 득실 +46)로 상위권이고, 이 대회에서는 1승 1무 3패(27위)입니다. 페예노르트는 에레디비시 6위(승점 26, 득실 +18)로 상위권이고, 이 대회에서는 1승 4패(32위)입니다. 최근 5경기는 바이킹 3승 2패, 페예노르트 1무 4패이고, 두 팀 평균 득점을 합치면 2.6골, 평균 실점은 4.8골입니다.",
@@ -48184,9 +53430,36 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "페예노르트는 에레디비시 6위(승점 26, 득실 +18)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 4패(승점 3, 32위)입니다. 최근 5경기는 1무 4패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "페예노르트는 에레디비시 6위(승점 26, 득실 +18)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 4패(승점 3, 32위)입니다. 최근 5경기는 1무 4패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jakub Moder",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Jeremiah St. Juste",
+                    "status": "OUT",
+                    "line": "복귀 예상 Day to day"
+                  },
+                  {
+                    "player": "Jordan Bos",
+                    "status": "OUT",
+                    "line": "복귀 예상 Day to day"
+                  },
+                  {
+                    "player": "Bart Nieuwkoop",
+                    "status": "OUT",
+                    "line": "복귀 예상 Day to day"
+                  },
+                  {
+                    "player": "Thomas Beelen",
+                    "status": "OUT",
+                    "line": "복귀 예상 Day to day"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               },
               {
                 "abbr": "VFK",
@@ -48280,9 +53553,26 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "바이킹은 노르웨이 엘리테세리엔 2위(승점 65, 득실 +46)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 1무 3패(승점 4, 27위)입니다. 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "바이킹은 노르웨이 엘리테세리엔 2위(승점 65, 득실 +46)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 1무 3패(승점 4, 27위)입니다. 최근 5경기는 3승 2패입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Sondre Bjørshol",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Nicholas D'Agostino",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Martin Roseth",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 3명"
               }
             ],
             "keyPlayers": [
@@ -48328,7 +53618,9 @@ window.CLUTCH_DATA = {
               "**바이킹** — 리그 27위, 승점 4, 득실 -3.",
               "**페예노르트** — 리그 32위, 승점 3, 득실 -8."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다."
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
+            "fotmobId": 6106419,
+            "fotmobSwapped": false
           }
         },
         {
@@ -48342,7 +53634,7 @@ window.CLUTCH_DATA = {
           "venue": "Estadio de la Cerámica",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 1000,
               "draw": 650,
@@ -48395,6 +53687,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -48504,9 +53800,16 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "사바흐는 챔피언스리그 리그 페이즈에서 1승 4패(승점 3, 33위)입니다. 최근 5경기는 1승 4패로 3연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "사바흐는 챔피언스리그 리그 페이즈에서 1승 4패(승점 3, 33위)입니다. 최근 5경기는 1승 4패로 3연패 중입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Aden McCarthy",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 1명"
               },
               {
                 "abbr": "VIL",
@@ -48600,9 +53903,36 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "비야레알은 라리가 10위(승점 18, 득실 +2)로 중위권이고, 챔피언스리그 리그 페이즈에서는 2승 3패(승점 6, 24위)입니다. 최근 5경기는 3승 2패로 2연승 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "비야레알은 라리가 10위(승점 18, 득실 +2)로 중위권이고, 챔피언스리그 리그 페이즈에서는 2승 3패(승점 6, 24위)입니다. 최근 5경기는 3승 2패로 2연승 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Renato Veiga",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Nathan Saliba",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Juan Foyth",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Alassane Diatta",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Ilias Akhomach",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 5명"
               }
             ],
             "keyPlayers": [
@@ -48655,7 +53985,9 @@ window.CLUTCH_DATA = {
               "**비야레알** — 리그 24위, 승점 6, 득실 -5.",
               "**사바흐** — 리그 33위, 승점 3, 득실 -9."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다."
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
+            "fotmobId": 6106329,
+            "fotmobSwapped": false
           }
         },
         {
@@ -48669,7 +54001,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Diego Armando Maradona",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 290,
               "draw": 330,
@@ -48722,6 +54054,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -48831,9 +54167,16 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "클럽 브뤼헤는 벨기에 프로리그 2위(승점 31, 득실 +20)로 상위권이고, 챔피언스리그 리그 페이즈에서는 3승 2패(승점 9, 13위)입니다. 최근 5경기는 2승 1무 2패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "클럽 브뤼헤는 벨기에 프로리그 2위(승점 31, 득실 +20)로 상위권이고, 챔피언스리그 리그 페이즈에서는 3승 2패(승점 9, 13위)입니다. 최근 5경기는 2승 1무 2패로 2연패 중입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Joel Ordóñez",
+                    "status": "OUT",
+                    "line": "복귀 예상 Day to day"
+                  }
+                ],
+                "injurySummary": "결장 1명"
               },
               {
                 "abbr": "NAP",
@@ -48927,9 +54270,40 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "나폴리는 세리에 A 8위(승점 19, 득실 +5)로 중위권이고, 챔피언스리그 리그 페이즈에서는 1승 1무 3패(승점 4, 28위)입니다. 최근 5경기는 1승 3무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "나폴리는 세리에 A 8위(승점 19, 득실 +5)로 중위권이고, 챔피언스리그 리그 페이즈에서는 1승 1무 3패(승점 4, 28위)입니다. 최근 5경기는 1승 3무 1패입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Kevin De Bruyne",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Antonio Vergara",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Alex Meret",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Stanislav Lobotka",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Alisson Santos",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Alessandro Buongiorno",
+                    "status": "DOUBTFUL"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -48982,7 +54356,7 @@ window.CLUTCH_DATA = {
               "**나폴리** — 리그 28위, 승점 4, 득실 -5.",
               "**클럽 브뤼헤** — 리그 13위, 승점 9, 득실 +1."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -48999,7 +54373,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 2차례 맞대결"
-            }
+            },
+            "fotmobId": 6106319,
+            "fotmobSwapped": false
           }
         },
         {
@@ -49013,7 +54389,7 @@ window.CLUTCH_DATA = {
           "venue": "OPAP Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 160,
               "draw": 260,
@@ -49066,6 +54442,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -49175,9 +54555,26 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "갈라타사라이는 터키 쉬페르리그 선두(승점 32, 득실 +13)이고, 챔피언스리그 리그 페이즈에서는 3승 2패(승점 9, 14위)입니다. 최근 5경기는 4승 1무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "갈라타사라이는 터키 쉬페르리그 선두(승점 32, 득실 +13)이고, 챔피언스리그 리그 페이즈에서는 3승 2패(승점 9, 14위)입니다. 최근 5경기는 4승 1무입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Roland Sallai",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Rafael Leão",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  },
+                  {
+                    "player": "Victor Osimhen",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  }
+                ],
+                "injurySummary": "결장 3명"
               },
               {
                 "abbr": "AEK",
@@ -49271,9 +54668,26 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "AEK 아테네는 그리스 슈퍼리그 3위(승점 26, 득실 +19)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 4패(승점 3, 31위)입니다. 최근 5경기는 3승 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "AEK 아테네는 그리스 슈퍼리그 3위(승점 26, 득실 +19)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 4패(승점 3, 31위)입니다. 최근 5경기는 3승 2패입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Barnabás Varga",
+                    "status": "OUT",
+                    "line": "복귀 시점 미정"
+                  },
+                  {
+                    "player": "Kervin Arriaga",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  },
+                  {
+                    "player": "Oleksandr Zubkov",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 3명"
               }
             ],
             "keyPlayers": [
@@ -49318,7 +54732,7 @@ window.CLUTCH_DATA = {
               "**AEK 아테네** — 리그 31위, 승점 3, 득실 -7.",
               "**갈라타사라이** — 리그 14위, 승점 9, 득실 0."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -49329,7 +54743,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 1차례 맞대결"
-            }
+            },
+            "fotmobId": 6106403,
+            "fotmobSwapped": false
           }
         },
         {
@@ -49343,7 +54759,7 @@ window.CLUTCH_DATA = {
           "venue": "Spotify Camp Nou",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 265,
               "draw": 350,
@@ -49396,6 +54812,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 4.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 7명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -49410,7 +54830,7 @@ window.CLUTCH_DATA = {
               "text": "두 팀 평균 득점은 **바르셀로나**(홈) 3.6골 · **맨체스터 시티**(원정) 2.8골, 평균 실점은 홈 1.4골 · 원정 1.8골. 해외 배당을 확률로 환산하면 바르셀로나 승 53.2% · 무 20.9% · 맨체스터 시티 승 25.8%."
             }
           ],
-          "preview": "바르셀로나는 라리가 선두(승점 39, 득실 +40)이고, 이 대회에서는 4승 1패(4위)입니다. 맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 이 대회에서는 3승 1무 1패(8위)입니다. 최근 5경기는 바르셀로나 5연승, 맨체스터 시티 1승 3무 1패이고, 두 팀 평균 득점을 합치면 6.4골, 평균 실점은 3.2골입니다.",
+          "preview": "바르셀로나는 라리가 선두(승점 42, 득실 +41)이고, 이 대회에서는 4승 1패(4위)입니다. 맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 이 대회에서는 3승 1무 1패(8위)입니다. 최근 5경기는 바르셀로나 5연승, 맨체스터 시티 1승 3무 1패이고, 두 팀 평균 득점을 합치면 6.4골, 평균 실점은 3.2골입니다.",
           "details": {
             "teams": [
               {
@@ -49505,9 +54925,20 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 챔피언스리그 리그 페이즈에서는 3승 1무 1패(승점 10, 8위)입니다. 최근 5경기는 1승 3무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 챔피언스리그 리그 페이즈에서는 3승 1무 1패(승점 10, 8위)입니다. 최근 5경기는 1승 3무 1패입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Rayan Cherki",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Antoine Semenyo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 1명 · 불확실 1명"
               },
               {
                 "abbr": "BAR",
@@ -49601,9 +55032,49 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "바르셀로나는 라리가 선두(승점 39, 득실 +40)이고, 챔피언스리그 리그 페이즈에서는 4승 1패(승점 12, 4위)입니다. 최근 5경기는 5연승입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "바르셀로나는 라리가 선두(승점 42, 득실 +41)이고, 챔피언스리그 리그 페이즈에서는 4승 1패(승점 12, 4위)입니다. 최근 5경기는 5연승입니다. FotMob 기준 결장 6명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Jordi Pesquer",
+                    "status": "OUT",
+                    "line": "대표팀 차출"
+                  },
+                  {
+                    "player": "Lamine Yamal",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Andreas Christensen",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Frenkie de Jong",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Marc Bernal",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Hamza Abdelkarim",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Xavi Espart",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Roony Bardghji",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 말"
+                  }
+                ],
+                "injurySummary": "결장 6명 · 불확실 2명"
               }
             ],
             "keyPlayers": [
@@ -49656,7 +55127,7 @@ window.CLUTCH_DATA = {
               "**바르셀로나** — 리그 4위, 승점 12, 득실 +11.",
               "**맨체스터 시티** — 리그 8위, 승점 10, 득실 +5."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -49691,7 +55162,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 5차례 맞대결"
-            }
+            },
+            "fotmobId": 6106262,
+            "fotmobSwapped": false
           }
         },
         {
@@ -49705,7 +55178,7 @@ window.CLUTCH_DATA = {
           "venue": "Villa Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": -115,
               "draw": 300,
@@ -49758,6 +55231,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 5명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -49867,9 +55344,26 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "파리 생제르맹은 리그 1 선두(승점 29, 득실 +15)이고, 챔피언스리그 리그 페이즈에서는 4승 1무(승점 13, 2위)입니다. 최근 5경기는 4승 1무입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "파리 생제르맹은 리그 1 선두(승점 29, 득실 +15)이고, 챔피언스리그 리그 페이즈에서는 4승 1무(승점 13, 2위)입니다. 최근 5경기는 4승 1무입니다. FotMob 기준 결장 3명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nuno Mendes",
+                    "status": "OUT",
+                    "line": "복귀 예상 몇 주"
+                  },
+                  {
+                    "player": "Désiré Doué",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  },
+                  {
+                    "player": "Khvicha Kvaratskhelia",
+                    "status": "OUT",
+                    "line": "시즌 아웃"
+                  }
+                ],
+                "injurySummary": "결장 3명"
               },
               {
                 "abbr": "AVL",
@@ -49963,9 +55457,21 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "애스턴 빌라는 프리미어리그 12위(승점 18, 득실 -2)로 중위권이고, 챔피언스리그 리그 페이즈에서는 3승 2패(승점 9, 11위)입니다. 최근 5경기는 3무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "애스턴 빌라는 프리미어리그 12위(승점 18, 득실 -2)로 중위권이고, 챔피언스리그 리그 페이즈에서는 3승 2패(승점 9, 11위)입니다. 최근 5경기는 3무 2패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Matteo Ruggeri",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Amadou Onana",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 4월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               }
             ],
             "keyPlayers": [
@@ -50018,7 +55524,7 @@ window.CLUTCH_DATA = {
               "**애스턴 빌라** — 리그 11위, 승점 9, 득실 +5.",
               "**파리 생제르맹** — 리그 2위, 승점 13, 득실 +15."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -50041,7 +55547,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 3차례 맞대결"
-            }
+            },
+            "fotmobId": 6106282,
+            "fotmobSwapped": false
           }
         },
         {
@@ -50055,7 +55563,7 @@ window.CLUTCH_DATA = {
           "venue": "Old Trafford",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 225,
               "draw": 320,
@@ -50108,6 +55616,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 6명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -50217,9 +55729,21 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "RB 라이프치히는 분데스리가 4위(승점 22, 득실 +18)로 상위권이고, 챔피언스리그 리그 페이즈에서는 2승 3패(승점 6, 23위)입니다. 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "RB 라이프치히는 분데스리가 4위(승점 22, 득실 +18)로 상위권이고, 챔피언스리그 리그 페이즈에서는 2승 3패(승점 6, 23위)입니다. 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Marc Guiu",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Assan Ouédraogo",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 말"
+                  }
+                ],
+                "injurySummary": "결장 2명"
               },
               {
                 "abbr": "MAN",
@@ -50313,9 +55837,35 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "맨체스터 유나이티드는 프리미어리그 19위(승점 8, 득실 -14)로 하위권이고, 챔피언스리그 리그 페이즈에서는 2승 1무 2패(승점 7, 19위)입니다. 최근 5경기는 1승 2무 2패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "맨체스터 유나이티드는 프리미어리그 19위(승점 8, 득실 -14)로 하위권이고, 챔피언스리그 리그 페이즈에서는 2승 1무 2패(승점 7, 19위)입니다. 최근 5경기는 1승 2무 2패입니다. FotMob 기준 결장 4명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Noussair Mazraoui",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Carlos Baleba",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Marcus Rashford",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Benjamin Šeško",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Manuel Ugarte",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 4월 초"
+                  }
+                ],
+                "injurySummary": "결장 4명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -50368,7 +55918,7 @@ window.CLUTCH_DATA = {
               "**맨체스터 유나이티드** — 리그 19위, 승점 7, 득실 0.",
               "**RB 라이프치히** — 리그 23위, 승점 6, 득실 -4."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -50385,7 +55935,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 2차례 맞대결"
-            }
+            },
+            "fotmobId": 6106292,
+            "fotmobSwapped": false
           }
         },
         {
@@ -50399,7 +55951,7 @@ window.CLUTCH_DATA = {
           "venue": "Olimpico",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 400,
               "draw": 350,
@@ -50452,6 +56004,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 3명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -50561,9 +56117,16 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "스포르팅 CP은 포르투갈 프리메이라리가 3위(승점 24, 득실 +11)로 상위권이고, 챔피언스리그 리그 페이즈에서는 3승 1무 1패(승점 10, 9위)입니다. 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "스포르팅 CP은 포르투갈 프리메이라리가 3위(승점 24, 득실 +11)로 상위권이고, 챔피언스리그 리그 페이즈에서는 3승 1무 1패(승점 10, 9위)입니다. 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 1명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Nuno Santos",
+                    "status": "OUT",
+                    "line": "복귀 예상 Day to day"
+                  }
+                ],
+                "injurySummary": "결장 1명"
               },
               {
                 "abbr": "ROMA",
@@ -50657,9 +56220,33 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "AS 로마는 세리에 A 2위(승점 33, 득실 +29)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 2무 2패(승점 5, 25위)입니다. 최근 5경기는 3승 1무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "AS 로마는 세리에 A 2위(승점 33, 득실 +29)로 상위권이고, 챔피언스리그 리그 페이즈에서는 1승 2무 2패(승점 5, 25위)입니다. 최근 5경기는 3승 1무 1패입니다. FotMob 기준 결장 2명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Pierluigi Gollini",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Manu Koné",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Donyell Malen",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Devyne Rensch",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Lorenzo Pellegrini",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 중순"
+                  }
+                ],
+                "injurySummary": "결장 2명 · 불확실 3명"
               }
             ],
             "keyPlayers": [
@@ -50711,7 +56298,7 @@ window.CLUTCH_DATA = {
               "**AS 로마** — 리그 25위, 승점 5, 득실 +2.",
               "**스포르팅 CP** — 리그 9위, 승점 10, 득실 +4."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
             "h2h": {
               "games": [
                 {
@@ -50734,7 +56321,9 @@ window.CLUTCH_DATA = {
                 }
               ],
               "summary": "최근 3차례 맞대결"
-            }
+            },
+            "fotmobId": 6106275,
+            "fotmobSwapped": false
           }
         },
         {
@@ -50748,7 +56337,7 @@ window.CLUTCH_DATA = {
           "venue": "Allianz Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-03T07:17:07+09:00",
+            "at": "2026-12-03T08:18:14+09:00",
             "moneyline": {
               "away": 1200,
               "draw": 750,
@@ -50801,6 +56390,10 @@ window.CLUTCH_DATA = {
             {
               "text": "오버언더 3.5골",
               "tone": "info"
+            },
+            {
+              "text": "결장 14명",
+              "tone": "warn"
             }
           ],
           "rows": [
@@ -50910,9 +56503,44 @@ window.CLUTCH_DATA = {
                     "comp": "UCL"
                   }
                 ],
-                "focus": "슬라비아 프라하는 챔피언스리그 리그 페이즈에서 1무 4패(승점 1, 35위)입니다. 최근 5경기는 1무 4패로 2연패 중입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "슬라비아 프라하는 챔피언스리그 리그 페이즈에서 1무 4패(승점 1, 35위)입니다. 최근 5경기는 1무 4패로 2연패 중입니다. FotMob 기준 결장 5명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Toumani Diakité",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Lukás Provod",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Stepán Chaloupek",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 중순"
+                  },
+                  {
+                    "player": "Danijel Šturm",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Eliás Piták",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Adonija Ouanda",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  },
+                  {
+                    "player": "Igoh Ogbu",
+                    "status": "OUT",
+                    "line": "복귀 예상 2026년 12월 초"
+                  }
+                ],
+                "injurySummary": "결장 5명 · 불확실 2명"
               },
               {
                 "abbr": "MUN",
@@ -51006,9 +56634,60 @@ window.CLUTCH_DATA = {
                     "comp": "분데스리가"
                   }
                 ],
-                "focus": "바이에른 뮌헨은 분데스리가 2위(승점 23, 득실 +20)로 상위권이고, 챔피언스리그 리그 페이즈에서는 2승 2무 1패(승점 8, 15위)입니다. 최근 5경기는 2승 2무 1패입니다. 결장 명단은 경기 전 확정 발표로 확인해야 합니다.",
-                "injuryNote": "결장 명단을 확인하지 못했습니다(FotMob 응답 없음).",
-                "injuries": []
+                "focus": "바이에른 뮌헨은 분데스리가 2위(승점 23, 득실 +20)로 상위권이고, 챔피언스리그 리그 페이즈에서는 2승 2무 1패(승점 8, 15위)입니다. 최근 5경기는 2승 2무 1패입니다. FotMob 기준 결장 9명입니다.",
+                "injuryNote": "FotMob 결장 명단(2026-12-03 08:21) 기준입니다.",
+                "injuries": [
+                  {
+                    "player": "Joshua Kimmich",
+                    "status": "OUT",
+                    "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
+                  },
+                  {
+                    "player": "Dayot Upamecano",
+                    "status": "DOUBTFUL"
+                  },
+                  {
+                    "player": "Jonas Urbig",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Konrad Laimer",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Jamal Musiala",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Harry Kane",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 3월 초"
+                  },
+                  {
+                    "player": "Alphonso Davies",
+                    "status": "OUT",
+                    "line": "복귀 예상 약 1~2주"
+                  },
+                  {
+                    "player": "Manuel Neuer",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 1월 초"
+                  },
+                  {
+                    "player": "Serge Gnabry",
+                    "status": "OUT",
+                    "line": "훈련 복귀"
+                  },
+                  {
+                    "player": "Ismael Saibari",
+                    "status": "OUT",
+                    "line": "복귀 예상 2027년 2월 초"
+                  }
+                ],
+                "injurySummary": "결장 9명 · 불확실 1명"
               }
             ],
             "keyPlayers": [
@@ -51052,7 +56731,9 @@ window.CLUTCH_DATA = {
               "**바이에른 뮌헨** — 리그 15위, 승점 8, 득실 +6.",
               "**슬라비아 프라하** — 리그 35위, 승점 1, 득실 -5."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-03 07:17 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다."
+            "note": "일정·전적·순위는 ESPN 2026-12-03 08:18 기준입니다. 부상·결장 명단과 선수 평점은 FotMob 2026-12-03 08:21 기준입니다.",
+            "fotmobId": 6106241,
+            "fotmobSwapped": false
           }
         }
         /* SOCCER-AUTO 2026-12-09 END */
