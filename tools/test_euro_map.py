@@ -89,8 +89,8 @@ class AggregateTest(unittest.TestCase):
         out = self.agg([bet("u1", [pick("EPL"), pick("EPL", game="g2")])])
         self.assertEqual(out["leagues"]["EPL"]["standings"][0]["wins"], 2)
 
-    def test_tie_breaks_rate_then_profit(self):
-        # 적중 2회 동률: 적중률 높은 쪽 → 그래도 같으면 순수익 높은 쪽.
+    def test_tie_breaks_rate_then_total_profit(self):
+        # 적중 2회 동률: 적중률 높은 쪽 → 그래도 같으면 총 수익(users.totalProfit) 높은 쪽.
         a = bet("ua", [pick("EPL")], outcomes=["win"], payout=2000, stake=1000)     # 1/1 = 100%
         a2 = bet("ua", [pick("EPL", game="g2")], outcomes=["win"], payout=2000, stake=1000)
         b = bet("ub", [pick("EPL")], outcomes=["win"], payout=1500, stake=1000)     # 1/1 = 100%, 수익 낮음
@@ -98,10 +98,11 @@ class AggregateTest(unittest.TestCase):
         c = bet("uc", [pick("EPL")], outcomes=["win"], payout=3000, stake=1000)
         c2 = bet("uc", [pick("EPL", game="g2")], outcomes=["win"], payout=3000, stake=1000)
         c3 = bet("uc", [pick("EPL", game="g3")], outcomes=["loss"], status="lost", payout=0, stake=1000)
-        # a·b·c 모두 2회 적중. 적중률 a=b=100%, c=66.7% → c 가 뒤. 그다음 수익 a > b.
-        out = self.agg([a, a2, b, b2, c, c2, c3])
+        # a·b·c 모두 2회 적중. 적중률 a=b=100%, c=66.7% → c 가 뒤. 총 수익은 b(900) > a(100).
+        bm_users = {"ua": {"totalProfit": 100}, "ub": {"totalProfit": 900}, "uc": {"totalProfit": 5000}}
+        out = bm.aggregate([a, a2, b, b2, c, c2, c3], {}, bm_users)
         order = [r["uid"] for r in out["leagues"]["EPL"]["standings"]]
-        self.assertEqual(order, ["ua", "ub", "uc"])
+        self.assertEqual(order, ["ub", "ua", "uc"])
 
     def test_ucl_and_uel_counted_like_leagues(self):
         out = self.agg([

@@ -241,9 +241,11 @@ def aggregate(bets, games, users):
                 "wins": wins,
                 "settled": settled,
                 "rate": round(100.0 * wins / settled, 1) if settled else 0.0,
-                "profit": int(round(s["profit"].get(lid, 0))),
+                "profit": int(round(s["profit"].get(lid, 0))),          # 이 리그에서 번 순수익
+                "totalProfit": int(u.get("totalProfit") or 0),          # 사이트 전체 누적 수익(동률 3순위)
             })
-        rows.sort(key=lambda r: (-r["wins"], -r["rate"], -r["profit"], r["name"]))
+        # 동률: ① 이 리그 적중률 ② 사이트 전체 총 수익 ③ 이름
+        rows.sort(key=lambda r: (-r["wins"], -r["rate"], -r["totalProfit"], r["name"]))
         for i, row in enumerate(rows):
             row["rank"] = i + 1
         leagues_out[lid] = {

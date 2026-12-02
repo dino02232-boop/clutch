@@ -198,7 +198,7 @@
         avatar(r.char, 30) + '</button>' +
       '<span class="rk-who">' +
         '<span class="rk-name">' + esc(r.name) + (mine ? ' <i class="me-badge">나</i>' : '') + '</span>' +
-        '<span class="rk-sub">적중 ' + r.wins + '회 · 적중률 ' + r.rate + '% · ' + (r.profit >= 0 ? '+' : '') + Number(r.profit).toLocaleString() + 'P</span>' +
+        '<span class="rk-sub">적중 ' + r.wins + '회 · 적중률 ' + r.rate + '% · 총수익 ' + (r.totalProfit >= 0 ? '+' : '') + Number(r.totalProfit || 0).toLocaleString() + 'P</span>' +
       '</span>' +
       '<span class="rk-pt">' + r.wins + '<small>회</small></span>' +
     '</div>';
