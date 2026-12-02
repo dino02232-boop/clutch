@@ -155,15 +155,18 @@
     P('bg-night',    'bg',    '밤하늘',      'high',   3000),
     P('bg-confetti', 'bg',    '축제',        'high',   4000),
     P('bg-sakura',   'bg',    '금빛 꽃잎',    'rare',   15000),
+    P('bg-dragonfire', 'bg',  '흑룡 화염',    'legend', 80000),
 
     /* 머리 */
     P('hair-short',  'hair',  '짧은 머리',   'basic',  0),
+    P('hair-bald',   'hair',  '대머리',      'normal', 600),
     P('hair-bob',    'hair',  '단발',        'normal', 800),
     P('hair-bun',    'hair',  '똥머리',      'normal', 1200),
     P('hair-spike',  'hair',  '삐죽 머리',   'normal', 1500),
     P('hair-wave',   'hair',  '긴 웨이브',   'high',   4500),
     P('hair-pony',   'hair',  '포니테일',    'high',   6000),
     P('hair-star',   'hair',  '별빛 머리',   'rare',   20000),
+    P('hair-flame',  'hair',  '불꽃 갈기',   'legend', 70000),
 
     /* 표정 */
     P('face-smile',  'face',  '미소',        'basic',  0),
@@ -171,6 +174,8 @@
     P('face-wink',   'face',  '윙크',        'normal', 1000),
     P('face-cat',    'face',  '고양이',      'normal', 1500),
     P('face-star',   'face',  '별눈',        'high',   5000),
+    P('face-gold',   'face',  '금빛 눈',      'rare',   15000),
+    P('face-dragon', 'face',  '용의 눈',      'legend', 60000),
 
     /* 옷 */
     P('body-tee',    'body',  '흰 민소매',    'basic', 0),
@@ -179,6 +184,7 @@
     P('body-jersey', 'body',  'VERSUS 저지', 'high',   3000),
     P('body-school', 'body',  '교복',        'high',   3500),
     P('body-suit',   'body',  '정장',        'high',   5000),
+    P('body-gala',   'body',  '금장 제복',    'rare',   25000),
     P('body-dragon', 'body',  '흑룡 세트',   'legend', 90000),
     P('body-gold',   'body',  '황금 갑옷',   'legend', 120000),
 
@@ -188,6 +194,7 @@
     P('shoes-boots', 'shoes', '회색 부츠',   'normal', 1500),
     P('shoes-loafer', 'shoes', '블루 로퍼',  'high',   3000),
     P('shoes-wing',  'shoes', '날개 신발',   'rare',   15000),
+    P('shoes-dragon', 'shoes', '흑룡 부츠',   'legend', 60000),
 
     /* 모자 */
     P('hat-none',    'hat',   '없음',        'basic',  0),
@@ -196,6 +203,7 @@
     P('hat-grad',    'hat',   '학사모',      'high',   3000),
     P('hat-crown',   'hat',   '왕관',        'rare',   15000),
     P('hat-horn',    'hat',   '용 뿔',       'rare',   25000),
+    P('hat-dragoncrown', 'hat', '용왕관',     'legend', 90000),
 
     /* 장신구 */
     P('acc-none',    'acc',   '없음',        'basic',  0),
@@ -207,12 +215,16 @@
     P('acc-bracelet', 'acc',  '팔찌',        'high',   3000),
     P('acc-headphone', 'acc', '헤드폰',      'high',   5000),
     P('acc-gem-earring', 'acc', '보석 귀걸이', 'rare', 15000),
+    P('acc-sun',     'acc',   '태양 목걸이',  'legend', 60000),
 
     /* 등 장식 */
     P('back-none',   'back',  '없음',        'basic',  0),
+    P('back-pack',   'back',  '배낭',        'normal', 1000),
+    P('back-shoulder', 'back', '푸른 숄',    'high',   4000),
     P('back-cape',   'back',  '망토',        'rare',   15000),
     P('back-wings',  'back',  '천사 날개',   'rare',   20000),
-    P('back-aura',   'back',  '발광 오라',   'rare',   30000)
+    P('back-aura',   'back',  '발광 오라',   'rare',   30000),
+    P('back-dragon', 'back',  '흑룡 날개',   'legend', 120000)
   ];
 
   PARTS.forEach(function (p) { byId[p.id] = p; });
