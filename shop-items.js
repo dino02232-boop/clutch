@@ -154,7 +154,7 @@
     P('bg-court',    'bg',    '코트',        'normal', 1000),
     P('bg-night',    'bg',    '밤하늘',      'high',   3000),
     P('bg-confetti', 'bg',    '축제',        'high',   4000),
-    P('bg-sakura',   'bg',    '벚꽃',        'rare',   15000),
+    P('bg-sakura',   'bg',    '금빛 꽃잎',    'rare',   15000),
 
     /* 머리 */
     P('hair-short',  'hair',  '짧은 머리',   'basic',  0),
@@ -175,7 +175,7 @@
     /* 옷 */
     P('body-tee',    'body',  '흰 민소매',    'basic', 0),
     P('body-stripe', 'body',  '줄무늬 셔츠', 'normal', 1000),
-    P('body-hoodie', 'body',  '초록 후디',   'normal', 1500),
+    P('body-hoodie', 'body',  '회색 후디',   'normal', 1500),
     P('body-jersey', 'body',  'VERSUS 저지', 'high',   3000),
     P('body-school', 'body',  '교복',        'high',   3500),
     P('body-suit',   'body',  '정장',        'high',   5000),
@@ -184,9 +184,9 @@
 
     /* 신발 */
     P('shoes-sneak', 'shoes', '흰 운동화',   'basic',  0),
-    P('shoes-runner', 'shoes', '빨간 러닝화', 'normal', 800),
-    P('shoes-boots', 'shoes', '갈색 부츠',   'normal', 1500),
-    P('shoes-loafer', 'shoes', '검정 로퍼',  'high',   3000),
+    P('shoes-runner', 'shoes', '회색 러닝화', 'normal', 800),
+    P('shoes-boots', 'shoes', '회색 부츠',   'normal', 1500),
+    P('shoes-loafer', 'shoes', '블루 로퍼',  'high',   3000),
     P('shoes-wing',  'shoes', '날개 신발',   'rare',   15000),
 
     /* 모자 */
