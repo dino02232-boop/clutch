@@ -108,7 +108,8 @@ def aggregate(bets, games, users):
     users : uid → {nickname, displayName, char}
     """
     stat = {}                     # uid → {win:{}, settled:{}, profit:{}}
-    unknown = 0
+    unknown = 0                   # 여섯 리그 leg 중 결과를 몰라 못 센 것
+    unknown_by_league = {}
     for bet in bets:
         if bet.get("status") not in ("won", "lost", "push"):
             continue
@@ -135,6 +136,7 @@ def aggregate(bets, games, users):
                 continue
             if outcome is None:
                 missed += 1
+                unknown_by_league[lid] = unknown_by_league.get(lid, 0) + 1
                 continue
             s["settled"][lid] = s["settled"].get(lid, 0) + 1
             if outcome == "win":
@@ -179,7 +181,8 @@ def aggregate(bets, games, users):
     return {
         "leagues": leagues_out,
         "meta": {"slips": sum(1 for b in bets if b.get("status") in ("won", "lost", "push")),
-                 "unreadLegs": unknown},
+                 "unreadLegs": unknown,
+                 "unreadByLeague": unknown_by_league},
     }
 
 
@@ -240,7 +243,7 @@ def empty_payload():
                           "tone": LEAGUE_BY_ID[lid]["tone"],
                           "wins": 0, "challengers": 0, "standings": []}
                     for lid in LEAGUE_IDS},
-        "meta": {"slips": 0, "unreadLegs": 0},
+        "meta": {"slips": 0, "unreadLegs": 0, "unreadByLeague": {}},
     }
 
 
@@ -284,7 +287,9 @@ def main(argv=None):
             print("%-7s 적중 %3d  도전자 %2d  점령자 %s" % (
                 lid, payload["leagues"][lid]["wins"], len(rows),
                 top["name"] if top else "공석"))
-        print("정산 슬립 %d · 결과 미확인 leg %d" % (agg["meta"]["slips"], agg["meta"]["unreadLegs"]))
+        print("정산 슬립 %d · 결과 미확인 leg %d %s" % (
+            agg["meta"]["slips"], agg["meta"]["unreadLegs"],
+            json.dumps(agg["meta"]["unreadByLeague"], ensure_ascii=False)))
     if "--dry" in args:
         return
     changed = write_if_changed(payload)
