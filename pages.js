@@ -319,7 +319,7 @@
   // (목록 행은 행 전체가 '글 열기' 링크라서 버튼을 넣지 않는다 — 상세·댓글에서만)
   /* 글쓴이 닉네임 옆 작은 캐릭터 — 저장한 char 가 없으면 기본 조합(무료 파츠)으로 그린다.
      그래서 아직 캐릭터를 저장하지 않은 사람도 목록·상세·댓글에서 자기 아바타를 갖는다.
-     목록의 촘촘한 한 줄에서는 20px, 상세·댓글에서는 24px. */
+     목록의 촘촘한 한 줄에서는 24px, 상세·댓글에서는 26px. */
   function avaHTML(uid, size) {
     if (!window.VERSUS_CHAR) return '';
     var pr = uid ? profOf(uid) : null;
@@ -329,7 +329,7 @@
     var can = !!(clickable && uid && !isMine(uid));
     var attrs = ' data-uid="' + esc(uid || '') + '" data-name="' + esc(name || '') + '"' +
       (pts != null ? ' data-pts="' + esc(pts) + '"' : '');
-    var inner = avaHTML(uid, clickable ? 24 : 20) + esc(name || '회원') + tierMark(pts);
+    var inner = avaHTML(uid, clickable ? 26 : 24) + esc(name || '회원') + tierMark(pts);
     return can
       ? '<button type="button" class="post-by name-msg" data-msg-to="' + esc(uid) + '"' +
           ' data-msg-name="' + esc(name || '') + '" title="' + esc(name || '회원') + '에게 쪽지 보내기"' +
