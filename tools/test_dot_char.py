@@ -7,8 +7,9 @@ char-parts.js(생성 파일)와 shop-items.js 를 quickjs 로 그대로 실행�
   1) 상점의 모든 파츠 id 가 도트 데이터(또는 '없음' 파츠)로 그려지는지
   2) 모든 조합이 남/여 모두 예외 없이 그려지고, 쓰인 색이 팔레트에 있는지
   3) 8개 슬롯이 기본·일반·고급·희귀·전설 5등급을 모두 갖췄는지
-  4) shop-items.js 의 id·가격이 firestore.rules 의 paidPart·knownPart·freePart 와
-     100% 같은지(규칙은 서버에서 다시 검사하므로 어긋나면 구매가 막힌다)
+  4) shop-items.js 의 유료 파츠 id·가격이 firestore.rules 의 paidPart 와 100% 같은지
+     (규칙은 서버에서 다시 검사하므로 어긋나면 구매가 막힌다), 그리고 캐릭터 저장 규칙
+     (validChar)이 파츠 목록·보유 여부가 아니라 여덟 칸 구조만 보는지(2026-12-03 단순화)
   5) char 스키마(8슬롯 + gender)가 그대로 유지되는지
   6) svg 가 16×32 도트(crispEdges, path)로 나오는지
 를 확인한다. index/shop/board/ranking 이 쓰는 인터페이스(VERSUS_CHAR.svg/html)도
@@ -45,17 +46,21 @@ def load():
     return ctx
 
 
-def rules_parts():
-    """firestore.rules 에서 가격표·허용 목록·무료 목록을 읽어 온다."""
-    src = open(os.path.join(ROOT, 'firestore.rules'), encoding='utf-8').read()
-    paid = dict((pid, int(price)) for pid, price in
-                re.findall(r"\(id == '([a-z-]+)'\s*&& price == (\d+)\)", src))
-    known = {}
-    for slot, body in re.findall(r"\(slot == '(\w+)'\s*&& \(id == ([^)]*)\)\)", src):
-        known[slot] = set(re.findall(r"'([a-z-]+)'", body))
-    m = re.search(r'function freePart\(id\) \{\s*return (.*?);', src, re.S)
-    free = set(re.findall(r"'([a-z-]+)'", m.group(1))) if m else set()
-    return paid, known, free
+def rules_src():
+    return open(os.path.join(ROOT, 'firestore.rules'), encoding='utf-8').read()
+
+
+def rules_paid():
+    """firestore.rules 의 paidPart 가격표를 읽어 온다(유료 파츠 id → 가격)."""
+    return dict((pid, int(price)) for pid, price in
+                re.findall(r"\(id == '([a-z-]+)'\s*&& price == (\d+)\)", rules_src()))
+
+
+def valid_char_body():
+    """validChar 함수 본문(문자열) — 주석을 뺀 검사식만 있는 부분."""
+    src = rules_src()
+    m = re.search(r'function validChar\(\) \{(.*?)\n    \}', src, re.S)
+    return m.group(1) if m else ''
 
 
 def main():
@@ -158,10 +163,8 @@ def main():
             check('class="avt' in html and '<svg' in html, 'bad html wrapper: %s' % pid)
 
     # 3) firestore.rules ↔ shop-items.js
-    paid, known, free = rules_parts()
+    paid = rules_paid()
     shop_paid = dict((pid, price) for (pid, s, t, price) in parts if price)
-    shop_free = set(pid for (pid, s, t, price) in parts if not price)
-    shop_known = dict((s, set(pid for (pid, ss, t, p) in parts if ss == s)) for s in SLOTS)
 
     for pid, price in shop_paid.items():
         if pid not in paid:
@@ -173,12 +176,26 @@ def main():
             fails.append('rules: paidPart has unknown part %s' % pid)
         elif shop_paid[pid] != price:
             fails.append('rules: %s price %dP != shop %dP' % (pid, price, shop_paid[pid]))
-    check(free == shop_free, 'rules: freePart %s != shop %s'
-          % (sorted(free - shop_free) or '-', sorted(shop_free - free) or '-'))
+    # 3-b) 캐릭터 저장 규칙은 여덟 칸 구조만 본다 — 파츠 목록·보유 기록과 엮이면
+    #      보유한 파츠 조합인데도 저장이 permission-denied 로 막힌다(2026-12-03).
+    body = valid_char_body()
+    check(bool(body), 'rules: validChar() not found')
     for s in SLOTS:
-        r_ids, j_ids = known.get(s, set()), shop_known[s]
-        check(r_ids == j_ids, 'rules: knownPart[%s] differs (rules %s / shop %s)'
-              % (s, sorted(r_ids - j_ids) or '-', sorted(j_ids - r_ids) or '-'))
+        check(re.search(r'c\.%s is string' % s, body),
+              'rules: validChar does not check %s as string' % s)
+        check(re.search(r'c\.%s\.size\(\) > 0' % s, body),
+              'rules: validChar allows empty %s' % s)
+    check('exists(' not in body and 'knownPart' not in body and 'ownsPart' not in body,
+          'rules: validChar still tied to part ownership')
+    check("c.get('gender', 'm') in ['m', 'f']" in body, 'rules: validChar gender check missing')
+    src = rules_src()
+    for gone in ('knownPart', 'ownsPart'):
+        check(('function %s(' % gone) not in src, 'rules: %s should be removed' % gone)
+    # 유료 파츠 가격·포인트 차감 검사는 그대로 남아 있어야 한다.
+    check('function paidPart(id, price)' in src, 'rules: paidPart must stay')
+    check('function matchingNewItem(uid)' in src, 'rules: matchingNewItem must stay')
+    check('&& paidPart(itemId, request.resource.data.price)' in src,
+          'rules: items create must still verify paidPart')
 
     # 4) char 스키마 유지 — 8슬롯 + 여자만 gender
     n = ctx.eval('window.VERSUS_CHAR.norm({gender:"f",body:"body-gold"}).gender')

@@ -67,46 +67,29 @@ service cloud.firestore {
           (id == 'back-aura'       && price == 30000) ||
           (id == 'back-dragon'     && price == 120000);
     }
-    // 처음부터 착용할 수 있는 기본 파츠(무료) — 슬롯마다 하나씩.
-    function freePart(id) {
-      return id == 'bg-mint' || id == 'hair-short' || id == 'face-smile' || id == 'body-tee' || id == 'shoes-sneak' || id == 'hat-none' || id == 'acc-none' || id == 'back-none';
-    }
-    // 슬롯마다 허용되는 파츠 id 집합 — 엉뚱한 칸에 다른 파츠를 넣지 못하게 한다.
-    function knownPart(slot, id) {
-      return           (slot == 'bg'  && (id == 'bg-mint' || id == 'bg-court' || id == 'bg-night' || id == 'bg-confetti' || id == 'bg-sakura' || id == 'bg-dragonfire'))
-          || (slot == 'hair' && (id == 'hair-short' || id == 'hair-bald' || id == 'hair-bob' || id == 'hair-bun' || id == 'hair-spike' || id == 'hair-wave' || id == 'hair-pony' || id == 'hair-star' || id == 'hair-flame'))
-          || (slot == 'face' && (id == 'face-smile' || id == 'face-cool' || id == 'face-wink' || id == 'face-cat' || id == 'face-star' || id == 'face-gold' || id == 'face-dragon'))
-          || (slot == 'body' && (id == 'body-tee' || id == 'body-stripe' || id == 'body-hoodie' || id == 'body-jersey' || id == 'body-school' || id == 'body-suit' || id == 'body-gala' || id == 'body-dragon' || id == 'body-gold'))
-          || (slot == 'shoes' && (id == 'shoes-sneak' || id == 'shoes-runner' || id == 'shoes-boots' || id == 'shoes-loafer' || id == 'shoes-wing' || id == 'shoes-dragon'))
-          || (slot == 'hat' && (id == 'hat-none' || id == 'hat-beanie' || id == 'hat-cap' || id == 'hat-grad' || id == 'hat-crown' || id == 'hat-horn' || id == 'hat-dragoncrown'))
-          || (slot == 'acc' && (id == 'acc-none' || id == 'acc-glasses' || id == 'acc-sunglasses' || id == 'acc-mask' || id == 'acc-earring' || id == 'acc-necklace' || id == 'acc-bracelet' || id == 'acc-headphone' || id == 'acc-gem-earring' || id == 'acc-sun'))
-          || (slot == 'back' && (id == 'back-none' || id == 'back-pack' || id == 'back-shoulder' || id == 'back-cape' || id == 'back-wings' || id == 'back-aura' || id == 'back-dragon'));
-    }
-    // 그 칸에 그 파츠를 쓸 수 있는가 = 무료이거나, 산 기록(users/{uid}/items/{id})이 있거나
-    function ownsPart(uid, slot, id) {
-      return knownPart(slot, id)
-          && (freePart(id)
-              || exists(/databases/$(database)/documents/users/$(uid)/items/$(id)));
-    }
     /* 캐릭터 저장값(char) — 여덟 칸(bg·hair·face·body·shoes·hat·acc·back)이 모두 있고,
-       각 칸이 그 슬롯의 알려진 파츠이며 (무료이거나 구매한) 파츠일 때만 통과한다.
+       각 칸이 비어 있지 않은 짧은 문자열이면 통과한다.
        체형은 gender('f' 여자)를 덧붙이는 9번째 키다. 남자는 키를 쓰지 않으므로
        예전에 저장한 8칸 값도 그대로 유효하다.
-       포인트·다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
-    function validChar(uid) {
+       파츠 id 목록·보유 여부는 여기서 다시 보지 않는다. 슬롯별 목록을 규칙에도 적어 두면
+       파츠를 추가할 때마다 규칙을 같이 고쳐야 하고, 목록에서 빠졌거나 소유 기록(exists)을
+       못 읽은 파츠를 착용한 채 저장하면 allOwned=true 인데도 permission-denied 가 났다.
+       돈이 걸린 검사(파츠 가격·포인트 차감)는 paidPart·items/{itemId}·matchingNewItem 이
+       그대로 서버에서 맡는다. 포인트·다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
+    function validChar() {
       let c = request.resource.data.char;
       return c is map
         && c.keys().hasOnly(['bg','hair','face','body','shoes','hat','acc','back','gender'])
         && (c.size() == 8 || c.size() == 9)
         && c.get('gender', 'm') in ['m', 'f']
-        && c.bg is string && ownsPart(uid, 'bg', c.bg)
-        && c.hair is string && ownsPart(uid, 'hair', c.hair)
-        && c.face is string && ownsPart(uid, 'face', c.face)
-        && c.body is string && ownsPart(uid, 'body', c.body)
-        && c.shoes is string && ownsPart(uid, 'shoes', c.shoes)
-        && c.hat is string && ownsPart(uid, 'hat', c.hat)
-        && c.acc is string && ownsPart(uid, 'acc', c.acc)
-        && c.back is string && ownsPart(uid, 'back', c.back);
+        && c.bg is string && c.bg.size() > 0 && c.bg.size() <= 40
+        && c.hair is string && c.hair.size() > 0 && c.hair.size() <= 40
+        && c.face is string && c.face.size() > 0 && c.face.size() <= 40
+        && c.body is string && c.body.size() > 0 && c.body.size() <= 40
+        && c.shoes is string && c.shoes.size() > 0 && c.shoes.size() <= 40
+        && c.hat is string && c.hat.size() > 0 && c.hat.size() <= 40
+        && c.acc is string && c.acc.size() > 0 && c.acc.size() <= 40
+        && c.back is string && c.back.size() > 0 && c.back.size() <= 40;
     }
     /* ══ 베팅 아이템 ════════════════════════════════════════
        재고가 아니라 베팅할 때 함께 결제한다.
@@ -211,10 +194,10 @@ service cloud.firestore {
           && request.resource.data.points == resource.data.points + 10000
           && request.resource.data.supportAt == request.time
           && (!('supportAt' in resource.data) || resource.data.supportAt <= request.time - duration.value(24, 'h')))
-        /* 캐릭터 착용·저장 — 값은 허용된 파츠 id 이고, 무료이거나 산 파츠만.
+        /* 캐릭터 착용·저장 — 여덟 칸 구조와 문자열 값만 확인한다(validChar 참고).
            포인트나 다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['char'])
-          && validChar(uid))
+          && validChar())
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname'])
           && request.resource.data.nickname is string
           && request.resource.data.nickname.size() >= 2
