@@ -32,6 +32,7 @@
     points: 0,
     nickname: '',
     owned: {},                       // 보유 파츠 id → true (무료 파츠는 여기 없어도 됨)
+    itemsLoaded: false,              // 보유 목록 스냅샷을 한 번이라도 받았는지(못 받으면 owns() 를 믿지 않는다)
     saved: C.norm(null),             // 서버에 저장된 캐릭터
     preview: C.norm(null),           // 화면에서 미리 보는 캐릭터
     dirty: false,
@@ -51,6 +52,34 @@
     return C.slots.every(function (s) { return x[s.key] === y[s.key]; }) && x.gender === y.gender;
   }
   function toast(t) { if (window.clutchToast) window.clutchToast(t); }
+
+  /* 아직 사지 않은 채 미리보기만 하는 파츠. Firestore 규칙(validChar)은 '무료이거나 산' 파츠만
+     char 로 받으므로, 이런 파츠가 섞인 값을 그대로 보내면 permission-denied 가 나고
+     fail() 이 그것을 '규칙 미게시'로 오인한다. 그래서 저장 전에 여기서 걸러 낸다. */
+  function unownedPreview() {
+    var out = [];
+    C.slots.forEach(function (s) {
+      var id = S.preview[s.key];
+      var p = part(id);
+      if (p && p.slot === s.key && !owns(id) && id !== S.saved[s.key]) out.push(p);
+    });
+    return out;
+  }
+
+  /* 저장 Payload — 미리보기 중 미구매 파츠가 있는 칸은 저장값으로 되돌린다.
+     구매·착용처럼 사용자가 직접 누르지 않은 자동 저장에 쓴다(미구매 미리보기가 저장을 막지 않게). */
+  function savePayload() {
+    var out = C.norm(S.preview);
+    C.slots.forEach(function (s) {
+      if (!owns(out[s.key])) out[s.key] = S.saved[s.key];
+    });
+    return C.norm(out);
+  }
+
+  function blockedText(lacks) {
+    return '미리보기 중인 미구매 파츠(' + lacks.map(function (p) { return p.name; }).join('·') +
+      ')가 있어요. 구매하거나 되돌린 뒤 저장해 주세요.';
+  }
 
   /* 안내 문구는 위쪽 배너(#shopBanner)와 화면 아래 토스트에 같이 띄운다.
      파츠 카드는 스크롤을 내려야 보이므로, 그 자리에서 구매를 눌렀을 때 위쪽 배너는
@@ -256,13 +285,25 @@
   async function saveChar(quiet) {
     if (!S.me) return login();
     if (sameChar(S.preview, S.saved)) { S.dirty = false; renderMe(); return; }
+    /* '이 모습 저장'을 직접 눌렀을 때 — 미구매 파츠가 섞여 있으면 요청을 보내지 않고
+       무엇을 사거나 되돌려야 하는지 정확히 알려 준다(permission-denied 를 규칙 문제로 오인하지 않게).
+       보유 목록을 아직 못 받았으면 owns() 를 믿을 수 없으니 그냥 보내고, 거절당하면 아래 catch 에서 다시 가린다. */
+    if (!quiet && S.itemsLoaded) {
+      var lacks = unownedPreview();
+      if (lacks.length) { banner(blockedText(lacks)); return; }
+    }
+    var payload = quiet ? savePayload() : C.norm(S.preview);
     try {
-      await db.collection('users').doc(S.me.uid).update({ char: C.norm(S.preview) });
-      S.saved = C.norm(S.preview);
-      S.dirty = false;
+      await db.collection('users').doc(S.me.uid).update({ char: payload });
+      S.saved = payload;
+      // 미구매 파츠를 아직 미리보는 중이면 저장 후에도 '미리보는 중' 상태를 유지한다.
+      S.dirty = !sameChar(S.preview, S.saved);
       if (!quiet) toast('저장했습니다.');
     } catch (e) {
-      fail(e, '캐릭터를 저장하지 못했습니다.');
+      var code = String((e && (e.code || (e.error && e.error.code))) || '');
+      var lacks2 = unownedPreview();
+      if (!quiet && code === 'permission-denied' && lacks2.length) banner(blockedText(lacks2));
+      else fail(e, '캐릭터를 저장하지 못했습니다.');
     }
     renderAll();
   }
@@ -299,6 +340,7 @@
     S.owned = {};
     S.saved = C.norm(null);
     S.preview = C.norm(null);
+    S.itemsLoaded = false;
     S.dirty = false;
     S.rulesMissing = false;
     if (S.userUnsub) { S.userUnsub(); S.userUnsub = null; }
@@ -321,6 +363,7 @@
     S.itemsUnsub = userRef.collection('items').onSnapshot(function (s) {
       S.owned = {};
       s.docs.forEach(function (doc) { S.owned[doc.id] = true; });
+      S.itemsLoaded = true;
       renderGrid(); renderMe();
     }, function (e) {
       // 규칙이 아직 게시되지 않으면 보유 목록을 읽을 수 없다 — 미리보기만 되게 둔다.
