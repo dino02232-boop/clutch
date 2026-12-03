@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-03T14:48:06+09:00
+   생성 시각(기준): 2026-12-03T17:07:34+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-03T14:48:06+09:00",
+  "updated": "2026-12-03T17:07:34+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5833,14 +5833,14 @@ window.CLUTCH_STANDINGS = {
               "team": "미네소타 팀버울브스",
               "abbr": "MIN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-              "played": 22,
-              "win": 16,
+              "played": 23,
+              "win": 17,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 220,
-              "pct": ".727",
-              "gb": "1.5",
+              "diff": 222,
+              "pct": ".739",
+              "gb": "1",
               "zone": null
             },
             {
@@ -5968,14 +5968,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 클리퍼스",
               "abbr": "LAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
-              "played": 20,
+              "played": 21,
               "win": 5,
               "draw": null,
-              "loss": 15,
+              "loss": 16,
               "points": null,
-              "diff": -120,
-              "pct": ".250",
-              "gb": "11.5",
+              "diff": -122,
+              "pct": ".238",
+              "gb": "12",
               "zone": null
             },
             {

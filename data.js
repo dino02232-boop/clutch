@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-03T14:48:06+09:00",
+  updatedAt: "2026-12-03T17:07:34+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14336,7 +14336,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·2위·승점 17, OK저축은행(원정) 2승 6패·6위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 14:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 17:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -14692,7 +14692,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, 정관장(원정) 3승 5패·6위·승점 8."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 14:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 17:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-02 END */,
@@ -18662,7 +18662,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 4승 3패·4위·승점 12, 한국전력(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 14:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 17:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -18966,7 +18966,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 6승 1패·2위·승점 18, IBK기업은행(원정) 5승 3패·3위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 14:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-03 17:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-03 END */,
@@ -29002,7 +29002,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-03T12:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Intuit Dome",
           "odds": {
             "provider": "Draft Kings",
@@ -29067,6 +29067,83 @@ window.CLUTCH_DATA = {
               "text": "**LA 클리퍼스**(홈) 5승 15패(홈 4승 5패, 최근 5경기 1승 4패), **미네소타 팀버울브스**(원정) 16승 6패(원정 7승 2패, 최근 5경기 4승 1패, 2연승). 직전 경기(12.02) **미네소타 팀버울브스**는 포틀랜드 트레일블레이저스에 113-104로 이겼고, Jonathan Kuminga 20점·7리바운드·4어시스트, Jaden McDaniels 17점·7리바운드·2어시스트를 기록했습니다. 직전 경기(12.02) **LA 클리퍼스**는 피닉스 선즈에 104-94로 이겼고, Darius Garland 28점·2리바운드·7어시스트, Brandon Ingram 18점·6리바운드·9어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 124,
+            "homeScore": 122,
+            "lines": {
+              "away": [
+                "19",
+                "31",
+                "42",
+                "32"
+              ],
+              "home": [
+                "36",
+                "37",
+                "26",
+                "23"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Bones Hyland",
+                "team": "MIN",
+                "min": "25",
+                "pts": 32,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png"
+              },
+              {
+                "name": "Keaton Wagler",
+                "team": "LAC",
+                "min": "29",
+                "pts": 29,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5254165.png"
+              },
+              {
+                "name": "Derrick Jones Jr.",
+                "team": "LAC",
+                "min": "33",
+                "pts": 27,
+                "reb": "7",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936099.png"
+              },
+              {
+                "name": "Brook Lopez",
+                "team": "LAC",
+                "min": "29",
+                "pts": 26,
+                "reb": "11",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
+              },
+              {
+                "name": "Joan Beringer",
+                "team": "MIN",
+                "min": "40",
+                "pts": 21,
+                "reb": "12",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5279133.png"
+              },
+              {
+                "name": "Terrence Shannon Jr.",
+                "team": "MIN",
+                "min": "30",
+                "pts": 21,
+                "reb": "2",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
