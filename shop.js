@@ -53,32 +53,52 @@
   }
   function toast(t) { if (window.clutchToast) window.clutchToast(t); }
 
-  /* 아직 사지 않은 채 미리보기만 하는 파츠. Firestore 규칙(validChar)은 '무료이거나 산' 파츠만
-     char 로 받으므로, 이런 파츠가 섞인 값을 그대로 보내면 permission-denied 가 나고
-     fail() 이 그것을 '규칙 미게시'로 오인한다. 그래서 저장 전에 여기서 걸러 낸다. */
+  /* 미리보기 여덟 칸 중 '무료도 아니고 산 적도 없는' 파츠. Firestore 규칙(validChar)은
+     '무료이거나 산' 파츠만 char 로 받으므로, 이런 파츠가 섞인 값을 그대로 보내면
+     permission-denied 가 나고 fail() 이 그것을 '규칙 미게시'로 오인한다. 그래서 저장 전에 여기서 걸러 낸다.
+
+     예전에는 '이미 저장된 값과 같으면 넘어간다'(id !== S.saved[s.key])는 예외를 뒀는데,
+     그 탓에 S.saved 에 이미 미보유 파츠가 들어 있으면 여덟 칸을 다 뒤져도 하나도 못 찾아
+     빈 배열이 되었고, 저장은 계속 거절당하면서 원인 안내가 뜨지 않았다(2026-12-03).
+     지금은 저장값이든 미리보기든 미보유면 전부 잡는다 — 어느 칸이 문제인지 그대로 보여 주기 위해서다. */
   function unownedPreview() {
     var out = [];
     C.slots.forEach(function (s) {
       var id = S.preview[s.key];
       var p = part(id);
-      if (p && p.slot === s.key && !owns(id) && id !== S.saved[s.key]) out.push(p);
+      if (p && p.slot === s.key && !owns(id)) out.push(p);
     });
     return out;
   }
 
-  /* 저장 Payload — 미리보기 중 미구매 파츠가 있는 칸은 저장값으로 되돌린다.
-     구매·착용처럼 사용자가 직접 누르지 않은 자동 저장에 쓴다(미구매 미리보기가 저장을 막지 않게). */
+  /* 저장 Payload — 미보유 파츠가 있는 칸은 저장값, 그 저장값마저 미보유면 무료 기본값(C.DEFAULT)으로 되돌린다.
+     구매·착용처럼 사용자가 직접 누르지 않은 자동 저장에 쓴다(미구매 미리보기가 저장을 막지 않게).
+     저장값 자체가 미보유인 경우(예전에 산 기록 없이 저장된 칸)까지 여기서 정리해야,
+     그 칸 하나 때문에 모든 자동 저장이 permission-denied 로 막히지 않는다. */
   function savePayload() {
     var out = C.norm(S.preview);
     C.slots.forEach(function (s) {
-      if (!owns(out[s.key])) out[s.key] = S.saved[s.key];
+      if (owns(out[s.key])) return;
+      out[s.key] = owns(S.saved[s.key]) ? S.saved[s.key] : C.DEFAULT[s.key];
     });
     return C.norm(out);
   }
 
   function blockedText(lacks) {
-    return '미리보기 중인 미구매 파츠(' + lacks.map(function (p) { return p.name; }).join('·') +
-      ')가 있어요. 구매하거나 되돌린 뒤 저장해 주세요.';
+    var names = lacks.map(function (p) { return p.name; }).join('·');
+    var t = '미리보기 중인 미구매 파츠(' + names + ')가 있어요. 구매하거나 되돌린 뒤 저장해 주세요.';
+    /* 문제인 파츠가 사용자가 방금 고른 것이 아니라 이미 저장돼 있던 값일 수도 있다(예전에 산 기록 없이 저장된 칸).
+       그럴 땐 '되돌리기'로도 풀리지 않으니, 그 칸에서 다른 파츠를 고르면 된다는 것을 짧게 덧붙인다. */
+    var fromSaved = lacks.filter(function (p) { return S.saved[p.slot] === p.id; });
+    if (fromSaved.length) {
+      var slotNames = fromSaved.map(function (p) {
+        var s = C.slots.filter(function (x) { return x.key === p.slot; })[0];
+        return s ? s.name : p.slot;
+      }).join('·');
+      t += ' (' + fromSaved.map(function (p) { return p.name; }).join('·') +
+        '은(는) 지금 저장된 값이라, ' + slotNames + ' 칸에서 다른 파츠를 고르면 바로 저장됩니다.)';
+    }
+    return t;
   }
 
   /* 안내 문구는 위쪽 배너(#shopBanner)와 화면 아래 토스트에 같이 띄운다.
@@ -107,7 +127,8 @@
       // 규칙에 막혔을 때는 어느 요청이 막혔는지(태그)와 오류 코드를 배너 끝에 아주 작게 붙인다.
       // 토스트는 그대로 깔끔하게 둔다(원인은 배너에서만 본다).
       var why = (isRules && cause)
-        ? '<i class="shop-cause">[원인: ' + esc(cause.tag) + ' / ' + esc(cause.code) + ']</i>'
+        ? '<i class="shop-cause">[원인: ' + esc(cause.tag) + ' / ' + esc(cause.code) +
+          (cause.extra ? ' / ' + esc(cause.extra) : '') + ']</i>'
         : '';
       n.innerHTML = isRules
         ? '지금은 <b>미리보기만</b> 됩니다 — 구매·저장에 필요한 Firebase 규칙이 아직 게시되지 않았어요. ' +
@@ -119,13 +140,16 @@
 
   /* Firebase 오류를 사람 말로. 규칙 미게시(permission-denied)는 따로 안내한다.
      tag 는 호출 지점 이름(items-read, buy:<파츠id>, save:quiet, save:manual, user-read) —
-     배너 끝의 [원인: 태그 / 코드] 로만 작게 보이고 토스트에는 남기지 않는다. */
-  function fail(e, fallback, tag) {
+     배너 끝의 [원인: 태그 / 코드] 로만 작게 보이고 토스트에는 남기지 않는다.
+     extra 는 그 태그에서 원인을 좁히는 짧은 표시 하나(예: allOwned=true). 파츠 목록 같은 긴 값은 넣지 않는다. */
+  function fail(e, fallback, tag, extra) {
     var code = String((e && (e.code || (e.error && e.error.code))) || '');
     var msg = String((e && e.message) || '');
     if (code === 'permission-denied' || /permission|insufficient/i.test(msg)) {
       S.rulesMissing = true;
-      banner(null, true, tag ? { tag: tag, code: code || 'permission-denied' } : null);
+      var cause = tag ? { tag: tag, code: code || 'permission-denied' } : null;
+      if (cause && extra) cause.extra = extra;
+      banner(null, true, cause);
       return;
     }
     banner(fallback || (msg || '잠시 뒤 다시 시도해 주세요.'));
@@ -300,6 +324,10 @@
       if (lacks.length) { banner(blockedText(lacks)); return; }
     }
     var payload = quiet ? savePayload() : C.norm(S.preview);
+    /* 규칙이 거절했을 때 원인을 좁히려고, 보낸 payload 의 여덟 칸이 모두 보유 파츠였는지만 짧게 남긴다.
+       allOwned=true 인데도 거절당했다면 파츠 소유 문제가 아니라 규칙·필드 문제라는 뜻이다. */
+    var allOwned = C.slots.every(function (s) { return owns(payload[s.key]); });
+    var cause = 'allOwned=' + (allOwned ? 'true' : 'false');
     try {
       await db.collection('users').doc(S.me.uid).update({ char: payload });
       S.saved = payload;
@@ -309,8 +337,9 @@
     } catch (e) {
       var code = String((e && (e.code || (e.error && e.error.code))) || '');
       var lacks2 = unownedPreview();
-      if (!quiet && code === 'permission-denied' && lacks2.length) banner(blockedText(lacks2));
-      else fail(e, '캐릭터를 저장하지 못했습니다.', quiet ? 'save:quiet' : 'save:manual');
+      // 보유 목록을 못 받았으면(!S.itemsLoaded) owns() 가 모든 유료 파츠를 '미구매'로 보므로 이름을 대지 않는다.
+      if (!quiet && S.itemsLoaded && code === 'permission-denied' && lacks2.length) banner(blockedText(lacks2));
+      else fail(e, '캐릭터를 저장하지 못했습니다.', quiet ? 'save:quiet' : 'save:manual', cause);
     }
     renderAll();
   }
@@ -422,4 +451,12 @@
 
   renderAll();
   if (auth) auth.onAuthStateChanged(watchUser);
+
+  /* 테스트 전용 — tools/test_shop_errors.py 가 shop.js 를 quickjs 로 불러 이 함수들을 직접 확인한다.
+     테스트가 window.__SHOP_TEST__ 를 먼저 세우지 않으면 아무것도 노출되지 않으므로 실제 화면에는 영향이 없다. */
+  if (window.__SHOP_TEST__) {
+    window.__SHOP_TEST_API = {
+      S: S, unownedPreview: unownedPreview, savePayload: savePayload, blockedText: blockedText
+    };
+  }
 })();
