@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-04T04:40:15+09:00
+   생성 시각(기준): 2026-12-04T08:33:40+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-04T04:40:15+09:00",
+  "updated": "2026-12-04T08:33:40+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -148,6 +148,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
+              "team": "토트넘 홋스퍼",
+              "abbr": "TOT",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+              "played": 13,
+              "win": 5,
+              "draw": 4,
+              "loss": 4,
+              "points": 19,
+              "diff": 3,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 9,
               "team": "첼시",
               "abbr": "CHE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
@@ -162,7 +177,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 9,
+              "rank": 10,
               "team": "뉴캐슬 유나이티드",
               "abbr": "NEW",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -177,7 +192,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 10,
+              "rank": 11,
               "team": "헐 시티",
               "abbr": "HUL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
@@ -185,21 +200,6 @@ window.CLUTCH_STANDINGS = {
               "win": 4,
               "draw": 6,
               "loss": 3,
-              "points": 18,
-              "diff": 3,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 11,
-              "team": "토트넘 홋스퍼",
-              "abbr": "TOT",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-              "played": 12,
-              "win": 5,
-              "draw": 3,
-              "loss": 4,
               "points": 18,
               "diff": 3,
               "pct": null,
@@ -268,6 +268,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 16,
+              "team": "풀럼",
+              "abbr": "FUL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+              "played": 13,
+              "win": 2,
+              "draw": 6,
+              "loss": 5,
+              "points": 12,
+              "diff": -3,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 17,
               "team": "입스위치 타운",
               "abbr": "IPS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
@@ -277,21 +292,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 7,
               "points": 12,
               "diff": -9,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 17,
-              "team": "풀럼",
-              "abbr": "FUL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-              "played": 12,
-              "win": 2,
-              "draw": 5,
-              "loss": 5,
-              "points": 11,
-              "diff": -3,
               "pct": null,
               "gb": null,
               "zone": null

@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-04T07:14:08+09:00",
+  updatedAt: "2026-12-04T08:33:40+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -10105,7 +10105,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 4승 4패·4위·승점 12, 한국전력(원정) 6승 3패·1위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 06:45 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -10460,7 +10460,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 7승 1패·2위·승점 20, IBK기업은행(원정) 5승 4패·3위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 06:45 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-03 END */,
@@ -21216,7 +21216,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·2위·승점 17, KB손해보험(원정) 1승 7패·7위·승점 2."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 07:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -21518,7 +21518,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 흥국생명(원정) 3승 5패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 07:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -21603,6 +21603,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 토트넘 홋스퍼가 8위(승점 19, 득실 +3)로 중위권, 풀럼이 16위(승점 12, 득실 -3)로 하위권입니다. 홈에서 토트넘 홋스퍼는 3승 2무 2패, 원정에서 풀럼은 1승 4무 2패이고, 최근 5경기는 토트넘 홋스퍼 4승 1패, 풀럼 3무 2패입니다. 두 팀 평균 득점을 합치면 2.2골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -22071,6 +22088,46 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795544,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Tottenham 1-1 Fulham: Bergvall salvages point in cagey London derby",
+              "description": "Tottenham's three-match winning run at home came to an end against Fulham, with Lucas Bergvall coming off the bench to rescue a draw.",
+              "titleEn": "Tottenham 1-1 Fulham: Bergvall salvages point in cagey London derby",
+              "descriptionEn": "Tottenham's three-match winning run at home came to an end against Fulham, with Lucas Bergvall coming off the bench to rescue a draw.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1thbdbetwxn121hy7fzkhab3sq-tottenham-1-1-fulham-bergvall-salvages-point-cagey-london-derby",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-03T22:20:08Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Antonee Robinson",
+              "teamEn": "Fulham",
+              "team": "풀럼",
+              "side": "away",
+              "rating": 8.0
+            },
+            "carry": {
+              "name": "Antonee Robinson",
+              "team": "풀럼",
+              "side": "away",
+              "tag": "top",
+              "line": "Antonee Robinson의 평점 8.0이 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.0",
+                "도움 1",
+                "기회창출 1",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.0,
+              "min": 90,
+              "goals": 0,
+              "assists": 1,
+              "chancesCreated": 1
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-04 END */,
