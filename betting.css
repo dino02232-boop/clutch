@@ -510,6 +510,14 @@
   font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .bet-item:has(input:disabled) { opacity: .5; cursor: default; }
+/* 👑 정복자 — 결제도 스위치도 없이 자동 적용. 점령한 리그 경기가 슬립에 있을 때만 보인다. */
+.bet-item.crown { cursor: default; border-color: rgba(217, 119, 6, .45); background: #FFF8E8; }
+.bet-item.crown[hidden] { display: none; }
+.bet-item.crown.on { border-color: rgba(217, 119, 6, .45); background: #FFF8E8; }
+.bet-item.crown .bi-t { color: #7C4A03; }
+.bet-item.crown .bi-t b { color: #B45309; }
+.bet-item.crown .bi-cost { color: #92400E; font-weight: 700; }
+.bp-crown { font-style: normal; }
 .bet-item-note { margin: 0 2px; font-size: 10.5px; line-height: 1.5; color: var(--text-3); }
 .bet-item-note:empty { display: none; }
 .bet-pay { margin: 7px 0 0; font-size: 11.5px; color: var(--text-2); }
@@ -524,6 +532,7 @@
   background: rgba(11, 122, 84, .12); color: var(--accent); white-space: nowrap;
 }
 .bh-item-badge.shield { background: rgba(37, 99, 235, .12); color: #1D4ED8; }
+.bh-item-badge.crown { background: rgba(217, 119, 6, .14); color: #92400E; }
 .bh-refund { margin: 6px 0 0; font-size: 11px; font-weight: 700; color: #1D4ED8; }
 
 /* ── 종료 경기: 어느 배당이 적중했는지 ────────────────────────────

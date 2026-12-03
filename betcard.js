@@ -147,12 +147,15 @@
     }).join('');
     // 베팅 아이템 — 부스터(배당 ×1.1)·한폴낙 방지권(한 경기만 틀리면 환불)을 썼는지
     var boost = !!b.boost, shield = !!b.shield, refund = !!b.refund;
+    // 👑 정복자 보너스 — 베팅할 때 점령 리그 픽에 남긴 crown 표시(정산도 같은 표시로 ×1.1).
+    var crown = picks.some(function (x) { return !!(x && x.crown === true); });
     var footRight = st !== 'open'
       ? (refund ? '환불 ' + fmt(b.payout != null ? b.payout : 0) + 'P'
                 : '획득 ' + fmt(b.payout != null ? b.payout : 0) + 'P')
       : (anyLost ? '미적중 확정 · 정산 대기' : (allDone ? '적중 확정 · 정산 대기' : '결과 기다리는 중'));
     var label = opts.label ? '<div class="bh-label">' + esc(opts.label) + '</div>' : '';
     var itemBadges =
+      (crown ? '<span class="bh-item-badge crown" title="내가 점령한 리그의 경기 — 합산 배당 ×1.1">👑 정복자 +10%</span>' : '') +
       (boost ? '<span class="bh-item-badge" title="합산 배당 ×1.1 (베팅 시 1,000P 추가 결제)">🚀 부스터 +10%</span>' : '') +
       (shield ? '<span class="bh-item-badge shield" title="한 경기만 틀리면 건 금액 환불">🛡 방지권</span>' : '');
     return '<article class="bet-hist ' + esc(st) + (st === 'open' && anyLost ? ' settled-lost' : '') + '">' + label +

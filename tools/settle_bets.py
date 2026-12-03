@@ -272,6 +272,11 @@ BOOST_PRICE = 1000
 BOOST_MULT = 1.1
 # 한폴낙 방지권: 베팅할 때 건 금액(stake)과 같은 금액을 더 내고, 한 경기만 틀려 낙첨되면 stake 환불
 SHIELD_RATIO = 1        # shop-items.js 의 SHIELD_RATIO 와 같아야 함
+# 👑 정복자: 내가 점령한 리그(유럽 지도 1위)의 경기를 담으면 합산 배당 ×1.1 — 슬립당 1회, 결제 없음.
+#    클라이언트(crown.js)가 점령 리그에서 고른 픽에 crown=true 를 남기고, 여기서는 그 표시 하나로
+#    한 번만 얹는다. 새 필드를 만들지 않아 firestore.rules 를 다시 게시할 필요가 없다
+#    (규칙은 picks 가 목록인지만 보고 안의 항목 모양은 검사하지 않는다). crown.js 의 MULT 와 같아야 함.
+CONQUEROR_MULT = 1.1
 
 
 def round_half_up(value, digits=2):
@@ -300,6 +305,9 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
       games   서로 다른 경기 수(방지권은 2경기 이상일 때만)
       refund  한폴낙 방지권으로 stake 를 돌려줬는지
 
+    배당 배율은 부스터(boost 필드)와 정복자(픽의 crown 표시)를 합산 배당에 곱하고
+    마지막에 한 번만 소수 둘째 자리로 반올림한다 — 화면(crown.js 의 apply)과 같은 값.
+
     다폴에서 한 leg 라도 미적중이 확정되면 다른 경기가 아직 안 끝났어도 바로 lost 다
     (그 슬립은 더 볼 것 없이 획득 0). 그래서 환불 판정은 '미적중 leg 가 정확히 1개'다.
     """
@@ -313,6 +321,8 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
     outcomes = [settle_pick(p, games[p["gameId"]], created) for p in picks]
     losses = sum(1 for o in outcomes if o == "loss")
     ngames = len({str(p.get("gameId") or "") for p in picks})
+    # 👑 정복자 표시가 하나라도 있으면 ×1.1 — 같은 리그 여럿, 다른 리그 여럿이어도 슬립당 한 번.
+    crown = any(p.get("crown") is True for p in picks)
     stake = int(stake)
     if losses:
         # 한 경기만 틀렸고 2경기 이상 조합이면 방지권이 자동으로 쓰여 stake 를 돌려준다.
@@ -324,9 +334,14 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
     mult = 1.0
     for pick, outcome in zip(picks, outcomes):
         mult *= 1.0 if outcome == "push" else decimal(pick["odds"])
+    factor = 1.0
     if boost:
-        # 화면(betting.js)과 같은 순서로 계산한다: 합산 배당 ×1.1 → 소수 둘째 자리.
-        mult = round_half_up(mult * BOOST_MULT, 2)
+        factor *= BOOST_MULT
+    if crown:
+        factor *= CONQUEROR_MULT
+    if factor != 1.0:
+        # 화면(betting.js·crown.js)과 같은 순서로 계산한다: 합산 배당 ×배율 → 소수 둘째 자리 한 번.
+        mult = round_half_up(mult * factor, 2)
     payout = int(math.floor(stake * mult + 1e-9))
     status = "push" if all(o == "push" for o in outcomes) else "won"
     return {"status": status, "payout": payout, "losses": 0, "games": ngames, "refund": False,

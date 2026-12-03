@@ -223,14 +223,11 @@
     'auth/operation-not-supported-in-this-environment': 1,
     'auth/web-storage-unsupported': 1
   };
-  // iOS 사파리는 팝업 창이 열렸다가 결과 없이 닫히는 일이 잦다(그때 오는 코드가
-  // auth/popup-closed-by-user 라 '사용자가 닫았다'와 구분되지 않는다). 그래서 iOS 사파리에서는
-  // 처음부터 리다이렉트로 로그인한다(iOS 의 Chrome·Firefox 등은 각자 엔진이라 팝업을 쓴다).
-  var IOS_SAFARI = (function () {
-    var ua = (navigator.userAgent || '');
-    if (!/iPhone|iPad|iPod/.test(ua)) return false;
-    return !/CriOS|FxiOS|EdgiOS|OPiOS|Whale|SamsungBrowser/.test(ua);
-  })();
+  // iOS 사파리도 **팝업을 먼저** 쓴다. 예전에는 iOS 사파리에서 무조건 signInWithRedirect 로
+  // 넘겼는데, 리다이렉트는 github.io 페이지 ↔ firebaseapp.com 로그인 페이지를 오가며
+  // ITP(지능형 추적 방지)가 그 사이 저장소를 갈라 버려 돌아와도 로그인이 풀리는 일이 있었다.
+  // 팝업은 두 도메인이 같은 세션 안에서 열려 그 문제가 없고, 클릭 처리 안에서 열어야
+  // 팝업 차단도 피할 수 있다. 팝업 자체가 안 되는 브라우저만 위 REDIRECT_FALLBACK 으로 넘긴다.
   // errText 의 기본 문구는 아이디·비밀번호 기준이라, 구글 버튼에서 난 오류는 여기서 갈라 준다.
   var GOOGLE_MSG = {
     'auth/operation-not-allowed': '구글 로그인이 아직 켜져 있지 않습니다. 관리자에게 문의해 주세요.'
@@ -240,18 +237,8 @@
     if (!auth) { notice('Firebase 연결을 확인해 주세요.'); return; }
     notice('');
     var provider = new firebase.auth.GoogleAuthProvider();
-    if (IOS_SAFARI && typeof auth.signInWithRedirect === 'function') {
-      setBusy(true, '구글 로그인으로 이동 중…');
-      try {
-        await auth.signInWithRedirect(provider);
-        return; // 페이지가 넘어간다. 결과는 돌아온 페이지의 checkRedirect() 가 받는다.
-      } catch (e0) {
-        // 리다이렉트가 막히는 환경이면 아래 팝업 시도로 넘어간다.
-        setBusy(false);
-        notice(errText(e0));
-        return;
-      }
-    }
+    // 클릭 처리 안에서 바로 팝업을 연다(아이폰 사파리 포함) — 팝업이 막히거나 지원되지 않는
+    // 환경에서만 리다이렉트로 넘어간다.
     setBusy(true, '구글 로그인 중…');
     try {
       var r = await auth.signInWithPopup(provider);
@@ -274,10 +261,14 @@
   }
 
   /* 구글 로그인이 리다이렉트로 넘어갔다면, 돌아온 이 페이지에서 결과를 받는다.
-     성공하면 users/{uid} 문서를 채우고, 실패하면 이유를 토스트로 알린다. */
+     성공하면 users/{uid} 문서를 채우고, 실패하면 이유를 토스트로 알린다.
+     로그인 유지를 LOCAL 로 고정하는 firebase.js 의 작업(window.clutchAuthReady)이
+     끝난 뒤에 결과를 받아야 세션이 저장 단계에서 흔들리지 않는다. */
   function checkRedirect() {
     if (!auth || typeof auth.getRedirectResult !== 'function') return;
-    auth.getRedirectResult().then(function (r) {
+    Promise.resolve(window.clutchAuthReady).catch(function () {}).then(function () {
+      return auth.getRedirectResult();
+    }).then(function (r) {
       if (!r || !r.user) return;
       return ensureUser(r.user, '').then(function () {
         close();

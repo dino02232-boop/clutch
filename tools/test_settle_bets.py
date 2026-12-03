@@ -347,5 +347,65 @@ class BetItems(unittest.TestCase):
         self.assertEqual(sb.bet_cost(3000, boost=True, shield=True), 7000)
 
 
+class ConquerorBonus(unittest.TestCase):
+    """👑 정복자 — 점령 리그(픽의 crown 표시)가 있으면 합산 배당 ×1.1, 슬립당 한 번·무료."""
+
+    def game(self, gid, away, home):
+        return make_game(id=gid, start="2026-11-25T05:00:00+09:00",
+                         result={"state": "final", "awayScore": away, "homeScore": home})
+
+    def win_two(self):
+        picks = [make_pick(gameId="a", odds=185, decimal=2.85),
+                 make_pick(gameId="b", market="total", pick="under", line="2.5", odds=185, decimal=2.85)]
+        games = {"a": self.game("a", 0, 1), "b": self.game("b", 0, 1)}
+        return picks, games
+
+    def test_crown_multiplies_combined_odds(self):
+        picks, games = self.win_two()
+        # 2.85 × 2.85 = 8.1225 → ×1.1 = 8.93 (소수 둘째 자리) → 1,000P = 8,930P
+        picks[0]["crown"] = True
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8930))
+
+    def test_crown_once_per_slip(self):
+        picks, games = self.win_two()
+        for p in picks:                     # 두 leg 모두 점령 리그여도 ×1.1 은 한 번
+            p["crown"] = True
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8930))
+
+    def test_crown_with_boost_rounds_once(self):
+        picks, games = self.win_two()
+        picks[0]["crown"] = True
+        # 8.1225 × 1.1 × 1.1 = 9.828 → 9.83 (중간 반올림 없이 마지막 한 번)
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 9830))
+
+    def test_crown_needs_a_marker(self):
+        picks, games = self.win_two()
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8122))
+        picks[0]["crown"] = False           # True 가 아니면 보너스 없음
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8122))
+
+    def test_crown_does_not_pay_a_losing_slip(self):
+        picks = [make_pick(gameId="a", pick="home", odds=185, decimal=2.85, crown=True)]
+        games = {"a": self.game("a", 2, 0)}
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("lost", 0))
+
+    def test_crown_with_shield_refund(self):
+        picks = [make_pick(gameId="a", odds=185, decimal=2.85, crown=True),
+                 make_pick(gameId="b", pick="home", odds=185, decimal=2.85)]
+        games = {"a": self.game("a", 0, 1), "b": self.game("b", 1, 0)}
+        d = sb.settle_bet_detail(picks, games, BET_AT, 2000, shield=True)
+        self.assertEqual(d["status"], "lost")
+        self.assertTrue(d["refund"])
+        self.assertEqual(d["payout"], 2000)          # 보너스와 무관하게 건 금액만 돌려준다
+
+    def test_crown_marker_is_not_a_new_bet_field(self):
+        """표시는 픽 안에만 붙는다 — 베팅 문서 최상위 필드를 늘리지 않아 규칙 재게시가 필요 없다."""
+        picks, games = self.win_two()
+        picks[0]["crown"] = True
+        d = sb.settle_bet_detail(picks, games, BET_AT, 1000)
+        self.assertEqual(d["status"], "won")
+        self.assertEqual(d["payout"], 8930)   # 최상위 crown 필드 없이도 픽 표시 하나로 ×1.1
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
