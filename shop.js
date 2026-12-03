@@ -94,7 +94,7 @@
     toast(t);
   }
 
-  function banner(text, isRules) {
+  function banner(text, isRules, cause) {
     var n = $('shopBanner');
     var t = isRules ? RULES_TEXT : String(text == null ? '' : text).trim();
     if (!t) {
@@ -104,21 +104,28 @@
     }
     if (n) {
       n.hidden = false;
+      // 규칙에 막혔을 때는 어느 요청이 막혔는지(태그)와 오류 코드를 배너 끝에 아주 작게 붙인다.
+      // 토스트는 그대로 깔끔하게 둔다(원인은 배너에서만 본다).
+      var why = (isRules && cause)
+        ? '<i class="shop-cause">[원인: ' + esc(cause.tag) + ' / ' + esc(cause.code) + ']</i>'
+        : '';
       n.innerHTML = isRules
         ? '지금은 <b>미리보기만</b> 됩니다 — 구매·저장에 필요한 Firebase 규칙이 아직 게시되지 않았어요. ' +
-          '<a href="' + CONSOLE_URL + '" target="_blank" rel="noopener">콘솔에서 규칙 게시</a> 후 다시 시도해 주세요.'
+          '<a href="' + CONSOLE_URL + '" target="_blank" rel="noopener">콘솔에서 규칙 게시</a> 후 다시 시도해 주세요.' + why
         : esc(t);
     }
     notice(t);
   }
 
-  /* Firebase 오류를 사람 말로. 규칙 미게시(permission-denied)는 따로 안내한다. */
-  function fail(e, fallback) {
+  /* Firebase 오류를 사람 말로. 규칙 미게시(permission-denied)는 따로 안내한다.
+     tag 는 호출 지점 이름(items-read, buy:<파츠id>, save:quiet, save:manual, user-read) —
+     배너 끝의 [원인: 태그 / 코드] 로만 작게 보이고 토스트에는 남기지 않는다. */
+  function fail(e, fallback, tag) {
     var code = String((e && (e.code || (e.error && e.error.code))) || '');
     var msg = String((e && e.message) || '');
     if (code === 'permission-denied' || /permission|insufficient/i.test(msg)) {
       S.rulesMissing = true;
-      banner(null, true);
+      banner(null, true, tag ? { tag: tag, code: code || 'permission-denied' } : null);
       return;
     }
     banner(fallback || (msg || '잠시 뒤 다시 시도해 주세요.'));
@@ -275,7 +282,7 @@
       await saveChar(true);
     } catch (e) {
       if (e && e.friendly) banner(e.message);
-      else fail(e, '구매하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+      else fail(e, '구매하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'buy:' + p.id);
     } finally {
       S.busy = false;
       renderAll();
@@ -303,7 +310,7 @@
       var code = String((e && (e.code || (e.error && e.error.code))) || '');
       var lacks2 = unownedPreview();
       if (!quiet && code === 'permission-denied' && lacks2.length) banner(blockedText(lacks2));
-      else fail(e, '캐릭터를 저장하지 못했습니다.');
+      else fail(e, '캐릭터를 저장하지 못했습니다.', quiet ? 'save:quiet' : 'save:manual');
     }
     renderAll();
   }
@@ -358,7 +365,7 @@
       // 미리보기는 저장값과 '다른 객체'여야 한다(같은 객체면 카드를 눌렀을 때 저장값까지 바뀐다).
       if (!S.dirty) S.preview = C.norm(v.char);
       renderMe();
-    }, function (e) { fail(e, '내 정보를 불러오지 못했습니다.'); });
+    }, function (e) { fail(e, '내 정보를 불러오지 못했습니다.', 'user-read'); });
 
     S.itemsUnsub = userRef.collection('items').onSnapshot(function (s) {
       S.owned = {};
@@ -367,7 +374,7 @@
       renderGrid(); renderMe();
     }, function (e) {
       // 규칙이 아직 게시되지 않으면 보유 목록을 읽을 수 없다 — 미리보기만 되게 둔다.
-      if (String((e && e.code) || '') === 'permission-denied') { S.rulesMissing = true; banner(null, true); }
+      fail(e, '보유 목록을 불러오지 못했습니다.', 'items-read');
       renderGrid();
     });
     renderAll();

@@ -97,6 +97,12 @@
   color: #8A3A0E; border-radius: 12px;
 }
 .shop-banner a { color: #8A3A0E; font-weight: 800; }
+/* 어느 요청이 규칙에 막혔는지 — 배너 끝에만 아주 작게(토스트에는 넣지 않는다). */
+.shop-cause {
+  display: inline-block; margin-left: 6px; font-style: normal; font-size: 10px;
+  font-weight: 600; letter-spacing: 0; color: #9A6A48; opacity: .9;
+  white-space: nowrap;
+}
 .shop-banner[hidden] { display: none; }
 
 /* ── 탭 ──────────────────────────────────────────────────── */
