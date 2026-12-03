@@ -1,5 +1,5 @@
 /* =============================================================
-   VERSUS — 유럽 땅따먹기 지도 (map.html)
+   VERSUS — 정복자 (map.html) — 유럽 영토 지도
    지도는 어두운 '게임 화면', 그 아래 카드·시트는 사이트의 밝은 카드 톤을 그대로 쓴다.
    ============================================================= */
 
@@ -33,11 +33,43 @@
 .map-country { cursor: pointer; }
 .map-country .mc-dots { fill: #5b6c9b; transition: fill .18s ease; }
 .map-country .mc-edge { fill: none; stroke: #33415f; stroke-width: .7; stroke-linejoin: round; }
-.map-country.is-taken .mc-dots { fill: var(--c); filter: drop-shadow(0 0 3.2px var(--c)); }
+.map-country.is-taken .mc-dots { fill: var(--c, #7d8fb8); filter: drop-shadow(0 0 3.2px var(--c, #7d8fb8)); }
 .map-country.is-taken .mc-edge { stroke: #eaf6ff; stroke-opacity: .72; stroke-width: .85; }
 .map-country.is-empty .mc-dots { fill: #46537c; }
 .map-country.is-empty .mc-edge { stroke-dasharray: 2.4 2; stroke: #55628a; }
 .map-country:hover .mc-edge { stroke-opacity: 1; }
+
+/* 내가 오른 땅 — 민트 링으로 한 번 더 감싼다 */
+.mc-ring, .mi-ring {
+  fill: none; stroke: #8ef7cd; stroke-width: 1.5; stroke-linejoin: round;
+  stroke-opacity: .95; filter: drop-shadow(0 0 2.6px rgba(142, 247, 205, .9));
+  pointer-events: none;
+}
+.map-country.is-mine-champ .mc-ring, .map-isle.is-mine-champ .mi-ring { stroke-width: 2.1; }
+.map-country.is-mine .mc-edge, .map-isle.is-mine .mi-edge { stroke-opacity: 1; }
+.map-isle.is-mine .mi-edge { stroke: #8ef7cd; stroke-dasharray: none; stroke-width: 1.5; }
+
+/* 지도 도형 안쪽에 깔리는 배경 글씨(나라·대회 이름)와 국기 — 핀 아래, 점 위 */
+.map-wm { pointer-events: none; }
+.map-wm .wm-name {
+  font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+  font-weight: 800; letter-spacing: .04em;
+  fill: #f2f8ff; fill-opacity: .72;
+  paint-order: stroke; stroke: rgba(4, 8, 18, .62); stroke-width: 1.3; stroke-linejoin: round;
+}
+.map-wm .wm-sub {
+  font-family: "Pretendard", system-ui, -apple-system, sans-serif;
+  font-weight: 700; letter-spacing: .06em;
+  fill: #dbe8ff; fill-opacity: .6;
+  paint-order: stroke; stroke: rgba(4, 8, 18, .7); stroke-width: 1.4;
+}
+.wm-flag { opacity: .95; }
+
+/* 인라인 국기 (핀 이름표·카드·요약 칩) */
+.flag-ico { display: inline-block; vertical-align: -1px; flex: 0 0 auto; }
+
+/* 지도 위 나라 이름/국기는 mapLabels 층(베일 위)에 그린다 */
+#mapLabels .map-wm .wm-name { fill-opacity: .8; }
 
 .map-isle { cursor: pointer; }
 .map-isle .mi-plate { fill: #0f1a30; opacity: .92; }
@@ -114,8 +146,17 @@
   max-width: 74px; overflow: hidden; text-overflow: ellipsis;
 }
 .mp-wins { font-style: normal; font-size: 8px; font-weight: 800; color: var(--c, #9fb0d0); letter-spacing: .01em; }
+.mp-sub { display: inline-flex; align-items: center; gap: 3px; }
 .map-pin.is-empty .mp-name { color: #a9b7d1; }
 .map-pin.is-empty .mp-wins { color: #7c8bab; }
+.map-pin.is-mine .mp-tag { border-color: rgba(142, 247, 205, .55); box-shadow: 0 0 0 1px rgba(142, 247, 205, .18); }
+.map-pin.is-mine .mp-name { color: #ffffff; }
+.mp-me {
+  font-style: normal; font-size: 7px; font-weight: 800; line-height: 1.25;
+  color: #04241a; background: #8ef7cd; border-radius: 999px; padding: 0 4px;
+}
+.mp-me.is-champ { background: linear-gradient(100deg, #ffd76a, #ffe9ad); color: #3a2a00; }
+.mp-wins .flag-ico { margin-right: 2px; }
 
 .map-loading {
   position: absolute; inset: 0; margin: 0; display: grid; place-items: center;
@@ -135,6 +176,33 @@
 .lg-off { background: #2b3557; border: 1px dashed #55628a; }
 .lg-ucl { background: #e9c76a; }
 .lg-uel { background: #c9a2ff; }
+.lg-me { background: transparent; border: 1.6px solid #8ef7cd; box-shadow: 0 0 6px rgba(142, 247, 205, .55); }
+
+/* ── 내 영토 요약 (지도 위 글씨) ─────────────────────────── */
+.map-mine {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px;
+  margin: 0 0 10px; padding: 9px 11px;
+  background: linear-gradient(100deg, #f1faf6, #f7fbfa);
+  border: 1px solid rgba(11, 122, 84, .18); border-radius: 13px;
+  font-size: 11.5px; color: var(--text-2);
+}
+.map-mine[hidden] { display: none; }
+.map-mine.is-guest { background: #f7f9fb; border-color: var(--line); }
+.map-mine .mm-t { font-weight: 600; line-height: 1.4; }
+.map-mine .mm-label { font-size: 10px; font-weight: 800; color: var(--text-3); letter-spacing: .01em; }
+.mm-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px 2px 6px; border-radius: 999px;
+  background: #fff; border: 1px solid var(--line);
+  font-size: 11px; font-weight: 800; color: var(--text);
+}
+.mm-chip.is-champ { border-color: rgba(11, 122, 84, .4); box-shadow: 0 0 0 2px rgba(142, 247, 205, .22); }
+.mm-chip em { font-style: normal; font-weight: 700; font-size: 10px; color: var(--text-3); }
+.mm-chip.is-champ em { color: #0b7a54; }
+.mm-login {
+  margin-left: auto; border: 0; border-radius: 999px; background: var(--accent); color: #fff;
+  font: inherit; font-size: 11px; font-weight: 800; padding: 5px 12px; cursor: pointer;
+}
 
 /* ── 아래 카드 (여섯 영토) ──────────────────────────────── */
 .map-cards {
@@ -160,10 +228,17 @@
 .map-card:hover { border-color: rgba(17, 24, 39, .22); box-shadow: 0 4px 14px rgba(17, 24, 39, .07); }
 .map-card:active { transform: scale(.985); }
 .map-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mc-h { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--text-3); font-weight: 700; }
+.mc-h { display: flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-3); font-weight: 700; }
 .mc-h b { font-size: 11.5px; font-weight: 800; color: var(--text); letter-spacing: -.01em; }
-.mc-h em { margin-left: auto; font-style: normal; font-size: 9.5px; color: var(--text-3); }
+.mc-h em { font-style: normal; font-size: 9px; color: var(--text-3); }
 .mc-flag { font-style: normal; font-size: 12px; }
+.mc-me {
+  margin-left: auto; font-style: normal; font-size: 9px; font-weight: 800;
+  color: #0b7a54; background: #e6f7ef; border-radius: 999px; padding: 1px 6px;
+  white-space: nowrap;
+}
+.mc-me.is-champ { color: #3a2a00; background: linear-gradient(100deg, #ffd76a, #ffe9ad); }
+.map-card.is-mine { border-color: rgba(11, 122, 84, .35); }
 .mc-body { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .mc-av {
   flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
@@ -206,6 +281,7 @@ body.msheet-open { overflow: hidden; }
   display: grid; place-items: center; font-size: 21px;
   background: #f4f7f9; border: 1px solid var(--line);
 }
+.msheet-flag .flag-ico { width: 27px; height: 18px; }
 .msheet-titles { min-width: 0; }
 .msheet-titles h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
 .msheet-titles p { margin: 2px 0 0; font-size: 11.5px; font-weight: 600; color: var(--text-3); line-height: 1.45; }

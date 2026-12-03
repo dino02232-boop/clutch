@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""tools/build_map_stats.py 집계 단위 테스트 — 유럽 지도(map.html)의 점령자 규칙.
+"""tools/build_map_stats.py 집계 단위 테스트 — 정복자 지도(map.html)의 점령자 규칙.
 
-확인하는 것(사용자 확정 기준):
-  · 점령자 = 그 리그 경기 픽이 적중(won)한 **횟수** 1위 (슬립 단위가 아니라 leg 단위)
-  · 동률이면 ① 그 리그 적중률 ② 그 리그 순수익 순
+확인하는 것(사용자 확정 기준, 2026-12-03):
+  · 점령자 = **완승(won)한 베팅 슬립 안**의 그 리그 경기 픽 수 1위
+    (4개 중 2개만 맞은 미적중 슬립은 leg 가 맞았어도 통째로 빠진다)
+  · 미적중(lost)·푸시(push) 슬립은 아예 세지 않는다
+  · 완승 슬립 안의 push leg 는 적중으로 세지 않는다(settled 에만 들어간다)
+  · 동률이면 ① 그 리그 적중률 ② 그 리그 순수익 ③ 사이트 전체 총 수익 순
   · 적중자가 없으면 그 리그는 비어 있다(공석)
-  · 적중 슬립의 push leg 는 적중으로 세지 않는다
-  · 미적중(lost) 슬립에서도 적중한 leg 는 센다 (outcomes 기록)
   · UCL·UEL 도 4대 리그와 똑같이 센다
 
 실행:  cd tools && python3 -m unittest test_euro_map -v
@@ -43,8 +44,8 @@ class AggregateTest(unittest.TestCase):
     def agg(self, bets):
         return bm.aggregate(bets, {}, USERS)
 
-    def test_counts_legs_not_slips(self):
-        # 두 슬립 모두 EPL 1픽 적중 → 적중 2회.
+    def test_counts_legs_of_won_slips(self):
+        # 완승 슬립 두 개 + 다른 사람 한 개 → 적중 2회 / 1회.
         out = self.agg([
             bet("u1", [pick("EPL")], payout=1909),
             bet("u1", [pick("EPL")], payout=1909),
@@ -56,14 +57,34 @@ class AggregateTest(unittest.TestCase):
         self.assertEqual(epl["standings"][1]["wins"], 1)
         self.assertEqual(epl["wins"], 3)
 
-    def test_multi_league_slip_counts_each_leg(self):
-        picks = [pick("EPL"), pick("LALIGA"), pick("BUNDES")]
-        out = self.agg([bet("u1", picks, payout=6000)])
-        for lid in ("EPL", "LALIGA", "BUNDES"):
-            self.assertEqual(out["leagues"][lid]["standings"][0]["wins"], 1)
-        self.assertEqual(out["leagues"]["SERIEA"]["standings"], [])
+    def test_lost_slip_is_excluded_entirely(self):
+        """사용자 요청의 핵심: 4개 중 2개만 맞은 슬립은 두 leg 가 맞았어도 안 센다."""
+        out = self.agg([
+            bet("u1", [pick("EPL"), pick("EPL", game="g2"),
+                       pick("EPL", game="g3"), pick("EPL", game="g4")],
+                status="lost", payout=0,
+                outcomes=["win", "win", "loss", "loss"]),
+        ])
+        self.assertEqual(out["leagues"]["EPL"]["standings"], [])
+        self.assertEqual(out["leagues"]["EPL"]["wins"], 0)
 
-    def test_push_leg_is_not_a_hit(self):
+    def test_lost_slip_legs_do_not_compete_with_won_slip(self):
+        out = self.agg([
+            bet("u1", [pick("EPL")], status="won", payout=1909),
+            bet("u2", [pick("EPL"), pick("EPL", game="g2")],
+                status="lost", payout=0, outcomes=["win", "loss"]),
+        ])
+        rows = out["leagues"]["EPL"]["standings"]
+        self.assertEqual([r["uid"] for r in rows], ["u1"])
+        self.assertEqual(rows[0]["wins"], 1)
+
+    def test_push_slip_is_not_a_win(self):
+        out = self.agg([
+            bet("u1", [pick("EPL")], status="push", payout=1000, outcomes=["push"]),
+        ])
+        self.assertEqual(out["leagues"]["EPL"]["standings"], [])
+
+    def test_push_leg_in_won_slip_is_not_a_hit(self):
         out = self.agg([bet("u1", [pick("EPL"), pick("EPL", game="g2")],
                             outcomes=["win", "push"], payout=1909)])
         row = out["leagues"]["EPL"]["standings"][0]
@@ -71,38 +92,49 @@ class AggregateTest(unittest.TestCase):
         self.assertEqual(row["settled"], 2)
         self.assertEqual(row["rate"], 50.0)
 
-    def test_lost_slip_still_counts_winning_leg(self):
-        out = self.agg([bet("u1", [pick("EPL"), pick("LALIGA")],
-                            status="lost", payout=0,
-                            outcomes=["win", "loss"])])
-        self.assertEqual(out["leagues"]["EPL"]["standings"][0]["wins"], 1)
-        self.assertEqual(out["leagues"]["LALIGA"]["standings"][0]["wins"], 0)
-        rows = out["leagues"]["LALIGA"]["standings"]
-        self.assertEqual(rows[0]["rate"], 0.0)
+    def test_multi_league_slip_counts_each_leg(self):
+        picks = [pick("EPL"), pick("LALIGA"), pick("BUNDES")]
+        out = self.agg([bet("u1", picks, payout=6000)])
+        for lid in ("EPL", "LALIGA", "BUNDES"):
+            self.assertEqual(out["leagues"][lid]["standings"][0]["wins"], 1)
+        self.assertEqual(out["leagues"]["SERIEA"]["standings"], [])
 
-    def test_unknown_leg_is_skipped_not_counted(self):
-        out = self.agg([bet("u1", [pick("EPL")], status="lost", payout=0,
-                            outcomes=[""])])
-        self.assertEqual(out["leagues"]["EPL"]["standings"], [])
+    def test_won_slip_without_leg_record_counts_as_hit(self):
+        # 완승 슬립이면 모든 leg 가 끝났다는 뜻 — 기록이 비어도 적중으로 본다.
+        out = self.agg([bet("u1", [pick("EPL")], status="won", outcomes=[""])])
+        self.assertEqual(out["leagues"]["EPL"]["standings"][0]["wins"], 1)
+        self.assertEqual(out["meta"]["unreadLegs"], 0)
 
     def test_won_slip_without_outcomes_counts_all_legs(self):
         out = self.agg([bet("u1", [pick("EPL"), pick("EPL", game="g2")])])
         self.assertEqual(out["leagues"]["EPL"]["standings"][0]["wins"], 2)
 
-    def test_tie_breaks_rate_then_total_profit(self):
-        # 적중 2회 동률: 적중률 높은 쪽 → 그래도 같으면 총 수익(users.totalProfit) 높은 쪽.
-        a = bet("ua", [pick("EPL")], outcomes=["win"], payout=2000, stake=1000)     # 1/1 = 100%
+    def test_tie_breaks_rate_then_profit(self):
+        # 적중 2회 동률: 적중률 높은 쪽 → 그래도 같으면 그 리그 순수익 높은 쪽.
+        a = bet("ua", [pick("EPL")], outcomes=["win"], payout=2000, stake=1000)     # 1/1
         a2 = bet("ua", [pick("EPL", game="g2")], outcomes=["win"], payout=2000, stake=1000)
-        b = bet("ub", [pick("EPL")], outcomes=["win"], payout=1500, stake=1000)     # 1/1 = 100%, 수익 낮음
+        b = bet("ub", [pick("EPL")], outcomes=["win"], payout=1500, stake=1000)
         b2 = bet("ub", [pick("EPL", game="g2")], outcomes=["win"], payout=1500, stake=1000)
         c = bet("uc", [pick("EPL")], outcomes=["win"], payout=3000, stake=1000)
         c2 = bet("uc", [pick("EPL", game="g2")], outcomes=["win"], payout=3000, stake=1000)
-        c3 = bet("uc", [pick("EPL", game="g3")], outcomes=["loss"], status="lost", payout=0, stake=1000)
-        # a·b·c 모두 2회 적중. 적중률 a=b=100%, c=66.7% → c 가 뒤. 총 수익은 b(900) > a(100).
+        c3 = bet("uc", [pick("EPL", game="g3"), pick("EPL", game="g4")],
+                 outcomes=["win", "push"], payout=3000, stake=1000)            # 2/4 = 50%
         bm_users = {"ua": {"totalProfit": 100}, "ub": {"totalProfit": 900}, "uc": {"totalProfit": 5000}}
         out = bm.aggregate([a, a2, b, b2, c, c2, c3], {}, bm_users)
         order = [r["uid"] for r in out["leagues"]["EPL"]["standings"]]
-        self.assertEqual(order, ["ub", "ua", "uc"])
+        # uc 는 3회(4 leg 중 push 1)라 적중 횟수 우선으로 1위.
+        self.assertEqual(order[0], "uc")
+        # a·b 동률(2회·100%) → 이 리그 순수익 a(+2000) > b(+1000)
+        self.assertEqual(order[1], "ua")
+        self.assertEqual(order[2], "ub")
+
+    def test_profit_counts_won_slips_only(self):
+        out = self.agg([
+            bet("u1", [pick("EPL")], status="won", payout=2000, stake=1000),
+            bet("u1", [pick("EPL", game="g2")], status="lost", payout=0, stake=1000,
+                outcomes=["loss"]),
+        ])
+        self.assertEqual(out["leagues"]["EPL"]["standings"][0]["profit"], 1000)
 
     def test_ucl_and_uel_counted_like_leagues(self):
         out = self.agg([
@@ -127,6 +159,15 @@ class AggregateTest(unittest.TestCase):
         self.assertEqual(sorted(out["leagues"].keys()), sorted(bm.LEAGUE_IDS))
         self.assertEqual(len(out["leagues"]), 6)
         self.assertEqual(out["meta"]["slips"], 0)
+        self.assertEqual(out["meta"]["wonSlips"], 0)
+
+    def test_meta_counts_won_slips(self):
+        out = self.agg([
+            bet("u1", [pick("EPL")], status="won"),
+            bet("u1", [pick("EPL", game="g2")], status="lost", payout=0),
+        ])
+        self.assertEqual(out["meta"]["slips"], 2)
+        self.assertEqual(out["meta"]["wonSlips"], 1)
 
 
 class ResolveGameTest(unittest.TestCase):
@@ -153,8 +194,8 @@ class ResolveGameTest(unittest.TestCase):
 
     def test_resolved_game_gives_leg_outcome(self):
         # data.js 에 없는(지워진) 경기도 ESPN 점수로 적중/미적중을 가른다.
-        from datetime import datetime
-        before = datetime(2026, 11, 25, 10, 0, tzinfo=__import__("datetime").timezone.utc)
+        from datetime import datetime, timezone
+        before = datetime(2026, 11, 25, 10, 0, tzinfo=timezone.utc)
         pick_win = dict(pick("UCL", game="soccer-bar-sab-20261125", side="away"),
                         start="2026-11-25T21:00:00Z")
         pick_loss = dict(pick("UCL", game="soccer-bar-sab-20261125", side="home"),
@@ -170,7 +211,7 @@ class ResolveGameTest(unittest.TestCase):
 
 
 class FileTest(unittest.TestCase):
-    def test_placeholder_file_shape(self):
+    def test_map_file_shape(self):
         """저장소에 있는 map-data.js 가 리그 여섯 개를 담고 문법이 맞는지(문자열 수준)."""
         root = Path(__file__).resolve().parent.parent
         src = (root / "map-data.js").read_text(encoding="utf-8")

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""유럽 지도(map.html)용 리그별 점령자 집계 — map-data.js 생성.
+"""정복자 지도(map.html)용 리그별 점령자 집계 — map-data.js 생성.
 
-기준(사용자 확정): 베팅 슬립의 개별 픽(picks) 중 그 리그 경기를 **적중(won)** 한 횟수.
-  · 슬립이 적중(won)이면 그 안의 leg 도 적중이다(push 는 제외).
-  · 슬립이 미적중(lost)이어도 다른 leg 가 적중일 수 있으므로 leg 결과를 하나씩 센다.
-    정산 때 남긴 `outcomes`(settle_bets.py)를 먼저 쓰고, 없으면 data.js 의 경기 결과로
-    다시 계산한다. 둘 다 없으면 그 leg 는 세지 않는다.
-  · 동률이면 ① 그 리그 적중률 ② 그 리그에서 번 포인트(순수익) 순.
+기준(사용자 확정, 2026-12-03 변경): **베팅 슬립 전체가 다 적중(완승, status=='won')한
+슬립**에 들어 있던 그 리그 경기 픽 수만 센다.
+  · 4개 중 2개만 맞은 미적중(lost) 슬립은 두 leg 가 맞았더라도 통째로 빠진다.
+  · 푸시(push)만으로 끝난 슬립도 완승이 아니므로 빠진다.
+  · 완승 슬립 안에서도 푸시된 leg 는 적중으로 세지 않는다(settled 에만 들어간다).
+  · 그래서 적중률(wins/settled)은 푸시 leg 가 섞인 완승 슬립에서만 100% 아래로 내려간다.
+  · 동률이면 ① 그 리그 적중률 ② 그 리그에서 번 포인트(순수익) ③ 사이트 전체 총 수익 순.
+  · 수익(profit)도 완승 슬립에서 번 몫만 센다.
 
 bets/{uid}/items 는 규칙상 본인만 읽을 수 있어서(firestore.rules) 이 집계는 정산과 같은
 Admin SDK 자리(GitHub Actions 의 settle-bets 잡)에서 돌고, 결과만 map-data.js 로 커밋한다.
@@ -29,7 +31,7 @@ OUT = os.path.join(ROOT, "map-data.js")
 
 # 지도에 그리는 여섯 영토 — 4대 리그(지도 위 나라) + 유럽 대항전(바다 위 섬).
 LEAGUES = [
-    {"id": "EPL", "name": "프리미어리그", "short": "EPL", "country": "잉글랜드",
+    {"id": "EPL", "name": "프리미어리그", "short": "EPL", "country": "영국",
      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "color": "#6fe3b4", "tone": "#0f3b31"},
     {"id": "LALIGA", "name": "라리가", "short": "라리가", "country": "스페인",
      "flag": "🇪🇸", "color": "#ff9f6b", "tone": "#4a2413"},
@@ -155,8 +157,10 @@ def _recompute_outcomes(bet, games, cache=None):
 def leg_outcomes(bet, games, cache=None):
     """leg 별 결과 목록(win/loss/push/None).
 
+    완승 슬립에서만 쓴다 — 그 안에서 푸시 leg 를 가려내는 것이 목적이다.
     ① 정산 때 남긴 outcomes → ② 빈 칸은 data.js 경기 결과로 다시 계산 →
-    ③ 그래도 모르면 적중 슬립만 leg 전체를 적중으로 본다(푸시는 적중으로 세지 않는다).
+    ③ 그래도 모르면 완승 슬립은 leg 전체를 적중으로 본다(정산이 won 이면 모든 leg 가
+    끝났다는 뜻이고, 푸시는 정산이 outcomes 로 남긴다).
     """
     picks = bet.get("picks") or []
     status = bet.get("status")
@@ -184,12 +188,13 @@ def aggregate(bets, games, users):
     users : uid → {nickname, displayName, char}
     """
     stat = {}                     # uid → {win:{}, settled:{}, profit:{}}
-    unknown = 0                   # 여섯 리그 leg 중 결과를 몰라 못 센 것
+    unknown = 0                   # 완승 슬립 leg 중 결과를 몰라 못 센 것
     unknown_by_league = {}
     unknown_samples = []          # 로그용: 결과를 못 찾은 경기 id 몇 개
     cache = {}                    # ESPN 결과 조회 캐시(리그·날짜별 한 번)
     for bet in bets:
-        if bet.get("status") not in ("won", "lost", "push"):
+        # 완승 슬립만 센다 — 4개 중 2개만 맞은 미적중 슬립은 통째로 빠진다(사용자 확정).
+        if bet.get("status") != "won":
             continue
         uid = bet.get("uid")
         picks = bet.get("picks") or []
@@ -241,11 +246,11 @@ def aggregate(bets, games, users):
                 "wins": wins,
                 "settled": settled,
                 "rate": round(100.0 * wins / settled, 1) if settled else 0.0,
-                "profit": int(round(s["profit"].get(lid, 0))),          # 이 리그에서 번 순수익
+                "profit": int(round(s["profit"].get(lid, 0))),          # 완승 슬립으로 이 리그에서 번 순수익
                 "totalProfit": int(u.get("totalProfit") or 0),          # 사이트 전체 누적 수익(동률 3순위)
             })
-        # 동률: ① 이 리그 적중률 ② 사이트 전체 총 수익 ③ 이름
-        rows.sort(key=lambda r: (-r["wins"], -r["rate"], -r["totalProfit"], r["name"]))
+        # 동률: ① 이 리그 적중률 ② 이 리그 순수익 ③ 사이트 전체 총 수익 ④ 이름
+        rows.sort(key=lambda r: (-r["wins"], -r["rate"], -r["profit"], -r["totalProfit"], r["name"]))
         for i, row in enumerate(rows):
             row["rank"] = i + 1
         leagues_out[lid] = {
@@ -263,6 +268,7 @@ def aggregate(bets, games, users):
     return {
         "leagues": leagues_out,
         "meta": {"slips": sum(1 for b in bets if b.get("status") in ("won", "lost", "push")),
+                 "wonSlips": sum(1 for b in bets if b.get("status") == "won"),
                  "unreadLegs": unknown,
                  "unreadByLeague": unknown_by_league,
                  "unreadSamples": unknown_samples},
@@ -309,8 +315,8 @@ def fetch_from_firestore():
 
 def render(payload):
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    return ("/* VERSUS — 유럽 지도 데이터. tools/build_map_stats.py 가 정산 기록에서 만든다.\n"
-            "   리그별 적중(개별 픽 기준) 순위만 담는다. 직접 고치지 말 것. */\n"
+    return ("/* VERSUS — 정복자 지도 데이터. tools/build_map_stats.py 가 정산 기록에서 만든다.\n"
+            "   리그별 완승 슬립 적중 순위만 담는다. 직접 고치지 말 것. */\n"
             "window.VERSUS_MAP = " + body + ";\n")
 
 
@@ -326,7 +332,8 @@ def empty_payload():
                           "tone": LEAGUE_BY_ID[lid]["tone"],
                           "wins": 0, "challengers": 0, "standings": []}
                     for lid in LEAGUE_IDS},
-        "meta": {"slips": 0, "unreadLegs": 0, "unreadByLeague": {}, "unreadSamples": []},
+        "meta": {"slips": 0, "wonSlips": 0, "unreadLegs": 0, "unreadByLeague": {},
+                 "unreadSamples": []},
     }
 
 
@@ -370,8 +377,8 @@ def main(argv=None):
             print("%-7s 적중 %3d  도전자 %2d  점령자 %s" % (
                 lid, payload["leagues"][lid]["wins"], len(rows),
                 top["name"] if top else "공석"))
-        print("정산 슬립 %d · 결과 미확인 leg %d %s" % (
-            agg["meta"]["slips"], agg["meta"]["unreadLegs"],
+        print("정산 슬립 %d (완승 %d) · 결과 미확인 leg %d %s" % (
+            agg["meta"]["slips"], agg["meta"]["wonSlips"], agg["meta"]["unreadLegs"],
             json.dumps(agg["meta"]["unreadByLeague"], ensure_ascii=False)))
         if agg["meta"].get("unreadSamples"):
             print("미확인 경기:", " ".join(agg["meta"]["unreadSamples"]))
