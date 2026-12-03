@@ -24,6 +24,8 @@
     });
   };
   var CONSOLE_URL = 'https://console.firebase.google.com/project/versus-3f808/firestore/databases/-default-/rules';
+  // 토스트에 넣을 규칙 미게시 안내(배너 쪽은 아래에서 링크를 붙인 긴 문장을 쓴다).
+  var RULES_TEXT = '지금은 미리보기만 됩니다 — Firebase 규칙 게시 후 다시 시도해 주세요.';
 
   var S = {
     me: null,
@@ -50,15 +52,35 @@
   }
   function toast(t) { if (window.clutchToast) window.clutchToast(t); }
 
+  /* 안내 문구는 위쪽 배너(#shopBanner)와 화면 아래 토스트에 같이 띄운다.
+     파츠 카드는 스크롤을 내려야 보이므로, 그 자리에서 구매를 눌렀을 때 위쪽 배너는
+     화면 밖이라 안 보인다. 손가락 바로 위(화면 아래)에 토스트가 떠야 놓치지 않는다.
+     규칙 미게시 안내는 fail() 과 보유 목록 스냅샷 오류에서 같이 들어오므로 그 문구만 한 번으로 묶고,
+     구매 실패처럼 직접 누른 결과는 같은 문구라도 누를 때마다 다시 띄운다. */
+  var lastNotice = '';
+  function notice(t) {
+    if (!t) return;
+    if (t === RULES_TEXT && t === lastNotice) return;
+    lastNotice = t;
+    toast(t);
+  }
+
   function banner(text, isRules) {
     var n = $('shopBanner');
-    if (!n) return;
-    if (!text) { n.hidden = true; n.innerHTML = ''; return; }
-    n.hidden = false;
-    n.innerHTML = isRules
-      ? '지금은 <b>미리보기만</b> 됩니다 — 구매·저장에 필요한 Firebase 규칙이 아직 게시되지 않았어요. ' +
-        '<a href="' + CONSOLE_URL + '" target="_blank" rel="noopener">콘솔에서 규칙 게시</a> 후 다시 시도해 주세요.'
-      : esc(text);
+    var t = isRules ? RULES_TEXT : String(text == null ? '' : text).trim();
+    if (!t) {
+      lastNotice = '';
+      if (n) { n.hidden = true; n.innerHTML = ''; }
+      return;
+    }
+    if (n) {
+      n.hidden = false;
+      n.innerHTML = isRules
+        ? '지금은 <b>미리보기만</b> 됩니다 — 구매·저장에 필요한 Firebase 규칙이 아직 게시되지 않았어요. ' +
+          '<a href="' + CONSOLE_URL + '" target="_blank" rel="noopener">콘솔에서 규칙 게시</a> 후 다시 시도해 주세요.'
+        : esc(t);
+    }
+    notice(t);
   }
 
   /* Firebase 오류를 사람 말로. 규칙 미게시(permission-denied)는 따로 안내한다. */
