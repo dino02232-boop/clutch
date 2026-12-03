@@ -9,7 +9,8 @@
   1) fail(e, fallback, tag) 호출마다 태그가 붙어 있는지(빠지면 원인을 못 찾는다)
   2) 태그 이름이 정해진 다섯 가지(items-read, buy:<id>, save:quiet, save:manual, user-read)인지
   3) 규칙 배너에만 원인이 붙고 토스트 문구(RULES_TEXT)는 그대로인지
-  4) 저장 거절 보조 표시가 allOwned=true/false 한 토큰인지(파츠 목록 같은 긴 dump 가 아닌지)
+  4) 저장 거절 보조 표시가 allOwned=true/false 와 실제로 보낸 여덟 칸(+gender) 값인지
+     (slots= 같은 JSON dump 가 아니라 bg=…,hair=… 형식 — 2026-12-03 디버깅용)
   5) unownedPreview() 가 '이미 저장된 칸'까지 여덟 칸 전부에서 미보유 파츠를 잡는지,
      savePayload() 가 미보유 칸을 저장값 → 무료 기본값 순으로 되돌리는지 (2026-12-03 버그)
 """
@@ -56,11 +57,16 @@ class ShopErrorTags(unittest.TestCase):
         self.assertIn("var RULES_TEXT = ", self.src)
         self.assertNotIn('RULES_TEXT + why', self.src)
 
-    def test_save_failure_adds_only_short_all_owned_flag(self):
-        # 저장 거절의 보조 표시는 allOwned=true/false 한 토큰뿐 — slots= 같은 긴 dump 를 붙이지 않는다.
-        self.assertIn("var cause = 'allOwned=' + (allOwned ? 'true' : 'false');", self.src)
-        self.assertNotIn('slots=', self.src)
+    def test_save_failure_adds_all_owned_flag_and_payload(self):
+        # 저장 거절의 보조 표시는 allOwned 판정 + 실제로 보낸 여덟 칸(+gender) 값.
+        self.assertIn("var cause = 'allOwned=' + (allOwned ? 'true' : 'false')", self.src)
+        self.assertIn("+ ' | ' + payloadText(payload)", self.src)
         self.assertIn("quiet ? 'save:quiet' : 'save:manual', cause", self.src)
+        # 파츠 목록을 통째로 넘기는 slots= 형식은 여전히 쓰지 않는다.
+        self.assertNotIn('slots=', self.src)
+        # 여덟 칸 키를 슬롯 순서대로 key=value 로 잇고, gender 는 있을 때만 붙인다.
+        self.assertIn("var t = C.slots.map(function (s) { return s.key + '=' + p[s.key]; }).join(',');", self.src)
+        self.assertIn("if (p.gender) t += ',gender=' + p.gender;", self.src)
 
     def test_script_parses(self):
         quickjs.Context().eval('var window={};var document={addEventListener:function(){}};'
@@ -133,6 +139,13 @@ S.owned = {}; S.saved = preview(); S.preview = preview({ hair: 'hair-bob' });
 S.preview.gender = 'f';
 out.genderPayload = api.savePayload();
 
+// ⑦ 저장 거절 원인에 붙는 payload 요약 — 여덟 칸 순서 + gender 는 있을 때만.
+out.payloadText = api.payloadText(preview({ bg: 'bg-sakura', hair: 'hair-spike', face: 'face-wink',
+  body: 'body-hoodie', shoes: 'shoes-boots', hat: 'hat-cap', acc: 'acc-necklace', back: 'back-wings' }));
+var withGender = preview({ hair: 'hair-bob' });
+withGender.gender = 'f';
+out.payloadTextGender = api.payloadText(withGender);
+
 JSON.stringify(out);
 """
 
@@ -195,6 +208,15 @@ class ShopUnownedParts(unittest.TestCase):
 
     def test_gender_is_kept_in_payload(self):
         self.assertEqual(self.out['genderPayload']['gender'], 'f')
+
+    def test_cause_payload_text_lists_eight_slots_in_order(self):
+        self.assertEqual(
+            self.out['payloadText'],
+            'bg=bg-sakura,hair=hair-spike,face=face-wink,body=body-hoodie,'
+            'shoes=shoes-boots,hat=hat-cap,acc=acc-necklace,back=back-wings')
+        # 여자 체형만 ,gender=f 가 따라붙는다(남자는 여덟 칸 그대로).
+        self.assertTrue(self.out['payloadTextGender'].endswith(',' + 'gender=f'))
+        self.assertEqual(self.out['payloadTextGender'].count('='), 9)
 
 
 if __name__ == '__main__':

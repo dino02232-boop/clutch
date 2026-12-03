@@ -101,7 +101,8 @@
 .shop-cause {
   display: inline-block; margin-left: 6px; font-style: normal; font-size: 10px;
   font-weight: 600; letter-spacing: 0; color: #9A6A48; opacity: .9;
-  white-space: nowrap;
+  /* 저장 거절 원인은 여덟 칸 payload 를 그대로 길게 적으므로 배너 밖으로 넘치지 않게 줄바꿈을 허용한다. */
+  white-space: normal; word-break: break-all; max-width: 100%;
 }
 .shop-banner[hidden] { display: none; }
 

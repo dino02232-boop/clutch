@@ -71,6 +71,17 @@
     return out;
   }
 
+  /* 규칙이 거절했을 때 원인을 좁히려고, 실제로 Firestore 로 보낸 payload 를 그대로 적는다.
+     allOwned=true 인데도 거절당했다면 파츠 소유 문제가 아니라 규칙·필드 문제라는 뜻이라,
+     어느 칸의 어떤 id 가 규칙과 어긋나는지 이 여덟 칸(과 gender)을 규칙과 맞춰 봐야 안다(2026-12-03).
+     예: bg=bg-mint,hair=hair-short,…,back=back-none (,gender=f) */
+  function payloadText(payload) {
+    var p = C.norm(payload);
+    var t = C.slots.map(function (s) { return s.key + '=' + p[s.key]; }).join(',');
+    if (p.gender) t += ',gender=' + p.gender;
+    return t;
+  }
+
   /* 저장 Payload — 미보유 파츠가 있는 칸은 저장값, 그 저장값마저 미보유면 무료 기본값(C.DEFAULT)으로 되돌린다.
      구매·착용처럼 사용자가 직접 누르지 않은 자동 저장에 쓴다(미구매 미리보기가 저장을 막지 않게).
      저장값 자체가 미보유인 경우(예전에 산 기록 없이 저장된 칸)까지 여기서 정리해야,
@@ -144,7 +155,8 @@
   /* Firebase 오류를 사람 말로. 규칙 미게시(permission-denied)는 따로 안내한다.
      tag 는 호출 지점 이름(items-read, buy:<파츠id>, save:quiet, save:manual, user-read) —
      배너 끝의 [원인: 태그 / 코드] 로만 작게 보이고 토스트에는 남기지 않는다.
-     extra 는 그 태그에서 원인을 좁히는 짧은 표시 하나(예: allOwned=true). 파츠 목록 같은 긴 값은 넣지 않는다. */
+     extra 는 그 태그에서 원인을 좁히는 표시(예: allOwned=true | bg=…,hair=…). 저장 거절일 때만
+     실제로 보낸 여덟 칸 값을 붙이고, 다른 태그는 짧은 토큰 하나만 넣는다. */
   function fail(e, fallback, tag, extra) {
     var code = String((e && (e.code || (e.error && e.error.code))) || '');
     var msg = String((e && e.message) || '');
@@ -327,10 +339,11 @@
       if (lacks.length) { banner(blockedText(lacks)); return; }
     }
     var payload = quiet ? savePayload() : C.norm(S.preview);
-    /* 규칙이 거절했을 때 원인을 좁히려고, 보낸 payload 의 여덟 칸이 모두 보유 파츠였는지만 짧게 남긴다.
+    /* 규칙이 거절했을 때 원인을 좁히려고, 보낸 payload 의 여덟 칸이 모두 보유 파츠였는지와
+       실제로 보낸 여덟 칸(+gender) 값을 함께 남긴다.
        allOwned=true 인데도 거절당했다면 파츠 소유 문제가 아니라 규칙·필드 문제라는 뜻이다. */
     var allOwned = C.slots.every(function (s) { return owns(payload[s.key]); });
-    var cause = 'allOwned=' + (allOwned ? 'true' : 'false');
+    var cause = 'allOwned=' + (allOwned ? 'true' : 'false') + ' | ' + payloadText(payload);
     try {
       await db.collection('users').doc(S.me.uid).update({ char: payload });
       S.saved = payload;
@@ -459,7 +472,8 @@
      테스트가 window.__SHOP_TEST__ 를 먼저 세우지 않으면 아무것도 노출되지 않으므로 실제 화면에는 영향이 없다. */
   if (window.__SHOP_TEST__) {
     window.__SHOP_TEST_API = {
-      S: S, unownedPreview: unownedPreview, savePayload: savePayload, blockedText: blockedText
+      S: S, unownedPreview: unownedPreview, savePayload: savePayload, blockedText: blockedText,
+      payloadText: payloadText
     };
   }
 })();
