@@ -72,11 +72,12 @@
   }
 
   /* 규칙이 거절했을 때 원인을 좁히려고, 실제로 Firestore 로 보낸 payload 를 그대로 적는다.
+     norm() 을 다시 거치지 않고 보낸 값을 그대로 쓰므로 규칙이 본 값과 배너가 같다.
      allOwned=true 인데도 거절당했다면 파츠 소유 문제가 아니라 규칙·필드 문제라는 뜻이라,
      어느 칸의 어떤 id 가 규칙과 어긋나는지 이 여덟 칸(과 gender)을 규칙과 맞춰 봐야 안다(2026-12-03).
      예: bg=bg-mint,hair=hair-short,…,back=back-none (,gender=f) */
   function payloadText(payload) {
-    var p = C.norm(payload);
+    var p = payload || {};
     var t = C.slots.map(function (s) { return s.key + '=' + p[s.key]; }).join(',');
     if (p.gender) t += ',gender=' + p.gender;
     return t;

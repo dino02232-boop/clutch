@@ -64,7 +64,7 @@ class ShopErrorTags(unittest.TestCase):
         self.assertIn("quiet ? 'save:quiet' : 'save:manual', cause", self.src)
         # 파츠 목록을 통째로 넘기는 slots= 형식은 여전히 쓰지 않는다.
         self.assertNotIn('slots=', self.src)
-        # 여덟 칸 키를 슬롯 순서대로 key=value 로 잇고, gender 는 있을 때만 붙인다.
+        # 여덟 칸 키를 슬롯 순서대로 key=value 로 잇고, gender 는 있을 때만 붙인다(보낸 값 그대로).
         self.assertIn("var t = C.slots.map(function (s) { return s.key + '=' + p[s.key]; }).join(',');", self.src)
         self.assertIn("if (p.gender) t += ',gender=' + p.gender;", self.src)
 
