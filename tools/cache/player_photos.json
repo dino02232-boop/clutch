@@ -90,6 +90,15 @@
    "espnId": "219294",
    "checked": "2026-11-26T09:22:45+09:00"
   },
+  "alejandro grimaldo": {
+   "name": "Alejandro Grimaldo",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Alex_Grimaldo_Argentina_v_Spain_19_July_2026-314.jpg/120px-Alex_Grimaldo_Argentina_v_Spain_19_July_2026-314.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Álex Grimaldo",
+   "espnId": "166396",
+   "checked": "2026-12-04T07:12:49+09:00"
+  },
   "alexander isak": {
    "name": "Alexander Isak",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg/120px-Alexander_Isak_-_Sweden_-_Greece21_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -287,6 +296,15 @@
    "title": "Besfort Zeneli",
    "espnId": "334024",
    "checked": "2026-11-26T09:23:40+09:00"
+  },
+  "bradley barcola": {
+   "name": "Bradley Barcola",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Bradley_Barcola_France_v_Spain_7.24.26-112_%28cropped%29.jpg/120px-Bradley_Barcola_France_v_Spain_7.24.26-112_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Bradley Barcola",
+   "espnId": "328238",
+   "checked": "2026-12-04T07:12:47+09:00"
   },
   "brahim díaz": {
    "name": "Brahim Díaz",
@@ -692,6 +710,15 @@
    "title": null,
    "espnId": "180956",
    "checked": "2026-11-20T23:28:00+09:00"
+  },
+  "federico dimarco": {
+   "name": "Federico Dimarco",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Norway_Italy_-_June_2025_A_26_%28cropped%29.jpg/120px-Norway_Italy_-_June_2025_A_26_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Federico Dimarco",
+   "espnId": "194748",
+   "checked": "2026-12-04T07:12:45+09:00"
   },
   "felix nmecha": {
    "name": "Felix Nmecha",
@@ -1431,6 +1458,15 @@
    "espnId": "364593",
    "checked": "2026-11-20T23:23:16+09:00"
   },
+  "lautaro martínez": {
+   "name": "Lautaro Martínez",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_%28cropped%29.jpg/120px-Lautaro_Martinez_Argentina_v_Spain_19_July_2026-049_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Lautaro Martínez",
+   "espnId": "219713",
+   "checked": "2026-12-04T07:12:44+09:00"
+  },
   "leif davis": {
    "name": "Leif Davis",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Davis_220826.jpg/120px-Davis_220826.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1836,6 +1872,15 @@
    "espnId": "265653",
    "checked": "2026-11-20T23:23:56+09:00"
   },
+  "nathan ngoy": {
+   "name": "Nathan Ngoy",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Nathan_Ngoy_Belgium_v_USA_6_July_2026-009.jpg/120px-Nathan_Ngoy_Belgium_v_USA_6_July_2026-009.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Nathan Ngoy",
+   "espnId": "318577",
+   "checked": "2026-12-04T07:12:50+09:00"
+  },
   "nemanja matic": {
    "name": "Nemanja Matic",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Nemanja_Mati%C4%87_2018_%28cropped%29.jpg/120px-Nemanja_Mati%C4%87_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1934,6 +1979,15 @@
    "title": "Noah Sadiki",
    "espnId": "340240",
    "checked": "2026-11-26T09:25:39+09:00"
+  },
+  "noni madueke": {
+   "name": "Noni Madueke",
+   "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F293236.png&w=120&h=120&scale=crop",
+   "src": "espn",
+   "conf": "espn",
+   "title": null,
+   "espnId": "293236",
+   "checked": "2026-12-04T07:12:43+09:00"
   },
   "oliver mcburnie": {
    "name": "Oliver McBurnie",
@@ -2115,6 +2169,15 @@
    "espnId": "258963",
    "checked": "2026-11-20T23:32:10+09:00"
   },
+  "rio ngumoha": {
+   "name": "Rio Ngumoha",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Rio_Ngumoha_04012026_%286%29.jpg/120px-Rio_Ngumoha_04012026_%286%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Rio Ngumoha",
+   "espnId": "379588",
+   "checked": "2026-12-04T07:12:47+09:00"
+  },
   "ro-zangelo daal": {
    "name": "Ro-Zangelo Daal",
    "photo": "https://r2.thesportsdb.com/images/media/player/thumb/nnarcj1757687210.jpg",
@@ -2267,6 +2330,15 @@
    "title": "Sergio Gómez (footballer, born 2000)",
    "espnId": "265993",
    "checked": "2026-11-26T09:25:12+09:00"
+  },
+  "sergiño dest": {
+   "name": "Sergiño Dest",
+   "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F266291.png&w=120&h=120&scale=crop",
+   "src": "espn",
+   "conf": "espn",
+   "title": null,
+   "espnId": "266291",
+   "checked": "2026-12-04T07:12:48+09:00"
   },
   "serhou guirassy": {
    "name": "Serhou Guirassy",
@@ -2611,5 +2683,5 @@
    "checked": "2026-11-20T23:22:31+09:00"
   }
  },
- "updatedAt": "2026-12-03T08:21:42+09:00"
+ "updatedAt": "2026-12-04T07:13:52+09:00"
 }
