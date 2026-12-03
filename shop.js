@@ -74,11 +74,14 @@
   /* 저장 Payload — 미보유 파츠가 있는 칸은 저장값, 그 저장값마저 미보유면 무료 기본값(C.DEFAULT)으로 되돌린다.
      구매·착용처럼 사용자가 직접 누르지 않은 자동 저장에 쓴다(미구매 미리보기가 저장을 막지 않게).
      저장값 자체가 미보유인 경우(예전에 산 기록 없이 저장된 칸)까지 여기서 정리해야,
-     그 칸 하나 때문에 모든 자동 저장이 permission-denied 로 막히지 않는다. */
+     그 칸 하나 때문에 모든 자동 저장이 permission-denied 로 막히지 않는다.
+     단, 보유 목록 스냅샷을 아직 못 받았으면(S.itemsLoaded=false) owns() 가 산 파츠도 미보유로 보므로
+     그때는 저장값을 그대로 둔다 — 실패한 읽기 때문에 착용 중인 유료 파츠가 기본값으로 지워지면 안 된다. */
   function savePayload() {
     var out = C.norm(S.preview);
     C.slots.forEach(function (s) {
       if (owns(out[s.key])) return;
+      if (!S.itemsLoaded) { out[s.key] = S.saved[s.key]; return; }
       out[s.key] = owns(S.saved[s.key]) ? S.saved[s.key] : C.DEFAULT[s.key];
     });
     return C.norm(out);

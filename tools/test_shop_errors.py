@@ -122,7 +122,13 @@ S.preview = preview({ shoes: 'shoes-dragon', hat: 'hat-cap' });
 out.allOwnedLacks = names(api.unownedPreview());
 out.allOwnedPayload = api.savePayload();
 
-// ⑤ 여자 체형(gender:'f')도 그대로 보존되는지.
+// ⑤ 보유 목록을 아직 못 받았으면(S.itemsLoaded=false) 산 파츠도 미보유로 보인다 — 저장값을 지우지 않는다.
+S.owned = {}; S.itemsLoaded = false;
+S.saved = preview({ body: 'body-suit' });
+S.preview = preview({ body: 'body-suit', hat: 'hat-cap' });
+out.unloadedPayload = api.savePayload();
+
+// ⑥ 여자 체형(gender:'f')도 그대로 보존되는지.
 S.owned = {}; S.saved = preview(); S.preview = preview({ hair: 'hair-bob' });
 S.preview.gender = 'f';
 out.genderPayload = api.savePayload();
@@ -180,6 +186,12 @@ class ShopUnownedParts(unittest.TestCase):
         payload = self.out['allOwnedPayload']
         self.assertEqual(payload['shoes'], 'shoes-dragon')
         self.assertEqual(payload['hat'], 'hat-cap')
+
+    def test_unloaded_items_never_wipe_saved_paid_parts(self):
+        # 보유 목록 스냅샷이 실패한 상태에서 자동 저장이 돌면 산 파츠를 기본값으로 지우면 안 된다.
+        payload = self.out['unloadedPayload']
+        self.assertEqual(payload['body'], 'body-suit')         # 저장값 그대로
+        self.assertEqual(payload['hat'], 'hat-none')           # 저장값 그대로
 
     def test_gender_is_kept_in_payload(self):
         self.assertEqual(self.out['genderPayload']['gender'], 'f')
