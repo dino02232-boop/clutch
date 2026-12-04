@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#EDF0F6">
 <meta name="color-scheme" content="light">
-<title>VERSUS — 내 공터 · 오늘의 매치업</title>
+<title>VERSUS — 마이타운 · 오늘의 매치업</title>
 <meta name="description" content="VERSUS — 도트 캐릭터가 서 있는 내 공터에서 집·경기장을 짓고, 배당 보너스와 하루 수입을 모읍니다. 요일을 누르면 오늘의 경기·배당으로.">
 <meta property="og:title" content="VERSUS — 내 공터">
 <meta property="og:description" content="빈 땅에 내 도트 캐릭터가 서 있습니다. 집과 경기장을 지어 배당을 올리고, 하루 수입을 받으세요.">
@@ -38,8 +38,8 @@
   </div>
 
   <header class="home-hero">
-    <span class="home-kicker">MY LOT · 내 공터</span>
-    <h1>🏟 내 공터</h1>
+    <span class="home-kicker">MY TOWN · 마이타운</span>
+    <h1>🏟 마이타운</h1>
     <span class="home-title" id="homeTitle" hidden></span>
   </header>
 
@@ -52,11 +52,9 @@
       <div class="lot-actor" id="lotActor" aria-hidden="true"></div>
       <div class="lot-monument" id="lotMonument" hidden></div>
       <div class="lot-chip" id="lotChip">총 배당 <b>+0%</b></div>
-      <div class="lot-board" id="lotBoard" hidden>
-        <div class="lb-top"><span class="lb-live" id="lbLive">LIVE</span><span class="lb-league" id="lbLeague">NBA</span></div>
-        <div class="lb-score"><b id="lbHome">-</b><i>:</i><b id="lbAway">-</b></div>
-        <div class="lb-teams" id="lbTeams">-</div>
-        <div class="lb-go">경기 상세 · 응원 →</div>
+      <div class="lot-board" id="lotBoard" role="button" tabindex="0" aria-label="경기 전광판 — 눌러서 요일별 일정 보기">
+        <div class="lb-rows" id="lbRows"></div>
+        <span class="lb-hint">눌러서 전체 일정</span>
       </div>
       <p class="lot-loading" id="lotLoading">공터를 불러오는 중…</p>
     </div>
@@ -78,23 +76,30 @@
       <span class="ms-bar"><i id="msFill"></i></span>
       <b id="msPct">0%</b>
     </div>
-    <p class="lot-hint" id="lotHint">빈 자리나 구역을 눌러 건물을 지어요</p>
+    <p class="lot-hint" id="lotHint">빈 땅이나 구역을 눌러 건물을 지어요</p>
   </section>
 
   <p class="home-banner" id="homeBanner" hidden></p>
 
-  <!-- 경기 티커 — 얇은 한 줄. 전광판·요일 칩과 정보가 겹치지 않게 목록은 게임 화면에 둔다. -->
-  <div class="lot-days" id="lotDays" role="group" aria-label="요일 선택"></div>
-
-  <a class="lot-ticker" id="lotTicker" href="games.html">
-    <span id="lotTickerText">오늘 경기 불러오는 중…</span>
-    <b>경기·배당 →</b>
-  </a>
+  <a class="lot-ticker" href="games.html"><b>경기·배당 전체 보기 →</b></a>
 
   <p class="home-note">
     배당 보너스는 <b>내 모든 베팅 슬립</b>에 붙습니다(정복자 순위 보너스·부스터와 함께).<br>
     수입은 하루(24시간)마다 쌓이고, <b>최대 3일치까지</b> 모아서 받습니다. 가상 포인트로만 쓰입니다.
   </p>
+</div>
+
+<!-- 전광판 일정(요일 → 경기) -->
+<div class="home-sheet" id="sched" hidden>
+  <div class="hs-bg" data-sched-close></div>
+  <div class="hs-card" role="dialog" aria-modal="true" aria-label="경기 일정">
+    <div class="sched-head">
+      <h2>경기 일정</h2>
+      <button type="button" class="sched-x" data-sched-close aria-label="닫기">×</button>
+    </div>
+    <div class="sched-days" id="schedDays" role="group" aria-label="요일 선택"></div>
+    <div class="sched-list" id="schedList"></div>
+  </div>
 </div>
 
 <!-- 건물 안 구경(실내) -->

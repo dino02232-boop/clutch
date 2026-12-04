@@ -1,5 +1,5 @@
 /* =============================================================
-   VERSUS — 내 공터(index.html)
+   VERSUS — 마이타운(index.html)
    -------------------------------------------------------------
    · 로그인한 사람의 v8 도트 캐릭터가 공터에 서 있고, 땅은 두 구획으로 나뉜다.
        집 구역(생활용)      — 지으면 베팅 배당이 올라요
@@ -19,7 +19,7 @@
 
   var CONSOLE_URL = 'https://console.firebase.google.com/project/versus-3f808/firestore/databases/-default-/rules';
   var RULES_RAW = 'https://raw.githubusercontent.com/dino02232-boop/clutch/main/firestore.rules';
-  var RULES_TEXT = '지금은 구경만 됩니다 — Firebase 규칙에 공터(건물) 부분을 게시하면 짓기·올리기·수확이 열립니다.';
+  var RULES_TEXT = '지금은 구경만 됩니다 — Firebase 규칙에 마이타운(건물) 부분을 게시하면 짓기·올리기·수확이 열립니다.';
 
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (n) { return Math.floor(Number(n) || 0).toLocaleString('ko-KR'); };
@@ -262,7 +262,7 @@
       var all = list().length >= H.SLOTS;
       hint.textContent = all
         ? '모든 자리에 건물을 지었어요. 건물을 눌러 올려 보세요.'
-        : '빈 자리나 구역을 눌러 건물을 지어요';
+        : '빈 땅이나 구역을 눌러 건물을 지어요';
     }
   }
 
@@ -459,89 +459,113 @@
     renderSheet();
   }
 
-  /* ── 공터 전광판 · 요일 칩 ──────────────────────────────────
-     무대 안에 오늘(또는 고른 요일)의 경기를 전광판으로 돌려 보여 준다.
-     누르면 그 경기 상세(배당·베팅)로, 옆의 응원으로 채팅. 정보는 data.js(기존 크론) 그대로. */
+  /* ── 공터 안 전광판 ─────────────────────────────────────────
+     무대 위쪽에 세워진 판(그림은 home-art) 위에 경기 줄을 얹는다.
+     판을 누르면 요일 선택 → 그 요일 경기 목록 → 경기(배당·응원). */
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var S_DATA = window.CLUTCH_DATA || { days: [] };
-  var board = { day: null, list: [], i: 0, timer: 0 };
+  var board = { day: null, list: [], i: 0, timer: 0, schedDay: null };
 
   function ymd(d) {
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).toString().padStart(2, '0') + '-' + d.getDate().toString().padStart(2, '0');
   }
-  function gamesOfDay(ds) {
+  function gamesRaw(ds) {
     var d = (S_DATA.days || []).filter(function (x) { return x.date === ds; })[0];
     return (d && d.games) || [];
   }
   function boardGames(ds) {
-    var list = gamesOfDay(ds).slice();
+    var list = gamesRaw(ds).slice();
     var live = list.filter(function (g) { return ((g.result || {}).state || g.status) === 'live'; });
     return live.length ? live.concat(list.filter(function (g) { return live.indexOf(g) < 0; })) : list;
   }
-  function renderDays() {
-    var box = $('lotDays');
-    if (!box) return;
-    var t = new Date();
-    var html = '';
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
-      var ds = ymd(d);
-      var on = ds === board.day;
-      html += '<button type="button" class="ld-chip' + (on ? ' on' : '') + '" data-day="' + ds + '">' +
-        (i === 0 ? '오늘' : WD[d.getDay()]) + '</button>';
-    }
-    box.innerHTML = html;
+  function stateOf(g) { return (g.result || {}).state || g.status || ''; }
+  function rowHTML(g) {
+    var r = g.result || {}, st = stateOf(g);
+    var tag = st === 'live' ? 'LIVE' : st === 'final' ? '종료' : '예정';
+    return '<div class="lb-row ' + (st === 'live' ? 'is-live' : '') + '">' +
+      '<span class="lbr-l">' + esc(g.league || '') + '</span>' +
+      '<span class="lbr-t">' + esc((g.home && g.home.name || '홈').slice(0, 9)) + '</span>' +
+      '<b class="lbr-s">' + (r.homeScore == null ? '-' : r.homeScore) + '</b>' +
+      '<i>:</i>' +
+      '<b class="lbr-s">' + (r.awayScore == null ? '-' : r.awayScore) + '</b>' +
+      '<span class="lbr-t away">' + esc((g.away && g.away.name || '원정').slice(0, 9)) + '</span>' +
+      '<span class="lbr-st">' + tag + '</span>' +
+      '</div>';
   }
   function paintBoard() {
-    var el = $('lotBoard');
-    if (!el) return;
+    var box = $('lbRows');
+    if (!box) return;
     if (!board.list.length) {
-      el.hidden = false;
-      if ($('lbLive')) { $('lbLive').textContent = '휴식'; $('lbLive').className = 'lb-live is-final'; }
-      if ($('lbLeague')) $('lbLeague').textContent = '';
-      if ($('lbHome')) $('lbHome').textContent = '-';
-      if ($('lbAway')) $('lbAway').textContent = '-';
-      if ($('lbTeams')) $('lbTeams').textContent = '이 날은 경기가 없어요';
-      el.removeAttribute('data-g');
+      box.innerHTML = '<div class="lb-empty">오늘은 경기가 없어요 · 눌러서 일정 보기</div>';
       return;
     }
-    var g = board.list[board.i % board.list.length];
-    var r = g.result || {};
-    var state = r.state || g.status || '';
-    el.hidden = false;
-    if ($('lbLive')) {
-      $('lbLive').textContent = state === 'live' ? 'LIVE' : (state === 'final' ? '종료' : '예정');
-      $('lbLive').className = 'lb-live ' + (state === 'live' ? 'is-live' : state === 'final' ? 'is-final' : 'is-soon');
-    }
-    if ($('lbLeague')) $('lbLeague').textContent = g.league || '';
-    if ($('lbHome')) $('lbHome').textContent = r.homeScore == null ? '-' : r.homeScore;
-    if ($('lbAway')) $('lbAway').textContent = r.awayScore == null ? '-' : r.awayScore;
-    if ($('lbTeams')) $('lbTeams').textContent = (g.home && g.home.name || '홈') + ' vs ' + (g.away && g.away.name || '원정');
-    el.setAttribute('data-g', g.id);
-  }
-  function tickBoard() {
-    if (board.list.length < 2) return;
-    board.i = (board.i + 1) % board.list.length;
-    paintBoard();
+    var n = Math.min(3, board.list.length);
+    var out = '';
+    for (var k = 0; k < n; k++) out += rowHTML(board.list[(board.i + k) % board.list.length]);
+    box.innerHTML = out;
   }
   function setBoardDay(ds) {
     board.day = ds;
     board.list = boardGames(ds);
     board.i = 0;
-    renderDays();
     paintBoard();
-    var tick = $('lotTickerText');
-    if (tick) {
-      var live = board.list.filter(function (g) { return ((g.result || {}).state || g.status) === 'live'; }).length;
-      var label = ds === ymd(new Date()) ? '오늘' : ds.slice(5).replace('-', '/');
-      tick.textContent = label + ' ' + board.list.length + '경기' + (live ? ' · LIVE ' + live : '');
-    }
+  }
+  function tickBoard() {
+    if (board.list.length < 4) return;            // 3줄이 한 화면이면 천천히 넘긴다
+    board.i = (board.i + 1) % board.list.length;
+    paintBoard();
   }
   function bootBoard() {
-    var today = ymd(new Date());
-    setBoardDay(today);
+    setBoardDay(ymd(new Date()));
+    if (!board.list.length) {                     // 오늘 경기가 없으면 다음 경기 있는 날을 미리 보여 준다
+      var days = (S_DATA.days || []).map(function (d) { return d.date; }).sort();
+      for (var i = 0; i < days.length; i++) if (days[i] >= ymd(new Date()) && gamesRaw(days[i]).length) { setBoardDay(days[i]); break; }
+    }
     if (board.timer) clearInterval(board.timer);
-    board.timer = setInterval(tickBoard, 4500);
+    board.timer = setInterval(tickBoard, 3800);
+  }
+
+  /* ── 일정 시트 (요일 → 경기) ──────────────────────────────── */
+  function openSched(ds) {
+    board.schedDay = ds || board.day || ymd(new Date());
+    var box = $('sched');
+    if (!box) return;
+    box.hidden = false;
+    document.body.classList.add('hs-open');
+    paintSched();
+  }
+  function closeSched() {
+    var box = $('sched');
+    if (box) box.hidden = true;
+    document.body.classList.remove('hs-open');
+  }
+  function paintSched() {
+    var t = new Date(), chips = '', list = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+      var ds = ymd(d);
+      chips += '<button type="button" class="sd-chip' + (ds === board.schedDay ? ' on' : '') + '"' +
+        ' data-sched-day="' + ds + '">' + (i === 0 ? '오늘' : WD[d.getDay()]) + '</button>';
+    }
+    if ($('schedDays')) $('schedDays').innerHTML = chips;
+    var games = boardGames(board.schedDay);
+    if (!games.length) {
+      list = '<p class="sched-empty">이 날은 경기가 없어요.</p>';
+    } else {
+      list = games.map(function (g) {
+        var st = stateOf(g);
+        return '<div class="sched-row">' +
+          '<a class="sr-main" href="games.html?day=' + encodeURIComponent(board.schedDay) + '#' + encodeURIComponent(g.id) + '">' +
+            '<span class="sr-top"><i class="sr-live ' + (st === 'live' ? 'on' : '') + '">' + (st === 'live' ? 'LIVE' : st === 'final' ? '종료' : '예정') + '</i>' +
+            '<em>' + esc(g.league || '') + '</em></span>' +
+            '<span class="sr-teams">' + esc(g.home && g.home.name || '홈') + ' <b>' + ((g.result || {}).homeScore == null ? '' : (g.result.homeScore + ' : ' + g.result.awayScore + ' ')) + '</b>vs ' + esc(g.away && g.away.name || '원정') + '</span>' +
+            '<span class="sr-go">배당 · 베팅 →</span>' +
+          '</a>' +
+          '<a class="sr-cheer" href="cheer.html?g=' + encodeURIComponent(g.id) + '">응원</a>' +
+          '</div>';
+      }).join('');
+    }
+    if ($('schedList')) $('schedList').innerHTML = list;
   }
 
   /* ── 실내 구경 ──────────────────────────────────────────────
@@ -911,14 +935,10 @@
       }
 
       if (t.id === 'cfClose') { closeCelebrate(); return; }
-      var dchip = t.closest('[data-day]');
-      if (dchip && t.closest('#lotDays')) { setBoardDay(dchip.getAttribute('data-day')); return; }
-      var bd = t.closest('#lotBoard');
-      if (bd) {
-        var gid = bd.getAttribute('data-g') || '';
-        location.href = 'games.html?day=' + encodeURIComponent(board.day || '') + '#' + encodeURIComponent(gid);
-        return;
-      }
+      if (t.closest('[data-sched-close]')) { closeSched(); return; }
+      var sday = t.closest('[data-sched-day]');
+      if (sday) { board.schedDay = sday.getAttribute('data-sched-day'); setBoardDay(board.schedDay); paintSched(); return; }
+      if (t.closest('#lotBoard')) { openSched(board.day); return; }
       if (t.id === 'lsClaim') { claimAll(); return; }
       if (t.id === 'hsClaim') { claimAll(); return; }
       if (t.id === 'hsIn') { if (S.sheet && S.sheet.id) openRoom(S.sheet.id); return; }

@@ -305,7 +305,7 @@ class HomeWiring(unittest.TestCase):
         self.betting = read('betting.js')
 
     def test_index_is_the_lot(self):
-        self.assertIn('<title>VERSUS — 내 공터', self.html)
+        self.assertIn('<title>VERSUS — 마이타운', self.html)
         for f in ('home.css?v=', 'home-items.js?v=', 'home-art.js?v=', 'home.js?v=', 'betting.js?v='):
             self.assertIn(f, self.html, f)
         # 경기 화면은 games.html 로 옮겨졌다(경기 목록·베팅·정산 로직 그대로)
@@ -318,7 +318,7 @@ class HomeWiring(unittest.TestCase):
         self.assertIn('?day=', read('app.js'))
 
     def test_nav_link(self):
-        self.assertIn('<a href="index.html" data-home-link>🏟 공터</a>', self.betting)
+        self.assertIn('<a href="index.html" data-home-link>🏟 마이타운</a>', self.betting)
         self.assertIn("document.querySelector('.home-top')", self.betting)
 
     def test_build_payload_matches_rules(self):

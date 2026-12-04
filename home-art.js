@@ -158,6 +158,24 @@
       if (px2 % 4 === 0) g.px(px2, py2 + 1, 'A');
     }
 
+    /* 공터 안 전광판 구조물 — 위쪽 가운데. 판(초록 LED) + 기둥 + 받침.
+       판 위에 화면(home.js)이 경기 줄을 얹는다(글자는 HTML). */
+    var BX = 27, BY = 7, BW = 38, BH = 17;
+    g.rect(BX - 2, BY - 2, BW + 4, BH + 4, 'm');            // 바깥 프레임
+    g.rect(BX - 1, BY - 1, BW + 2, BH + 2, 'A');
+    g.rect(BX, BY, BW, BH, 'k');                            // 화면
+    g.hline(BX, BY, BW, 'X'); g.hline(BX, BY + BH - 1, BW, 'X');
+    g.vline(BX, BY, BH, 'X'); g.vline(BX + BW - 1, BY, BH, 'X');
+    for (var by = BY + 1; by < BY + BH - 1; by += 2) {      // 스캔라인(도트 느낌)
+      for (var bx = BX + 1; bx < BX + BW - 1; bx++) if ((bx + by) % 3 === 0) g.px(bx, by, 'n');
+    }
+    g.px(BX + 1, BY + 1, 'G'); g.px(BX + BW - 2, BY + 1, 'G');   // 모서리 램프
+    /* 기둥 */
+    g.rect(BX + BW / 2 - 6, BY + BH + 2, 2, 8, 'z');
+    g.rect(BX + BW / 2 + 4, BY + BH + 2, 2, 8, 'z');
+    g.rect(BX + BW / 2 - 8, BY + BH + 10, 18, 2, 'z');
+    g.hline(BX + BW / 2 - 8, BY + BH + 12, 18, 'A');
+
     /* 잡초 — 몇 군데 뭉치 */
     [[3, 74], [17, 96], [30, 66], [48, 92], [66, 70], [80, 100], [88, 80], [58, 106], [24, 104]].forEach(function (w) {
       var wx = w[0], wy = w[1];
