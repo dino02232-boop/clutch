@@ -519,3 +519,6 @@ body.hs-open { overflow: hidden; }
 
 .hs-bcard.is-locked { opacity: .55; }
 .hs-bcard.is-locked .bc-cost { color: var(--text-3); }
+
+/* 구역 라벨·구분선 제거 — 모든 칸이 같은 빈 땅 */
+.lot-zone { display: none; }

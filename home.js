@@ -184,23 +184,7 @@
 
   function renderZones() {
     var box = $('lotZones');
-    if (!box) return;
-    box.innerHTML = H.ZONES.map(function (z) {
-      var p = z.plate;
-      var mine = list().filter(function (b) { var zz = H.zoneOf(b.id); return zz && zz.key === z.key; }).length;
-      /* 집은 한 채만 — 집 구역 카운터는 ' 집 0/1' 로 따로 센다. */
-      if (z.key === 'life') {
-        var hasHouse = !!S.buildings.house;
-        return '<div class="lot-zone" data-zone="' + z.key + '" ' +
-          'style="left:' + p.left + '%;right:' + p.right + '%;bottom:' + p.bottom + '%;height:' + p.height + '%">' +
-          '<span class="lz-label">' + esc(z.emoji + ' ' + z.name) + ' <i>집 ' + (hasHouse ? 1 : 0) + '/1 · ' + mine + '/' + z.slots.length + '</i></span>' +
-          '</div>';
-      }
-      return '<div class="lot-zone" data-zone="' + z.key + '" ' +
-        'style="left:' + p.left + '%;right:' + p.right + '%;bottom:' + p.bottom + '%;height:' + p.height + '%">' +
-        '<span class="lz-label">' + esc(z.emoji + ' ' + z.name) + ' <i>' + mine + '/' + z.slots.length + '</i></span>' +
-        '</div>';
-    }).join('');
+    if (box) box.innerHTML = '';          // 구역 구분 없이 모든 칸이 자유 슬롯
   }
 
   function renderPlots() {
@@ -358,16 +342,12 @@
   }
 
   /* ── 시트 ─────────────────────────────────────────────────── */
+  /* 칸을 누르면 그 자리에 지을 수 있는 건물 전체 목록(자유 슬롯 — 구역 구분 없음). */
   function openZone(key, slot) {
-    var z = H.zoneByKey(key);
-    if (!z) return;
-    var target = (slot != null && !slotTaken(slot) && z.slots.indexOf(Number(slot)) >= 0)
-      ? Number(slot) : freeSlotIn(key);
-    if (target < 0) {                                  // 자리가 없으면 건물 정보로 안내
-      S.sheet = { type: 'zone-full', key: key };
-    } else {
-      S.sheet = { type: 'zone', key: key, slot: target };
-    }
+    var target = (slot != null && !slotTaken(Number(slot))) ? Number(slot) : freeSlotIn('life');
+    if (target < 0) target = freeSlotIn('money');
+    if (target < 0) { S.sheet = { type: 'zone-full', key: 'all' }; }
+    else { S.sheet = { type: 'zone', key: 'all', slot: target }; }
     renderSheet();
   }
 
@@ -406,21 +386,20 @@
     document.body.classList.add('hs-open');
 
     if (sh.type === 'zone' || sh.type === 'zone-full') {
-      var z = H.zoneByKey(sh.key);
-      var kinds = z.kinds.map(function (id) { return H.byId(id); }).filter(Boolean);
+      var kinds = H.buildings.slice();
       var free = sh.type === 'zone' ? sh.slot : -1;
       body.innerHTML =
         '<div class="hs-head">' +
-          '<span class="hs-kind">' + esc(z.emoji + ' ' + z.name) + ' · ' + kinds.length + '종</span>' +
-          '<h2>' + esc(z.name) + '에 지을 건물</h2>' +
-          '<p class="hs-note">' + esc(z.note) + ' · 배당은 내 모든 베팅에 붙습니다.</p>' +
+          '<span class="hs-kind">지을 건물 · ' + kinds.length + '종</span>' +
+          '<h2>무엇을 지을까요</h2>' +
+          '<p class="hs-note">생활용은 배당 보너스, 돈벌이용은 배당 + 하루 수입. 배당은 내 모든 베팅에 붙습니다.</p>' +
         '</div>' +
         '<div class="hs-build">' + kinds.map(function (def) {
           return buildCard(def, free, S.busy);
         }).join('') + '</div>' +
         '<p class="hs-msg">' + (free < 0
-          ? '이 구역은 자리가 다 찼어요. 지은 건물을 눌러 올려 주세요.'
-          : '고르면 이 구역의 빈 자리에 바로 섭니다.') + '</p>';
+          ? '빈 칸이 없어요. 지은 건물을 눌러 올려 주세요.'
+          : '고르면 이 빈 칸에 바로 섭니다.') + '</p>';
       return;
     }
 
