@@ -149,7 +149,7 @@
 
 /* ── 요약 한 줄 ───────────────────────────────────────────── */
 .lot-summary {
-  display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: stretch;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; align-items: stretch;
   margin-top: 8px; padding: 9px 12px;
   background: #fff; border: 1px solid var(--line); border-radius: 16px;
   box-shadow: 0 4px 14px rgba(17, 24, 39, .05);
@@ -159,7 +159,7 @@
 .ls-cell b { font-size: clamp(13px, 4.4vw, 16px); font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ls-cell i { font-style: normal; font-size: 10px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .ls-claim {
-  align-self: center; border: 0; border-radius: 999px; padding: 10px 14px; max-width: 46%;
+  grid-column: 1 / -1; margin-top: 6px; border: 0; border-radius: 12px; padding: 11px 14px;
   background: var(--accent); color: #fff; font: inherit; font-size: clamp(11px, 3.4vw, 12.5px); font-weight: 800;
   cursor: pointer; box-shadow: 0 2px 10px rgba(11, 122, 84, .24); white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
@@ -450,3 +450,41 @@ body.hs-open { overflow: hidden; }
   background: #F3F9F6; color: var(--accent); border-radius: 12px; padding: 11px;
   font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
 }
+
+/* ── 공터 전광판 · 요일 칩 · 티커 ─────────────────────────── */
+.lot-board {
+  position: absolute; left: 8px; top: 42px; z-index: 7;
+  width: 124px; padding: 7px 9px 6px;
+  background: linear-gradient(180deg, rgba(6, 12, 24, .92), rgba(3, 6, 14, .95));
+  border: 1px solid rgba(142, 247, 205, .28); border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .45), inset 0 0 12px rgba(142, 247, 205, .06);
+  color: #d7f7ea; cursor: pointer;
+}
+.lot-board[hidden] { display: none; }
+.lb-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.lb-live { font-size: 8px; font-weight: 900; letter-spacing: .08em; padding: 1px 5px; border-radius: 999px; }
+.lb-live.is-live { background: rgba(255, 92, 92, .16); color: #ff9b9b; }
+.lb-live.is-final { background: rgba(160, 180, 200, .14); color: #a9b8cc; }
+.lb-live.is-soon { background: rgba(142, 247, 205, .12); color: #8ef7cd; }
+.lb-league { font-size: 8.5px; font-weight: 800; color: #7f9cbd; }
+.lb-score { display: flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; margin-top: 1px; }
+.lb-score b { font-size: 19px; font-weight: 900; letter-spacing: -.03em; color: #fff; }
+.lb-score i { font-style: normal; font-size: 11px; color: #5d7595; }
+.lb-teams { font-size: 8.5px; color: #9fb3cc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lb-go { margin-top: 3px; font-size: 8px; font-weight: 800; color: #8ef7cd; letter-spacing: -.01em; }
+
+.lot-days { display: flex; gap: 4px; justify-content: center; margin: 8px 0 0; }
+.ld-chip {
+  flex: 0 0 auto; border: 1px solid var(--line-2); background: #fff;
+  color: var(--text-3); border-radius: 999px; padding: 3px 9px; min-height: 26px;
+  font: inherit; font-size: 9.5px; font-weight: 800; cursor: pointer;
+}
+.ld-chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.lot-ticker {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 8px 0 0; padding: 9px 12px; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  color: var(--text-2); font-size: 11.5px; font-weight: 700;
+}
+.lot-ticker b { color: var(--accent); font-weight: 800; white-space: nowrap; }

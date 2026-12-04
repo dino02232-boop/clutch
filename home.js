@@ -459,6 +459,91 @@
     renderSheet();
   }
 
+  /* ── 공터 전광판 · 요일 칩 ──────────────────────────────────
+     무대 안에 오늘(또는 고른 요일)의 경기를 전광판으로 돌려 보여 준다.
+     누르면 그 경기 상세(배당·베팅)로, 옆의 응원으로 채팅. 정보는 data.js(기존 크론) 그대로. */
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var S_DATA = window.CLUTCH_DATA || { days: [] };
+  var board = { day: null, list: [], i: 0, timer: 0 };
+
+  function ymd(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).toString().padStart(2, '0') + '-' + d.getDate().toString().padStart(2, '0');
+  }
+  function gamesOfDay(ds) {
+    var d = (S_DATA.days || []).filter(function (x) { return x.date === ds; })[0];
+    return (d && d.games) || [];
+  }
+  function boardGames(ds) {
+    var list = gamesOfDay(ds).slice();
+    var live = list.filter(function (g) { return ((g.result || {}).state || g.status) === 'live'; });
+    return live.length ? live.concat(list.filter(function (g) { return live.indexOf(g) < 0; })) : list;
+  }
+  function renderDays() {
+    var box = $('lotDays');
+    if (!box) return;
+    var t = new Date();
+    var html = '';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+      var ds = ymd(d);
+      var on = ds === board.day;
+      html += '<button type="button" class="ld-chip' + (on ? ' on' : '') + '" data-day="' + ds + '">' +
+        (i === 0 ? '오늘' : WD[d.getDay()]) + '</button>';
+    }
+    box.innerHTML = html;
+  }
+  function paintBoard() {
+    var el = $('lotBoard');
+    if (!el) return;
+    if (!board.list.length) {
+      el.hidden = false;
+      if ($('lbLive')) { $('lbLive').textContent = '휴식'; $('lbLive').className = 'lb-live is-final'; }
+      if ($('lbLeague')) $('lbLeague').textContent = '';
+      if ($('lbHome')) $('lbHome').textContent = '-';
+      if ($('lbAway')) $('lbAway').textContent = '-';
+      if ($('lbTeams')) $('lbTeams').textContent = '이 날은 경기가 없어요';
+      el.removeAttribute('data-g');
+      return;
+    }
+    var g = board.list[board.i % board.list.length];
+    var r = g.result || {};
+    var state = r.state || g.status || '';
+    el.hidden = false;
+    if ($('lbLive')) {
+      $('lbLive').textContent = state === 'live' ? 'LIVE' : (state === 'final' ? '종료' : '예정');
+      $('lbLive').className = 'lb-live ' + (state === 'live' ? 'is-live' : state === 'final' ? 'is-final' : 'is-soon');
+    }
+    if ($('lbLeague')) $('lbLeague').textContent = g.league || '';
+    if ($('lbHome')) $('lbHome').textContent = r.homeScore == null ? '-' : r.homeScore;
+    if ($('lbAway')) $('lbAway').textContent = r.awayScore == null ? '-' : r.awayScore;
+    if ($('lbTeams')) $('lbTeams').textContent = (g.home && g.home.name || '홈') + ' vs ' + (g.away && g.away.name || '원정');
+    el.setAttribute('data-g', g.id);
+  }
+  function tickBoard() {
+    if (board.list.length < 2) return;
+    board.i = (board.i + 1) % board.list.length;
+    paintBoard();
+  }
+  function setBoardDay(ds) {
+    board.day = ds;
+    board.list = boardGames(ds);
+    board.i = 0;
+    renderDays();
+    paintBoard();
+    var tick = $('lotTickerText');
+    if (tick) {
+      var live = board.list.filter(function (g) { return ((g.result || {}).state || g.status) === 'live'; }).length;
+      var label = ds === ymd(new Date()) ? '오늘' : ds.slice(5).replace('-', '/');
+      tick.textContent = label + ' ' + board.list.length + '경기' + (live ? ' · LIVE ' + live : '');
+    }
+  }
+  function bootBoard() {
+    var today = ymd(new Date());
+    setBoardDay(today);
+    if (board.timer) clearInterval(board.timer);
+    board.timer = setInterval(tickBoard, 4500);
+  }
+
   /* ── 실내 구경 ──────────────────────────────────────────────
      문 앞(건물 가까이)에서 건물을 누르면 그 건물 안으로 들어간다. 방 한 장 + 캐릭터 +
      건물 정보 + 업그레이드(기존 시트 그대로) + 나가기. 농구장에서는 골대를 눌러 공을 던진다.
@@ -826,6 +911,14 @@
       }
 
       if (t.id === 'cfClose') { closeCelebrate(); return; }
+      var dchip = t.closest('[data-day]');
+      if (dchip && t.closest('#lotDays')) { setBoardDay(dchip.getAttribute('data-day')); return; }
+      var bd = t.closest('#lotBoard');
+      if (bd) {
+        var gid = bd.getAttribute('data-g') || '';
+        location.href = 'games.html?day=' + encodeURIComponent(board.day || '') + '#' + encodeURIComponent(gid);
+        return;
+      }
       if (t.id === 'lsClaim') { claimAll(); return; }
       if (t.id === 'hsClaim') { claimAll(); return; }
       if (t.id === 'hsIn') { if (S.sheet && S.sheet.id) openRoom(S.sheet.id); return; }
@@ -869,6 +962,7 @@
 
   function boot() {
     if ($('lotLoading')) $('lotLoading').hidden = true;
+    bootBoard();
     renderSceneOnce();
     renderActor();
     render();

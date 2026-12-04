@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="betting.css?v=20261205-crown1">
 <link rel="stylesheet" href="messages.css?v=20261130-dmx1">
 <link rel="stylesheet" href="shop.css?v=20261202-tiers1">
-<link rel="stylesheet" href="home.css?v=20261205-zone6">
+<link rel="stylesheet" href="home.css?v=20261205-zone7">
 </head>
 <body>
 <div class="page-shell home-page">
@@ -52,6 +52,12 @@
       <div class="lot-actor" id="lotActor" aria-hidden="true"></div>
       <div class="lot-monument" id="lotMonument" hidden></div>
       <div class="lot-chip" id="lotChip">총 배당 <b>+0%</b></div>
+      <div class="lot-board" id="lotBoard" hidden>
+        <div class="lb-top"><span class="lb-live" id="lbLive">LIVE</span><span class="lb-league" id="lbLeague">NBA</span></div>
+        <div class="lb-score"><b id="lbHome">-</b><i>:</i><b id="lbAway">-</b></div>
+        <div class="lb-teams" id="lbTeams">-</div>
+        <div class="lb-go">경기 상세 · 응원 →</div>
+      </div>
       <p class="lot-loading" id="lotLoading">공터를 불러오는 중…</p>
     </div>
 
@@ -77,16 +83,13 @@
 
   <p class="home-banner" id="homeBanner" hidden></p>
 
-  <!-- 요일 → 경기·배당 (기존 경기 목록 화면은 games.html) -->
-  <section class="home-week" aria-label="오늘의 경기">
-    <div class="hw-head">
-      <h2>오늘의 경기</h2>
-      <a class="hw-more" href="games.html">경기·배당 전체 →</a>
-    </div>
-    <div class="week">
-      <div class="dates" id="homeDates" role="group" aria-label="날짜 선택"></div>
-    </div>
-  </section>
+  <!-- 경기 티커 — 얇은 한 줄. 전광판·요일 칩과 정보가 겹치지 않게 목록은 게임 화면에 둔다. -->
+  <div class="lot-days" id="lotDays" role="group" aria-label="요일 선택"></div>
+
+  <a class="lot-ticker" id="lotTicker" href="games.html">
+    <span id="lotTickerText">오늘 경기 불러오는 중…</span>
+    <b>경기·배당 →</b>
+  </a>
 
   <p class="home-note">
     배당 보너스는 <b>내 모든 베팅 슬립</b>에 붙습니다(정복자 순위 보너스·부스터와 함께).<br>
@@ -145,6 +148,7 @@
 <script src="firebase.js?v=20261203-persist1"></script>
 <script src="tiers.js?v=20261130-tier5"></script>
 <script src="auth.js?v=20261203-persist1"></script>
+<script src="data.js?v=20261205-plaza1"></script>
 <script src="crown.js?v=20261203-crown1"></script>
 <script src="betting.js?v=20261205-crown1"></script>
 <script src="char-parts.js?v=20261202-grades1"></script>
@@ -154,7 +158,7 @@
 <script src="messages.js?v=20261130-dmx2"></script>
 <script src="home-items.js?v=20261205-zone6"></script>
 <script src="home-art.js?v=20261205-zone6"></script>
-<script src="home.js?v=20261205-zone6"></script>
+<script src="home.js?v=20261205-zone7"></script>
 <script src="visits.js?v=20261120-visits4" defer></script>
 <script>
   /* 요일 칸 — 오늘부터 10일. 누르면 games.html?day=YYYY-MM-DD 로 그 날짜의 경기·배당을 연다. */
