@@ -558,6 +558,14 @@ service cloud.firestore {
             && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastUpgradeId == bid
             && getAfter(/databases/$(database)/documents/users/$(uid)).data.points
                == get(/databases/$(database)/documents/users/$(uid)).data.points - buildingPrice(bType(resource.data), request.resource.data.level))
+          /* 옮기기 — 자리(gx·gy)만 바뀌고 칸 수·단계·포인트는 그대로. 범위 안이어야 한다. */
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gx','gy'])
+            && request.resource.data.gx is int
+            && request.resource.data.gy is int
+            && request.resource.data.gx >= 0
+            && request.resource.data.gy >= 0
+            && request.resource.data.gx + resource.data.fw <= 6
+            && request.resource.data.gy + resource.data.fh <= 8)
         );
         /* 철거 — 본인만 지울 수 있고, 포인트는 돌아오지 않는다. */
         allow delete: if owner(uid);

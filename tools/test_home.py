@@ -478,6 +478,19 @@ class HomeWiring(unittest.TestCase):
         self.assertIn('lastClaimId: docId, lastClaimDays: nowDays', self.js)
         self.assertIn('serverTimestamp()', self.js)
 
+    def test_move_building(self):
+        """옮기기 — 자리(gx·gy)만 바꾸는 규칙 분기 + 화면 흐름."""
+        src = rules_src()
+        m = re.search(r'match /buildings/\{bid\} \{(.*?)\n      \}', src, re.S).group(1)
+        self.assertIn("hasOnly(['gx','gy'])", m)
+        self.assertIn('request.resource.data.gx + resource.data.fw <= 6', m)
+        self.assertIn('request.resource.data.gy + resource.data.fh <= 8', m)
+        js = read('home.js')
+        for fn in ('function startMove(', 'function cancelMove(', 'function openMoveAt(', 'async function moveTo('):
+            self.assertIn(fn, js)
+        self.assertIn('update({ gx: at.gx, gy: at.gy })', js)
+        self.assertIn('canPlace(type, gx, gy, ignoreDocId)', js)   # 옮길 건물은 빼고 빈 자리 검사
+
     def test_trophy_room_shows_conquest(self):
         js = read('home.js')
         self.assertIn("b.type === 'trophy'", js)

@@ -50,6 +50,7 @@
     bUnsub: null,
     lastBuilt: '',
     room: null,         // { docId } — 실내 구경 중인 건물
+    move: null,         // 옮기는 중인 건물 docId
     train: 0,           // users/{uid}.train — 훈련 단계(0~20), 1단계 +0.5% 배당
     milestone: 0            // users/{uid}.milestone — 이미 도달한 마일스톤(포인트)
   };
@@ -76,19 +77,22 @@
     }
     return out;
   }
-  function canPlace(type, gx, gy) {
+  function canPlace(type, gx, gy, ignoreDocId) {
     var f = H.footprint(type);
     if (!H.fits(gx, gy, f.w, f.h)) return false;
     var box = { gx: gx, gy: gy, fw: f.w, fh: f.h };
-    return !list().some(function (b) { return H.overlap(box, b); });
+    return !list().some(function (b) {
+      if (ignoreDocId && b.docId === ignoreDocId) return false;   // 옮기는 중인 건물은 빼고 본다
+      return H.overlap(box, b);
+    });
   }
   /* 누른 칸 가까이에 놓을 자리를 찾는다 — 그 칸이 모서리가 아니어도 된다. */
-  function placeFor(type, cx, cy) {
-    if (canPlace(type, cx, cy)) return { gx: cx, gy: cy };
+  function placeFor(type, cx, cy, ignoreDocId) {
+    if (canPlace(type, cx, cy, ignoreDocId)) return { gx: cx, gy: cy };
     var f = H.footprint(type), best = null, bestD = 1e9;
     for (var gy = 0; gy + f.h <= H.GRID.rows; gy++) {
       for (var gx = 0; gx + f.w <= H.GRID.cols; gx++) {
-        if (!canPlace(type, gx, gy)) continue;
+        if (!canPlace(type, gx, gy, ignoreDocId)) continue;
         var d = Math.abs(gx - cx) + Math.abs(gy - cy);
         if (d < bestD) { bestD = d; best = { gx: gx, gy: gy }; }
       }
@@ -274,12 +278,15 @@
     var sh = S.sheet, out = [];
     var mark = null;
     if (sh && sh.type === 'place' && sh.at) mark = { type: sh.id, gx: sh.at.gx, gy: sh.at.gy };
+    else if (sh && sh.type === 'move' && sh.at && S.buildings[sh.docId]) {
+      mark = { type: S.buildings[sh.docId].type, gx: sh.at.gx, gy: sh.at.gy, move: sh.docId };
+    }
     else if (sh && sh.type === 'building' && S.buildings[sh.docId]) {
       var bb = S.buildings[sh.docId]; mark = { type: bb.type, gx: bb.gx, gy: bb.gy, own: true };
     }
     if (mark) {
       var f = H.footprint(mark.type);
-      var ok = mark.own || canPlace(mark.type, mark.gx, mark.gy);
+      var ok = mark.own || canPlace(mark.type, mark.gx, mark.gy, mark.move);
       for (var y = mark.gy; y < mark.gy + f.h; y++) {
         for (var x = mark.gx; x < mark.gx + f.w; x++) {
           var r = H.cellRect(x, y, 1, 1);
@@ -597,7 +604,26 @@
       return;
     }
 
-    /* ③ 철거 확인 */
+    /* ③ 건물 옮기기 — 새 자리 미리보기 + 확인 */
+    if (sh.type === 'move') {
+      var mb = S.buildings[sh.docId], md = mb && H.byId(mb.type);
+      if (!mb || !md) { S.move = null; S.sheet = null; renderSheet(); return; }
+      var mf = H.footprint(mb.type);
+      var mok = !!sh.at;
+      body.innerHTML =
+        '<div class="hs-art">' + ART.sprite(mb.type, mb.level) + '</div>' +
+        '<span class="hs-kind">옮기기 · ' + mf.w + '×' + mf.h + '칸</span>' +
+        '<h2>' + esc(md.name) + '</h2>' +
+        '<p class="hs-note">' + (mok
+          ? '진한 칸으로 옮깁니다. 단계·수입·배당은 그대로예요.'
+          : '이 근처에는 놓을 자리가 없어요. 다른 칸을 눌러 주세요.') + '</p>' +
+        miniGrid(mb.type, sh.at) +
+        '<button type="button" class="hs-build-go" id="hsMoveGo"' + (mok && !S.busy ? '' : ' disabled') + '>여기로 옮기기</button>' +
+        '<button type="button" class="hs-back" id="hsMoveCancel">← 그만두기</button>';
+      return;
+    }
+
+    /* ④ 철거 확인 */
     if (sh.type === 'remove') {
       var rb = S.buildings[sh.docId], rd = rb && H.byId(rb.type);
       if (!rb || !rd) { S.sheet = null; renderSheet(); return; }
@@ -654,6 +680,7 @@
       '<p class="hs-note">' + esc((step && step.note) || def.blurb) + '</p>' +
       mid +
       '<button type="button" class="hs-in" id="hsIn">🚪 안으로 들어가 보기</button>' +
+      '<button type="button" class="hs-in" id="hsMove">↔️ 다른 칸으로 옮기기</button>' +
       '<button type="button" class="hs-demolish" id="hsRemove">철거하기 (환불 없음)</button>' +
       '<p class="hs-msg" id="hsMsg"></p>';
   }
@@ -995,6 +1022,49 @@
     }
   }
 
+  /* 옮기기 — 건물을 골라 두고 새 칸을 누르면 그 자리로 옮긴다(단계·수입은 그대로). */
+  function startMove(docId) {
+    if (!S.me) return login();
+    if (!S.buildings[docId]) return;
+    S.move = docId;
+    S.sheet = null;
+    renderSheet();
+    banner('옮길 칸을 눌러 주세요. 그만두려면 건물을 다시 누르세요.');
+    render();
+  }
+  function cancelMove() {
+    S.move = null;
+    S.sheet = null;
+    banner('');
+    render();
+  }
+  function openMoveAt(gx, gy) {
+    var b = S.buildings[S.move];
+    if (!b) return cancelMove();
+    S.sheet = { type: 'move', docId: b.docId, at: placeFor(b.type, gx, gy, b.docId) };
+    renderSheet(); renderGhost();
+  }
+  async function moveTo(docId, at) {
+    if (!S.me) return login();
+    if (S.busy || !at) return;
+    var b = S.buildings[docId];
+    if (!b) return;
+    if (!canPlace(b.type, at.gx, at.gy, docId)) { banner('그 자리에는 옮길 수 없어요.'); return; }
+    S.busy = true; banner('');
+    renderSheet();
+    try {
+      await buildingRef(docId).update({ gx: at.gx, gy: at.gy });
+      S.move = null;
+      S.sheet = { type: 'building', docId: docId };
+      toast('건물을 옮겼습니다.');
+    } catch (e) {
+      fail(e, '건물을 옮기지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      S.busy = false;
+      render();
+    }
+  }
+
   /* 철거 — 환불 없음. 문서를 지우면 그 자리가 비어 다른 건물을 지을 수 있다. */
   async function demolish(docId) {
     if (!S.me) return login();
@@ -1178,6 +1248,11 @@
       if (item) {
         var lid = item.getAttribute('data-lot-id');
         banner('');
+        if (S.move) {
+          var wasMoving = S.move === lid;
+          cancelMove();                      // 옮기는 중에 건물을 누르면 그만둔다
+          if (wasMoving) return;
+        }
         if (nearBuilding(lid)) { openRoom(lid); return; }       // 문 앞이면 안으로
         openBuilding(lid); return;
       }
@@ -1197,13 +1272,21 @@
         return;
       }
 
-      /* 빈 칸 → 건물 고르기 */
+      /* 빈 칸 → 건물 고르기 (옮기는 중이면 옮길 자리) */
       var cell = t.closest('[data-gx]');
       if (cell) {
         banner('');
-        openBuild(Number(cell.getAttribute('data-gx')), Number(cell.getAttribute('data-gy')));
+        var cgx = Number(cell.getAttribute('data-gx')), cgy = Number(cell.getAttribute('data-gy'));
+        if (S.move) { openMoveAt(cgx, cgy); return; }
+        openBuild(cgx, cgy);
         return;
       }
+      if (t.id === 'hsMove') { startMove(S.sheet && S.sheet.docId); return; }
+      if (t.id === 'hsMoveGo') {
+        if (S.sheet && S.sheet.type === 'move' && S.sheet.at) moveTo(S.sheet.docId, S.sheet.at);
+        return;
+      }
+      if (t.id === 'hsMoveCancel') { cancelMove(); return; }
 
       /* 건물 고르기 → 놓일 자리 미리보기 (바로 짓지 않는다) */
       var pick = t.closest('[data-pick]');
@@ -1223,6 +1306,7 @@
       if (t.id === 'hsBack') {
         if (S.sheet && S.sheet.type === 'remove') { openBuilding(S.sheet.docId); return; }
         if (S.sheet && S.sheet.type === 'place') { openBuild(S.sheet.gx, S.sheet.gy); return; }
+        if (S.sheet && S.sheet.type === 'move') { cancelMove(); return; }
         return;
       }
       if (t.id === 'hsRemove') {
@@ -1269,6 +1353,7 @@
     /* PC — 방향키로도 한 칸씩 */
     document.addEventListener('keydown', function (e) {
       var k = e.key;
+      if (k === 'Escape' && S.move) { cancelMove(); return; }
       if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
       var t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
