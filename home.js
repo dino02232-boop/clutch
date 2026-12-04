@@ -305,7 +305,8 @@
       if (!def) return;
       var r = rectOf(b);
       var fresh = S.lastBuilt === b.docId ? ' is-fresh' : '';
-      out.push('<button type="button" class="lot-item' + fresh + '" data-lot-id="' + esc(b.docId) + '" ' +
+      var ready = H.claimDays(b) > 0;                 // 받을 수익이 있으면 머리 위에 !
+      out.push('<button type="button" class="lot-item' + fresh + (ready ? ' is-ready' : '') + '" data-lot-id="' + esc(b.docId) + '" ' +
         'data-type="' + esc(b.type) + '" ' +
         'style="left:' + r.left + '%;bottom:' + r.bottom + '%;width:' + r.width + '%;z-index:' + (10 + b.gy) + '" ' +
         'aria-label="' + esc(def.name + ' ' + H.levelName(b.type, b.level) + ' 정보 보기') + '">' +
@@ -452,7 +453,7 @@
     renderSheet();
   }
 
-  var KIND_ORDER = ['life', 'money', 'decor'];
+  var KIND_ORDER = ['life', 'money', 'decor', 'special'];
 
   function buildCard(def, target, busyBuild) {
     var lv1 = H.step(def.id, 1);
@@ -506,6 +507,33 @@
             '훈련하기 · ' + fmt(price) + 'P' +
             (S.me && S.points < price ? ' <small>(' + fmt(price - S.points) + 'P 부족)</small>' : '') +
           '</button>') +
+      '</div>';
+  }
+
+  /* 트로피룸 — 지금 점령한 리그(1~3위)와 명예를 보여 준다. */
+  function trophyBlock() {
+    var C = window.VERSUS_CROWN, M = window.VERSUS_MAP || { leagues: {} };
+    var uid = S.me && S.me.uid, rows = [], total = 0;
+    if (C && uid && C.LEAGUES) {
+      C.LEAGUES.forEach(function (id) {
+        var rank = C.rankOf(uid, id);
+        if (!rank) return;
+        var L = (M.leagues || {})[id] || {};
+        rows.push('<li><b>' + esc(L.short || L.name || id) + '</b><i>' + rank + '위</i>' +
+          '<span>+' + (C.RANKS[rank] || 0) + '%</span></li>');
+        total += C.RANKS[rank] || 0;
+      });
+    }
+    var got = H.reachedMilestone(S.points);
+    return '<div class="hs-trophy">' +
+      '<div class="ht-head"><span>현재 정복</span><b>' +
+        (rows.length ? rows.length + '개 영토 · +' + total + '%' : '없음') + '</b></div>' +
+      (rows.length
+        ? '<ul class="tr-list">' + rows.join('') + '</ul>'
+        : '<p class="tr-empty">아직 점령한 리그가 없어요. 정복 지도에서 리그 1~3위에 들면 여기에 트로피가 놓입니다.</p>') +
+      '<div class="ht-head"><span>지난 시즌 기록</span><b>준비 중</b></div>' +
+      '<p class="tr-empty">시즌이 끝날 때의 순위가 트로피로 남고, 그 보너스의 1/10(1위 +3% · 2위 +2% · 3위 +1%)이 영구히 붙도록 할 예정입니다. 지금은 시즌 경계가 정해지지 않아 기록이 쌓이지 않습니다.</p>' +
+      '<div class="ht-head"><span>명예</span><b>' + (got ? esc(got.mark + ' ' + got.name) : '—') + '</b></div>' +
       '</div>';
   }
 
@@ -592,31 +620,39 @@
     var days = H.claimDays(b);
     var amount = withGear(H.claimAmount(b));
     var ready = days > 0;
+    // 트로피룸은 수입·배당·단계가 없다 — 대신 점령 현황과 명예를 보여 준다.
+    var mid;
+    if (b.type === 'trophy') {
+      mid = trophyBlock();
+    } else {
+      mid =
+        '<div class="hs-big">' +
+          '<div><span>배당 보너스</span><b>' + (def.kind === 'decor' ? '—' : pctSign((step && step.buff) || 0)) + '</b></div>' +
+          '<div><span>하루 수입</span><b>' + ((step && step.income) ? '+' + fmt(step.income) + 'P' : '—') + '</b></div>' +
+        '</div>' +
+        ((step && step.income)
+          ? '<div class="hs-when"><span>다음 수확</span><b>' + (ready ? days + '일치 모임' : nextText(H.readyAt(b))) + '</b></div>' +
+            '<button type="button" class="hs-claim" id="hsClaim"' + (ready ? '' : ' disabled') + '>' +
+              (ready ? '지금 수확 +' + fmt(amount) + 'P' : '아직 받을 게 없어요') + '</button>'
+          : '') +
+        (next
+          ? '<div class="hs-prog"><span>다음 단계까지</span><b>' +
+              (S.me ? (S.points >= next.price ? '지을 수 있어요' : '+' + fmt(next.price - S.points) + 'P') : fmt(next.price) + 'P') +
+              '</b><i style="width:' + Math.max(3, Math.min(100, Math.round((S.points / next.price) * 100))) + '%"></i></div>' +
+            '<button type="button" class="hs-up" id="hsUp"' + (S.me && S.points >= next.price && !S.busy ? '' : ' disabled') + '>' +
+              esc(next.name) + '로 올리기 · ' + fmt(next.price) + 'P' +
+              '<small>배당 ' + pctSign(next.buff) + (next.income ? ' · 하루 +' + fmt(next.income) + 'P' : '') + ' · 회수 ' +
+              (next.income ? H.paybackDays(b.type, b.level + 1) + '일' : '—') + '</small></button>'
+          : '<p class="hs-max">' + (def.kind === 'decor' ? '꾸미기용 — 단계 없이 이 모습 그대로예요.' : '최고 단계입니다 — 이 건물은 여기까지 키웠어요.') + '</p>') +
+        (b.type === 'train' ? trainBlock() : '');
+    }
     body.innerHTML =
       '<div class="hs-art">' + ART.sprite(b.type, b.level) + '</div>' +
       '<span class="hs-kind">' + esc(H.KIND_NAME[def.kind]) + ' · ' + esc(def.tag) + ' · LV' + b.level +
         ' · ' + b.fw + '×' + b.fh + '칸</span>' +
       '<h2>' + esc((step && step.name) || def.name) + '</h2>' +
       '<p class="hs-note">' + esc((step && step.note) || def.blurb) + '</p>' +
-      '<div class="hs-big">' +
-        '<div><span>배당 보너스</span><b>' + (def.kind === 'decor' ? '—' : pctSign((step && step.buff) || 0)) + '</b></div>' +
-        '<div><span>하루 수입</span><b>' + ((step && step.income) ? '+' + fmt(step.income) + 'P' : '—') + '</b></div>' +
-      '</div>' +
-      ((step && step.income)
-        ? '<div class="hs-when"><span>다음 수확</span><b>' + (ready ? days + '일치 모임' : nextText(H.readyAt(b))) + '</b></div>' +
-          '<button type="button" class="hs-claim" id="hsClaim"' + (ready ? '' : ' disabled') + '>' +
-            (ready ? '지금 수확 +' + fmt(amount) + 'P' : '아직 받을 게 없어요') + '</button>'
-        : '') +
-      (next
-        ? '<div class="hs-prog"><span>다음 단계까지</span><b>' +
-            (S.me ? (S.points >= next.price ? '지을 수 있어요' : '+' + fmt(next.price - S.points) + 'P') : fmt(next.price) + 'P') +
-            '</b><i style="width:' + Math.max(3, Math.min(100, Math.round((S.points / next.price) * 100))) + '%"></i></div>' +
-          '<button type="button" class="hs-up" id="hsUp"' + (S.me && S.points >= next.price && !S.busy ? '' : ' disabled') + '>' +
-            esc(next.name) + '로 올리기 · ' + fmt(next.price) + 'P' +
-            '<small>배당 ' + pctSign(next.buff) + (next.income ? ' · 하루 +' + fmt(next.income) + 'P' : '') + ' · 회수 ' +
-            (next.income ? H.paybackDays(b.type, b.level + 1) + '일' : '—') + '</small></button>'
-        : '<p class="hs-max">' + (def.kind === 'decor' ? '꾸미기용 — 단계 없이 이 모습 그대로예요.' : '최고 단계입니다 — 이 건물은 여기까지 키웠어요.') + '</p>') +
-      (b.type === 'train' ? trainBlock() : '') +
+      mid +
       '<button type="button" class="hs-in" id="hsIn">🚪 안으로 들어가 보기</button>' +
       '<button type="button" class="hs-demolish" id="hsRemove">철거하기 (환불 없음)</button>' +
       '<p class="hs-msg" id="hsMsg"></p>';

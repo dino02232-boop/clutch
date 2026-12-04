@@ -24,7 +24,7 @@ LIFE = ['house', 'yard', 'stand', 'lounge']
 TRAIN = ['train']
 MONEY = ['court', 'field', 'shop', 'gym', 'booth']
 DECOR = ['park', 'fountain', 'light', 'flower', 'bench']
-ALL = LIFE + MONEY + TRAIN + DECOR          # BUILDINGS 순서와 같다
+ALL = LIFE + MONEY + TRAIN + ['trophy'] + DECOR          # BUILDINGS 순서와 같다
 
 
 def read(*parts):
@@ -83,9 +83,9 @@ class HomeCatalog(unittest.TestCase):
     def test_buildings_three_kinds_and_grid(self):
         self.assertEqual([b['id'] for b in self.data], ALL)
         self.assertEqual([b['kind'] for b in self.data],
-                         ['life'] * 4 + ['money'] * 5 + ['life'] + ['decor'] * 5)
+                         ['life'] * 4 + ['money'] * 5 + ['life'] + ['special'] + ['decor'] * 5)
         for b in self.data:
-            want = 1 if b['kind'] == 'decor' else 3
+            want = 1 if b['kind'] in ('decor', 'special') else 3
             self.assertEqual(len(b['levels']), want, b['id'])
         # 건물 개수 제한 없음 — 격자만 6×8
         self.assertEqual(self.ctx.eval('window.VERSUS_HOME.GRID.cols'), 6)
@@ -194,9 +194,9 @@ class HomeCatalog(unittest.TestCase):
         price = rules_table('buildingPrice')
         income = rules_table('buildingIncome')
         buff = rules_table('buildingBuff')
-        self.assertEqual(len(price), 35)
-        self.assertEqual(len(income), 35)
-        self.assertEqual(len(buff), 35)
+        self.assertEqual(len(price), 36)
+        self.assertEqual(len(income), 36)
+        self.assertEqual(len(buff), 36)
         for key, (p, inc, bf, _) in self.steps.items():
             self.assertEqual(price.get(key), p, 'price %s' % (key,))
             self.assertEqual(income.get(key), inc, 'income %s' % (key,))
@@ -380,7 +380,7 @@ class HomeRules(unittest.TestCase):
         src = rules_src()
         body = re.search(r'function buildingMaxLevel\(type\) \{(.*?)\n    \}', src, re.S).group(1)
         one_level = set(re.findall(r"type == '([a-z]+)'", body))
-        self.assertEqual(one_level, set(DECOR))
+        self.assertEqual(one_level, set(DECOR) | {'trophy'})
 
     def test_user_update_branches(self):
         for key in ("hasOnly(['points','lastBuildId'])", "hasOnly(['points','lastUpgradeId'])",
@@ -477,6 +477,15 @@ class HomeWiring(unittest.TestCase):
         self.assertIn('lastUpgradeId: docId', self.js)
         self.assertIn('lastClaimId: docId, lastClaimDays: nowDays', self.js)
         self.assertIn('serverTimestamp()', self.js)
+
+    def test_trophy_room_shows_conquest(self):
+        js = read('home.js')
+        self.assertIn("b.type === 'trophy'", js)
+        self.assertIn('function trophyBlock()', js)
+        self.assertIn('VERSUS_CROWN', js)
+        self.assertIn('안으로 들어가 보기', js)
+        self.assertIn('map-data.js', read('index.html'))     # 점령 현황을 읽으려면 지도 데이터가 필요
+        self.assertIn("(id == 'trophy' && level == 1) ? 96000", rules_src())
 
     def test_scene_follows_kst_time(self):
         self.assertIn("timeZone: 'Asia/Seoul'", self.js)

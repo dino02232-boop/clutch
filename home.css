@@ -581,6 +581,18 @@ body.hs-open { overflow: hidden; }
 .mg-cell.is-new { background: var(--accent); box-shadow: 0 0 0 2px rgba(11, 122, 84, .18); }
 .mg + .hs-place { text-align: center; }
 
+/* 트로피룸 시트 */
+.tr-empty { margin: 0 0 8px; font-size: 10.5px; line-height: 1.55; color: var(--text-3); }
+.hs-trophy .ht-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin: 10px 2px 4px; font-size: 10.5px; font-weight: 800; color: var(--text-3); }
+.hs-trophy .ht-head b { color: var(--text); font-size: 11.5px; font-weight: 900; }
+.tr-list { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.tr-list li { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; align-items: center;
+  padding: 7px 10px; border-radius: 10px; background: #FBF7EA; border: 1px solid rgba(180, 130, 10, .18); }
+.tr-list b { font-size: 11.5px; font-weight: 800; color: #7A5A0A; }
+.tr-list i { font-style: normal; font-size: 10.5px; font-weight: 800; color: #8A5A00; }
+.tr-list span { font-size: 11.5px; font-weight: 900; color: #0B7A54; font-variant-numeric: tabular-nums; }
+
 /* 훈련장 시트의 훈련 칸 */
 .hs-train {
   margin: 10px 0 4px; padding: 10px 12px;
@@ -597,3 +609,20 @@ body.hs-open { overflow: hidden; }
 }
 .hs-train-go[disabled] { background: #E3E0EE; color: #9C97AE; cursor: default; }
 .hs-train-go small { font-size: 10px; font-weight: 700; opacity: .9; margin-left: 2px; }
+
+/* 수확할 게 있는 건물 — 머리 위에 작은 ! */
+.lot-item.is-ready::after {
+  content: "!"; position: absolute; right: 2%; top: -8%;
+  width: 15px; height: 15px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #FFD66B; color: #6B4A00;
+  font-size: 10px; font-weight: 900; line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+  animation: readyPop 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes readyPop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .lot-item.is-ready::after { animation: none; } }

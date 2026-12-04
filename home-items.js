@@ -35,7 +35,7 @@
 
    window.VERSUS_HOME
      .buildings        건물 도감(BUILDINGS)
-     .life / .money / .decor  갈래별 목록
+     .life / .money / .decor / .special  갈래별 목록
      .byId(id) · .levelsOf(id) · .step(id, level)
      .priceOf / .incomeOf / .buffOf(id, level)   (buffOf(id,level) = 그 건물 하나의 천분율)
      .maxLevelOf(id) · .nextOf(id, level) · .paybackDays(id, level)
@@ -68,7 +68,7 @@
   var FOOT = {
     house: [1, 1], yard: [2, 1], stand: [2, 1], lounge: [2, 2],
     court: [2, 2], field: [2, 2], shop: [1, 2], gym: [2, 2], booth: [1, 2], train: [2, 2],
-    park: [2, 2], fountain: [1, 1], light: [1, 1], flower: [1, 1], bench: [1, 1]
+    park: [2, 2], fountain: [1, 1], light: [1, 1], flower: [1, 1], bench: [1, 1], trophy: [2, 2]
   };
 
   /* ── 건물 도감 ───────────────────────────────────────────────
@@ -170,6 +170,15 @@
         { name: '동네 훈련장', price: 180000, income: 0, buff: 4, note: '철봉과 매트뿐인 작은 훈련장.' },
         { name: '실내 훈련장', price: 480000, income: 0, buff: 8, note: '러닝머신과 웨이트가 들어왔습니다.' },
         { name: '종합 훈련 센터', price: 1200000, income: 0, buff: 12, note: '코치와 회복실까지. 캐릭터가 확실히 달라집니다.' }
+      ]
+    },
+    /* ── 트로피룸 ─────────────────────────────────────────────
+       점령한 리그와 명예를 전시하는 방. 수입·배당은 없고 단계도 없다. */
+    {
+      id: 'trophy', kind: 'special', tag: '전시', emoji: '🏆', name: '트로피룸',
+      blurb: '내가 점령한 리그와 지난 기록을 모아 두는 방. 안을 열면 트로피가 보입니다.',
+      levels: [
+        { name: '트로피룸', price: 96000, income: 0, buff: 0, note: '유리장에 트로피를 모아 두는 방.' }
       ]
     },
     /* ── 꾸미기형 ────────────────────────────────────────────
@@ -391,6 +400,7 @@
     life: list('life'),
     money: list('money'),
     decor: list('decor'),
+    special: list('special'),
     byId: byId,
     list: list,
     levelsOf: levelsOf,
@@ -428,6 +438,6 @@
     MILESTONES: MILESTONES,
     reachedMilestone: reachedMilestone,
     nextMilestone: nextMilestone,
-    KIND_NAME: { life: '생활용', money: '돈벌이용', decor: '꾸미기' }
+    KIND_NAME: { life: '생활용', money: '돈벌이용', decor: '꾸미기', special: '특수' }
   };
 })();

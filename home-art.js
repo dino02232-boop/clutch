@@ -755,6 +755,28 @@
     return g;
   }
 
+  /* 트로피룸 — 유리장에 트로피와 컵 */
+  function trophyDraw(g) {
+    pad(g, 3, 14, 28, 6, 'x', 'w');                          // 마루
+    g.rect(4, 5, 26, 10, 'e');                               // 방 벽
+    g.rect(3, 3, 28, 2, 'A');                                // 지붕
+    g.rect(4, 13, 26, 1, 'Q');
+    // 유리장 + 트로피
+    g.rect(7, 8, 8, 6, 'O');
+    g.rect(7, 8, 8, 1, 'v');
+    g.rect(9, 10, 4, 2, 'G'); g.px(10, 9, 'G'); g.px(11, 9, 'G');   // 금 트로피
+    g.rect(10, 12, 2, 1, 'o');
+    g.rect(17, 8, 10, 6, 'O');
+    g.rect(17, 8, 10, 1, 'v');
+    g.rect(19, 10, 2, 3, 'E'); g.rect(19, 10, 2, 1, 'r');   // 컵
+    g.rect(22, 11, 3, 2, 'Q');                              // 은 트로피
+    g.rect(22, 9, 1, 2, 'Q');
+    g.px(24, 9, 'J');
+    g.rect(4, 19, 26, 1, 'D');
+    g.rect(6, 15, 22, 1, 'A');
+    return g;
+  }
+
   /* ── 꾸미기형 ───────────────────────────────────────────────
      수입도 배당도 없다. 마이타운을 꾸미는 값만 하는 작은 구조물들(34×20). */
   function parkDraw(g) {
@@ -938,7 +960,8 @@
   var DRAW = {
     house: house, shop: shop, court: court, field: field, gym: gym, booth: booth,
     yard: yardDraw, stand: standDraw, lounge: loungeDraw, train: trainDraw,
-    park: parkDraw, fountain: fountainDraw, light: lightDraw, flower: flowerDraw, bench: benchDraw
+    park: parkDraw, fountain: fountainDraw, light: lightDraw, flower: flowerDraw, bench: benchDraw,
+    trophy: trophyDraw
   };
 
   function monumentSprite() { var g = g0(); monument(g); return svg(g); }
