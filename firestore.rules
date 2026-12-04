@@ -564,8 +564,8 @@ service cloud.firestore {
             && request.resource.data.gy is int
             && request.resource.data.gx >= 0
             && request.resource.data.gy >= 0
-            && request.resource.data.gx + resource.data.fw <= 6
-            && request.resource.data.gy + resource.data.fh <= 8)
+            && request.resource.data.gx + buildingFw(bType(resource.data)) <= 6
+            && request.resource.data.gy + buildingFh(bType(resource.data)) <= 8)
         );
         /* 철거 — 본인만 지울 수 있고, 포인트는 돌아오지 않는다. */
         allow delete: if owner(uid);

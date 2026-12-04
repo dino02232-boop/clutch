@@ -483,8 +483,8 @@ class HomeWiring(unittest.TestCase):
         src = rules_src()
         m = re.search(r'match /buildings/\{bid\} \{(.*?)\n      \}', src, re.S).group(1)
         self.assertIn("hasOnly(['gx','gy'])", m)
-        self.assertIn('request.resource.data.gx + resource.data.fw <= 6', m)
-        self.assertIn('request.resource.data.gy + resource.data.fh <= 8', m)
+        self.assertIn('request.resource.data.gx + buildingFw(bType(resource.data)) <= 6', m)
+        self.assertIn('request.resource.data.gy + buildingFh(bType(resource.data)) <= 8', m)
         js = read('home.js')
         for fn in ('function startMove(', 'function cancelMove(', 'function openMoveAt(', 'async function moveTo('):
             self.assertIn(fn, js)
