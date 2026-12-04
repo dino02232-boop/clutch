@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T00:32:23+09:00
+   생성 시각(기준): 2026-12-05T06:43:30+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T00:32:23+09:00",
+  "updated": "2026-12-05T06:43:30+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1645,15 +1645,15 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
-              "team": "도르트문트",
-              "abbr": "DOR",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
-              "played": 11,
+              "team": "바이에른 뮌헨",
+              "abbr": "MUN",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+              "played": 12,
               "win": 7,
-              "draw": 3,
-              "loss": 1,
-              "points": 24,
-              "diff": 9,
+              "draw": 5,
+              "loss": 0,
+              "points": 26,
+              "diff": 21,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1664,15 +1664,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
-              "team": "바이에른 뮌헨",
-              "abbr": "MUN",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
+              "team": "도르트문트",
+              "abbr": "DOR",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
               "played": 11,
-              "win": 6,
-              "draw": 5,
-              "loss": 0,
-              "points": 23,
-              "diff": 20,
+              "win": 7,
+              "draw": 3,
+              "loss": 1,
+              "points": 24,
+              "diff": 9,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1826,12 +1826,12 @@ window.CLUTCH_STANDINGS = {
               "team": "파더보른",
               "abbr": "SCP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
-              "played": 11,
+              "played": 12,
               "win": 3,
               "draw": 4,
-              "loss": 4,
+              "loss": 5,
               "points": 13,
-              "diff": 0,
+              "diff": -1,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2450,12 +2450,12 @@ window.CLUTCH_STANDINGS = {
               "team": "AS 로마",
               "abbr": "ROMA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-              "played": 13,
+              "played": 14,
               "win": 10,
               "draw": 3,
-              "loss": 0,
+              "loss": 1,
               "points": 33,
-              "diff": 29,
+              "diff": 28,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2542,6 +2542,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 7,
+              "team": "볼로냐",
+              "abbr": "BOL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+              "played": 14,
+              "win": 6,
+              "draw": 4,
+              "loss": 4,
+              "points": 22,
+              "diff": 3,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "컨퍼런스리그 예선",
+                "color": "#B2BFD0",
+                "src": "Conference League qualifying"
+              }
+            },
+            {
+              "rank": 8,
               "team": "유벤투스",
               "abbr": "JUV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
@@ -2553,14 +2572,10 @@ window.CLUTCH_STANDINGS = {
               "diff": 4,
               "pct": null,
               "gb": null,
-              "zone": {
-                "label": "컨퍼런스리그 예선",
-                "color": "#B2BFD0",
-                "src": "Conference League qualifying"
-              }
+              "zone": null
             },
             {
-              "rank": 8,
+              "rank": 9,
               "team": "나폴리",
               "abbr": "NAP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
@@ -2570,21 +2585,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 4,
               "points": 19,
               "diff": 5,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 9,
-              "team": "볼로냐",
-              "abbr": "BOL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-              "played": 13,
-              "win": 5,
-              "draw": 4,
-              "loss": 4,
-              "points": 19,
-              "diff": 2,
               "pct": null,
               "gb": null,
               "zone": null

@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-05T06:19:00+09:00",
+  updatedAt: "2026-12-05T06:43:31+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -15988,7 +15988,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 3패·2위·승점 17, KB손해보험(원정) 2승 7패·7위·승점 5."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 05:49 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -16341,7 +16341,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 8패·7위·승점 4, 흥국생명(원정) 4승 5패·4위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 05:49 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -19011,7 +19011,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 4승 4패·5위·승점 12, OK저축은행(원정) 2승 6패·6위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19315,7 +19315,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 5패·6위·승점 8, 현대건설(원정) 3승 5패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -19404,6 +19404,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 바이에른 뮌헨이 2위(승점 23, 득실 +20)로 상위권, 파더보른이 11위(승점 13, 득실 0)로 중위권입니다. 홈에서 바이에른 뮌헨은 3승 2무, 원정에서 파더보른은 3무 2패이고, 최근 5경기는 바이에른 뮌헨 2승 2무 1패, 파더보른 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 4.2골, 평균 실점은 2.4골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -19515,7 +19532,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 1명 · 불확실 2명"
+                "injurySummary": "결장 1명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Nahuel Noll",
+                    "rating": 8.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tjark Scheller",
+                    "rating": 8.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mattes Hansen",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Felix Götze",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Clemens Lippmann",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Laurin Curda",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oliver Batista Meier",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Santiago Castañeda",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Stefano Marino",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rayan Philippe",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ruben Müller",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tom Baack",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Deniz Zeitler",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Steffen Tigges",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Niklas Mohr",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Laurin Ulrich",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "MUN",
@@ -19663,7 +19778,81 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 2월 초"
                   }
                 ],
-                "injurySummary": "결장 10명"
+                "injurySummary": "결장 10명",
+                "players": [
+                  {
+                    "name": "Sven Ulreich",
+                    "rating": 9.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michael Olise",
+                    "rating": 8.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tom Bischof",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Josip Stanišić",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonathan Tah",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kim Min-Jae",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lennart Karl",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aleksandar Pavlović",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sacha Boey",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nathaniel Brown",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Noah Codjo-Evora",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luis Díaz",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -19708,6 +19897,69 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881244,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "바이에른 뮌헨 1-0 파더보른: 올리세의 조기 공격으로 콤파니의 사이드 탑을 보냅니다.",
+              "description": "바이에른 뮌헨은 분데스리가에서 파더보른을 제치고 순위표에서 보루시아 도르트문트를 제치고 우승을 차지했습니다.",
+              "titleEn": "Bayern Munich 1-0 Paderborn: Olise's early strike sends Kompany's side top",
+              "descriptionEn": "Bayern Munich got back to winning ways in the Bundesliga, edging past Paderborn to leapfrog Borussia Dortmund in the table.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/2azmam9cvmjl11j9c6eis0xou-bayern-munich-1-0-paderborn-olises-early-strike-sends-kompanys-side-top",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-04T21:30:05Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Sven Ulreich",
+              "teamEn": "Bayern München",
+              "team": "바이에른 뮌헨",
+              "side": "home",
+              "rating": 9.2
+            },
+            "carry": {
+              "name": "Sven Ulreich",
+              "team": "바이에른 뮌헨",
+              "side": "home",
+              "tag": "up",
+              "line": "Sven Ulreich의 선방 6개(평점 9.2)로 무실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 9.2",
+                "선방 6",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 9.2,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 1,
+              "saves": 6,
+              "conceded": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Deniz Zeitler",
+              "team": "파더보른",
+              "side": "away",
+              "tag": "down",
+              "line": "Deniz Zeitler의 평점 6.2가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.2",
+                "유효슈팅 1",
+                "69분"
+              ],
+              "pos": "MF",
+              "rating": 6.2,
+              "min": 69,
+              "goals": 0,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 1,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -19793,6 +20045,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 볼로냐가 9위(승점 19, 득실 +2)로 중위권, AS 로마가 2위(승점 33, 득실 +29)로 상위권입니다. 홈에서 볼로냐는 1승 3무 2패, 원정에서 AS 로마는 4승 2무이고, 최근 5경기는 볼로냐 3승 2무, AS 로마 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 4.4골, 평균 실점은 2.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -19901,7 +20170,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Marten de Roon",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mile Svilar",
+                    "rating": 7.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Paulo Dybala",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nahuel Molina",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gianluca Mancini",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Emanuele Lulli",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Leonardo Balerdi",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matías Soulé",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Bryan Cristante",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Wesley",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Konstantinos Koulierakis",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Donyell Malen",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Evan N'Dicka",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Rodrigo Mora",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Santiago Castro",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "BOL",
@@ -20018,7 +20379,99 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Łukasz Skorupski",
+                    "rating": 9.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tommaso Pobega",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nadir Zortea",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicolò Cambiaghi",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewis Ferguson",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Darmian",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Bernardeschi",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jens Odgaard",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Miranda",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nicolò Casale",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Torbjørn Heggem",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Arthur Theate",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Riccardo Orsolini",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roberto Piccoli",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Rahim Alhassane",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -20063,6 +20516,57 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749771,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Łukasz Skorupski",
+              "teamEn": "Bologna",
+              "team": "볼로냐",
+              "side": "home",
+              "rating": 9.1
+            },
+            "carry": {
+              "name": "Łukasz Skorupski",
+              "team": "볼로냐",
+              "side": "home",
+              "tag": "up",
+              "line": "Łukasz Skorupski의 선방 4개(평점 9.1)로 무실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 9.1",
+                "선방 4",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 9.1,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 4,
+              "conceded": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Santiago Castro",
+              "team": "AS 로마",
+              "side": "away",
+              "tag": "down",
+              "line": "Santiago Castro의 평점 5.7이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.7",
+                "슈팅 2",
+                "45분"
+              ],
+              "pos": "FW",
+              "rating": 5.7,
+              "min": 45,
+              "goals": 0,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
