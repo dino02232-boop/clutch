@@ -9,7 +9,9 @@
      배경 → 등 장식(back: 망토·날개·오라) → 맨몸(피부·속옷)
      → 옷(body) → 신발 → 표정 → 헤어 → 모자 → 장신구(acc)
 
-   좌표계 16 × 32 (viewBox 0 0 16 32)
+   좌표계 CHAR.W × CHAR.H (지금 16 × 32, viewBox "0 0 16 32")
+   — 픽셀 크기는 CHAR 한 곳에서만 정한다. 36×52 도트 세트가 오면 이 값과
+     파츠 문자맵만 바꾸면 화면(상점·홈·광장·정복자·슬립 썸네일)이 모두 따라온다.
      머리   0~13행 (정수리 1~7 · 얼굴 8~13)
      목     14행
      몸통   15~23행 (어깨 15 · 상의 15~19 · 아래옷 20~23)
@@ -45,6 +47,11 @@
    ============================================================= */
 (function () {
   'use strict';
+
+  /* ── 캐릭터 픽셀 크기 — 여기 한 곳만 바꾸면 전 화면이 따라온다 ─────────
+     36×52 도트 세트가 오면 W/H 만 고치고 파츠 문자맵(행 문자열)을 같은 형식으로 넣는다.
+     렌더러(svg/html)는 이 값으로 viewBox·가로/세로 비율을 계산하므로 화면 코드는 그대로. */
+  var CHAR = { W: 16, H: 32 };
 
   /* ── 등급 ─────────────────────────────────────────────────
      기본(무료) · 일반 · 고급 · 희귀 · 전설. 카드 테두리·배경으로 구분한다. */
@@ -249,7 +256,7 @@
 
   /* 화면(viewBox) — 전신 16×32, 상반신은 머리·어깨를 정사각으로 자른다. */
   function viewBox(crop) {
-    return crop === 'bust' ? '2 2 12 12' : '0 0 16 32';
+    return crop === 'bust' ? '2 2 12 12' : '0 0 ' + CHAR.W + ' ' + CHAR.H;
   }
 
   /* 조립 — 같은 조합은 한 번만 만든다(게시판 목록 20개 아바타가 같은 기본 조합). */
@@ -282,7 +289,7 @@
     var c = norm(char);
     var bust = opt.crop === 'bust';
     var h = Number(size) || (bust ? 96 : 160);
-    var w = bust ? h : Math.round(h * 0.5);
+    var w = bust ? h : Math.round(h * CHAR.W / CHAR.H);   // 세로 h 를 주면 가로는 비율로
     return '<svg class="char-svg" viewBox="' + viewBox(opt.crop) + '" width="' + w + '" height="' + h + '" ' +
       'shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VERSUS 캐릭터" focusable="false">' +
       layer(c, bust ? 'bust' : 'full', !!opt.plain) + '</svg>';
@@ -292,12 +299,13 @@
     opt = opt || {};
     var h = Number(size) || 96;
     var bust = opt.crop === 'bust';
-    var w = bust ? h : Math.round(h * 0.5);
+    var w = bust ? h : Math.round(h * CHAR.W / CHAR.H);
     return '<span class="avt' + (bust ? ' avt-bust' : ' avt-full') + (cls ? ' ' + cls : '') +
       '" style="width:' + w + 'px;height:' + h + 'px">' + svg(char, h, opt) + '</span>';
   }
 
   window.VERSUS_CHAR = {
+    CHAR: CHAR,
     slots: SLOTS,
     parts: PARTS,
     partsOf: partsOf,
