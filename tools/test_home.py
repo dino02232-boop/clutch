@@ -244,6 +244,20 @@ class HomeArt(unittest.TestCase):
         self.assertGreater(svg.count('<rect'), 800)
         self.assertLess(len(svg), 140000)
 
+    def test_scene_has_four_times_of_day(self):
+        """실제 시각 따라 아침/낮/노을/밤 — 네 그림이 서로 달라야 한다."""
+        H = 'window.VERSUS_HOME_ART'
+        pairs = [(4, 'night'), (5, 'morning'), (8, 'morning'), (9, 'day'),
+                 (16, 'day'), (17, 'sunset'), (19, 'sunset'), (20, 'night'), (23, 'night')]
+        for h, want in pairs:
+            self.assertEqual(str(self.ctx.eval('%s.phaseOf(%d)' % (H, h))), want, h)
+        svgs = dict((p, str(self.ctx.eval('%s.scene("%s")' % (H, p))))
+                    for p in ('morning', 'day', 'sunset', 'night'))
+        self.assertEqual(len(set(svgs.values())), 4)
+        for p, s in svgs.items():
+            self.assertIn('viewBox="0 0 92 110"', s, p)
+            self.assertGreater(s.count('<rect'), 800, p)
+
     def test_every_building_level_draws(self):
         for bid in LIFE + MONEY:
             for lv in (1, 2, 3):
@@ -458,6 +472,12 @@ class HomeWiring(unittest.TestCase):
         self.assertIn('lastUpgradeId: docId', self.js)
         self.assertIn('lastClaimId: docId, lastClaimDays: nowDays', self.js)
         self.assertIn('serverTimestamp()', self.js)
+
+    def test_scene_follows_kst_time(self):
+        self.assertIn("timeZone: 'Asia/Seoul'", self.js)
+        self.assertIn('renderSceneOnce()', self.js)
+        self.assertIn('30 * 60 * 1000', self.js)
+        self.assertIn('data-phase', self.js)
 
     def test_rules_banner(self):
         self.assertIn('raw.githubusercontent.com/dino02232-boop/clutch/main/firestore.rules', self.js)

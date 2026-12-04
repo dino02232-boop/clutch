@@ -126,10 +126,26 @@
     return h + '시간' + (m ? ' ' + m + '분' : '') + ' 뒤';
   }
 
-  /* ── 공터 그리기 ──────────────────────────────────────────── */
-  function renderSceneOnce() {
+  /* ── 마이타운 그리기 ────────────────────────────────────────
+     무대 색은 실제 KST 시각에 따라 아침/낮/노을/밤으로 바뀐다.
+     불러올 때 한 번, 그리고 30분마다 다시 맞춘다(때가 바뀔 때만 다시 그린다). */
+  function kstHour() {
+    try {
+      var s = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: 'numeric', hour12: false }).format(new Date());
+      var h = Number(s) % 24;
+      return isNaN(h) ? new Date().getHours() : h;
+    } catch (e) { return new Date().getHours(); }
+  }
+  var scenePhase = '';
+  function renderSceneOnce(force) {
     var scene = $('lotScene');
-    if (scene && !scene.firstChild) scene.innerHTML = ART.scene();
+    if (!scene || !ART.scene) return;
+    var phase = ART.phaseOf ? ART.phaseOf(kstHour()) : 'night';
+    if (!force && scenePhase === phase && scene.firstChild) return;
+    scenePhase = phase;
+    scene.innerHTML = ART.scene(phase);
+    var frame = $('lotFrame');
+    if (frame) frame.setAttribute('data-phase', phase);
   }
 
   /* ── 캐릭터 걷기 ────────────────────────────────────────────
@@ -1149,6 +1165,7 @@
     if ($('lotLoading')) $('lotLoading').hidden = true;
     bootBoard();
     renderSceneOnce();
+    setInterval(function () { renderSceneOnce(); }, 30 * 60 * 1000);   // 30분마다 때 다시 계산
     renderActor();
     render();
     bind();

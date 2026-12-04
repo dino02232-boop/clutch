@@ -47,7 +47,7 @@
     return this;
   };
   /* 같은 색이 이어지는 칸 → 가로 막대 하나. '.'(투명)은 건너뛴다. */
-  function svg(g) {
+  function svg(g, pal) {
     var out = [];
     for (var y = 0; y < g.h; y++) {
       var x = 0;
@@ -56,7 +56,7 @@
         if (c === '.') { x++; continue; }
         var n = 1;
         while (x + n < g.w && g.rows[y][x + n] === c) n++;
-        var fill = PAL[c] || c;
+        var fill = (pal && pal[c]) || PAL[c] || c;
         out.push('<rect x="' + x + '" y="' + y + '" width="' + n + '" height="1" fill="' + fill + '"/>');
         x += n;
       }
@@ -82,38 +82,91 @@
   var VW = 92, VH = 110;
   var HORIZON = 55;
 
-  function scene() {
-    var g = new Grid(VW, VH, 'M');   // 밤하늘
+  /* ── 하루의 네 때 ─────────────────────────────────────────────
+     실제 KST 시각으로 아침(5~8)·낮(9~16)·노을(17~19)·밤(20~4)을 고른다.
+     밤·노을엔 창문·가로등·전광판에 불이 들어오고, 낮에는 별·달이 없다. */
+  var SKY = {
+    morning: { M: '#93B9DA', m: '#B7D1E6', n: '#E7EEF2', Q: '#FFF1C4', e: '#FFE7B0' },
+    day:     { M: '#82B4DE', m: '#93C3E8', n: '#B4D9F2', Q: '#FFF6C8', e: '#FFF6C8' },
+    sunset:  { M: '#3A3F5C', m: '#6A4E68', n: '#9C6155', Q: '#FFB559', e: '#FFD9A0' },
+    night:   { M: '#0e1729', m: '#15223a', n: '#283c61', Q: '#f6f7fb', e: '#d5dae4' }
+  };
+  var TOWN = {
+    morning: { B: '#8FA6BC', G: '#FFE9A8', w: '#FFE0A8', z: '#7A5B3A', a: '#9AA7B4', k: '#7E6E52', h: '#8D7D60',
+               A: '#6B5C45', l: '#2F7A4E', L: '#4FA46A', f: '#6B6B72', o: '#FFE9A8', X: '#6B7280', S: '#16281F', d: '#12241C' },
+    day:     { B: '#93A9BF', G: '#DCE6F0', w: '#AFC2D6', z: '#7A5B3A', a: '#9AA7B4', k: '#8A7A5C', h: '#98886A',
+               A: '#77684F', l: '#2F7A4E', L: '#4FA46A', f: '#6B6B72', o: '#8E9AA6', X: '#6B7280', S: '#1B2F26', d: '#152A20' },
+    sunset:  { B: '#4A3D55', G: '#FFC46B', w: '#B27A50', z: '#5B4029', a: '#6E6A78', k: '#4C4238', h: '#584C41',
+               A: '#3C332C', l: '#2A5B3D', L: '#3E7A50', f: '#5A5560', o: '#FFC46B', X: '#C9A227', S: '#1A2A20', d: '#14261E' },
+    night:   { B: '#15223a', G: '#ffd66b', w: '#c9a24a', z: '#6b3f1d', a: '#5c6073', k: '#2f3644', h: '#333643',
+               A: '#4a4d5c', l: '#1f6f4a', L: '#3aa76d', f: '#939bab', o: '#e8a200', X: '#FDE047', S: '#0f2a20', d: '#16233a' }
+  };
+
+  /* 시각(0~23) → 때 이름 */
+  function phaseOf(hour) {
+    var h = ((Number(hour) % 24) + 24) % 24;
+    if (h >= 5 && h < 9) return 'morning';
+    if (h >= 9 && h < 17) return 'day';
+    if (h >= 17 && h < 20) return 'sunset';
+    return 'night';
+  }
+
+  function scene(phase) {
+    if (!TOWN[phase]) phase = 'night';
+    var PH = {};
+    ['M', 'm', 'n', 'Q', 'e'].forEach(function (k) { PH[k] = SKY[phase][k]; });
+    Object.keys(TOWN[phase]).forEach(function (k) { PH[k] = TOWN[phase][k]; });
+    var lit = phase !== 'day' && phase !== 'morning';     // 불이 켜지는 때
+    var g = new Grid(VW, VH, 'M');   // 하늘
     var r = rng(20261205);
 
-    /* 하늘 그라데이션 — 아래로 갈수록 조금 밝게. 두 색을 섞어 찍어(디더링) 부드럽게. */
+    /* 하늘 그라데이션 — 아래로 갈수록 조금 밝게. 두 색을 섞어 찍어(디더링) 부드럽게.
+       밤은 잔 무늬, 밝은 때는 체커보드 순서 디더링 — 점박이 잡음 없이 단을 만든다. */
     function band(y0, y1, a, b) {
       for (var yy = y0; yy < y1; yy++) {
         var t = (yy - y0) / Math.max(1, y1 - y0 - 1);
-        for (var xx = 0; xx < VW; xx++) g.px(xx, yy, r() < t ? b : a);
+        for (var xx = 0; xx < VW; xx++) {
+          var useB;
+          if (phase === 'night') useB = r() < t;
+          else useB = t > ((xx + yy) % 2 ? .42 : .58);
+          g.px(xx, yy, useB ? b : a);
+        }
       }
     }
     band(14, 36, 'M', 'm');
     band(36, 52, 'm', 'n');
 
-    /* 별 */
-    for (var i = 0; i < 40; i++) {
-      var sx = Math.floor(r() * VW), sy = Math.floor(r() * 34);
-      g.px(sx, sy, r() > .82 ? 'Q' : 'e');
-    }
-    /* 달 — 동그란 픽셀 원에서 오른쪽 위를 하늘색으로 파먹는다 */
-    var mx = 74, my = 16, mr = 5;
-    for (var dy = -mr; dy <= mr; dy++) {
-      for (var dx = -mr; dx <= mr; dx++) {
-        if (dx * dx + dy * dy <= mr * mr) g.px(mx + dx, my + dy, 'Q');
+    /* 별 — 밤에만. 노을엔 몇 개만 */
+    if (phase === 'night' || phase === 'sunset') {
+      var nstar = phase === 'night' ? 40 : 12;
+      for (var i = 0; i < nstar; i++) {
+        var sx = Math.floor(r() * VW), sy = Math.floor(r() * 34);
+        g.px(sx, sy, r() > .82 ? 'Q' : 'e');
       }
     }
-    for (var dy2 = -mr; dy2 <= mr; dy2++) {
-      for (var dx2 = -mr; dx2 <= mr; dx2++) {
-        if ((dx2 + 3) * (dx2 + 3) + (dy2 + 3) * (dy2 + 3) <= mr * mr - 2) g.px(mx + dx2, my + dy2, 'n');
+    /* 해·달 — 밤에는 달(오른쪽 위), 낮엔 해(왼쪽 위), 노을엔 지평선 가까이 진 해 */
+    function disc(cx, cy, mr, c) {
+      for (var dy = -mr; dy <= mr; dy++) {
+        for (var dx = -mr; dx <= mr; dx++) {
+          if (dx * dx + dy * dy <= mr * mr) g.px(cx + dx, cy + dy, c);
+        }
       }
     }
-    g.px(mx - 3, my + 2, 'e'); g.px(mx - 4, my + 3, 'e');
+    if (phase === 'night') {
+      var mx = 74, my = 16, mr = 5;
+      disc(mx, my, mr, 'Q');
+      for (var dy2 = -mr; dy2 <= mr; dy2++) {
+        for (var dx2 = -mr; dx2 <= mr; dx2++) {
+          if ((dx2 + 3) * (dx2 + 3) + (dy2 + 3) * (dy2 + 3) <= mr * mr - 2) g.px(mx + dx2, my + dy2, 'n');
+        }
+      }
+      g.px(mx - 3, my + 2, 'e'); g.px(mx - 4, my + 3, 'e');
+    } else if (phase === 'sunset') {
+      disc(72, 40, 6, 'Q');
+      g.hline(64, 41, 17, 'Q');
+    } else {
+      disc(phase === 'morning' ? 20 : 16, phase === 'morning' ? 24 : 15, 4, 'Q');
+    }
 
     /* 먼 동네 실루엣 (지평선 위) */
     var BASE = HORIZON;
@@ -122,10 +175,10 @@
                [75, 7, 6], [83, 4, 11], [88, 5, 6]];
     far.forEach(function (b) {
       var x = b[0], w = b[1], h = b[2];
-      g.rect(x, BASE - h, w, h, 'm');
+      g.rect(x, BASE - h, w, h, 'B');
       for (var wy = BASE - h + 1; wy < BASE - 1; wy += 2) {
         for (var wx = x + 1; wx < x + w - 1; wx += 2) {
-          if (r() > .7) g.px(wx, wy, 'G');
+          if (r() > (phase === 'night' ? .7 : .86)) g.px(wx, wy, 'w');
         }
       }
     });
@@ -161,13 +214,13 @@
     /* 공터 안 전광판 구조물 — 위쪽 가운데. 판(초록 LED) + 기둥 + 받침.
        판 위에 화면(home.js)이 경기 줄을 얹는다(글자는 HTML). */
     var BX = 27, BY = 7, BW = 38, BH = 17;
-    g.rect(BX - 2, BY - 2, BW + 4, BH + 4, 'm');            // 바깥 프레임
+    g.rect(BX - 2, BY - 2, BW + 4, BH + 4, 'A');            // 바깥 프레임
     g.rect(BX - 1, BY - 1, BW + 2, BH + 2, 'A');
-    g.rect(BX, BY, BW, BH, 'k');                            // 화면
+    g.rect(BX, BY, BW, BH, 'S');                            // 화면
     g.hline(BX, BY, BW, 'X'); g.hline(BX, BY + BH - 1, BW, 'X');
     g.vline(BX, BY, BH, 'X'); g.vline(BX + BW - 1, BY, BH, 'X');
     for (var by = BY + 1; by < BY + BH - 1; by += 2) {      // 스캔라인(도트 느낌)
-      for (var bx = BX + 1; bx < BX + BW - 1; bx++) if ((bx + by) % 3 === 0) g.px(bx, by, 'n');
+      for (var bx = BX + 1; bx < BX + BW - 1; bx++) if ((bx + by) % 3 === 0) g.px(bx, by, 'd');
     }
     g.px(BX + 1, BY + 1, 'G'); g.px(BX + BW - 2, BY + 1, 'G');   // 모서리 램프
     /* 기둥 */
@@ -192,11 +245,13 @@
     g.rect(lx - 1, 51, 5, 5, 'A');
     g.rect(lx, 52, 3, 3, 'G');
     g.px(lx + 4, 54, 'o'); g.px(lx + 5, 55, 'o'); g.px(lx + 3, 57, 'o');
-    g.px(lx + 6, 58, 'o'); g.px(lx + 5, 60, 'o');
-    g.px(lx - 2, 54, 'o'); g.px(lx - 1, 56, 'o');
+    if (lit) {
+      g.px(lx + 6, 58, 'o'); g.px(lx + 5, 60, 'o');
+      g.px(lx - 2, 54, 'o'); g.px(lx - 1, 56, 'o');
+    }
     g.hline(lx - 3, 66, 9, 'A');
 
-    return svg(g);
+    return svg(g, PH);
   }
 
   /* ── 건물 스프라이트 ─────────────────────────────────────────
@@ -880,6 +935,8 @@
     sprite: sprite,
     monument: monumentSprite,
     room: room,
+    phaseOf: phaseOf,
+    PHASES: ['morning', 'day', 'sunset', 'night'],
     VIEW: { w: VW, h: VH }
   };
 })();
