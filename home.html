@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPEG1H1QK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPEG1H1QK');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1224">
+<meta name="color-scheme" content="light">
+<title>VERSUS — 내 공터</title>
+<meta name="description" content="VERSUS 내 공터 — 도트 캐릭터가 서 있는 빈 땅에 포인트로 집·가게·구장을 짓고, 구장을 키워 하루 수익을 받습니다.">
+<meta property="og:title" content="VERSUS — 내 공터">
+<meta property="og:description" content="빈 땅에 내 도트 캐릭터가 서 있습니다. 작은 야외 농구장에서 홈구장까지.">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=20261122-vs2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261122-vs2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261202-hlorder2">
+<link rel="stylesheet" href="betting.css?v=20261203-crown1">
+<link rel="stylesheet" href="messages.css?v=20261130-dmx1">
+<link rel="stylesheet" href="shop.css?v=20261202-tiers1">
+<link rel="stylesheet" href="home.css?v=20261205-lot1">
+</head>
+<body>
+<div class="page-shell home-page">
+  <div class="home-top">
+    <a class="home-back" href="index.html">← VERSUS 홈</a>
+    <span class="home-pts" id="homePts">—</span>
+  </div>
+
+  <header class="home-hero">
+    <span class="home-kicker">MY LOT · 내 공터</span>
+    <h1>🏟 내 공터</h1>
+    <p>포인트로 건물을 짓고, 구장을 키워 <b>하루 수익</b>을 받습니다.<br>작은 야외 농구장에서 시작해 홈구장까지.</p>
+  </header>
+
+  <section class="lot-stage" aria-label="내 공터">
+    <div class="lot-frame" id="lotFrame">
+      <div class="lot-scene" id="lotScene"></div>
+      <div class="lot-plots" id="lotPlots"></div>
+      <div class="lot-items" id="lotItems"></div>
+      <div class="lot-actor" id="lotActor" aria-hidden="true"></div>
+      <div class="lot-chip" id="lotChip">공터 · 0/6칸</div>
+      <p class="lot-loading" id="lotLoading">공터를 불러오는 중…</p>
+    </div>
+
+    <div class="lot-summary" id="lotSummary">
+      <div class="ls-cell">
+        <span>하루 수익</span>
+        <b id="lsDay">0P</b>
+      </div>
+      <div class="ls-cell">
+        <span>받을 수익</span>
+        <b id="lsReady">0P</b>
+        <i id="lsNext" hidden></i>
+      </div>
+      <button type="button" class="ls-claim" id="lsClaim" disabled>수확</button>
+    </div>
+  </section>
+
+  <p class="home-banner" id="homeBanner" hidden></p>
+
+  <section class="home-build">
+    <div class="hb-head">
+      <h2>건물 짓기</h2>
+      <span class="hb-sub">짓고 나면 <b>24시간마다</b> 수익을 받습니다</span>
+    </div>
+    <div class="hb-list" id="hbList"></div>
+  </section>
+
+  <p class="home-note">
+    수익은 <b>가상 포인트</b>로만 쌓입니다. 충전·환전·현금화는 되지 않아요.<br>
+    건물은 <b>공터 위 건물을 누르면</b> 정보가 열리고, 그 창에서 다음 단계로 올릴 수 있습니다.
+  </p>
+</div>
+
+<!-- 건물 정보 · 업그레이드 시트 -->
+<div class="home-sheet" id="homeSheet" hidden>
+  <div class="hs-bg" data-hs-close></div>
+  <div class="hs-card" role="dialog" aria-modal="true" aria-labelledby="hsName">
+    <button type="button" class="hs-x" data-hs-close aria-label="닫기">×</button>
+    <div class="hs-art" id="hsArt"></div>
+    <span class="hs-kind" id="hsKind">구장</span>
+    <h2 id="hsName">건물</h2>
+    <p class="hs-note" id="hsNote"></p>
+    <dl class="hs-stats">
+      <div><dt>하루 수익</dt><dd id="hsIncome">0P</dd></div>
+      <div><dt>다음 수확</dt><dd id="hsNext">—</dd></div>
+    </dl>
+    <button type="button" class="hs-claim" id="hsClaim" hidden>지금 수확</button>
+    <button type="button" class="hs-up" id="hsUp" hidden>다음 단계로 올리기</button>
+    <p class="hs-msg" id="hsMsg" aria-live="polite"></p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="firebase.js?v=20261203-persist1"></script>
+<script src="tiers.js?v=20261130-tier5"></script>
+<script src="auth.js?v=20261203-persist1"></script>
+<script src="char-parts.js?v=20261202-grades1"></script>
+<script src="shop-items.js?v=20261202-grades1"></script>
+<script src="crown.js?v=20261203-crown1"></script>
+<script src="betting.js?v=20261205-home1"></script>
+<script src="charmodal.js?v=20261202-dotv8"></script>
+<script src="messages.js?v=20261130-dmx2"></script>
+<script src="home-items.js?v=20261205-lot1"></script>
+<script src="home-art.js?v=20261205-lot1"></script>
+<script src="home.js?v=20261205-lot1"></script>
+</body>
+</html>

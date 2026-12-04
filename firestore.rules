@@ -67,6 +67,52 @@ service cloud.firestore {
           (id == 'back-aura'       && price == 30000) ||
           (id == 'back-dragon'     && price == 120000);
     }
+    /* ══ 공터(홈) 건물 ══════════════════════════════════════
+       건물 가격·하루 수익 표는 home-items.js 의 BUILDINGS 와 값이 정확히 같아야 한다
+       (tools/test_home.py 가 대조한다). price 는 그 단계로 올리는 비용 —
+       Lv1 은 짓는 값, Lv2·Lv3 은 업그레이드 값이다. */
+    function buildingPrice(id, level) {
+      return (id == 'house' && level == 1) ? 3000 :
+           (id == 'house' && level == 2) ? 10000 :
+           (id == 'house' && level == 3) ? 35000 :
+           (id == 'shop' && level == 1) ? 4000 :
+           (id == 'shop' && level == 2) ? 13000 :
+           (id == 'shop' && level == 3) ? 45000 :
+           (id == 'court' && level == 1) ? 5000 :
+           (id == 'court' && level == 2) ? 18000 :
+           (id == 'court' && level == 3) ? 65000 :
+           (id == 'field' && level == 1) ? 6000 :
+           (id == 'field' && level == 2) ? 22000 :
+           (id == 'field' && level == 3) ? 80000 :
+           (id == 'gym' && level == 1) ? 12000 :
+           (id == 'gym' && level == 2) ? 30000 :
+           (id == 'gym' && level == 3) ? 90000 :
+           (id == 'booth' && level == 1) ? 8000 :
+           (id == 'booth' && level == 2) ? 20000 :
+           (id == 'booth' && level == 3) ? 55000 :
+           -1;
+    }
+    function buildingIncome(id, level) {
+      return (id == 'house' && level == 1) ? 600 :
+           (id == 'house' && level == 2) ? 1700 :
+           (id == 'house' && level == 3) ? 5000 :
+           (id == 'shop' && level == 1) ? 700 :
+           (id == 'shop' && level == 2) ? 2000 :
+           (id == 'shop' && level == 3) ? 6000 :
+           (id == 'court' && level == 1) ? 900 :
+           (id == 'court' && level == 2) ? 2700 :
+           (id == 'court' && level == 3) ? 8000 :
+           (id == 'field' && level == 1) ? 1000 :
+           (id == 'field' && level == 2) ? 3100 :
+           (id == 'field' && level == 3) ? 9000 :
+           (id == 'gym' && level == 1) ? 1900 :
+           (id == 'gym' && level == 2) ? 4200 :
+           (id == 'gym' && level == 3) ? 10000 :
+           (id == 'booth' && level == 1) ? 1300 :
+           (id == 'booth' && level == 2) ? 2800 :
+           (id == 'booth' && level == 3) ? 7000 :
+           -1;
+    }
     /* 캐릭터 저장값(char) — 여덟 칸(bg·hair·face·body·shoes·hat·acc·back)이 모두 있고,
        각 칸이 비어 있지 않은 짧은 문자열이면 통과한다.
        체형은 gender('f' 여자)를 덧붙이는 9번째 키다. 남자는 키를 쓰지 않으므로
@@ -179,6 +225,56 @@ service cloud.firestore {
         && item.price > 0
         && request.resource.data.points == resource.data.points - item.price;
     }
+    /* ── 공터 건물 한 채 짓기 — 같은 트랜잭션에서 만든 buildings/{id} 문서가
+       도감의 Lv1 값(id·단계·하루 수익)과 같아야 하고, 포인트는 그 가격만큼 줄어야 한다.
+       건물 문서 쪽(buildings/{bid} create)에서도 같은 값을 다시 본다. */
+    function buildingAfter(uid, bid) {
+      return getAfter(/databases/$(database)/documents/users/$(uid)/buildings/$(bid)).data;
+    }
+    function buildingBefore(uid, bid) {
+      return get(/databases/$(database)/documents/users/$(uid)/buildings/$(bid)).data;
+    }
+    function matchingNewBuilding(uid) {
+      let bid = request.resource.data.lastBuildId;
+      let b = buildingAfter(uid, bid);
+      return bid is string
+        && !exists(/databases/$(database)/documents/users/$(uid)/buildings/$(bid))
+        && b.id == bid
+        && b.level == 1
+        && b.slot is int
+        && b.yield == buildingIncome(bid, 1)
+        && b.builtAt == request.time
+        && buildingPrice(bid, 1) > 0
+        && request.resource.data.points == resource.data.points - buildingPrice(bid, 1);
+    }
+    /* ── 단계 올리기 — buildings/{id} 의 level 이 딱 1 오르고, 그 단계 수익이 도감 값이며,
+       포인트는 그 단계 가격만큼 줄어야 한다. */
+    function matchingUpgrade(uid) {
+      let bid = request.resource.data.lastUpgradeId;
+      let before = buildingBefore(uid, bid);
+      let after = buildingAfter(uid, bid);
+      return bid is string
+        && before.level is int
+        && after.level == before.level + 1
+        && after.yield == buildingIncome(bid, after.level)
+        && after.upgradedAt == request.time
+        && request.resource.data.points == resource.data.points - buildingPrice(bid, after.level);
+    }
+    /* ── 수확 — 건물의 lastYieldAt 만 지금 시각으로 바뀌고(단계·수익 그대로),
+       포인트는 그 건물의 저장된 하루 수익만큼 늘어난다. 24시간에 한 번. */
+    function matchingClaim(uid) {
+      let bid = request.resource.data.lastClaimId;
+      let before = buildingBefore(uid, bid);
+      let after = buildingAfter(uid, bid);
+      return bid is string
+        && after.lastYieldAt == request.time
+        && after.level == before.level
+        && after.yield == before.yield
+        && before.yield is int
+        && before.yield > 0
+        && request.resource.data.points == resource.data.points + before.yield
+        && (!('lastYieldAt' in before) || before.lastYieldAt <= request.time - duration.value(24, 'h'));
+    }
     match /users/{uid} {
       allow read: if true;
       allow create: if validUserCreate(uid);
@@ -187,6 +283,13 @@ service cloud.firestore {
           && matchingNewBet(uid))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastItemId'])
           && matchingNewItem(uid))
+        /* 공터 — 짓기·단계 올리기·수확. 셋 다 'points + 그 작업의 id' 만 함께 바뀐다. */
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastBuildId'])
+          && matchingNewBuilding(uid))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastUpgradeId'])
+          && matchingUpgrade(uid))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastClaimId'])
+          && matchingClaim(uid))
         /* 하루 지원금 — 잔고가 100P 미만일 때만, 24시간에 한 번, 10,000P.
            (betting.js 의 #betSupport 버튼·VERSUS_SHOP.SUPPORT_POINTS 와 같은 값) */
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','supportAt'])
@@ -256,6 +359,41 @@ service cloud.firestore {
              == get(/databases/$(database)/documents/users/$(uid)).data.points - request.resource.data.price
           && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastItemId == itemId;
         allow update, delete: if false;
+      }
+      /* ── 공터 건물 ─────────────────────────────────────────
+         건물 하나 = 문서 하나(문서 id = 건물 id, 종류별 한 채). 짓기·올리기·수확 모두
+         users/{uid}.points 를 같은 트랜잭션에서 함께 바꿔야 통과한다(위의 matching*).
+         지우거나 되파는 길은 없다. */
+      match /buildings/{bid} {
+        allow read: if owner(uid);
+        allow create: if owner(uid)
+          && request.resource.data.keys().hasOnly(['id','slot','level','yield','builtAt'])
+          && request.resource.data.id == bid
+          && request.resource.data.level == 1
+          && request.resource.data.slot is int
+          && request.resource.data.slot >= 0
+          && request.resource.data.slot <= 15
+          && request.resource.data.yield == buildingIncome(bid, 1)
+          && request.resource.data.builtAt == request.time
+          && !exists(/databases/$(database)/documents/users/$(uid)/buildings/$(bid))
+          && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastBuildId == bid
+          && getAfter(/databases/$(database)/documents/users/$(uid)).data.points
+             == get(/databases/$(database)/documents/users/$(uid)).data.points - buildingPrice(bid, 1);
+        allow update: if owner(uid) && (
+          /* 수확 — 마지막 수확 시각만 올린다 */
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastYieldAt'])
+            && request.resource.data.lastYieldAt == request.time)
+          /* 단계 올리기 — level·yield·upgradedAt 셋만, 그 단계 도감 값과 같게 */
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['level','yield','upgradedAt'])
+            && request.resource.data.level == resource.data.level + 1
+            && request.resource.data.level <= 3
+            && request.resource.data.yield == buildingIncome(bid, request.resource.data.level)
+            && request.resource.data.upgradedAt == request.time
+            && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastUpgradeId == bid
+            && getAfter(/databases/$(database)/documents/users/$(uid)).data.points
+               == get(/databases/$(database)/documents/users/$(uid)).data.points - buildingPrice(bid, request.resource.data.level))
+        );
+        allow delete: if false;
       }
       /* 게시판 읽음 표시 — 그 사람만 읽고 쓰는 작은 문서 하나(읽은 글 ID 목록). */
       match /state/{docId} {

@@ -123,7 +123,7 @@
       document.body.appendChild(n);
     }
     if (!document.getElementById('betNav')) {
-      var nav=document.createElement('nav'); nav.id='betNav'; nav.className='bet-nav'; nav.innerHTML='<button type="button" id="betBalance" class="bet-pill" hidden aria-haspopup="dialog"></button><button id="betLogin">로그인</button><button id="betSupport" hidden>10,000P 지원</button><span class="nav-menu"><a href="ranking.html">🏆 랭킹</a><a href="board.html" data-board-link>💬 자유게시판<i data-board-badge class="cnt-badge" hidden></i></a><a href="shop.html" data-shop-link>🛍 상점</a><a href="map.html" data-map-link>🗺️ 정복</a></span>';
+      var nav=document.createElement('nav'); nav.id='betNav'; nav.className='bet-nav'; nav.innerHTML='<button type="button" id="betBalance" class="bet-pill" hidden aria-haspopup="dialog"></button><button id="betLogin">로그인</button><button id="betSupport" hidden>10,000P 지원</button><span class="nav-menu"><a href="home.html" data-home-link>🏟 공터</a><a href="ranking.html">🏆 랭킹</a><a href="board.html" data-board-link>💬 자유게시판<i data-board-badge class="cnt-badge" hidden></i></a><a href="shop.html" data-shop-link>🛍 상점</a><a href="map.html" data-map-link>🗺️ 정복</a></span>';
       // 지금 보고 있는 페이지의 메뉴만 활성 표시(색만 바뀌고 폭은 그대로).
       (function () {
         var page = (location.pathname.split('/').pop() || 'index.html');
@@ -133,7 +133,7 @@
         });
       })();
       var top = document.querySelector('.top');
-      var head = top ? null : (document.querySelector('.board-top') || document.querySelector('.rank-top') || document.querySelector('.shop-top'));
+      var head = top ? null : (document.querySelector('.board-top') || document.querySelector('.rank-top') || document.querySelector('.shop-top') || document.querySelector('.home-top'));
       if (top) {
         top.appendChild(nav);
       } else if (head && head.parentNode) {
