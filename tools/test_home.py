@@ -345,3 +345,47 @@ class HomeWiring(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class PlazaAndCheer(unittest.TestCase):
+    """광장(캐릭터 모임 + 라이브 전광판)과 응원 채팅 — 읽기 전용·도배 방지·100자."""
+
+    def setUp(self):
+        self.plaza = read('plaza.html')
+        self.plaza_js = read('plaza.js')
+        self.cheer_js = read('cheer.js')
+        self.rules = rules_src()
+
+    def test_plaza_renders_people_and_live_board(self):
+        self.assertIn('char-parts.js?v=', self.plaza)
+        self.assertIn('data.js?v=', self.plaza)              # 라이브 경기 전광판은 기존 크론 데이터
+        self.assertIn('plazaPeople', self.plaza)
+        self.assertIn('pbList', self.plaza)
+        self.assertIn("collection('users')", self.plaza_js)  # 이름·캐릭터·칭호만 읽는다
+        for bad in ('buildings', 'points'):                   # 다른 사람의 건물·포인트는 읽지 않는다
+            self.assertNotIn("collection('users').doc(", self.plaza_js)
+        self.assertIn("state) || g.status || ''", self.plaza_js)
+        self.assertIn('cheer.html?g=', self.plaza_js)
+
+    def test_cheer_is_login_only_and_limited(self):
+        self.assertIn("keys().hasOnly(['uid','name','body','createdAt'])", self.rules)
+        self.assertIn('request.resource.data.body.size() <= 100', self.rules)
+        self.assertIn('cheerThrottleOk(request.auth.uid)', self.rules)
+        self.assertIn("duration.value(5, 's')", self.bodys())
+        self.assertIn("match /cheers/{gameId}/messages/{msgId}", self.rules)
+        self.assertIn('allow update, delete: if false;', self.rules)
+        self.assertIn('lastCheerAt', self.rules)
+
+    def test_cheer_client_matches_rules(self):
+        self.assertIn('batch.update(db.collection(\'users\').doc(uid), { lastCheerAt:', self.cheer_js)
+        self.assertIn("maxlength=\"100\"", read('cheer.html'))
+        self.assertIn('limit(LIMIT)', self.cheer_js)
+        self.assertIn('규칙을 게시한 뒤', self.cheer_js)
+
+    def test_home_links_to_plaza(self):
+        self.assertIn('href="plaza.html"', read('index.html'))
+
+    def bodys(self):
+        m = re.search(r'function cheerThrottleOk\(uid\) \{(.*?)\n    \}', self.rules, re.S)
+        self.assertIsNotNone(m)
+        return m.group(1)

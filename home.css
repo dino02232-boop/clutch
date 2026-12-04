@@ -12,6 +12,11 @@
   padding-top: 2px; min-height: 30px; font-size: 12px;
 }
 .home-back { color: var(--text-2); text-decoration: none; font-weight: 700; }
+.home-right { display: inline-flex; align-items: center; gap: 6px; }
+.home-plaza {
+  color: var(--text-2); text-decoration: none; font-weight: 800;
+  background: #fff; border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px;
+}
 .home-pts {
   color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums;
   background: var(--accent-dim); border-radius: 999px; padding: 4px 11px;

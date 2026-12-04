@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPEG1H1QK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPEG1H1QK');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF0F6">
+<meta name="color-scheme" content="light">
+<title>VERSUS — 광장</title>
+<meta name="description" content="VERSUS 광장 — 회원들의 도트 캐릭터가 모여 서고, 진행 중인 경기 전광판이 걸려 있습니다. 전광판을 누르면 응원 채팅으로.">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=20261122-vs2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261205-home1">
+<link rel="stylesheet" href="betting.css?v=20261205-home1">
+<link rel="stylesheet" href="messages.css?v=20261130-dmx1">
+<link rel="stylesheet" href="shop.css?v=20261202-tiers1">
+<link rel="stylesheet" href="home.css?v=20261205-zone2">
+<link rel="stylesheet" href="plaza.css?v=20261205-plaza2">
+</head>
+<body>
+<div class="page-shell plaza-page">
+  <div class="home-top">
+    <a class="home-back" href="index.html">← 내 공터</a>
+    <a class="plaza-games" href="games.html">경기·배당 →</a>
+  </div>
+
+  <header class="home-hero">
+    <span class="home-kicker">THE PLAZA · 광장</span>
+    <h1>🌃 광장</h1>
+    <span class="home-title" id="plazaCount" hidden></span>
+  </header>
+
+  <!-- 캐릭터들이 모여 서는 광장 -->
+  <section class="plaza-stage" aria-label="광장에 모인 캐릭터들">
+    <div class="plaza-frame">
+      <div class="plaza-floor" aria-hidden="true"></div>
+      <div class="plaza-people" id="plazaPeople">
+        <p class="plaza-loading" id="plazaLoading">사람들을 불러오는 중…</p>
+      </div>
+      <div class="plaza-chip" id="plazaChip">🌃 광장</div>
+    </div>
+  </section>
+
+  <p class="home-banner" id="plazaBanner" hidden></p>
+
+  <!-- 라이브 전광판 -->
+  <section class="plaza-board" aria-label="라이브 경기 전광판">
+    <div class="hb-head">
+      <h2>라이브 전광판</h2>
+      <span class="hb-sub">진행 중인 경기 · 누르면 응원</span>
+    </div>
+    <div class="pb-list" id="pbList"></div>
+  </section>
+
+  <p class="home-note">
+    광장에는 <b>이름·캐릭터·칭호</b>만 보입니다. 다른 사람의 건물·포인트는 보이지 않아요.<br>
+    전광판의 경기를 누르면 그 경기 <b>응원 채팅</b>으로 들어갑니다.
+  </p>
+</div>
+
+<script src="data.js?v=20261205-plaza1"></script>
+<script src="team-logos.js?v=20261121-crest3"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="firebase.js?v=20261203-persist1"></script>
+<script src="tiers.js?v=20261130-tier5"></script>
+<script src="auth.js?v=20261203-persist1"></script>
+<script src="crown.js?v=20261203-crown1"></script>
+<script src="betting.js?v=20261205-home2"></script>
+<script src="char-parts.js?v=20261202-grades1"></script>
+<script src="shop-items.js?v=20261205-items1"></script>
+<script src="charmodal.js?v=20261202-dotv8"></script>
+<script src="messages.js?v=20261130-dmx2"></script>
+<script src="home-items.js?v=20261205-zone2"></script>
+<script src="home-art.js?v=20261205-zone2"></script>
+<script src="plaza.js?v=20261205-plaza1"></script>
+</body>
+</html>

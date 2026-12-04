@@ -1,0 +1,99 @@
+/* =============================================================
+   VERSUS — 광장 (plaza.html)
+   캐릭터들이 모여 서는 밤의 광장 + 라이브 경기 전광판.
+   ============================================================= */
+
+.plaza-page { max-width: 520px; }
+.plaza-games { color: var(--accent); text-decoration: none; font-weight: 800; }
+
+.plaza-stage { margin: 0 0 12px; }
+.plaza-frame {
+  position: relative;
+  border-radius: 22px;
+  min-height: 208px;
+  padding: 30px 12px 16px;
+  background:
+    radial-gradient(120% 80% at 50% 0%, #16233d 0%, #0a1120 55%, #05080f 100%);
+  border: 1px solid rgba(120, 170, 220, .18);
+  box-shadow: 0 16px 38px rgba(9, 16, 32, .3), inset 0 0 0 1px rgba(255, 255, 255, .02);
+  overflow: hidden;
+  isolation: isolate;
+}
+/* 도트 바닥 — 광장 톤 */
+.plaza-floor {
+  position: absolute; inset: 34% 0 0 0; z-index: 0;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(142, 247, 205, .16) 1px, transparent 1.6px) 0 0 / 12px 12px,
+    linear-gradient(to bottom, rgba(60, 90, 140, .28), rgba(5, 8, 15, .1) 40%, rgba(5, 8, 15, .55));
+  border-top: 1px solid rgba(120, 170, 220, .16);
+  pointer-events: none;
+}
+.plaza-frame::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,.03) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+}
+  .plaza-people {
+  position: relative; z-index: 2; min-height: 132px;
+  align-content: flex-end;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end;
+  gap: 12px 10px;
+}
+.pl-figure {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 72px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45));
+}
+.pl-char { display: block; line-height: 0; }
+.pl-char .avt svg { display: block; }
+.pl-name {
+  font-size: 10px; font-weight: 800; color: #e6f3ff; letter-spacing: -.01em;
+  max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pl-title {
+  font-size: 8.5px; font-weight: 800; color: #FFE9A8;
+  background: rgba(4, 7, 14, .6); border: 1px solid rgba(255, 214, 107, .35);
+  border-radius: 999px; padding: 1px 6px; white-space: nowrap;
+}
+.plaza-loading, .plaza-empty {
+  margin: 40px auto; color: #9fb3cc; font-size: 12px; text-align: center; line-height: 1.6;
+}
+.plaza-chip {
+  position: absolute; left: 10px; top: 10px; z-index: 4;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(4, 7, 14, .7); border: 1px solid rgba(142, 247, 205, .28);
+  color: #d7f7ea; font-size: 10px; font-weight: 800;
+}
+
+/* ── 라이브 전광판 ─────────────────────────────────────────── */
+.plaza-board { margin-top: 14px; }
+.pb-list { display: flex; gap: 10px; overflow-x: auto; padding: 2px 1px 8px; scroll-snap-type: x proximity; }
+.pb-list::-webkit-scrollbar { display: none; }
+.pb-card {
+  flex: 0 0 78%; max-width: 300px; scroll-snap-align: start;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 11px 12px; border-radius: 16px; text-decoration: none;
+  background: radial-gradient(120% 130% at 50% 0%, #16233d 0%, #0a1120 70%);
+  border: 1px solid rgba(120, 170, 220, .22);
+  box-shadow: 0 8px 20px rgba(9, 16, 32, .22);
+  color: #e6f3ff;
+}
+.pb-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pb-live {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9.5px; font-weight: 900; color: #ff8b8b; letter-spacing: .06em;
+}
+.pb-live i { width: 6px; height: 6px; border-radius: 50%; background: #ff5c5c; box-shadow: 0 0 6px #ff5c5c; animation: pbBlink 1.4s infinite; }
+@keyframes pbBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.pb-league { font-size: 9.5px; font-weight: 800; color: #9fb3cc; }
+.pb-score { display: flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.pb-score b { font-size: 22px; font-weight: 900; letter-spacing: -.03em; }
+.pb-score i { font-style: normal; color: #6f86a6; font-size: 14px; }
+.pb-teams { font-size: 10.5px; color: #b9cbe3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-teams em { font-style: normal; color: #6f86a6; }
+.pb-go { font-size: 10.5px; font-weight: 800; color: #8ef7cd; }
+.pb-all { flex: 0 0 auto; align-self: center; font-size: 11px; font-weight: 800; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.pb-empty {
+  display: block; padding: 14px 12px; border-radius: 14px; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--text-2); font-size: 12px; font-weight: 700;
+}

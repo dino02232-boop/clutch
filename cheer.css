@@ -1,0 +1,34 @@
+/* =============================================================
+   VERSUS — 응원 채팅 (cheer.html)
+   경기 하나의 응원 한마디를 5초에 한 번, 100자까지. 최근 50개만 보인다.
+   ============================================================= */
+.cheer-page { max-width: 520px; }
+.cheer-head { margin: 12px 0 10px; }
+.cheer-head h1 { margin: 6px 0 4px; font-size: 20px; letter-spacing: -.02em; }
+.cheer-head p { margin: 0; font-size: 12px; color: var(--text-3); }
+
+.cheer-log {
+  height: min(52vh, 430px); overflow-y: auto;
+  display: flex; flex-direction: column; gap: 7px;
+  padding: 12px; border-radius: 16px;
+  background: radial-gradient(120% 90% at 50% 0%, #16233d 0%, #0a1120 70%);
+  border: 1px solid rgba(120, 170, 220, .2);
+}
+.cheer-empty { margin: auto; color: #9fb3cc; font-size: 12px; }
+.ch-msg { display: flex; align-items: baseline; gap: 6px; }
+.ch-name { font-size: 10.5px; font-weight: 800; color: #8ef7cd; flex: 0 0 auto; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ch-body { font-size: 13px; color: #e6f3ff; line-height: 1.45; overflow-wrap: anywhere; }
+.ch-time { font-size: 9px; color: #6f86a6; margin-left: auto; flex: 0 0 auto; }
+.ch-msg.is-mine .ch-name { color: #FFE9A8; }
+
+.cheer-form { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; margin-top: 10px; }
+.cheer-form input {
+  padding: 12px; border: 1px solid var(--line-2); border-radius: 12px;
+  font: inherit; font-size: 16px; min-width: 0;
+}
+.cheer-form button {
+  border: 0; border-radius: 12px; padding: 0 18px;
+  background: var(--accent); color: #fff; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.cheer-form button[disabled] { background: #E7ECE9; color: #98A39E; cursor: default; }
+.cheer-note { margin: 8px 2px 0; font-size: 10.5px; color: var(--text-3); line-height: 1.5; }

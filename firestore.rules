@@ -368,6 +368,9 @@ service cloud.firestore {
           && request.resource.data.displayName.size() <= 80)
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastMsgAt'])
           && request.resource.data.lastMsgAt == request.time)
+        /* 응원 채팅 도배 방지 — 같은 batch 에서 lastCheerAt 을 지금으로 올린다(5초에 한 번). */
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastCheerAt'])
+          && request.resource.data.lastCheerAt == request.time)
       );
       allow delete: if false;
 
@@ -494,6 +497,29 @@ service cloud.firestore {
         /* 포인트 차감 = stake + (부스터 1,000P) + (방지권 stake) — 켠 아이템과 정확히 일치해야 한다. */
         && betChargeOk(uid)
         && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastBetId == betId;
+      allow update, delete: if false;
+    }
+    /* ══ 응원 채팅 ══════════════════════════════════════════
+       cheers/{gameId}/messages — 경기 하나의 응원 한마디.
+       읽기는 누구나, 쓰기는 로그인한 본인 이름으로만. 100자 이내, 5초에 한 번
+       (같은 batch 에서 users/{uid}.lastCheerAt 을 지금으로 올려야 통과 — 쪽지의 lastMsgAt 과 같은 방식). */
+    function cheerThrottleOk(uid) {
+      let prev = get(/databases/$(database)/documents/users/$(uid)).data;
+      return getAfter(/databases/$(database)/documents/users/$(uid)).data.lastCheerAt == request.time
+        && (!('lastCheerAt' in prev) || prev.lastCheerAt <= request.time - duration.value(5, 's'));
+    }
+    match /cheers/{gameId}/messages/{msgId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid','name','body','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.body is string
+        && request.resource.data.body.size() > 0
+        && request.resource.data.body.size() <= 100
+        && request.resource.data.createdAt == request.time
+        && cheerThrottleOk(request.auth.uid);
       allow update, delete: if false;
     }
     match /posts/{postId} {

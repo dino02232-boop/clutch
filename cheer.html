@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPEG1H1QK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPEG1H1QK');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDF0F6">
+<meta name="color-scheme" content="light">
+<title>VERSUS — 응원 채팅</title>
+<meta name="description" content="VERSUS 응원 채팅 — 진행 중인 경기를 보며 짧은 응원을 남깁니다.">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=20261122-vs2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261205-home1">
+<link rel="stylesheet" href="betting.css?v=20261205-home1">
+<link rel="stylesheet" href="messages.css?v=20261130-dmx1">
+<link rel="stylesheet" href="shop.css?v=20261202-tiers1">
+<link rel="stylesheet" href="home.css?v=20261205-zone2">
+<link rel="stylesheet" href="plaza.css?v=20261205-plaza2">
+<link rel="stylesheet" href="cheer.css?v=20261205-cheer1">
+</head>
+<body>
+<div class="page-shell cheer-page">
+  <div class="home-top">
+    <a class="home-back" href="plaza.html">← 광장</a>
+    <a class="plaza-games" href="games.html">경기·배당 →</a>
+  </div>
+
+  <header class="cheer-head">
+    <span class="home-kicker">CHEER · 응원</span>
+    <h1 id="cheerTitle">경기 응원</h1>
+    <p id="cheerScore">—</p>
+  </header>
+
+  <p class="home-banner" id="cheerBanner" hidden></p>
+
+  <section class="cheer-log" id="cheerLog" aria-live="polite">
+    <p class="cheer-empty" id="cheerEmpty">첫 응원을 남겨 보세요.</p>
+  </section>
+
+  <form class="cheer-form" id="cheerForm">
+    <input id="cheerInput" type="text" maxlength="100" autocomplete="off"
+           placeholder="로그인하고 응원 한마디 (100자)">
+    <button type="button" id="cheerSend">응원</button>
+  </form>
+  <p class="cheer-note" id="cheerNote">최근 50개만 보입니다 · 같은 사람은 5초에 한 번 · 100자까지</p>
+</div>
+
+<script src="data.js?v=20261205-plaza1"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="firebase.js?v=20261203-persist1"></script>
+<script src="tiers.js?v=20261130-tier5"></script>
+<script src="auth.js?v=20261203-persist1"></script>
+<script src="crown.js?v=20261203-crown1"></script>
+<script src="betting.js?v=20261205-home2"></script>
+<script src="char-parts.js?v=20261202-grades1"></script>
+<script src="shop-items.js?v=20261205-items1"></script>
+<script src="charmodal.js?v=20261202-dotv8"></script>
+<script src="messages.js?v=20261130-dmx2"></script>
+<script src="cheer.js?v=20261205-cheer1"></script>
+</body>
+</html>
