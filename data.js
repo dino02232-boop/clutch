@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-04T10:56:05+09:00",
+  updatedAt: "2026-12-04T12:34:20+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -10105,7 +10105,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 4승 4패·4위·승점 12, 한국전력(원정) 6승 3패·1위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 10:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -10460,7 +10460,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 7승 1패·2위·승점 20, IBK기업은행(원정) 5승 4패·3위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 10:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-03 END */,
@@ -21216,7 +21216,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·2위·승점 17, KB손해보험(원정) 1승 7패·7위·승점 2."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 10:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -21518,7 +21518,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 흥국생명(원정) 3승 5패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 10:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -22140,7 +22140,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-04T09:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Kaseya Center",
           "odds": {
             "provider": "DraftKings",
@@ -22205,6 +22205,83 @@ window.CLUTCH_DATA = {
               "text": "**마이애미 히트**(홈) 13승 7패(홈 7승 3패, 최근 5경기 4승 1패, 3연승), **워싱턴 위저즈**(원정) 7승 14패(원정 4승 7패, 최근 5경기 2승 3패, 3연패). 직전 경기(12.01) **워싱턴 위저즈**는 샬럿 호네츠에 103-115로 졌고, Trae Young 26점·2리바운드·7어시스트, Anthony Davis 20점·10리바운드·7어시스트를 기록했습니다. 직전 경기(12.02) **마이애미 히트**는 애틀랜타 호크스에 105-100로 이겼고, Giannis Antetokounmpo 27점·9리바운드·5어시스트, Klay Thompson 27점·3리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 121,
+            "homeScore": 125,
+            "lines": {
+              "away": [
+                "25",
+                "37",
+                "26",
+                "33"
+              ],
+              "home": [
+                "28",
+                "23",
+                "32",
+                "42"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Giannis Antetokounmpo",
+                "team": "MIA",
+                "min": "34",
+                "pts": 29,
+                "reb": "13",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+              },
+              {
+                "name": "Kyshawn George",
+                "team": "WSH",
+                "min": "30",
+                "pts": 28,
+                "reb": "6",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png"
+              },
+              {
+                "name": "AJ Dybantsa",
+                "team": "WSH",
+                "min": "35",
+                "pts": 25,
+                "reb": "14",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
+              },
+              {
+                "name": "Bam Adebayo",
+                "team": "MIA",
+                "min": "35",
+                "pts": 23,
+                "reb": "13",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+              },
+              {
+                "name": "Tre Johnson",
+                "team": "WSH",
+                "min": "24",
+                "pts": 22,
+                "reb": "1",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5238230.png"
+              },
+              {
+                "name": "Anthony Davis",
+                "team": "WSH",
+                "min": "37",
+                "pts": 19,
+                "reb": "14",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -22425,7 +22502,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-04T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "United Center",
           "odds": {
             "provider": "DraftKings",
@@ -22490,6 +22567,83 @@ window.CLUTCH_DATA = {
               "text": "**시카고 불스**(홈) 8승 12패(홈 4승 6패, 최근 5경기 4승 1패, 4연승), **클리블랜드 캐벌리어스**(원정) 9승 12패(원정 2승 7패, 최근 5경기 1승 4패, 4연패). 직전 경기(12.02) **클리블랜드 캐벌리어스**는 인디애나 페이서스에 107-124로 졌고, Donovan Mitchell 27점·1리바운드·3어시스트, Sam Merrill 20점·5리바운드·3어시스트를 기록했습니다. 직전 경기(12.02) **시카고 불스**는 뉴욕 닉스에 123-117로 이겼고, Jalen Smith 26점·1리바운드·4어시스트, Matas Buzelis 26점·5리바운드·3어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 116,
+            "homeScore": 104,
+            "lines": {
+              "away": [
+                "26",
+                "32",
+                "27",
+                "31"
+              ],
+              "home": [
+                "23",
+                "31",
+                "24",
+                "26"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Jarrett Allen",
+                "team": "CLE",
+                "min": "32",
+                "pts": 22,
+                "reb": "12",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
+              },
+              {
+                "name": "Donovan Mitchell",
+                "team": "CLE",
+                "min": "36",
+                "pts": 22,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
+              },
+              {
+                "name": "James Harden",
+                "team": "CLE",
+                "min": "32",
+                "pts": 19,
+                "reb": "5",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+              },
+              {
+                "name": "Peyton Watson",
+                "team": "CLE",
+                "min": "28",
+                "pts": 18,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576087.png"
+              },
+              {
+                "name": "Buddy Hield",
+                "team": "CHI",
+                "min": "30",
+                "pts": 17,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2990984.png"
+              },
+              {
+                "name": "Matas Buzelis",
+                "team": "CHI",
+                "min": "30",
+                "pts": 16,
+                "reb": "4",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711294.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

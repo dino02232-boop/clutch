@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-04T08:33:40+09:00
+   생성 시각(기준): 2026-12-04T12:34:20+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-04T08:33:40+09:00",
+  "updated": "2026-12-04T12:34:20+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5570,6 +5570,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
+              "team": "마이애미 히트",
+              "abbr": "MIA",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+              "played": 21,
+              "win": 14,
+              "draw": null,
+              "loss": 7,
+              "points": null,
+              "diff": 30,
+              "pct": ".667",
+              "gb": "3",
+              "zone": null
+            },
+            {
+              "rank": 3,
               "team": "디트로이트 피스턴스",
               "abbr": "DET",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
@@ -5581,21 +5596,6 @@ window.CLUTCH_STANDINGS = {
               "diff": 124,
               "pct": ".667",
               "gb": "3",
-              "zone": null
-            },
-            {
-              "rank": 3,
-              "team": "마이애미 히트",
-              "abbr": "MIA",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
-              "played": 20,
-              "win": 13,
-              "draw": null,
-              "loss": 7,
-              "points": null,
-              "diff": 26,
-              "pct": ".650",
-              "gb": "3.5",
               "zone": null
             },
             {
@@ -5663,33 +5663,18 @@ window.CLUTCH_STANDINGS = {
               "team": "클리블랜드 캐벌리어스",
               "abbr": "CLE",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
-              "played": 21,
-              "win": 9,
+              "played": 22,
+              "win": 10,
               "draw": null,
               "loss": 12,
               "points": null,
-              "diff": -15,
-              "pct": ".429",
-              "gb": "8",
+              "diff": -3,
+              "pct": ".455",
+              "gb": "7.5",
               "zone": null
             },
             {
               "rank": 9,
-              "team": "시카고 불스",
-              "abbr": "CHI",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
-              "played": 20,
-              "win": 8,
-              "draw": null,
-              "loss": 12,
-              "points": null,
-              "diff": -104,
-              "pct": ".400",
-              "gb": "8.5",
-              "zone": null
-            },
-            {
-              "rank": 10,
               "team": "토론토 랩터스",
               "abbr": "TOR",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
@@ -5699,6 +5684,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 13,
               "points": null,
               "diff": 19,
+              "pct": ".381",
+              "gb": "9",
+              "zone": null
+            },
+            {
+              "rank": 10,
+              "team": "시카고 불스",
+              "abbr": "CHI",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+              "played": 21,
+              "win": 8,
+              "draw": null,
+              "loss": 13,
+              "points": null,
+              "diff": -116,
               "pct": ".381",
               "gb": "9",
               "zone": null
@@ -5723,14 +5723,14 @@ window.CLUTCH_STANDINGS = {
               "team": "워싱턴 위저즈",
               "abbr": "WSH",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
-              "played": 21,
+              "played": 22,
               "win": 7,
               "draw": null,
-              "loss": 14,
+              "loss": 15,
               "points": null,
-              "diff": -143,
-              "pct": ".333",
-              "gb": "10",
+              "diff": -147,
+              "pct": ".318",
+              "gb": "10.5",
               "zone": null
             },
             {
