@@ -258,7 +258,7 @@ class RealData(unittest.TestCase):
 
 
 class BetItems(unittest.TestCase):
-    """베팅 아이템 — 배당 부스터(×1.1)와 한폴낙 방지권(한 경기만 틀리면 stake 환불)."""
+    """베팅 아이템 — 배당 부스터(×2.0, 값=베팅액의 10%·최소 1,000P)와 한폴낙 방지권(100%)."""
 
     def game(self, gid, away, home, state="final"):
         return make_game(id=gid, start="2026-11-25T05:00:00+09:00",
@@ -267,16 +267,16 @@ class BetItems(unittest.TestCase):
     def test_boost_multiplies_combined_odds_once(self):
         pick = make_pick(gameId="a", odds=-200, decimal=1.5)
         games = {"a": self.game("a", 0, 1)}
-        # 1.5 × 1.1 = 1.65 → 1,000P × 1.65 = 1,650P
-        self.assertEqual(sb.settle_bet(pick and [pick], games, BET_AT, 1000, boost=True), ("won", 1650))
+        # 1.5 × 2.0 = 3.0 → 1,000P × 3.0 = 3,000P
+        self.assertEqual(sb.settle_bet(pick and [pick], games, BET_AT, 1000, boost=True), ("won", 3000))
         self.assertEqual(sb.settle_bet([pick], games, BET_AT, 1000), ("won", 1500))
 
     def test_boost_rounds_like_the_browser(self):
         picks = [make_pick(gameId="a", odds=-200, decimal=1.5),
                  make_pick(gameId="b", market="total", pick="under", line="2.5", odds=-110, decimal=1.91)]
         games = {"a": self.game("a", 0, 1), "b": self.game("b", 0, 1)}
-        # 1.5 × 1.91 = 2.865 → ×1.1 = 3.1515 → 3.15 (소수 둘째 자리)
-        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 3150))
+        # 1.5 × 1.91 = 2.865 → ×2.0 = 5.73 (소수 둘째 자리)
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 5730))
 
     def test_boost_does_not_pay_a_losing_slip(self):
         picks = [make_pick(gameId="a", pick="home", odds=-200, decimal=1.5)]
@@ -284,6 +284,9 @@ class BetItems(unittest.TestCase):
         self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("lost", 0))
 
     def test_boost_cost(self):
+        # 부스터 = 베팅액의 10%(최소 1,000P), 방지권 = 베팅액과 같은 금액
+        self.assertEqual(sb.boost_fee(1000), 1000)          # 최소값
+        self.assertEqual(sb.boost_fee(50000), 5000)
         self.assertEqual(sb.bet_cost(10000, boost=True), 11000)
         self.assertEqual(sb.bet_cost(10000, shield=True), 20000)
         self.assertEqual(sb.bet_cost(10000, boost=True, shield=True), 21000)
@@ -375,8 +378,8 @@ class ConquerorBonus(unittest.TestCase):
     def test_crown_with_boost_rounds_once(self):
         picks, games = self.win_two()
         picks[0]["crown"] = True
-        # 8.1225 × 1.1 × 1.1 = 9.828 → 9.83 (중간 반올림 없이 마지막 한 번)
-        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 9830))
+        # 8.1225 × 2.0 × 1.1 = 17.8695 → 17.87 (중간 반올림 없이 마지막 한 번)
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 17870))
 
     def test_crown_needs_a_marker(self):
         picks, games = self.win_two()

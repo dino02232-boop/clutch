@@ -394,8 +394,18 @@
 
   /* ── 상태 ──────────────────────────────────────────── */
   var today = todayStr();
+  /* 공터 홈(index.html)의 요일 칸에서 넘어올 때 — games.html?day=YYYY-MM-DD 로 그 날짜를 연다. */
+  function urlDay() {
+    try {
+      var m = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search || "");
+      if (!m) return null;
+      var ds = m[1];
+      for (var i = 0; i < DAYS.length; i++) if (DAYS[i].date === ds) return ds;
+      return null;
+    } catch (e) { return null; }
+  }
   var state = {
-    day: defaultDay(),
+    day: urlDay() || defaultDay(),
     sport: null,   // 종목 미선택 상태에서 홈 또는 전체 경기 목록을 표시
     favorites: false,
     allSports: false,

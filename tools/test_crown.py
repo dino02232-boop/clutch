@@ -99,7 +99,7 @@ class CrownRulesTest(unittest.TestCase):
             for crown in (False, True):
                 for base in bases:
                     expr = "window.VERSUS_CROWN.apply(%r, %r, %s)" % (
-                        base, 1.1 if boost else 1, 'true' if crown else 'false')
+                        base, sb.BOOST_MULT if boost else 1, 'true' if crown else 'false')
                     got = js(self.ctx, expr)
                     factor = 1.0
                     if boost:
@@ -116,14 +116,14 @@ class CrownRulesTest(unittest.TestCase):
         self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.LEAGUES"), bms.LEAGUE_IDS)
 
     def test_every_betting_page_loads_crown_first(self):
-        for name in ('index.html', 'board.html', 'map.html', 'ranking.html', 'shop.html'):
+        for name in ('games.html', 'index.html', 'board.html', 'map.html', 'ranking.html', 'shop.html'):
             src = read(name)
             self.assertRegex(src, r'<script src="crown\.js\?v=', '%s: crown.js 없음' % name)
             self.assertLess(src.index('crown.js?v='), src.index('betting.js?v='),
                             '%s: crown.js 는 betting.js 보다 먼저 실려야 한다' % name)
-        index = read('index.html')
-        self.assertLess(index.index('map-data.js'), index.index('betting.js?v='),
-                        'index.html: 정복자 판정에 쓸 map-data.js 가 먼저 실려야 한다')
+        games = read('games.html')
+        self.assertLess(games.index('map-data.js'), games.index('betting.js?v='),
+                        'games.html: 정복자 판정에 쓸 map-data.js 가 먼저 실려야 한다')
 
     def test_betting_applies_crown(self):
         src = read('betting.js')

@@ -38,9 +38,10 @@
                                     opt={plain:true} 면 배경 파츠를 빼고 캐릭터만 — 지도 위 전신용)
    window.VERSUS_SHOP
      .DEFAULT_CHAR     기본 조합(저장 안 한 회원에게 보이는 캐릭터)
-     .SHIELD_PRICE     한폴낙 방지권 가격(여기 한 곳에서 바꾼다)
-     .BOOST_MULT       배당 부스터 배율(1.1)
-     .BOOST_EXTRA      부스터 추가 결제 = 건 금액 × 1
+     .BOOST_MULT       배당 부스터 배율(2.0 — 합산 배당 두 배)
+     .BOOST_RATE       부스터 값 = 베팅액 × 0.1 (10%)
+     .BOOST_MIN        부스터 최소 값(1,000P)
+     .SHIELD_RATIO     한폴낙 방지권 값 = 베팅액 × 1 (100%)
    ============================================================= */
 (function () {
   'use strict';
@@ -313,30 +314,39 @@
   };
 
   /* ── 베팅 아이템 설정 ──────────────────────────────────────
-     두 아이템 모두 '미리 사 두는 재고'가 아니라 베팅할 때 함께 결제한다.
-       🚀 배당 부스터   : +1,000P 정액, 그 베팅 합산 배당 ×1.1
-       🛡 한폴낙 방지권 : 건 금액(stake)과 같은 금액, 조합 베팅이 한 경기만
-                          틀려 낙첨이 되면 stake 전액 환불(정산 때 자동)
-     값을 바꿀 때는 firestore.rules 의 BOOST_PRICE 도 같이 바꿔야 한다(방지권은 배율이라 규칙이 stake 로 계산). */
+     두 아이템 모두 '미리 사 두는 재고'가 아니라 베팅할 때 함께 결제하고,
+     값은 베팅액(stake)에 비례한다.
+       🚀 배당 부스터   : 베팅액의 10%(최소 1,000P) → 그 베팅 합산 배당 ×2.0
+       🛡 한폴낙 방지권 : 베팅액과 같은 금액(100%) → 조합 베팅이 한 경기만 틀려
+                          낙첨이 되면 stake 전액 환불(정산 때 자동)
+     값을 바꿀 때는 firestore.rules 의 boostFee·shieldFee 도 같이 바꿔야 한다. */
   window.VERSUS_SHOP = {
     DEFAULT_CHAR: DEFAULT,     // 저장 안 한 회원에게 보이는 기본 조합(위 DEFAULT 와 같은 객체)
     BOOST_ID: 'boost',
     BOOST_NAME: '🚀 배당 부스터',
-    BOOST_PRICE: 1000,        // 정액
-    BOOST_MULT: 1.1,          // 합산 배당 ×1.1
+    BOOST_RATE: 0.1,          // 베팅액의 10%
+    BOOST_MIN: 1000,          // 최소 1,000P
+    BOOST_MULT: 2.0,          // 합산 배당 ×2.0
     SHIELD_ID: 'shield',
     SHIELD_NAME: '🛡 한폴낙 방지권',
-    SHIELD_RATIO: 1,          // 추가 결제 = 건 금액 × 1
-    SUPPORT_POINTS: 10000     // 하루 지원금(규칙의 supportAt 조건과 같아야 함)
+    SHIELD_RATIO: 1,          // 추가 결제 = 건 금액 × 1 (100%)
+    SUPPORT_POINTS: 10000,    // 하루 지원금(규칙의 supportAt 조건과 같아야 함)
+    SIGNUP_POINTS: 100000     // 가입 지급(규칙 validUserCreate 와 같아야 함)
+  };
+
+  /* 아이템 값 — 부스터는 10%(최소 1,000), 방지권은 베팅액과 같은 금액.
+     firestore.rules 의 boostFee·shieldFee 와 같은 계산이다. */
+  window.VERSUS_SHOP.itemFees = function (stake, opt) {
+    opt = opt || {};
+    var s = Math.max(0, Number(stake) || 0);
+    var boost = opt.boost ? Math.max(window.VERSUS_SHOP.BOOST_MIN, Math.round(s * window.VERSUS_SHOP.BOOST_RATE)) : 0;
+    var shield = opt.shield ? Math.round(s * window.VERSUS_SHOP.SHIELD_RATIO) : 0;
+    return { boost: boost, shield: shield, total: boost + shield };
   };
 
   /* 베팅 한 건에 실제로 나가는 포인트 — 슬립 표시와 제출이 같은 함수를 쓴다. */
   window.VERSUS_SHOP.betCost = function (stake, opt) {
     opt = opt || {};
-    var s = Math.max(0, Number(stake) || 0);
-    var cost = s;
-    if (opt.boost) cost += window.VERSUS_SHOP.BOOST_PRICE;
-    if (opt.shield) cost += Math.round(s * window.VERSUS_SHOP.SHIELD_RATIO);
-    return cost;
+    return Math.max(0, Number(stake) || 0) + window.VERSUS_SHOP.itemFees(stake, opt).total;
   };
 })();

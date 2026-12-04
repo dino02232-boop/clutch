@@ -513,14 +513,14 @@
   /* 데이터 기준 메모(카드에 적힌 문장 그대로) */
   if (note) html.push('<p class="tp-note">' + esc(note) + "</p>");
 
-  var back = '<a class="tp-back" href="index.html">← 오늘의 매치업</a>';
+  var back = '<a class="tp-back" href="games.html">← 오늘의 매치업</a>';
   root.innerHTML = back + html.join("");
 
   /* ── 데이터가 없을 때 ─────────────────────────────────── */
   function renderEmpty(ico, title, desc) {
-    root.innerHTML = '<a class="tp-back" href="index.html">← 오늘의 매치업</a>' +
+    root.innerHTML = '<a class="tp-back" href="games.html">← 오늘의 매치업</a>' +
       '<div class="tp-empty"><span class="ico" aria-hidden="true">' + ico + "</span>" +
       "<h2>" + esc(title) + "</h2><p>" + esc(desc) + "</p>" +
-      '<a href="index.html">오늘의 매치업으로</a></div>';
+      '<a href="games.html">오늘의 매치업으로</a></div>';
   }
 })();

@@ -267,9 +267,11 @@ def settle_pick(pick, game, bet_created):
 
 
 # ── 베팅 아이템 ───────────────────────────────────────────────
-# 배당 부스터: 베팅할 때 +1,000P 정액을 더 내고 합산 배당 ×1.1 (shop-items.js 의 BOOST_PRICE 와 같아야 함)
-BOOST_PRICE = 1000
-BOOST_MULT = 1.1
+# 배당 부스터: 베팅액의 10%(최소 1,000P)를 더 내고 합산 배당 ×2.0
+#   (shop-items.js 의 BOOST_RATE·BOOST_MIN·BOOST_MULT 와 같아야 함)
+BOOST_RATE = 0.1
+BOOST_MIN = 1000
+BOOST_MULT = 2.0
 # 한폴낙 방지권: 베팅할 때 건 금액(stake)과 같은 금액을 더 내고, 한 경기만 틀려 낙첨되면 stake 환불
 SHIELD_RATIO = 1        # shop-items.js 의 SHIELD_RATIO 와 같아야 함
 # 👑 정복자: 내가 점령한 리그(유럽 지도 1위)의 경기를 담으면 합산 배당 ×1.1 — 슬립당 1회, 결제 없음.
@@ -285,17 +287,22 @@ def round_half_up(value, digits=2):
     return math.floor(value * factor + 0.5) / factor
 
 
+def boost_fee(stake):
+    """부스터 값 — 베팅액의 10%, 최소 1,000P (규칙 boostFee 와 같은 값)."""
+    return max(BOOST_MIN, int(round(int(stake) * BOOST_RATE)))
+
+
 def bet_cost(stake, boost=False, shield=False):
     """이 베팅에서 실제로 나간 포인트(스테이크 + 아이템 결제)."""
     cost = int(stake)
     if boost:
-        cost += BOOST_PRICE
+        cost += boost_fee(stake)
     if shield:
         cost += int(round(stake * SHIELD_RATIO))
     return cost
 
 
-def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
+def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, home_pct=0):
     """슬립 하나를 정산한다. dict 또는 아직 기다려야 하면 None.
 
     돌려주는 값:
@@ -339,6 +346,9 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False):
         factor *= BOOST_MULT
     if crown:
         factor *= CONQUEROR_MULT
+    # 🏟 내 공터 배당 보너스 — 천분율(10 = +1.0%). 화면(betting.js combined)과 같은 순서로 곱한다.
+    if home_pct:
+        factor *= 1 + home_pct / 1000.0
     if factor != 1.0:
         # 화면(betting.js·crown.js)과 같은 순서로 계산한다: 합산 배당 ×배율 → 소수 둘째 자리 한 번.
         mult = round_half_up(mult * factor, 2)
@@ -362,6 +372,21 @@ def kst_week_start(now):
     return monday
 
 
+def home_buff(uid):
+    """그 사람 공터 건물들의 배당 보너스 합(천분율). main() 안에서만 쓰는 서버 조회."""
+    total = 0
+    for doc in _HOME_DB.collection("users").document(uid).collection("buildings").stream():
+        v = doc.to_dict() or {}
+        try:
+            total += int(v.get("buff") or 0)
+        except (TypeError, ValueError):
+            pass
+    return total
+
+
+_HOME_DB = None
+
+
 def main():
     import firebase_admin
     from firebase_admin import credentials, firestore
@@ -373,6 +398,8 @@ def main():
     if not firebase_admin._apps:
         firebase_admin.initialize_app(cred, {"projectId": "versus-3f808"})
     db = firestore.client()
+    global _HOME_DB
+    _HOME_DB = db
     games = load_games()
     now = datetime.now(timezone.utc)
     changed = 0      # 이번에 정산한 슬립 수
@@ -390,8 +417,14 @@ def main():
             continue
         boost = bet.get("boost") is True
         shield = bet.get("shield") is True
+        # 내 공터 배당 보너스 — 베팅 문서에 적힌 값(클라이언트)과 지금 건물 기록(서버) 중 작은 쪽만 인정한다.
+        #  (건물은 팔거나 되돌릴 수 없어 줄어들지 않지만, 위조한 큰 값을 막는 것이 목적이다)
         try:
-            detail = settle_bet_detail(picks, games, bet.get("createdAt"), stake, boost=boost, shield=shield)
+            home_pct = min(int(bet.get("homePct") or 0), home_buff(uid))
+        except Exception:
+            home_pct = 0
+        try:
+            detail = settle_bet_detail(picks, games, bet.get("createdAt"), stake, boost=boost, shield=shield, home_pct=home_pct)
         except (KeyError, TypeError, ValueError):
             # Do not pay malformed or forged client documents.
             unverified += 1

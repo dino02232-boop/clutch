@@ -525,6 +525,21 @@
 .bet-pay b { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums; }
 .bet-pay span { display: block; font-size: 10.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .bet-pay + .bet-submit { margin-top: 7px; }
+/* 보유 / 베팅액 / 아이템 / 총 필요 / 베팅 후 — 한 줄 5칸(360px에서도 넘치지 않게) */
+.bet-pay .pay-row {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  padding: 7px 8px; background: #F6F9F8; border: 1px solid rgba(17, 24, 39, .07); border-radius: 10px;
+}
+.bet-pay .pay-row > div { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.bet-pay .pay-row i { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+.bet-pay .pay-row b { font-size: 11.5px; font-weight: 900; color: var(--text); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bet-pay .pay-row .pay-total { color: var(--accent); }
+.bet-pay .pay-row .pay-left.is-short b { color: #C2410C; }
+.bet-pay.is-over .pay-submit { opacity: .6; }
+@media (max-width: 360px) {
+  .bet-pay .pay-row { gap: 2px; padding: 6px; }
+  .bet-pay .pay-row b { font-size: 10.5px; }
+}
 
 /* 베팅 카드의 아이템 배지 */
 .bh-item-badge {

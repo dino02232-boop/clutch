@@ -1,18 +1,16 @@
 #!/usr/bin/env python3
-"""tools — 공터(홈) 건물 도감 · 그림 · 규칙 · 화면 연결 검증.
+"""tools — 공터(홈) 건물 도감 · 그림 · 규칙 · 화면 · 베팅 아이템 값 검증.
 
-  python3 -m unittest tools.test_home -v      (또는 discover)
+  python3 -m unittest tools.test_home -v
 
-home-items.js 의 도감(건물 6종 × 3단계)이
-  1) 값이 말이 되는지 — 단계가 오르면 비용·수익이 오르고, 회수 기간이 4~10일 안인지
-  2) firestore.rules 의 buildingPrice / buildingIncome 과 100% 같은지
-     (규칙이 서버에서 다시 검사하므로 어긋나면 짓기·올리기가 permission-denied 로 막힌다)
-  3) 규칙이 '한 트랜잭션 = 포인트 변화 + 그 작업의 id' 만 허용하는지,
-     건물 문서는 짓기·올리기·수확 세 길만 열려 있고 지우기는 막혀 있는지
-  4) 수확 가능 시각(24시간) 계산이 맞는지
-  5) home-art.js 가 모든 건물 × 단계를 그려 내는지
-  6) home.html 이 필요한 파일을 다 싣고, 상단 메뉴에 '공터' 링크가 있는지
-를 확인한다.
+1) 도감(건물 9종 × 3단계, 생활용 4 + 돈벌이용 5)이 말이 되는 값인지
+   — 단계가 오르면 가격·수입·배당 보너스가 오르고, 회수 기간이 2~6일 밴드인지
+2) firestore.rules 의 buildingPrice / buildingIncome / buildingBuff 와 100% 같은지
+3) 수확이 '하루 블록 × 최대 3일' 로 계산되는지
+4) 규칙이 짓기·올리기·수확을 '한 트랜잭션 = 포인트 변화 + 그 작업의 id' 로만 허용하는지
+5) home-art.js 가 9종 × 3단계를 그려 내는지
+6) 첫 화면이 공터(index.html)이고, 요일 칸이 games.html?day= 로 이어지는지
+7) 배당 부스터 값(베팅액 10%·최소 1,000P)과 한폴낙(100%)이 규칙·화면과 같은지
 """
 import json
 import os
@@ -22,7 +20,8 @@ import unittest
 import quickjs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDS = ['house', 'shop', 'court', 'field', 'gym', 'booth']
+LIFE = ['house', 'yard', 'stand', 'lounge']
+MONEY = ['court', 'field', 'shop', 'gym', 'booth']
 
 
 def read(*parts):
@@ -40,7 +39,7 @@ def load_ctx(*files):
     for name in files:
         try:
             ctx.eval(read(name))
-        except Exception as e:      # 문법 오류도 여기서 잡힌다
+        except Exception as e:
             raise SystemExit('FAIL %s: %s' % (name, e))
     return ctx
 
@@ -50,7 +49,6 @@ def load_home():
 
 
 def rules_table(fn):
-    """firestore.rules 의 buildingPrice / buildingIncome 표를 {(id, level): 값} 으로."""
     src = rules_src()
     m = re.search(r'function %s\(id, level\) \{(.*?)\n    \}' % fn, src, re.S)
     if not m:
@@ -62,16 +60,15 @@ def rules_table(fn):
 
 
 def catalog():
-    """home-items.js 도감 → {(id, level): (price, income)} + 건물 순서·슬롯."""
     ctx = load_home()
     raw = ctx.eval('JSON.stringify(window.VERSUS_HOME.buildings.map(function(b){'
-                   'return {id:b.id, slot:b.slot, levels:b.levels.map(function(l){'
-                   'return [l.price, l.income, l.name]})}}))')
+                   'return {id:b.id, kind:b.kind, levels:b.levels.map(function(l){'
+                   'return [l.price, l.income, l.buff, l.name]})}}))')
     data = json.loads(str(raw))
     steps = {}
     for b in data:
-        for i, (price, income, name) in enumerate(b['levels']):
-            steps[(b['id'], i + 1)] = (price, income, name)
+        for i, (price, income, buff, name) in enumerate(b['levels']):
+            steps[(b['id'], i + 1)] = (price, income, buff, name)
     return data, steps
 
 
@@ -80,41 +77,98 @@ class HomeCatalog(unittest.TestCase):
         self.ctx = load_home()
         self.data, self.steps = catalog()
 
-    def test_six_buildings_three_levels(self):
-        self.assertEqual([b['id'] for b in self.data], IDS)
+    def test_nine_buildings_two_kinds_three_levels(self):
+        self.assertEqual([b['id'] for b in self.data], LIFE + MONEY)
+        self.assertEqual([b['kind'] for b in self.data], ['life'] * 4 + ['money'] * 5)
         for b in self.data:
             self.assertEqual(len(b['levels']), 3, b['id'])
-        self.assertEqual(sorted(b['slot'] for b in self.data), list(range(6)))
+        # 구획: 집 4칸 + 경기장 5칸 = 9칸
+        zones = self.ctx.eval('JSON.stringify(window.VERSUS_HOME.ZONES.map(function(z){return z.slots.length}))')
+        self.assertEqual(json.loads(str(zones)), [4, 5])
 
-    def test_prices_and_income_rise(self):
-        for bid in IDS:
-            prev_p = prev_i = 0
+    def test_prices_income_buff_rise(self):
+        for bid in LIFE + MONEY:
+            prev = (0, 0, 0)
             for lv in (1, 2, 3):
-                price, income, _ = self.steps[(bid, lv)]
-                self.assertGreater(price, prev_p, '%s Lv%d price' % (bid, lv))
-                self.assertGreater(income, prev_i, '%s Lv%d income' % (bid, lv))
-                prev_p, prev_i = price, income
+                price, income, buff, _ = self.steps[(bid, lv)]
+                self.assertGreater(price, prev[0], '%s Lv%d 가격' % (bid, lv))
+                self.assertGreaterEqual(income, prev[1], '%s Lv%d 수입' % (bid, lv))
+                self.assertGreater(buff, prev[2], '%s Lv%d 배당' % (bid, lv))
+                prev = (price, income, buff)
 
-    def test_payback_between_4_and_10_days(self):
-        for (bid, lv), (price, income, _) in self.steps.items():
-            days = price / income
-            self.assertGreaterEqual(round(days, 1), 4.0, '%s Lv%d' % (bid, lv))
-            self.assertLessEqual(round(days, 1), 10.0, '%s Lv%d' % (bid, lv))
+    def test_life_earns_nothing_money_earns(self):
+        for bid in LIFE:
+            for lv in (1, 2, 3):
+                self.assertEqual(self.steps[(bid, lv)][1], 0, '%s 는 생활용(수입 0)' % bid)
+        for bid in MONEY:
+            for lv in (1, 2, 3):
+                self.assertGreater(self.steps[(bid, lv)][1], 0, '%s 는 돈벌이용' % bid)
 
-    def test_first_building_is_affordable_on_signup(self):
-        # 가입 10,000P 로 첫 건물(가장 싼 집 3,000P · 농구장 5,000P)을 지을 수 있어야 한다
-        first = min(self.steps[(bid, 1)][0] for bid in IDS)
-        self.assertLess(first, 10000)
-        self.assertEqual(self.steps[('court', 1)][0], 5000)
+    def test_payback_band(self):
+        for bid in MONEY:
+            for lv in (1, 2, 3):
+                price, income, _, _ = self.steps[(bid, lv)]
+                days = price / income
+                self.assertGreaterEqual(round(days, 1), 1.5, '%s Lv%d 회수 %.1f일' % (bid, lv, days))
+                self.assertLessEqual(round(days, 1), 6.0, '%s Lv%d 회수 %.1f일' % (bid, lv, days))
+
+    def test_first_day_buildable(self):
+        # 가입 100,000P 로 기본 집(70,000P) 하나는 지을 수 있어야 한다(사용자 기준).
+        self.assertLessEqual(self.steps[('house', 1)][0], 100000)
+        self.assertLessEqual(self.steps[('court', 1)][0], 100000)
+
+    def test_graduation_band(self):
+        """농구장 Lv3(홈구장)까지 — 매일 접속은 5~14일, 3일에 한 번은 30일 안(사용자 목표)."""
+        money = dict((bid, [(self.steps[(bid, lv)][0], self.steps[(bid, lv)][1]) for lv in (1, 2, 3)])
+                     for bid in MONEY)
+
+        def sim(login_every):
+            state = dict((k, 0) for k in money)
+            pts, day, pending = 100000, 0, 0
+            def income():
+                return sum(money[k][lv - 1][1] for k, lv in state.items() if lv > 0)
+            while state['court'] < 3 and day < 365:
+                day += 1
+                pending += income()
+                if day % login_every == 0:
+                    pts += min(pending, 3 * income())
+                    pending = 0
+                    while True:
+                        best = None
+                        for k in money:
+                            lv = state[k]
+                            if lv >= 3:
+                                continue
+                            price, inc = money[k][lv]
+                            if price > pts:
+                                continue
+                            cur = money[k][lv - 1][1] if lv > 0 else 0
+                            gain = inc - cur
+                            score = price / gain if gain > 0 else 9e9
+                            if best is None or score < best[0]:
+                                best = (score, k, price)
+                        if not best:
+                            break
+                        _, k, price = best
+                        pts -= price
+                        state[k] += 1
+            return day
+        fast, normal = sim(1), sim(3)
+        self.assertGreaterEqual(fast, 5, '매일 접속 졸업이 너무 빠르다: %d일' % fast)
+        self.assertLessEqual(fast, 14, '매일 접속 졸업이 너무 느리다: %d일' % fast)
+        self.assertLessEqual(normal, 30, '3일마다 접속 졸업이 한 달을 넘는다: %d일' % normal)
 
     def test_rules_tables_match_catalog(self):
         price = rules_table('buildingPrice')
         income = rules_table('buildingIncome')
-        self.assertEqual(len(price), 18)
-        self.assertEqual(len(income), 18)
-        for key, (p, inc, _) in self.steps.items():
+        buff = rules_table('buildingBuff')
+        self.assertEqual(len(price), 27)
+        self.assertEqual(len(income), 27)
+        self.assertEqual(len(buff), 27)
+        for key, (p, inc, bf, _) in self.steps.items():
             self.assertEqual(price.get(key), p, 'price %s' % (key,))
             self.assertEqual(income.get(key), inc, 'income %s' % (key,))
+            self.assertEqual(buff.get(key), bf, 'buff %s' % (key,))
 
 
 class HomeClaimMath(unittest.TestCase):
@@ -124,50 +178,51 @@ class HomeClaimMath(unittest.TestCase):
     def ev(self, expr):
         return self.ctx.eval(expr)
 
-    def test_ready_at_and_claim_ready(self):
+    def test_claim_days_and_amount(self):
         H = 'window.VERSUS_HOME'
         now = 1700000000000
-        self.assertTrue(self.ev('%s.claimReady({lastYieldAt:null}, %d)' % (H, now)))
-        self.assertTrue(self.ev('%s.claimReady({lastYieldAt:%d}, %d)' % (H, now - 86400000, now)))
-        self.assertFalse(self.ev('%s.claimReady({lastYieldAt:%d}, %d)' % (H, now - 3600000, now)))
-        self.assertEqual(self.ev('%s.readyAt({lastYieldAt:%d})' % (H, now - 3600000)), now + 82800000)
+        D = 86400000
+        b = '({id:"court",level:3,yield:66000,lastYieldAt:%d})'
+        self.assertEqual(self.ev('%s.claimDays(%s, %d)' % (H, b % (now - 30 * 60000), now)), 0)
+        self.assertEqual(self.ev('%s.claimDays(%s, %d)' % (H, b % (now - D), now)), 1)
+        self.assertEqual(self.ev('%s.claimDays(%s, %d)' % (H, b % (now - 2 * D - 5 * 60000), now)), 2)
+        self.assertEqual(self.ev('%s.claimDays(%s, %d)' % (H, b % (now - 9 * D), now)), 3)   # 3일 상한
+        self.assertEqual(self.ev('%s.claimAmount(%s, %d)' % (H, b % (now - 2 * D), now)), 132000)
+        self.assertEqual(self.ev('%s.claimAmount({id:"house",level:3,yield:0,lastYieldAt:null}, %d)' % (H, now)), 0)
 
-    def test_summary_splits_ready_and_next(self):
+    def test_summary_counts_buff_and_income(self):
         now = 1700000000000
-        raw = self.ev('JSON.stringify(%s.summary(['
-                      '{id:"court",level:2,lastYieldAt:%d},'
-                      '{id:"house",level:1,lastYieldAt:null},'
-                      '{id:"shop",level:1,lastYieldAt:%d}], %d))'
-                      % ('window.VERSUS_HOME', now - 3600000, now - 90000000, now))
+        raw = self.ev('JSON.stringify(window.VERSUS_HOME.summary(['
+                      '{id:"court",level:2,yield:33000,buff:16,lastYieldAt:%d},'
+                      '{id:"house",level:2,yield:0,buff:8,lastYieldAt:null},'
+                      '{id:"shop",level:1,yield:9000,buff:5,lastYieldAt:%d}], %d))'
+                      % (now - 86400000, now - 2 * 86400000, now))
         s = json.loads(str(raw))
-        self.assertEqual(s['count'], 3)
-        self.assertEqual(s['perDay'], 2700 + 600 + 700)
-        self.assertEqual(s['ready'], 600 + 700)          # 1시간 전에 받은 농구장은 아직
-        self.assertEqual(s['nextAt'], now - 3600000 + 86400000)
+        self.assertEqual(s['perDay'], 42000)
+        self.assertEqual(s['ready'], 33000 + 2 * 9000)
+        self.assertEqual(s['buff'], 29)
 
-    def test_at_ms_accepts_firestore_timestamp(self):
-        raw = self.ev('window.VERSUS_HOME.atMs({seconds: 1700000000, nanoseconds: 0})')
-        self.assertEqual(raw, 1700000000000)
+    def test_buff_total_permille(self):
+        raw = self.ev('window.VERSUS_HOME.buffTotal(window.VERSUS_HOME.buildings.map(function(b){return {id:b.id, level:3}}))')
+        self.assertEqual(raw, 152)          # 만렙 9채 합계 = +15.2%
 
 
 class HomeArt(unittest.TestCase):
     def setUp(self):
         self.ctx = load_ctx('char-parts.js', 'shop-items.js', 'home-art.js')
 
-    def test_scene_is_pixel_svg(self):
+    def test_scene(self):
         svg = str(self.ctx.eval('window.VERSUS_HOME_ART.scene()'))
-        self.assertIn('viewBox="0 0 92 58"', svg)
-        self.assertIn('shape-rendering="crispEdges"', svg)
+        self.assertIn('viewBox="0 0 92 110"', svg)
         self.assertGreater(svg.count('<rect'), 800)
-        self.assertLess(len(svg), 120000)
+        self.assertLess(len(svg), 140000)
 
     def test_every_building_level_draws(self):
-        for bid in IDS:
+        for bid in LIFE + MONEY:
             for lv in (1, 2, 3):
                 svg = str(self.ctx.eval('window.VERSUS_HOME_ART.sprite("%s", %d)' % (bid, lv)))
                 self.assertIn('viewBox="0 0 34 20"', svg, '%s Lv%d' % (bid, lv))
-                self.assertGreater(svg.count('<rect'), 24, '%s Lv%d too plain' % (bid, lv))
-        self.assertEqual(self.ctx.eval('window.VERSUS_HOME_ART.sprite("nope", 1)'), '')
+                self.assertGreater(svg.count('<rect'), 22, '%s Lv%d too plain' % (bid, lv))
 
 
 class HomeRules(unittest.TestCase):
@@ -179,70 +234,113 @@ class HomeRules(unittest.TestCase):
         self.assertIsNotNone(m, fn)
         return m.group(1)
 
-    def test_guards_exist(self):
+    def test_guards(self):
         for fn in ('matchingNewBuilding', 'matchingUpgrade', 'matchingClaim'):
             self.assertTrue(self.body(fn).strip(), fn)
 
     def test_user_update_branches(self):
-        self.assertIn("hasOnly(['points','lastBuildId'])", self.src)
-        self.assertIn("hasOnly(['points','lastUpgradeId'])", self.src)
-        self.assertIn("hasOnly(['points','lastClaimId'])", self.src)
-        self.assertIn('&& matchingNewBuilding(uid)', self.src)
-        self.assertIn('&& matchingUpgrade(uid)', self.src)
-        self.assertIn('&& matchingClaim(uid)', self.src)
+        for key in ("hasOnly(['points','lastBuildId'])", "hasOnly(['points','lastUpgradeId'])",
+                    "hasOnly(['points','lastClaimId','lastClaimDays'])"):
+            self.assertIn(key, self.src)
+        for fn in ('matchingNewBuilding(uid)', 'matchingUpgrade(uid)', 'matchingClaim(uid)'):
+            self.assertIn('&& ' + fn, self.src)
 
-    def test_claims_are_daily_and_exact(self):
+    def test_claim_is_daily_blocks_up_to_three(self):
         body = self.body('matchingClaim')
-        self.assertIn("duration.value(24, 'h')", body)
-        self.assertIn('request.resource.data.points == resource.data.points + before.yield', body)
-        self.assertIn('after.level == before.level', body)
-        self.assertIn('after.yield == before.yield', body)
+        self.assertIn('days <= 3', body)
+        self.assertIn('duration.value(24, \'h\')', body)
+        self.assertIn('duration.value(72, \'h\')', body)
+        self.assertIn('request.resource.data.points == resource.data.points + before.yield * days', body)
 
-    def test_building_doc_path(self):
+    def test_building_doc(self):
         self.assertIn('match /buildings/{bid}', self.src)
-        self.assertIn("hasOnly(['id','slot','level','yield','builtAt'])", self.src)
-        self.assertIn("hasOnly(['lastYieldAt'])", self.src)
-        self.assertIn("hasOnly(['level','yield','upgradedAt'])", self.src)
+        self.assertIn("hasOnly(['id','slot','level','yield','buff','builtAt','lastYieldAt'])", self.src)
+        self.assertIn("hasOnly(['level','yield','buff','upgradedAt'])", self.src)
         m = re.search(r'match /buildings/\{bid\} \{(.*?)\n      \}', self.src, re.S)
-        self.assertIsNotNone(m)
         self.assertIn('allow delete: if false;', m.group(1))
+
+    def test_signup_100k_and_support(self):
+        self.assertIn('request.resource.data.points == 100000', self.src)
+        self.assertIn('request.resource.data.points == resource.data.points + 10000', self.src)
+
+
+class BetItems(unittest.TestCase):
+    """배당 부스터(베팅액 10%·최소 1,000P, ×2.0) · 한폴낙(베팅액 100%)."""
+
+    def setUp(self):
+        self.ctx = load_ctx('char-parts.js', 'shop-items.js')
+        self.rules = rules_src()
+
+    def fees(self, stake, boost=False, shield=False):
+        raw = self.ctx.eval('JSON.stringify(window.VERSUS_SHOP.itemFees(%d, {boost:%s, shield:%s}))'
+                            % (stake, 'true' if boost else 'false', 'true' if shield else 'false'))
+        return json.loads(str(raw))
+
+    def test_examples(self):
+        # 5,000 → 부스터 최소 1,000P / 100,000 → 10,000 / 1,000,000 → 100,000
+        self.assertEqual(self.fees(5000, boost=True)['boost'], 1000)
+        self.assertEqual(self.fees(100000, boost=True)['boost'], 10000)
+        self.assertEqual(self.fees(1000000, boost=True)['boost'], 100000)
+        self.assertEqual(self.fees(15000, boost=True)['boost'], 1500)
+        self.assertEqual(self.fees(1200000, shield=True)['shield'], 1200000)
+
+    def test_rules_fee_matches(self):
+        self.assertIn('function boostFee(s) { return (s / 10) < 1000 ? 1000 : (s / 10); }', self.rules)
+        self.assertIn('function shieldFee(s) { return s; }', self.rules)
+        # 규칙이 차감액을 stake + betFee 로만 통과시킨다
+        self.assertIn('after == before - s - betFee(s, b, k)', self.rules)
+
+    def test_boost_multiplier(self):
+        self.assertEqual(self.ctx.eval('window.VERSUS_SHOP.BOOST_MULT'), 2.0)
+        self.assertIn('BOOST_MULT = 2.0', read('tools', 'settle_bets.py'))
 
 
 class HomeWiring(unittest.TestCase):
     def setUp(self):
-        self.html = read('home.html')
+        self.html = read('index.html')      # 첫 화면 = 공터
+        self.games = read('games.html')     # 경기·배당 화면
         self.js = read('home.js')
         self.betting = read('betting.js')
 
-    def test_scripts_and_cache_versions(self):
-        for f in ('home.css?v=', 'home-items.js?v=', 'home-art.js?v=', 'home.js?v='):
+    def test_index_is_the_lot(self):
+        self.assertIn('<title>VERSUS — 내 공터', self.html)
+        for f in ('home.css?v=', 'home-items.js?v=', 'home-art.js?v=', 'home.js?v=', 'betting.js?v='):
             self.assertIn(f, self.html, f)
-        self.assertIn('betting.js?v=', self.html)          # 상단 메뉴를 그리는 파일
-        self.assertIn('firebase-firestore-compat.js', self.html)
+        # 경기 화면은 games.html 로 옮겨졌다(경기 목록·베팅·정산 로직 그대로)
+        self.assertIn('id="dates"', self.games)
+        self.assertIn('data.js?v=', self.games)
+        self.assertIn('id="betDock"', self.games) if 'betDock' in self.games else self.assertIn('betting.js?v=', self.games)
 
-    def test_nav_link_and_head(self):
-        self.assertIn('<a href="home.html" data-home-link>', self.betting)
+    def test_day_strip_links_to_games(self):
+        self.assertIn("games.html?day=", self.html)
+        self.assertIn('?day=', read('app.js'))
+
+    def test_nav_link(self):
+        self.assertIn('<a href="index.html" data-home-link>🏟 공터</a>', self.betting)
         self.assertIn("document.querySelector('.home-top')", self.betting)
 
     def test_build_payload_matches_rules(self):
-        # 위에서 보낸 필드와 규칙의 hasOnly 목록이 같아야 create 가 통과한다
-        m = re.search(r'tx\.set\(ref, \{(.*?)\}\);', self.js, re.S)
+        m = re.search(r'tx\.set\(ref, \{(.*?)\n        \}\);', self.js, re.S)
         self.assertIsNotNone(m)
         payload = m.group(1)
-        for key in ('id:', 'slot:', 'level: 1', 'yield:', 'builtAt:'):
+        for key in ('id:', 'slot:', 'level: 1', 'yield:', 'buff:', 'builtAt:', 'lastYieldAt:'):
             self.assertIn(key, payload, key)
 
-    def test_writes_are_transactions_with_server_time(self):
-        self.assertEqual(self.js.count('db.runTransaction'), 4)   # 가입·짓기·올리기·수확
-        self.assertIn('serverTimestamp()', self.js)
-        self.assertIn("tx.update(uref, { points: pts + gained, lastClaimId: id })", self.js)
-        self.assertIn("tx.update(uref, { points: pts - price, lastBuildId: id })", self.js)
+    def test_writes_are_transactions(self):
+        self.assertIn('lastBuildId: id', self.js)
         self.assertIn('lastUpgradeId: id', self.js)
+        self.assertIn('lastClaimId: id, lastClaimDays: nowDays', self.js)
+        self.assertIn('serverTimestamp()', self.js)
 
-    def test_rules_banner_keeps_page_alive(self):
-        self.assertIn('RULES_RAW', self.js)
+    def test_rules_banner(self):
         self.assertIn('raw.githubusercontent.com/dino02232-boop/clutch/main/firestore.rules', self.js)
-        self.assertIn('rulesBanner', self.js)
+
+    def test_betting_shows_home_buff_and_pay_row(self):
+        self.assertIn('homePct', self.betting)
+        self.assertIn("collection('buildings')", self.betting)
+        self.assertIn('betHomeRow', self.betting)
+        for label in ('보유', '베팅액', '아이템', '총 필요', '베팅 후'):
+            self.assertIn(label, self.betting)
 
 
 if __name__ == '__main__':

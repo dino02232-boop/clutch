@@ -1,12 +1,14 @@
 /* =============================================================
-   VERSUS — 내 공터(home.html)
+   VERSUS — 내 공터(index.html)
    -------------------------------------------------------------
-   · 로그인한 사람의 v8 도트 캐릭터를 공터에 세우고, 그 땅 위에 건물을 그린다.
-   · 짓기·올리기·수확은 모두 트랜잭션 한 번 = ①건물 문서 ②users.points 두 곳을
-     같이 바꾼다. 포인트 차감·단계·수익은 firestore.rules 가 같은 값으로 다시 검사한다
-     (home-items.js 의 가격표 = 규칙의 buildingPrice / buildingIncome).
-   · 규칙을 아직 게시하지 않았으면 짓기·수확이 permission-denied 로 막힌다.
-     그때는 화면을 깨뜨리지 않고 위쪽 배너에 게시 링크만 안내한다.
+   · 로그인한 사람의 v8 도트 캐릭터가 공터에 서 있고, 땅은 두 구획으로 나뉜다.
+       집 구역(생활용)      — 지으면 베팅 배당이 올라요
+       경기장 구역(돈벌이용) — 배당도 오르고 하루 수입이 생겨요
+   · 구획이나 빈 자리를 누르면 그 구획의 건물 종류가 바텀시트로 뜨고, 고르면 그 자리에 선다.
+     지어진 건물을 누르면 정보·업그레이드·수확 시트가 뜬다.
+   · 짓기·올리기·수확은 트랜잭션 한 번 = ①건물 문서 ②users.points 두 곳을 같이 바꾼다.
+     가격·수입·배당 보너스는 firestore.rules 가 같은 값으로 다시 검사한다.
+   · 수입은 '하루(24시간) 블록'으로 쌓이고, 마지막 수확에서 지난 일수만큼(최대 3일) 받는다.
    ============================================================= */
 (function () {
   'use strict';
@@ -26,47 +28,45 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   };
-
-  /* 공터 위 자리 — x 는 가로 중심(%), b 는 바닥에서 띄운 높이(%), w 는 폭(%). */
-  var POS = {
-    0: { x: 19, b: 45, w: 23, back: 1 },
-    1: { x: 50, b: 47, w: 23, back: 1 },
-    2: { x: 81, b: 45, w: 25, back: 1 },
-    3: { x: 31, b: 15, w: 26 },
-    4: { x: 60, b: 14, w: 26 },
-    5: { x: 85, b: 17, w: 22 }
+  /* 천분율 → "+0.4%" */
+  var pct = function (permille) {
+    var n = Number(permille) || 0;
+    return (n / 10).toFixed(n % 10 ? 1 : 1) + '%';
   };
+  var pctSign = function (permille) { return '+' + pct(permille); };
 
   var S = {
     me: null,
     points: 0,
     nickname: '',
-    char: null,          // users/{uid}.char (없으면 기본 캐릭터)
-    buildings: {},       // id → { id, slot, level, yield, lastYieldAt, builtAt }
-    loaded: false,       // 건물 스냅샷을 한 번이라도 받았는지
+    char: null,
+    buildings: {},
+    loaded: false,
     rulesMissing: false,
-    preview: false,      // 테스트·미리보기로 채운 상태(저장 안 함)
+    preview: false,
     busy: false,
-    sheet: null,
+    sheet: null,        // { type:'zone', key:'life', slot:2 } | { type:'building', id:'court' }
     userUnsub: null,
     bUnsub: null,
-    lastBuilt: ''
+    lastBuilt: '',
+    milestone: 0            // users/{uid}.milestone — 이미 도달한 마일스톤(포인트)
   };
 
-  var list = function () {
-    return H.buildings.map(function (b) { return S.buildings[b.id]; })
+  function list() {
+    return Object.keys(S.buildings).map(function (id) { return S.buildings[id]; })
       .filter(Boolean)
       .sort(function (a, b) { return (a.slot | 0) - (b.slot | 0); });
-  };
-  function toast(t) { if (window.clutchToast) window.clutchToast(t); }
-  /* 방금 지은·올린 건물만 0.9초 '톡' 하고 튀어나오게 — 그 뒤엔 표시를 지워
-     포인트가 바뀔 때마다 애니메이션이 다시 돌지 않게 한다. */
-  function flash(id) {
-    S.lastBuilt = id;                 // 바로 뒤의 render() 가 이 건물을 '톡' 상태로 그린다
-    setTimeout(function () {
-      if (S.lastBuilt === id) { S.lastBuilt = ''; renderItems(); }
-    }, 900);
   }
+  function builtIds() { return Object.keys(S.buildings); }
+  function freeSlotIn(zoneKey) {
+    var slots = H.slotsOfZone(zoneKey);
+    for (var i = 0; i < slots.length; i++) if (!slotTaken(slots[i])) return slots[i];
+    return -1;
+  }
+  function slotTaken(slot) {
+    return list().some(function (b) { return (b.slot | 0) === slot; });
+  }
+  function toast(t) { if (window.clutchToast) window.clutchToast(t); }
   function login() { if (window.clutchLogin) window.clutchLogin('login'); }
 
   /* ── 안내 ─────────────────────────────────────────────────── */
@@ -74,8 +74,7 @@
     var el = $('homeBanner');
     if (!el) return;
     if (!html) { el.hidden = true; el.innerHTML = ''; return; }
-    el.hidden = false;
-    el.innerHTML = html;
+    el.hidden = false; el.innerHTML = html;
   }
   function rulesBanner() {
     S.rulesMissing = true;
@@ -92,37 +91,52 @@
   function nextText(ms) {
     var left = ms - Date.now();
     if (left <= 0) return '지금';
-    var mins = Math.max(1, Math.round(left / 60000));   // 분으로 먼저 반올림해야 '60분'이 안 나온다
+    var mins = Math.max(1, Math.round(left / 60000));
     var h = Math.floor(mins / 60), m = mins % 60;
     if (h <= 0) return m + '분 뒤';
     return h + '시간' + (m ? ' ' + m + '분' : '') + ' 뒤';
   }
 
-  /* ── 그리기 ───────────────────────────────────────────────── */
+  /* ── 공터 그리기 ──────────────────────────────────────────── */
   function renderSceneOnce() {
     var scene = $('lotScene');
     if (scene && !scene.firstChild) scene.innerHTML = ART.scene();
   }
 
   function renderActor() {
-    var actor = $('lotActor');
-    var frame = $('lotFrame');
+    var actor = $('lotActor'), frame = $('lotFrame');
     if (!actor || !frame || !C) return;
     var w = frame.clientWidth || 360;
-    var h = Math.max(56, Math.round(w * 0.215));      // 360 → 77px
+    var h = Math.max(44, Math.round(w * 0.16));      // 360 → 58px (땅이 넓어 보이게 작게)
     actor.innerHTML = C.html(S.char, h, 'lot-avt', { plain: true });
     actor.hidden = false;
+  }
+
+  function renderZones() {
+    var box = $('lotZones');
+    if (!box) return;
+    box.innerHTML = H.ZONES.map(function (z) {
+      var p = z.plate;
+      var mine = list().filter(function (b) { var zz = H.zoneOf(b.id); return zz && zz.key === z.key; }).length;
+      return '<div class="lot-zone" data-zone="' + z.key + '" ' +
+        'style="left:' + p.left + '%;right:' + p.right + '%;bottom:' + p.bottom + '%;height:' + p.height + '%">' +
+        '<span class="lz-label">' + esc(z.emoji + ' ' + z.name) + ' <i>' + mine + '/' + z.slots.length + '</i></span>' +
+        '</div>';
+    }).join('');
   }
 
   function renderPlots() {
     var box = $('lotPlots');
     if (!box) return;
     var out = [];
-    H.buildings.forEach(function (b) {
-      if (S.buildings[b.id]) return;                   // 이미 지은 자리는 건물이 대신한다
-      var p = POS[b.slot] || { x: 50, b: 20, w: 20 };
-      out.push('<div class="lot-plot' + (p.back ? ' is-back' : '') + '" ' +
-        'style="left:' + p.x + '%;bottom:' + (p.b + 1) + '%" aria-hidden="true">+</div>');
+    H.ZONES.forEach(function (z) {
+      z.slots.forEach(function (slot) {
+        if (slotTaken(slot)) return;
+        var p = H.pos(slot);
+        out.push('<button type="button" class="lot-plot" data-plot="' + slot + '" data-zone="' + z.key + '" ' +
+          'style="left:' + p.x + '%;bottom:' + (p.b + 2) + '%;width:' + Math.max(11, p.w * 0.62) + '%" ' +
+          'aria-label="' + esc(z.name) + ' 빈 자리 — 건물 짓기">+</button>');
+      });
     });
     box.innerHTML = out.join('');
   }
@@ -134,8 +148,8 @@
     list().forEach(function (b) {
       var def = H.byId(b.id);
       if (!def) return;
-      var p = POS[def.slot] || { x: 50, b: 20, w: 22 };
-      var scale = 1 + 0.1 * (Math.max(1, b.level) - 1);
+      var p = H.pos(b.slot);
+      var scale = 1 + 0.07 * (Math.max(1, b.level) - 1);
       var fresh = S.lastBuilt === b.id ? ' is-fresh' : '';
       out.push('<button type="button" class="lot-item' + fresh + '" data-lot-id="' + esc(b.id) + '" ' +
         'style="left:' + p.x + '%;bottom:' + p.b + '%;width:' + (p.w * scale).toFixed(1) + '%" ' +
@@ -148,8 +162,7 @@
   }
 
   function renderSummary() {
-    var bs = list();
-    var sum = H.summary(bs, Date.now());
+    var sum = H.summary(list(), Date.now());
     if ($('lsDay')) $('lsDay').textContent = fmt(sum.perDay) + 'P';
     if ($('lsReady')) $('lsReady').textContent = fmt(sum.ready) + 'P';
     var nxt = $('lsNext');
@@ -165,117 +178,197 @@
     }
     var chip = $('lotChip');
     if (chip) {
-      chip.textContent = (S.preview ? '미리보기 · ' : '공터 · ') + bs.length + '/' + H.MAX_SLOTS + '칸';
+      chip.innerHTML = '총 배당 <b>' + pctSign(sum.buff) + '</b>';
+      chip.classList.toggle('is-zero', !sum.buff);
+    }
+    var hint = $('lotHint');
+    if (hint) {
+      var all = list().length >= H.SLOTS;
+      hint.textContent = all
+        ? '모든 자리에 건물을 지었어요. 건물을 눌러 올려 보세요.'
+        : '빈 자리나 구역을 눌러 건물을 지어요';
     }
   }
 
-  /* 카드 한 줄 — 지금 단계의 하루 수익과 '회수 며칠'.
-     아직 안 지었으면 그 단계(Lv1)를 지을 때의 회수 기간, 지었으면 다음 단계로 올릴 때의
-     회수 기간을 적는다(카드에서 바로 결정하는 숫자). */
-  function cardMeta(id, level, built) {
-    var inc = H.incomeOf(id, level);
-    var t = '하루 <b>+' + fmt(inc) + 'P</b>';
-    var target = built ? level + 1 : level;
-    if (target <= H.MAX_LEVEL) t += ' · 회수 ' + H.paybackDays(id, target) + '일';
-    return t;
+  /* ── 마일스톤 ───────────────────────────────────────────────
+     잔액(points)이 10만·100만·1,000만·1억을 넘는 순간 축하하고, 그 값을 users/{uid}.milestone 에 남긴다.
+     1억은 화면 전체 색종이 + 공터 한가운데 동상(기념비), 그 아래 단계는 짧은 토스트만. */
+  function fmtShort(n) {
+    n = Number(n) || 0;
+    if (n >= 100000000) return (n / 100000000) + '억';
+    if (n >= 10000) return (n / 10000) + '만';
+    return fmt(n);
   }
-
-  function renderList() {
-    var box = $('hbList');
-    if (!box) return;
-    var out = [];
-    H.buildings.forEach(function (def) {
-      var b = S.buildings[def.id] || null;
-      var lv = b ? b.level : 1;
-      var step = H.step(def.id, lv);
-      var next = b ? H.nextOf(def.id, b.level) : H.step(def.id, 1);
-      var price = next ? next.price : 0;
-      var can = S.me && !S.busy && price > 0 && S.points >= price;
-      var btn, cost, cls = b ? 'hb-card is-built' : 'hb-card';
-      if (!b) {
-        btn = S.me ? '짓기' : '로그인';
-        if (S.me && price > 0 && S.points < price) btn = '포인트 부족';
-        cost = '<span class="hb-cost"><b>' + fmt(price) + 'P</b></span>';
-      } else if (next) {
-        btn = S.me ? '올리기' : '로그인';
-        if (S.me && S.points < price) btn = '포인트 부족';
-        cost = '<span class="hb-cost"><b>' + fmt(price) + 'P</b></span>';
-      } else {
-        btn = '완성';
-        cost = '<span class="hb-cost">최고 단계</span>';
+  function renderMilestone() {
+    var got = H.reachedMilestone(S.points);
+    var nxt = H.nextMilestone(S.points);
+    var chip = $('homeTitle');
+    if (chip) {
+      chip.hidden = !got;
+      if (got) chip.innerHTML = got.mark + ' ' + esc(got.name);
+    }
+    var mon = $('lotMonument');
+    if (mon) {
+      var big = got && got.v >= 100000000;
+      mon.hidden = !big;
+      if (big && !mon.firstChild) mon.innerHTML = ART.monument() +
+        '<span class="lm-tag">🏆 1억 기념비</span>';
+    }
+    var line = $('msLine');
+    if (line) {
+      if (!nxt || !S.me) { line.hidden = true; }
+      else {
+        line.hidden = false;
+        var from = got ? got.v : 0;
+        var pct = Math.max(0, Math.min(100, Math.round((S.points - from) / (nxt.v - from) * 100)));
+        if ($('msName')) $('msName').textContent = '다음 ' + nxt.name;
+        if ($('msFill')) $('msFill').style.width = pct + '%';
+        if ($('msPct')) $('msPct').textContent = pct + '%';
       }
-      out.push('<div class="' + cls + '">' +
-        '<div class="hb-thumb">' + ART.sprite(def.id, lv) + '</div>' +
-        '<div class="hb-txt">' +
-          '<span class="hb-kind">' + esc(def.kind) + (b ? ' · LV' + lv : '') + '</span>' +
-          '<span class="hb-name">' + esc(H.levelName(def.id, lv)) + '</span>' +
-          '<span class="hb-meta">' + cardMeta(def.id, lv, !!b) + '</span>' +
-        '</div>' +
-        '<div class="hb-act">' +
-          '<button type="button" class="hb-btn' + (b && !next ? ' ghost' : '') + '" ' +
-            'data-build="' + esc(def.id) + '"' + ((!S.me || can) ? '' : ' disabled') + '>' + btn + '</button>' +
-          cost +
-        '</div>' +
-      '</div>');
-    });
-    box.innerHTML = out.join('');
+    }
   }
-
+  function confetti() {
+    var wrap = $('cfWrap');
+    if (!wrap) return;
+    var cols = ['#8ef7cd', '#ffd66b', '#ffb3c7', '#60A5FA', '#FDE047', '#ef5350'];
+    var html = '';
+    for (var i = 0; i < 40; i++) {
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;' +
+        'background:' + cols[i % cols.length] + ';' +
+        'animation-delay:' + (Math.random() * 0.9).toFixed(2) + 's;' +
+        'animation-duration:' + (1.6 + Math.random() * 1.6).toFixed(2) + 's;' +
+        'transform:rotate(' + Math.floor(Math.random() * 360) + 'deg)"></i>';
+    }
+    wrap.innerHTML = html;
+  }
+  function celebrate(ms) {
+    if (!ms) return;
+    if (ms.v >= 100000000) {
+      var box = $('celebrate');
+      if (!box) return;
+      $('cfMark').textContent = ms.mark;
+      $('cfTitle').textContent = '1억 달성!';
+      $('cfSub').textContent = '공터에 기념비가 세워졌습니다. 프로필 옆에 「' + ms.name + '」 칭호가 붙습니다.';
+      box.hidden = false;
+      document.body.classList.add('hs-open');
+      confetti();
+      return;
+    }
+    toast(ms.mark + ' ' + fmt(ms.v) + 'P 달성 — 「' + ms.name + '」 칭호를 얻었습니다.');
+  }
+  function closeCelebrate() {
+    var box = $('celebrate');
+    if (box) box.hidden = true;
+    document.body.classList.remove('hs-open');
+  }
   function renderPoints() {
     var el = $('homePts');
-    if (el) el.textContent = S.me ? fmt(S.points) + 'P' : '로그인하면 10,000P';
-    var chip = $('lotChip');
-    if (chip && !S.me) chip.textContent = '공터 · 둘러보는 중';
+    if (el) el.textContent = S.me ? fmt(S.points) + 'P' : '로그인하면 100,000P';
+  }
+
+  /* ── 시트 ─────────────────────────────────────────────────── */
+  function openZone(key, slot) {
+    var z = H.zoneByKey(key);
+    if (!z) return;
+    var target = (slot != null && !slotTaken(slot) && z.slots.indexOf(Number(slot)) >= 0)
+      ? Number(slot) : freeSlotIn(key);
+    if (target < 0) {                                  // 자리가 없으면 건물 정보로 안내
+      S.sheet = { type: 'zone-full', key: key };
+    } else {
+      S.sheet = { type: 'zone', key: key, slot: target };
+    }
+    renderSheet();
+  }
+
+  function buildCard(def, target, busyBuild) {
+    var lv1 = H.step(def.id, 1);
+    var owned = S.buildings[def.id];
+    var buffTxt = '<b>' + pctSign(lv1.buff) + '</b>';
+    var incTxt = lv1.income ? ' <i>하루 +' + fmt(lv1.income) + 'P</i>' : '';
+    var right = owned
+      ? '<span class="bc-owned">지음 · Lv' + owned.level + '</span>'
+      : '<span class="bc-cost">' + fmt(lv1.price) + 'P</span>';
+    return '<button type="button" class="hs-bcard' + (owned ? ' is-owned' : '') + '" data-pick="' + esc(def.id) + '"' +
+      (owned || busyBuild ? '' : '') + '>' +
+      '<span class="bc-art">' + ART.sprite(def.id, owned ? owned.level : 1) + '</span>' +
+      '<span class="bc-main">' +
+        '<span class="bc-name">' + esc(def.name) + ' · ' + esc(lv1.name) + '</span>' +
+        '<span class="bc-eff">배당 ' + buffTxt + incTxt + '</span>' +
+      '</span>' + right +
+      '</button>';
   }
 
   function renderSheet() {
     var wrap = $('homeSheet');
-    if (!wrap) return;
-    var id = S.sheet;
-    if (!id || !S.buildings[id]) {
-      wrap.hidden = true; S.sheet = null;
+    var body = $('hsBody');
+    if (!wrap || !body) return;
+    var sh = S.sheet;
+    if (!sh) {
+      wrap.hidden = true;
       document.body.classList.remove('hs-open');
       return;
     }
-    var b = S.buildings[id], def = H.byId(id);
-    var step = H.step(id, b.level);
-    var next = H.nextOf(id, b.level);
     wrap.hidden = false;
     document.body.classList.add('hs-open');
-    $('hsArt').innerHTML = ART.sprite(id, b.level);
-    $('hsKind').textContent = def.kind + ' · LV' + b.level;
-    $('hsName').textContent = step.name;
-    $('hsNote').textContent = step.note || def.blurb;
-    $('hsIncome').textContent = '+' + fmt(step.income) + 'P';
-    var ready = H.claimReady(b);
-    $('hsNext').textContent = ready ? '지금 받을 수 있어요' : nextText(H.readyAt(b));
-    var claim = $('hsClaim');
-    claim.hidden = !S.me;
-    claim.disabled = !ready || S.busy;
-    claim.textContent = '지금 수확' + (ready ? ' +' + fmt(step.income) + 'P' : '');
-    var up = $('hsUp');
-    if (!next) {
-      up.hidden = false;
-      up.disabled = true;
-      up.innerHTML = '최고 단계입니다 <small>이 건물은 여기까지 키웠어요.</small>';
-    } else if (!S.me) {
-      up.hidden = false;
-      up.disabled = false;
-      up.innerHTML = '로그인하고 올리기 <small>' + esc(next.name) + ' · ' + fmt(next.price) + 'P</small>';
-    } else {
-      up.hidden = false;
-      up.disabled = S.busy || S.points < next.price;
-      up.innerHTML = esc(next.name) + '로 올리기 <small>' + fmt(next.price) + 'P · 하루 +' +
-        fmt(next.income) + 'P (회수 ' + H.paybackDays(id, b.level + 1) + '일)</small>';
+
+    if (sh.type === 'zone' || sh.type === 'zone-full') {
+      var z = H.zoneByKey(sh.key);
+      var kinds = z.kinds.map(function (id) { return H.byId(id); }).filter(Boolean);
+      var free = sh.type === 'zone' ? sh.slot : -1;
+      body.innerHTML =
+        '<div class="hs-head">' +
+          '<span class="hs-kind">' + esc(z.emoji + ' ' + z.name) + ' · ' + kinds.length + '종</span>' +
+          '<h2>' + esc(z.name) + '에 지을 건물</h2>' +
+          '<p class="hs-note">' + esc(z.note) + ' · 배당은 내 모든 베팅에 붙습니다.</p>' +
+        '</div>' +
+        '<div class="hs-build">' + kinds.map(function (def) {
+          return buildCard(def, free, S.busy);
+        }).join('') + '</div>' +
+        '<p class="hs-msg">' + (free < 0
+          ? '이 구역은 자리가 다 찼어요. 지은 건물을 눌러 올려 주세요.'
+          : '고르면 이 구역의 빈 자리에 바로 섭니다.') + '</p>';
+      return;
     }
+
+    var b = S.buildings[sh.id], def = H.byId(sh.id);
+    if (!b || !def) { S.sheet = null; renderSheet(); return; }
+    var step = H.step(sh.id, b.level);
+    var next = H.nextOf(sh.id, b.level);
+    var days = H.claimDays(b);
+    var amount = H.claimAmount(b);
+    var ready = days > 0;
+    body.innerHTML =
+      '<div class="hs-art">' + ART.sprite(sh.id, b.level) + '</div>' +
+      '<span class="hs-kind">' + esc(H.KIND_NAME[def.kind]) + ' · ' + esc(def.tag) + ' · LV' + b.level + '</span>' +
+      '<h2>' + esc(step.name) + '</h2>' +
+      '<p class="hs-note">' + esc(step.note || def.blurb) + '</p>' +
+      '<div class="hs-big">' +
+        '<div><span>배당 보너스</span><b>' + pctSign(step.buff) + '</b></div>' +
+        '<div><span>하루 수입</span><b>' + (step.income ? '+' + fmt(step.income) + 'P' : '—') + '</b></div>' +
+      '</div>' +
+      '<div class="hs-when">' +
+        '<span>다음 수확</span><b>' + (ready ? days + '일치 모임' : nextText(H.readyAt(b))) + '</b>' +
+      '</div>' +
+      (step.income
+        ? '<button type="button" class="hs-claim" id="hsClaim"' + (ready ? '' : ' disabled') + '>' +
+            (ready ? '지금 수확 +' + fmt(amount) + 'P' : '아직 받을 게 없어요') + '</button>'
+        : '') +
+      (next
+        ? '<button type="button" class="hs-up" id="hsUp"' + (S.me && S.points >= next.price && !S.busy ? '' : ' disabled') + '>' +
+            esc(next.name) + '로 올리기 · ' + fmt(next.price) + 'P' +
+            '<small>배당 ' + pctSign(next.buff) + (next.income ? ' · 하루 +' + fmt(next.income) + 'P' : '') + ' · 회수 ' +
+            (next.income ? H.paybackDays(sh.id, b.level + 1) + '일' : '—') + '</small></button>'
+        : '<p class="hs-max">최고 단계입니다 — 이 건물은 여기까지 키웠어요.</p>') +
+      '<p class="hs-msg" id="hsMsg"></p>';
   }
 
   function render() {
+    renderZones();
     renderPlots();
     renderItems();
     renderSummary();
-    renderList();
     renderPoints();
+    renderMilestone();
     renderSheet();
   }
 
@@ -283,15 +376,25 @@
   function userRef() { return db.collection('users').doc(S.me.uid); }
   function buildingRef(id) { return userRef().collection('buildings').doc(id); }
 
-  async function build(id) {
+  function flash(id) {
+    S.lastBuilt = id;
+    setTimeout(function () {
+      if (S.lastBuilt === id) { S.lastBuilt = ''; renderItems(); }
+    }, 900);
+  }
+
+  async function build(id, slot) {
     if (!S.me) return login();
     if (S.busy) return;
     var def = H.byId(id);
     if (!def || S.buildings[id]) return;
     var price = H.priceOf(id, 1);
-    if (S.points < price) { banner('포인트가 부족합니다. 지금 ' + fmt(Math.max(0, price - S.points)) + 'P 모자랍니다.'); return; }
+    var target = (slot != null && !slotTaken(slot)) ? Number(slot) : slotTaken(H.slotOf(id)) ? -1 : H.slotOf(id);
+    if (target < 0) target = freeSlotIn(H.zoneOf(id) ? H.zoneOf(id).key : 'money');
+    if (target < 0) { banner('지을 자리가 없습니다. 다른 건물을 올려 보세요.'); return; }
+    if (S.points < price) { banner('포인트가 부족합니다. 지금 ' + fmt(price - S.points) + 'P 모자랍니다.'); return; }
     S.busy = true; banner('');
-    render();
+    renderSheet();
     var uref = userRef(), ref = buildingRef(id);
     try {
       await db.runTransaction(async function (tx) {
@@ -300,18 +403,23 @@
         var pts = Number((u.data() || {}).points) || 0;
         if (e.exists) throw Object.assign(new Error('이미 지은 건물입니다.'), { friendly: 1 });
         if (pts < price) throw Object.assign(new Error('포인트가 부족합니다.'), { friendly: 1 });
+        var now = firebase.firestore.FieldValue.serverTimestamp();
         tx.set(ref, {
           id: id,
-          slot: def.slot,
+          slot: target,
           level: 1,
           yield: H.incomeOf(id, 1),
-          builtAt: firebase.firestore.FieldValue.serverTimestamp()
+          buff: H.buffOf(id, 1),
+          builtAt: now,
+          lastYieldAt: now
         });
         tx.update(uref, { points: pts - price, lastBuildId: id });
       });
       flash(id);
+      S.sheet = { type: 'building', id: id };
       banner('');
-      toast(H.levelName(id, 1) + '을(를) 지었습니다. 하루 ' + fmt(H.incomeOf(id, 1)) + 'P');
+      toast(H.levelName(id, 1) + ' 완성 — 배당 ' + pctSign(H.buffOf(id, 1)) +
+        (H.incomeOf(id, 1) ? ' · 하루 ' + fmt(H.incomeOf(id, 1)) + 'P' : ''));
     } catch (e) {
       if (e && e.friendly) banner(e.message);
       else fail(e, '건물을 짓지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
@@ -330,7 +438,7 @@
     if (!next) return;
     if (S.points < next.price) { banner('포인트가 부족합니다. 지금 ' + fmt(next.price - S.points) + 'P 모자랍니다.'); return; }
     S.busy = true; banner('');
-    render();
+    renderSheet();
     var uref = userRef(), ref = buildingRef(id);
     try {
       await db.runTransaction(async function (tx) {
@@ -338,20 +446,22 @@
         var bd = await tx.get(ref);
         var pts = Number((u.data() || {}).points) || 0;
         var d = bd.data() || {};
-        var lv = Number(d.level) || 1;
         if (!bd.exists) throw Object.assign(new Error('건물 정보를 찾지 못했습니다.'), { friendly: 1 });
+        var lv = Number(d.level) || 1;
         if (lv !== b.level) throw Object.assign(new Error('이미 단계가 올라갔습니다. 새로고침해 주세요.'), { friendly: 1 });
         if (pts < next.price) throw Object.assign(new Error('포인트가 부족합니다.'), { friendly: 1 });
         tx.update(ref, {
           level: lv + 1,
           yield: H.incomeOf(id, lv + 1),
+          buff: H.buffOf(id, lv + 1),
           upgradedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
         tx.update(uref, { points: pts - next.price, lastUpgradeId: id });
       });
       flash(id);
       banner('');
-      toast(next.name + '(으)로 올렸습니다. 하루 ' + fmt(next.income) + 'P');
+      toast(next.name + ' 완성 — 배당 ' + pctSign(next.buff) +
+        (next.income ? ' · 하루 ' + fmt(next.income) + 'P' : ''));
     } catch (e) {
       if (e && e.friendly) banner(e.message);
       else fail(e, '건물을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
@@ -364,34 +474,31 @@
   async function claimOne(id) {
     var b = S.buildings[id];
     if (!b) return 0;
-    if (!H.claimReady(b)) return 0;
+    var days = H.claimDays(b);
+    if (!days) return 0;
     var uref = userRef(), ref = buildingRef(id);
     var gained = 0;
     try {
-    await db.runTransaction(async function (tx) {
-      var u = await tx.get(uref);
-      var bd = await tx.get(ref);
-      if (!bd.exists) throw Object.assign(new Error('건물 정보를 찾지 못했습니다.'), { friendly: 1 });
-      var d = bd.data() || {};
-      var prev = H.atMs(d.lastYieldAt);
-      if (prev && Date.now() - prev < H.CLAIM_MS) {
-        throw Object.assign(new Error('아직 수확 시간이 아닙니다.'), { friendly: 1 });
-      }
-      var pts = Number((u.data() || {}).points) || 0;
-      gained = Number(d.yield) || 0;
-      tx.update(ref, { lastYieldAt: firebase.firestore.FieldValue.serverTimestamp() });
-      tx.update(uref, { points: pts + gained, lastClaimId: id });
-    });
+      await db.runTransaction(async function (tx) {
+        var u = await tx.get(uref);
+        var bd = await tx.get(ref);
+        if (!bd.exists) throw Object.assign(new Error('건물 정보를 찾지 못했습니다.'), { friendly: 1 });
+        var d = bd.data() || {};
+        var from = H.atMs(d.lastYieldAt) || H.atMs(d.builtAt);
+        var nowDays = Math.min(H.CLAIM_MAX_DAYS, Math.max(0, Math.floor((Date.now() - from) / H.CLAIM_MS)));
+        if (nowDays < 1) throw Object.assign(new Error('아직 수확할 시간이 되지 않았습니다.'), { friendly: 1 });
+        var pts = Number((u.data() || {}).points) || 0;
+        gained = nowDays * (Number(d.yield) || 0);
+        tx.update(ref, { lastYieldAt: firebase.firestore.FieldValue.serverTimestamp() });
+        tx.update(uref, { points: pts + gained, lastClaimId: id, lastClaimDays: nowDays });
+      });
     } catch (e) {
-      /* 거절이 '규칙 미게시'인지 '아직 24시간이 안 됨'인지 가른다 —
-         기기 시계가 서버보다 앞서 있으면 화면은 수확 가능으로 보이는데 서버가 막는다.
-         그때는 건물의 마지막 수확 시각을 다시 읽어 시간 안내로 바꿔 준다. */
       var code = String((e && (e.code || (e.error && e.error.code))) || '');
       if (/permission|denied|insufficient/i.test(code)) {
         try {
           var fresh = await ref.get();
           var fv = (fresh.exists && fresh.data()) || {};
-          if (fv.lastYieldAt && !H.claimReady({ lastYieldAt: fv.lastYieldAt })) {
+          if (fv.lastYieldAt && H.claimDays({ yield: fv.yield, lastYieldAt: fv.lastYieldAt }) < 1) {
             throw Object.assign(new Error('아직 수확 시간이 아닙니다. 기기 시각이 서버와 다를 수 있어요.'), { friendly: 1 });
           }
         } catch (inner) {
@@ -406,7 +513,7 @@
   async function claimAll() {
     if (!S.me) return login();
     if (S.busy) return;
-    var ready = list().filter(function (b) { return H.claimReady(b); });
+    var ready = list().filter(function (b) { return H.claimDays(b) > 0; });
     if (!ready.length) { toast('받을 수익이 아직 없습니다.'); return; }
     S.busy = true; banner('');
     render();
@@ -427,7 +534,7 @@
     }
   }
 
-  /* ── 로그인·데이터 연결 ───────────────────────────────────── */
+  /* ── 로그인·데이터 ────────────────────────────────────────── */
   function watchUser(u) {
     S.me = u;
     S.points = 0; S.char = null; S.nickname = '';
@@ -435,7 +542,6 @@
     if (S.userUnsub) { S.userUnsub(); S.userUnsub = null; }
     if (S.bUnsub) { S.bUnsub(); S.bUnsub = null; }
     banner('');
-    if ($('lotLoading')) $('lotLoading').hidden = true;
     if (!u) { renderActor(); render(); return; }
     var uid = u.uid;
     var uref = db.collection('users').doc(uid);
@@ -445,9 +551,11 @@
       S.points = Number(v.points) || 0;
       S.nickname = v.nickname || '';
       S.char = v.char || null;
+      S.milestone = Number(v.milestone) || 0;
       window.clutchNickname = S.nickname || (u.displayName || '');
       renderActor();
       render();
+      checkMilestone(uid, v);
     }, function (e) { fail(e, '내 정보를 불러오지 못했습니다.'); });
 
     S.bUnsub = uref.collection('buildings').onSnapshot(function (snap) {
@@ -455,11 +563,13 @@
       snap.docs.forEach(function (doc) {
         var v = doc.data() || {};
         var id = v.id || doc.id;
+        var def = H.byId(id);
         S.buildings[id] = {
           id: id,
-          slot: v.slot == null ? (H.byId(id) ? H.byId(id).slot : 0) : v.slot,
+          slot: v.slot == null ? (def ? def.slot : 0) : v.slot,
           level: Number(v.level) || 1,
           yield: Number(v.yield) || H.incomeOf(id, 1),
+          buff: v.buff == null ? H.buffOf(id, 1) : Number(v.buff),
           lastYieldAt: v.lastYieldAt || null,
           builtAt: v.builtAt || null
         };
@@ -472,7 +582,18 @@
     });
   }
 
-  /* users/{uid} 문서가 없으면 가입 기본값으로 만든다(다른 화면과 같은 규칙·값). */
+  /* 도달한 마일스톤이 저장값보다 높으면 축하하고 한 번만 저장한다(포인트 계산은 건드리지 않는다). */
+  function checkMilestone(uid, v) {
+    var got = H.reachedMilestone(Number(v.points) || 0);
+    if (!got || got.v <= (Number(v.milestone) || 0)) return;
+    S.milestone = got.v;
+    celebrate(got);
+    try {
+      urefOf(uid).update({ milestone: got.v }).catch(function () { /* 규칙 게시 전이면 화면만 */ });
+    } catch (e) { /* 저장 실패는 축하를 막지 않는다 */ }
+  }
+  function urefOf(uid) { return db.collection('users').doc(uid); }
+
   async function ensureUser(u) {
     if (!u) return;
     var ref = db.collection('users').doc(u.uid);
@@ -484,7 +605,7 @@
             uid: u.uid,
             displayName: u.displayName || '회원',
             photoURL: u.photoURL || '',
-            points: 10000,
+            points: 100000,
             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
             weekProfit: 0, totalProfit: 0, winRate: 0, maxOdds: 0
           });
@@ -496,49 +617,46 @@
   /* ── 이벤트 ───────────────────────────────────────────────── */
   function bind() {
     document.addEventListener('click', function (e) {
-      var close = e.target.closest && e.target.closest('[data-hs-close]');
-      if (close) { S.sheet = null; renderSheet(); return; }
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest('[data-hs-close]')) { S.sheet = null; renderSheet(); return; }
 
-      var item = e.target.closest && e.target.closest('[data-lot-id]');
-      if (item) {
-        S.sheet = item.getAttribute('data-lot-id');
-        banner('');
-        renderSheet();
+      var item = t.closest('[data-lot-id]');
+      if (item) { S.sheet = { type: 'building', id: item.getAttribute('data-lot-id') }; banner(''); renderSheet(); return; }
+
+      var plot = t.closest('[data-plot]');
+      if (plot) { openZone(plot.getAttribute('data-zone'), Number(plot.getAttribute('data-plot'))); banner(''); return; }
+
+      var zone = t.closest('[data-zone]');
+      if (zone && !plot) { openZone(zone.getAttribute('data-zone'), null); banner(''); return; }
+
+      var pick = t.closest('[data-pick]');
+      if (pick) {
+        var id = pick.getAttribute('data-pick');
+        if (S.buildings[id]) { S.sheet = { type: 'building', id: id }; renderSheet(); }
+        else if (S.sheet && S.sheet.type === 'zone') build(id, S.sheet.slot);
+        else if (S.sheet && S.sheet.type === 'zone-full') banner('이 구역은 자리가 다 찼어요. 지은 건물을 눌러 올려 주세요.');
         return;
       }
 
-      var btn = e.target.closest && e.target.closest('[data-build]');
-      if (btn && !btn.disabled) {
-        var id = btn.getAttribute('data-build');
-        if (S.buildings[id]) { S.sheet = id; renderSheet(); }
-        else build(id);
-        return;
-      }
-
-      if (e.target.id === 'lsClaim') { claimAll(); return; }
-      if (e.target.id === 'hsClaim') { claimAll(); return; }
-      if (e.target.id === 'hsUp') {
-        if (!S.me) return login();
-        if (S.sheet) upgrade(S.sheet);
-        return;
-      }
+      if (t.id === 'cfClose') { closeCelebrate(); return; }
+      if (t.id === 'lsClaim') { claimAll(); return; }
+      if (t.id === 'hsClaim') { claimAll(); return; }
+      if (t.id === 'hsUp') { if (!S.me) return login(); if (S.sheet && S.sheet.type === 'building') upgrade(S.sheet.id); return; }
     });
 
     window.addEventListener('resize', function () { renderActor(); });
-    // 1분마다 '다음 수확' 남은 시간·수확 버튼을 다시 칠한다.
     setInterval(function () { if (S.me) renderSummary(); }, 60000);
   }
 
   function boot() {
+    if ($('lotLoading')) $('lotLoading').hidden = true;
     renderSceneOnce();
     renderActor();
     render();
     bind();
     if (!auth) return;
-    auth.onAuthStateChanged(function (u) {
-      ensureUser(u);
-      watchUser(u);
-    });
+    auth.onAuthStateChanged(function (u) { ensureUser(u); watchUser(u); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
@@ -548,11 +666,13 @@
   window.VERSUS_HOME_APP = {
     state: S,
     paint: render,
+    sheet: function (sh) { S.sheet = sh; renderSheet(); },
     preview: function (map) {
-      S.preview = true;
-      S.loaded = true;
-      S.buildings = map || {};
+      S.preview = true; S.loaded = true; S.buildings = map || {};
       render();
-    }
+    },
+    /* 축하 연출 확인용(스크린숏) — 포인트만 바꿔 그린다. */
+    demoPoints: function (p) { S.points = Number(p) || 0; render(); },
+    party: function (i) { celebrate(H.MILESTONES[i == null ? 3 : i]); }
   };
 })();

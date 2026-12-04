@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -11,126 +11,151 @@
   gtag('config', 'G-HHPEG1H1QK');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#EDF0F6">
 <meta name="color-scheme" content="light">
-<title>VERSUS — 오늘의 매치업, 스포츠 브리핑</title>
-<meta name="description" content="축구·야구·농구·배구, 오늘 경기의 두 팀 상태와 변수를 한눈에 정리합니다.">
-<meta property="og:title" content="VERSUS — 오늘의 매치업">
-<meta property="og:description" content="두 팀의 상태를 같은 무게로. 승자 예측 없이 변수만 정리하는 스포츠 브리핑.">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<title>VERSUS — 내 공터 · 오늘의 매치업</title>
+<meta name="description" content="VERSUS — 도트 캐릭터가 서 있는 내 공터에서 집·경기장을 짓고, 배당 보너스와 하루 수입을 모읍니다. 요일을 누르면 오늘의 경기·배당으로.">
+<meta property="og:title" content="VERSUS — 내 공터">
+<meta property="og:description" content="빈 땅에 내 도트 캐릭터가 서 있습니다. 집과 경기장을 지어 배당을 올리고, 하루 수입을 받으세요.">
+<meta property="og:image" content="https://dino02232-boop.github.io/clutch/icon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png?v=20261122-vs2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261122-vs2">
-<meta property="og:image" content="https://dino02232-boop.github.io/clutch/icon.png">
-<link rel="stylesheet" href="styles.css?v=20261202-hlorder2">
-<link rel="stylesheet" href="betting.css?v=20261203-crown1">
-<link rel="stylesheet" href="shop.css?v=20261202-tiers1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261205-home1">
+<link rel="stylesheet" href="betting.css?v=20261205-home1">
 <link rel="stylesheet" href="messages.css?v=20261130-dmx1">
+<link rel="stylesheet" href="shop.css?v=20261202-tiers1">
+<link rel="stylesheet" href="home.css?v=20261205-zone2">
 </head>
 <body>
-<div class="wrap">
+<div class="page-shell home-page">
+  <div class="home-top">
+    <a class="home-back" href="games.html">오늘의 경기·배당 →</a>
+    <span class="home-pts" id="homePts">—</span>
+  </div>
 
-  <header class="top">
-    <div class="top-row">
-      <a class="brand" href="index.html" id="homeLink" aria-label="VERSUS — 종목 선택(홈)으로 이동">
-        <span class="mark" aria-hidden="true"></span>
-        <span class="brand-txt">
-          <span class="brand-name" aria-hidden="true"><span class="bn-v">V</span><span class="bn-rest">ERSUS</span></span>
-          <span class="brand-sub">오늘의 매치업 · 핵심 브리핑</span>
-        </span>
-      </a>
-      <div class="brand-date">
-        <b id="brandDate">—</b>
-        KST 기준
-        <a class="rank-link" href="standings.html">리그 순위 ›</a>
-      </div>
-    </div>
-
-    <div class="week">
-      <div class="dates" id="dates" role="group" aria-label="날짜 선택"></div>
-    </div>
-
-    <div class="tabs" id="tabs" role="tablist" aria-label="종목 선택"></div>
+  <header class="home-hero">
+    <span class="home-kicker">MY LOT · 내 공터</span>
+    <h1>🏟 내 공터</h1>
+    <span class="home-title" id="homeTitle" hidden></span>
   </header>
 
-  <main>
-    <div class="listhead">
-      <div class="lh-left">
-        <button type="button" class="back-chip" id="backBtn" hidden>종목 선택</button>
-        <h1 id="listTitle"></h1>
-      </div>
-      <div class="src">
-        <span id="dataNote">데이터 기준 —</span><br>
-        <span class="sample-chip" id="dataChip">데이터</span>
-      </div>
+  <section class="lot-stage" aria-label="내 공터">
+    <div class="lot-frame" id="lotFrame">
+      <div class="lot-scene" id="lotScene"></div>
+      <div class="lot-zones" id="lotZones"></div>
+      <div class="lot-plots" id="lotPlots"></div>
+      <div class="lot-items" id="lotItems"></div>
+      <div class="lot-actor" id="lotActor" aria-hidden="true"></div>
+      <div class="lot-monument" id="lotMonument" hidden></div>
+      <div class="lot-chip" id="lotChip">총 배당 <b>+0%</b></div>
+      <p class="lot-loading" id="lotLoading">공터를 불러오는 중…</p>
     </div>
 
-    <!-- 홈 첫 화면 정체성 한 줄: 무슨 사이트인지 먼저 읽히게(실시간 줄보다 위) -->
-    <p class="home-lead" id="homeLead" hidden></p>
-
-    <!-- 실시간 점수 줄: 진행 중인 경기 수·마지막 확인 시각·수동 새로고침 -->
-    <div class="livebar" id="livebar" hidden>
-      <span class="lb-l">
-        <span class="lv" id="lbPill"><span class="lv-dot" aria-hidden="true"></span>LIVE</span>
-        <span class="lb-txt" id="lbText">—</span>
-      </span>
-      <span class="lb-r">
-        <span class="lb-time" id="lbTime"></span>
-        <span class="lb-auto">자동 갱신</span>
-        <button type="button" class="lb-btn" id="lbRefresh" aria-label="실시간 점수 새로고침">새로고침</button>
-      </span>
-    </div>
-
-    <!-- 홈: 지금 진행 중인 경기 줄 — 누르면 그 경기 브리핑(해시)으로 바로 간다. 진행 중이 없으면 숨김 -->
-    <section class="home-live" id="homeLive" aria-label="지금 진행 중인 경기" hidden></section>
-
-    <div id="panel" role="tabpanel">
-      <div id="list"></div>
-
-      <div class="empty" id="empty" hidden>
-        <span class="ico" id="emptyIco" aria-hidden="true">🗓️</span>
-        <h2 id="emptyTitle"></h2>
-        <p id="emptyDesc"></p>
-        <button type="button" id="emptyCta" hidden></button>
+    <div class="lot-summary">
+      <div class="ls-cell">
+        <span>하루 수익</span>
+        <b id="lsDay">0P</b>
       </div>
+      <div class="ls-cell">
+        <span>받을 수익</span>
+        <b id="lsReady">0P</b>
+        <i id="lsNext" hidden></i>
+      </div>
+      <button type="button" class="ls-claim" id="lsClaim" disabled>수확</button>
     </div>
+    <div class="ms-line" id="msLine" hidden>
+      <span id="msName">다음</span>
+      <span class="ms-bar"><i id="msFill"></i></span>
+      <b id="msPct">0%</b>
+    </div>
+    <p class="lot-hint" id="lotHint">빈 자리나 구역을 눌러 건물을 지어요</p>
+  </section>
 
-    <footer class="foot">
-      <div class="foot-brand"><span class="mark sm" aria-hidden="true"></span><span>VERSUS</span></div>
-      <p class="strong">두 팀의 상태를 같은 무게로 정리합니다. 승자 예측은 제공하지 않습니다.</p>
-      <p>일정과 카드 내용은 <code>data.js</code> 파일에서 갱신합니다. 경기 시작 시각과 라인업은 현지 공식 발표로 다시 확인하세요.</p>
-      <p><b>농구(NBA)</b>와 <b>축구</b>는 ESPN 공개 데이터로 실시간 갱신합니다. <b>배구</b>는 KOVO 공식 데이터로 경기 세트 점수와 랠리별 문자중계를 자동으로 갱신합니다. 선수별 실시간 득점은 KOVO 공개 데이터에 포함되지 않습니다. <b>야구(KBO)</b>는 비시즌이라 실제 경기를 넣지 않습니다.</p>
-      <p>배당은 ESPN이 제공하는 해외 배당사(주로 DraftKings) 값이며, 소수 배당은 미국식 배당을 환산한 값입니다. <b>국내 배트맨·프로토 배당과 다를 수 있습니다.</b></p>
-    </footer>
-  </main>
+  <p class="home-banner" id="homeBanner" hidden></p>
+
+  <!-- 요일 → 경기·배당 (기존 경기 목록 화면은 games.html) -->
+  <section class="home-week" aria-label="오늘의 경기">
+    <div class="hw-head">
+      <h2>오늘의 경기</h2>
+      <a class="hw-more" href="games.html">경기·배당 전체 →</a>
+    </div>
+    <div class="week">
+      <div class="dates" id="homeDates" role="group" aria-label="날짜 선택"></div>
+    </div>
+  </section>
+
+  <p class="home-note">
+    배당 보너스는 <b>내 모든 베팅 슬립</b>에 붙습니다(정복자 ×1.1·부스터와 함께).<br>
+    수입은 하루(24시간)마다 쌓이고, <b>최대 3일치까지</b> 모아서 받습니다. 가상 포인트로만 쓰입니다.
+  </p>
 </div>
 
-<script src="data.js?v=20261130-nbadates1"></script>
-<script src="team-logos.js?v=20261121-crest3"></script>
-<script src="standings-data.js?v=20261130-uclko1"></script>
-<script src="reactions.js?v=20261120-odds7"></script>
-<script src="settle.js?v=20261201-oddsres1"></script>
-<script src="app.js?v=20261202-hlorder2"></script>
-<script src="visits.js?v=20261120-visits4" defer></script>
+<!-- 마일스톤 축하 -->
+<div class="celebrate" id="celebrate" hidden>
+  <div class="cf-wrap" id="cfWrap" aria-hidden="true"></div>
+  <div class="cf-card" role="dialog" aria-modal="true" aria-label="마일스톤 달성">
+    <span class="cf-mark" id="cfMark">🏆</span>
+    <b id="cfTitle">1억 달성</b>
+    <p id="cfSub">공터에 기념비가 세워졌습니다.</p>
+    <button type="button" id="cfClose">확인</button>
+  </div>
+</div>
+
+<!-- 구역 건물 고르기 · 지은 건물 정보 -->
+<div class="home-sheet" id="homeSheet" hidden>
+  <div class="hs-bg" data-hs-close></div>
+  <div class="hs-card" role="dialog" aria-modal="true" aria-label="공터 건물">
+    <button type="button" class="hs-x" data-hs-close aria-label="닫기">×</button>
+    <div id="hsBody"></div>
+  </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script src="firebase.js?v=20261203-persist1"></script>
 <script src="tiers.js?v=20261130-tier5"></script>
-<script src="char-parts.js?v=20261202-grades1"></script>
-<script src="shop-items.js?v=20261202-grades1"></script>
-<script src="charmodal.js?v=20261202-dotv8"></script>
 <script src="auth.js?v=20261203-persist1"></script>
-<script src="map-data.js"></script>
 <script src="crown.js?v=20261203-crown1"></script>
-<script src="betcard.js?v=20261203-crown1"></script>
-<script src="betting.js?v=20261205-home1"></script>
-<script src="boardunread.js?v=20261125-readfix3"></script>
+<script src="betting.js?v=20261205-home2"></script>
+<script src="char-parts.js?v=20261202-grades1"></script>
+<script src="shop-items.js?v=20261205-items1"></script>
+<script src="charmodal.js?v=20261202-dotv8"></script>
+<script src="boardunread.js?v=20261205-home1"></script>
 <script src="messages.js?v=20261130-dmx2"></script>
-<script src="homehero.js?v=20261126-turningpoint2"></script>
+<script src="home-items.js?v=20261205-zone2"></script>
+<script src="home-art.js?v=20261205-zone2"></script>
+<script src="home.js?v=20261205-zone2"></script>
+<script src="visits.js?v=20261120-visits4" defer></script>
+<script>
+  /* 요일 칸 — 오늘부터 10일. 누르면 games.html?day=YYYY-MM-DD 로 그 날짜의 경기·배당을 연다. */
+  (function () {
+    var box = document.getElementById('homeDates');
+    if (!box) return;
+    var WD = ['일', '월', '화', '수', '목', '금', '토'];
+    function ymd(d) {
+      return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    }
+    var today = new Date();
+    var html = '';
+    for (var i = 0; i < 10; i++) {
+      var d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+      var ds = ymd(d);
+      var first = i === 0 || d.getDate() === 1;
+      var top = i === 0 ? '오늘' : (first ? (d.getMonth() + 1) + '월' : WD[d.getDay()]);
+      html += '<button class="day-cell' + (i === 0 ? ' on today' : '') + '" type="button" data-day="' + ds + '"' +
+        (i === 0 ? ' aria-current="date"' : '') + ' aria-pressed="' + (i === 0) + '"' +
+        ' aria-label="' + ds + ' 경기·배당 보기">' +
+        '<span class="w">' + top + '</span><span class="d">' + d.getDate() + '</span></button>';
+    }
+    box.innerHTML = html;
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-day]');
+      if (b) location.href = 'games.html?day=' + b.getAttribute('data-day');
+    });
+  })();
+</script>
 </body>
 </html>

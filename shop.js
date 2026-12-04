@@ -254,29 +254,31 @@
   function renderItems() {
     var box = $('shopItems');
     if (!box) return;
-    var boost = SHOP.BOOST_PRICE, shield = SHOP.SHIELD_RATIO;
+    var rate = Math.round(SHOP.BOOST_RATE * 100), minBoost = SHOP.BOOST_MIN;
     box.innerHTML =
       '<article class="item-card">' +
         '<div class="item-ico" aria-hidden="true">🚀</div>' +
         '<div class="item-body">' +
-          '<div class="item-h"><b>배당 부스터</b><span class="item-price">+ ' + fmt(boost) + 'P 정액</span></div>' +
+          '<div class="item-h"><b>배당 부스터</b><span class="item-price">베팅액의 ' + rate + '% (최소 ' + fmt(minBoost) + 'P)</span></div>' +
           '<p class="item-desc">Bet 창에서 켜면 그 베팅의 <b>합산 배당이 ×' + SHOP.BOOST_MULT.toFixed(1) + '</b> 로 올라갑니다. ' +
-            '베팅 금액은 그대로 두고 <b>' + fmt(boost) + 'P</b> 를 한 번 더 냅니다. 한 베팅에 한 번만 붙습니다.</p>' +
-          '<div class="item-foot"><a class="item-go" href="index.html">Bet 창에서 켜기 →</a><span class="item-tag">베팅할 때 결제</span></div>' +
+            '값은 <b>베팅액의 ' + rate + '%</b>(최소 ' + fmt(minBoost) + 'P)이고, 켜면 그 값만큼 <b>베팅액이 자동으로 줄어</b> 총액은 그대로입니다. ' +
+            '한 베팅에 한 번만 붙습니다.</p>' +
+          '<div class="item-foot"><a class="item-go" href="games.html">Bet 창에서 켜기 →</a><span class="item-tag">베팅할 때 결제</span></div>' +
         '</div>' +
       '</article>' +
       '<article class="item-card">' +
         '<div class="item-ico" aria-hidden="true">🛡</div>' +
         '<div class="item-body">' +
           '<div class="item-h"><b>한폴낙 방지권</b><span class="item-price">건 금액만큼</span></div>' +
-          '<p class="item-desc">2경기 이상 조합 베팅에서 켜면 <b>건 금액(stake)과 같은 금액</b>이 함께 나갑니다. ' +
+          '<p class="item-desc">2경기 이상 조합 베팅에서 켜면 <b>건 금액(stake)과 같은 금액(100%)</b>이 함께 나갑니다. ' +
+            '켜는 순간 베팅액이 그만큼 줄어들어 <b>총 나가는 포인트는 그대로</b>입니다. ' +
             '그 베팅이 <b>딱 한 경기만 틀려</b> 낙첨이 되면 건 포인트를 <b>전액 환불</b> 받습니다. ' +
             '두 경기 이상 틀리면 환불 없이 그대로 낙첨입니다. 한 경기 베팅에는 쓸 수 없습니다.</p>' +
-          '<div class="item-foot"><a class="item-go" href="index.html">Bet 창에서 켜기 →</a><span class="item-tag">환불은 정산 때 자동</span></div>' +
+          '<div class="item-foot"><a class="item-go" href="games.html">Bet 창에서 켜기 →</a><span class="item-tag">환불은 정산 때 자동</span></div>' +
         '</div>' +
       '</article>' +
       '<p class="item-note">두 아이템 모두 미리 사 두는 재고가 아니라, 베팅을 확정할 때 포인트에서 함께 빠집니다. ' +
-        '포인트는 매일 ' + fmt(SHOP.SUPPORT_POINTS) + 'P 지원금으로 다시 채울 수 있어요.</p>';
+        '포인트는 하루 ' + fmt(SHOP.SUPPORT_POINTS) + 'P 지원금과 내 공터 수입으로 다시 채울 수 있어요.</p>';
   }
 
   function renderTabs() {

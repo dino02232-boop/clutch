@@ -68,49 +68,97 @@ service cloud.firestore {
           (id == 'back-dragon'     && price == 120000);
     }
     /* ══ 공터(홈) 건물 ══════════════════════════════════════
-       건물 가격·하루 수익 표는 home-items.js 의 BUILDINGS 와 값이 정확히 같아야 한다
+       건물 가격·하루 수입·배당 보너스 표는 home-items.js 의 BUILDINGS 와 값이 정확히 같아야 한다
        (tools/test_home.py 가 대조한다). price 는 그 단계로 올리는 비용 —
-       Lv1 은 짓는 값, Lv2·Lv3 은 업그레이드 값이다. */
+       Lv1 은 짓는 값, Lv2·Lv3 은 업그레이드 값. buff 는 배당 보너스의 천분율(10 = +1.0%). */
     function buildingPrice(id, level) {
-      return (id == 'house' && level == 1) ? 3000 :
-           (id == 'house' && level == 2) ? 10000 :
-           (id == 'house' && level == 3) ? 35000 :
-           (id == 'shop' && level == 1) ? 4000 :
-           (id == 'shop' && level == 2) ? 13000 :
-           (id == 'shop' && level == 3) ? 45000 :
-           (id == 'court' && level == 1) ? 5000 :
-           (id == 'court' && level == 2) ? 18000 :
-           (id == 'court' && level == 3) ? 65000 :
-           (id == 'field' && level == 1) ? 6000 :
-           (id == 'field' && level == 2) ? 22000 :
-           (id == 'field' && level == 3) ? 80000 :
-           (id == 'gym' && level == 1) ? 12000 :
-           (id == 'gym' && level == 2) ? 30000 :
-           (id == 'gym' && level == 3) ? 90000 :
-           (id == 'booth' && level == 1) ? 8000 :
-           (id == 'booth' && level == 2) ? 20000 :
-           (id == 'booth' && level == 3) ? 55000 :
+      return (id == 'house' && level == 1) ? 70000 :
+           (id == 'house' && level == 2) ? 210000 :
+           (id == 'house' && level == 3) ? 560000 :
+           (id == 'yard' && level == 1) ? 30000 :
+           (id == 'yard' && level == 2) ? 90000 :
+           (id == 'yard' && level == 3) ? 240000 :
+           (id == 'stand' && level == 1) ? 95000 :
+           (id == 'stand' && level == 2) ? 280000 :
+           (id == 'stand' && level == 3) ? 700000 :
+           (id == 'lounge' && level == 1) ? 140000 :
+           (id == 'lounge' && level == 2) ? 400000 :
+           (id == 'lounge' && level == 3) ? 950000 :
+           (id == 'court' && level == 1) ? 22000 :
+           (id == 'court' && level == 2) ? 70000 :
+           (id == 'court' && level == 3) ? 220000 :
+           (id == 'field' && level == 1) ? 26000 :
+           (id == 'field' && level == 2) ? 78000 :
+           (id == 'field' && level == 3) ? 240000 :
+           (id == 'shop' && level == 1) ? 16000 :
+           (id == 'shop' && level == 2) ? 48000 :
+           (id == 'shop' && level == 3) ? 150000 :
+           (id == 'gym' && level == 1) ? 35000 :
+           (id == 'gym' && level == 2) ? 100000 :
+           (id == 'gym' && level == 3) ? 300000 :
+           (id == 'booth' && level == 1) ? 29000 :
+           (id == 'booth' && level == 2) ? 88000 :
+           (id == 'booth' && level == 3) ? 260000 :
            -1;
     }
     function buildingIncome(id, level) {
-      return (id == 'house' && level == 1) ? 600 :
-           (id == 'house' && level == 2) ? 1700 :
-           (id == 'house' && level == 3) ? 5000 :
-           (id == 'shop' && level == 1) ? 700 :
-           (id == 'shop' && level == 2) ? 2000 :
-           (id == 'shop' && level == 3) ? 6000 :
-           (id == 'court' && level == 1) ? 900 :
-           (id == 'court' && level == 2) ? 2700 :
-           (id == 'court' && level == 3) ? 8000 :
-           (id == 'field' && level == 1) ? 1000 :
-           (id == 'field' && level == 2) ? 3100 :
-           (id == 'field' && level == 3) ? 9000 :
-           (id == 'gym' && level == 1) ? 1900 :
-           (id == 'gym' && level == 2) ? 4200 :
-           (id == 'gym' && level == 3) ? 10000 :
-           (id == 'booth' && level == 1) ? 1300 :
-           (id == 'booth' && level == 2) ? 2800 :
-           (id == 'booth' && level == 3) ? 7000 :
+      return (id == 'house' && level == 1) ? 0 :
+           (id == 'house' && level == 2) ? 0 :
+           (id == 'house' && level == 3) ? 0 :
+           (id == 'yard' && level == 1) ? 0 :
+           (id == 'yard' && level == 2) ? 0 :
+           (id == 'yard' && level == 3) ? 0 :
+           (id == 'stand' && level == 1) ? 0 :
+           (id == 'stand' && level == 2) ? 0 :
+           (id == 'stand' && level == 3) ? 0 :
+           (id == 'lounge' && level == 1) ? 0 :
+           (id == 'lounge' && level == 2) ? 0 :
+           (id == 'lounge' && level == 3) ? 0 :
+           (id == 'court' && level == 1) ? 12000 :
+           (id == 'court' && level == 2) ? 33000 :
+           (id == 'court' && level == 3) ? 66000 :
+           (id == 'field' && level == 1) ? 13000 :
+           (id == 'field' && level == 2) ? 36000 :
+           (id == 'field' && level == 3) ? 72000 :
+           (id == 'shop' && level == 1) ? 9000 :
+           (id == 'shop' && level == 2) ? 25000 :
+           (id == 'shop' && level == 3) ? 48000 :
+           (id == 'gym' && level == 1) ? 16000 :
+           (id == 'gym' && level == 2) ? 49000 :
+           (id == 'gym' && level == 3) ? 90000 :
+           (id == 'booth' && level == 1) ? 14000 :
+           (id == 'booth' && level == 2) ? 41000 :
+           (id == 'booth' && level == 3) ? 76000 :
+           -1;
+    }
+    function buildingBuff(id, level) {
+      return (id == 'house' && level == 1) ? 4 :
+           (id == 'house' && level == 2) ? 8 :
+           (id == 'house' && level == 3) ? 14 :
+           (id == 'yard' && level == 1) ? 3 :
+           (id == 'yard' && level == 2) ? 6 :
+           (id == 'yard' && level == 3) ? 10 :
+           (id == 'stand' && level == 1) ? 5 :
+           (id == 'stand' && level == 2) ? 10 :
+           (id == 'stand' && level == 3) ? 16 :
+           (id == 'lounge' && level == 1) ? 6 :
+           (id == 'lounge' && level == 2) ? 12 :
+           (id == 'lounge' && level == 3) ? 20 :
+           (id == 'court' && level == 1) ? 10 :
+           (id == 'court' && level == 2) ? 16 :
+           (id == 'court' && level == 3) ? 24 :
+           (id == 'field' && level == 1) ? 10 :
+           (id == 'field' && level == 2) ? 16 :
+           (id == 'field' && level == 3) ? 24 :
+           (id == 'shop' && level == 1) ? 5 :
+           (id == 'shop' && level == 2) ? 8 :
+           (id == 'shop' && level == 3) ? 12 :
+           (id == 'gym' && level == 1) ? 8 :
+           (id == 'gym' && level == 2) ? 14 :
+           (id == 'gym' && level == 3) ? 20 :
+           (id == 'booth' && level == 1) ? 5 :
+           (id == 'booth' && level == 2) ? 8 :
+           (id == 'booth' && level == 3) ? 12 :
            -1;
     }
     /* 캐릭터 저장값(char) — 여덟 칸(bg·hair·face·body·shoes·hat·acc·back)이 모두 있고,
@@ -138,27 +186,26 @@ service cloud.firestore {
         && c.back is string && c.back.size() > 0 && c.back.size() <= 40;
     }
     /* ══ 베팅 아이템 ════════════════════════════════════════
-       재고가 아니라 베팅할 때 함께 결제한다.
-         🚀 배당 부스터   : +1,000P 정액 (shop-items.js BOOST_PRICE)
-         🛡 한폴낙 방지권 : 건 금액(stake)과 같은 금액
-       그래서 베팅 생성 한 번에 빠져나가는 포인트가 stake 하나가 아니다.
-       아래 두 함수가 '베팅 문서의 boost·shield 와 정확히 맞는 금액'만 통과시킨다. */
+       재고가 아니라 베팅할 때 함께 결제하고, 값은 베팅액(stake)에 비례한다.
+         🚀 배당 부스터   : 베팅액의 10%, 최소 1,000P (shop-items.js BOOST_RATE·BOOST_MIN)
+         🛡 한폴낙 방지권 : 건 금액과 같은 금액(100%) (SHIELD_RATIO)
+       아래 함수가 '베팅 문서의 boost·shield 와 정확히 맞는 금액'만 통과시킨다. */
+    function boostFee(s) { return (s / 10) < 1000 ? 1000 : (s / 10); }
+    function shieldFee(s) { return s; }
+    function betFee(s, b, k) { return (b ? boostFee(s) : 0) + (k ? shieldFee(s) : 0); }
     function betChargeOk(uid) {
       let s = request.resource.data.stake;
       let b = request.resource.data.get('boost', false) == true;
       let k = request.resource.data.get('shield', false) == true;
       let before = get(/databases/$(database)/documents/users/$(uid)).data.points;
       let after = getAfter(/databases/$(database)/documents/users/$(uid)).data.points;
-      return (b && k && after == before - s - 1000 - s)
-          || (b && !k && after == before - s - 1000)
-          || (!b && k && after == before - s - s)
-          || (!b && !k && after == before - s);
+      return after == before - s - betFee(s, b, k);
     }
     function validUserCreate(uid) {
       return owner(uid)
         && request.resource.data.keys().hasOnly(['uid','displayName','nickname','photoURL','points','createdAt','weekProfit','totalProfit','winRate','maxOdds'])
         && request.resource.data.uid == uid
-        && request.resource.data.points == 10000
+        && request.resource.data.points == 100000
         && request.resource.data.weekProfit == 0
         && request.resource.data.totalProfit == 0
         && request.resource.data.winRate == 0
@@ -208,10 +255,7 @@ service cloud.firestore {
         && bet.stake == s
         && s is int
         && s >= 100
-        && ((b && k && after == before - s - 1000 - s)
-         || (b && !k && after == before - s - 1000)
-         || (!b && k && after == before - s - s)
-         || (!b && !k && after == before - s));
+        && after == before - s - betFee(s, b, k);
     }
     /* 파츠 구매 한 건 — 같은 트랜잭션에서 만들어진 items/{파츠} 문서의 가격만큼만
        포인트가 줄어야 한다(가격 자체는 items 생성 규칙이 가격표와 대조한다). */
@@ -226,8 +270,7 @@ service cloud.firestore {
         && request.resource.data.points == resource.data.points - item.price;
     }
     /* ── 공터 건물 한 채 짓기 — 같은 트랜잭션에서 만든 buildings/{id} 문서가
-       도감의 Lv1 값(id·단계·하루 수익)과 같아야 하고, 포인트는 그 가격만큼 줄어야 한다.
-       건물 문서 쪽(buildings/{bid} create)에서도 같은 값을 다시 본다. */
+       도감의 Lv1 값(id·단계·수익·배당 보너스)과 같아야 하고, 포인트는 그 가격만큼 줄어야 한다. */
     function buildingAfter(uid, bid) {
       return getAfter(/databases/$(database)/documents/users/$(uid)/buildings/$(bid)).data;
     }
@@ -243,11 +286,12 @@ service cloud.firestore {
         && b.level == 1
         && b.slot is int
         && b.yield == buildingIncome(bid, 1)
+        && b.buff == buildingBuff(bid, 1)
         && b.builtAt == request.time
         && buildingPrice(bid, 1) > 0
         && request.resource.data.points == resource.data.points - buildingPrice(bid, 1);
     }
-    /* ── 단계 올리기 — buildings/{id} 의 level 이 딱 1 오르고, 그 단계 수익이 도감 값이며,
+    /* ── 단계 올리기 — level 이 딱 1 오르고, 그 단계 수익·배당 보너스가 도감 값이며,
        포인트는 그 단계 가격만큼 줄어야 한다. */
     function matchingUpgrade(uid) {
       let bid = request.resource.data.lastUpgradeId;
@@ -257,23 +301,32 @@ service cloud.firestore {
         && before.level is int
         && after.level == before.level + 1
         && after.yield == buildingIncome(bid, after.level)
+        && after.buff == buildingBuff(bid, after.level)
         && after.upgradedAt == request.time
         && request.resource.data.points == resource.data.points - buildingPrice(bid, after.level);
     }
-    /* ── 수확 — 건물의 lastYieldAt 만 지금 시각으로 바뀌고(단계·수익 그대로),
-       포인트는 그 건물의 저장된 하루 수익만큼 늘어난다. 24시간에 한 번. */
+    /* ── 수확 — '하루(24시간) 블록'으로 쌓인 수입을 최대 3일치까지 한 번에 받는다.
+       건물의 lastYieldAt 만 지금 시각으로 바뀌고(단계·수익 그대로),
+       포인트는 '그 건물의 저장된 하루 수익 × 일수' 만큼 늘어난다.
+       일수만큼 실제로 시간이 지났는지도 여기서 확인한다(1·2·3일 각각). */
     function matchingClaim(uid) {
       let bid = request.resource.data.lastClaimId;
+      let days = request.resource.data.lastClaimDays;
       let before = buildingBefore(uid, bid);
       let after = buildingAfter(uid, bid);
       return bid is string
+        && days is int
+        && days >= 1
+        && days <= 3
         && after.lastYieldAt == request.time
         && after.level == before.level
         && after.yield == before.yield
         && before.yield is int
         && before.yield > 0
-        && request.resource.data.points == resource.data.points + before.yield
-        && (!('lastYieldAt' in before) || before.lastYieldAt <= request.time - duration.value(24, 'h'));
+        && request.resource.data.points == resource.data.points + before.yield * days
+        && ((days == 1 && before.lastYieldAt + duration.value(24, 'h') <= request.time)
+         || (days == 2 && before.lastYieldAt + duration.value(48, 'h') <= request.time)
+         || (days == 3 && before.lastYieldAt + duration.value(72, 'h') <= request.time));
     }
     match /users/{uid} {
       allow read: if true;
@@ -288,7 +341,7 @@ service cloud.firestore {
           && matchingNewBuilding(uid))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastUpgradeId'])
           && matchingUpgrade(uid))
-        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastClaimId'])
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastClaimId','lastClaimDays'])
           && matchingClaim(uid))
         /* 하루 지원금 — 잔고가 100P 미만일 때만, 24시간에 한 번, 10,000P.
            (betting.js 의 #betSupport 버튼·VERSUS_SHOP.SUPPORT_POINTS 와 같은 값) */
@@ -301,6 +354,11 @@ service cloud.firestore {
            포인트나 다른 필드는 같은 요청에서 함께 바꿀 수 없다. */
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['char'])
           && validChar())
+        /* 공터 마일스톤 — 도달한 단계(포인트) 하나만 남긴다. 표시용이라 포인트를 건드리지 않는다. */
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['milestone'])
+          && request.resource.data.milestone is int
+          && request.resource.data.milestone >= 0
+          && request.resource.data.milestone <= 1000000000)
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['nickname'])
           && request.resource.data.nickname is string
           && request.resource.data.nickname.size() >= 2
@@ -365,16 +423,20 @@ service cloud.firestore {
          users/{uid}.points 를 같은 트랜잭션에서 함께 바꿔야 통과한다(위의 matching*).
          지우거나 되파는 길은 없다. */
       match /buildings/{bid} {
-        allow read: if owner(uid);
+        /* 공터는 '보여 줄 수 있는' 데이터다 — 로그인한 사람은 누구나 읽을 수 있고(방문 화면의 토대),
+           쓰기·지우기는 본인만. */
+        allow read: if signedIn();
         allow create: if owner(uid)
-          && request.resource.data.keys().hasOnly(['id','slot','level','yield','builtAt'])
+          && request.resource.data.keys().hasOnly(['id','slot','level','yield','buff','builtAt','lastYieldAt'])
           && request.resource.data.id == bid
           && request.resource.data.level == 1
           && request.resource.data.slot is int
           && request.resource.data.slot >= 0
           && request.resource.data.slot <= 15
           && request.resource.data.yield == buildingIncome(bid, 1)
+          && request.resource.data.buff == buildingBuff(bid, 1)
           && request.resource.data.builtAt == request.time
+          && request.resource.data.lastYieldAt == request.time
           && !exists(/databases/$(database)/documents/users/$(uid)/buildings/$(bid))
           && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastBuildId == bid
           && getAfter(/databases/$(database)/documents/users/$(uid)).data.points
@@ -383,11 +445,12 @@ service cloud.firestore {
           /* 수확 — 마지막 수확 시각만 올린다 */
           (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastYieldAt'])
             && request.resource.data.lastYieldAt == request.time)
-          /* 단계 올리기 — level·yield·upgradedAt 셋만, 그 단계 도감 값과 같게 */
-          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['level','yield','upgradedAt'])
+          /* 단계 올리기 — level·yield·buff·upgradedAt 만, 그 단계 도감 값과 같게 */
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['level','yield','buff','upgradedAt'])
             && request.resource.data.level == resource.data.level + 1
             && request.resource.data.level <= 3
             && request.resource.data.yield == buildingIncome(bid, request.resource.data.level)
+            && request.resource.data.buff == buildingBuff(bid, request.resource.data.level)
             && request.resource.data.upgradedAt == request.time
             && getAfter(/databases/$(database)/documents/users/$(uid)).data.lastUpgradeId == bid
             && getAfter(/databases/$(database)/documents/users/$(uid)).data.points
@@ -419,9 +482,12 @@ service cloud.firestore {
         && request.resource.data.combinedOdds is number
         && request.resource.data.createdAt == request.time
         && request.resource.data.weekKey is string
-        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield'])
+        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield','homePct'])
         && (!('boost' in request.resource.data) || request.resource.data.boost is bool)
         && (!('shield' in request.resource.data) || request.resource.data.shield is bool)
+        /* 내 공터 배당 보너스(천분율) — 정산이 서버의 건물 기록과 대조해 이 값 이하로만 적용한다. */
+        && (!('homePct' in request.resource.data)
+            || (request.resource.data.homePct is int && request.resource.data.homePct >= 0 && request.resource.data.homePct <= 200))
         /* 한폴낙 방지권은 2픽 이상 조합 베팅에만 붙일 수 있다. */
         && (request.resource.data.get('shield', false) == false || request.resource.data.picks.size() >= 2)
         && !exists(/databases/$(database)/documents/bets/$(uid)/items/$(betId))

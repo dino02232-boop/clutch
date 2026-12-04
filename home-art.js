@@ -78,33 +78,31 @@
   /* ── 공터 배경 ───────────────────────────────────────────────
      밤의 빈 땅. 위에서부터: 밤하늘·별·달 → 먼 동네 실루엣 → 울타리 →
      흙바닥(자갈·잡초) → 가로등. 비어 있는 '지을 자리'는 화면(home.js)이
-     점선 판으로 얹는다. */
-  var VW = 92, VH = 58;
+     점선 판으로 얹는다. 세로로 긴 판(5:6)에 맞춰 92×110 격자로 그린다. */
+  var VW = 92, VH = 110;
+  var HORIZON = 55;
 
   function scene() {
     var g = new Grid(VW, VH, 'M');   // 밤하늘
-    var r = rng(20261204);
+    var r = rng(20261205);
 
-    /* 하늘 그라데이션 — 아래로 갈수록 조금 밝게. 딱 떨어지는 띠 대신
-       두 색을 섞어 찍어(디더링) 부드럽게 넘어가게 한다. */
+    /* 하늘 그라데이션 — 아래로 갈수록 조금 밝게. 두 색을 섞어 찍어(디더링) 부드럽게. */
     function band(y0, y1, a, b) {
       for (var yy = y0; yy < y1; yy++) {
         var t = (yy - y0) / Math.max(1, y1 - y0 - 1);
-        for (var xx = 0; xx < VW; xx++) {
-          g.px(xx, yy, r() < t ? b : a);
-        }
+        for (var xx = 0; xx < VW; xx++) g.px(xx, yy, r() < t ? b : a);
       }
     }
-    band(10, 19, 'M', 'm');
-    band(19, 27, 'm', 'n');
+    band(14, 36, 'M', 'm');
+    band(36, 52, 'm', 'n');
 
     /* 별 */
-    for (var i = 0; i < 26; i++) {
-      var sx = Math.floor(r() * VW), sy = Math.floor(r() * 18);
+    for (var i = 0; i < 40; i++) {
+      var sx = Math.floor(r() * VW), sy = Math.floor(r() * 34);
       g.px(sx, sy, r() > .82 ? 'Q' : 'e');
     }
     /* 달 — 동그란 픽셀 원에서 오른쪽 위를 하늘색으로 파먹는다 */
-    var mx = 74, my = 9, mr = 4;
+    var mx = 74, my = 16, mr = 5;
     for (var dy = -mr; dy <= mr; dy++) {
       for (var dx = -mr; dx <= mr; dx++) {
         if (dx * dx + dy * dy <= mr * mr) g.px(mx + dx, my + dy, 'Q');
@@ -112,23 +110,22 @@
     }
     for (var dy2 = -mr; dy2 <= mr; dy2++) {
       for (var dx2 = -mr; dx2 <= mr; dx2++) {
-        if ((dx2 + 2) * (dx2 + 2) + (dy2 + 2) * (dy2 + 2) <= mr * mr - 1) g.px(mx + dx2, my + dy2, 'n');
+        if ((dx2 + 3) * (dx2 + 3) + (dy2 + 3) * (dy2 + 3) <= mr * mr - 2) g.px(mx + dx2, my + dy2, 'n');
       }
     }
-    g.px(mx - 2, my + 1, 'e'); g.px(mx - 3, my + 2, 'e');
+    g.px(mx - 3, my + 2, 'e'); g.px(mx - 4, my + 3, 'e');
 
     /* 먼 동네 실루엣 (지평선 위) */
-    var BASE = 26;
-    var far = [[2, 5, 7], [8, 4, 5], [13, 6, 9], [20, 3, 4], [24, 7, 6], [32, 4, 8],
-               [37, 5, 5], [43, 8, 7], [52, 4, 6], [57, 6, 9], [64, 3, 4], [68, 5, 6],
-               [75, 7, 5], [83, 4, 8], [88, 5, 5]];
+    var BASE = HORIZON;
+    var far = [[2, 5, 9], [8, 4, 6], [13, 6, 12], [20, 3, 5], [24, 7, 8], [32, 4, 11],
+               [37, 5, 6], [43, 8, 9], [52, 4, 8], [57, 6, 12], [64, 3, 5], [68, 5, 8],
+               [75, 7, 6], [83, 4, 11], [88, 5, 6]];
     far.forEach(function (b) {
       var x = b[0], w = b[1], h = b[2];
       g.rect(x, BASE - h, w, h, 'm');
-      // 창문 몇 개만 켜 둔다
       for (var wy = BASE - h + 1; wy < BASE - 1; wy += 2) {
         for (var wx = x + 1; wx < x + w - 1; wx += 2) {
-          if (r() > .72) g.px(wx, wy, 'G');
+          if (r() > .7) g.px(wx, wy, 'G');
         }
       }
     });
@@ -136,34 +133,33 @@
 
     /* 울타리 — 기둥과 두 줄 철선 */
     for (var fx = 1; fx < VW; fx += 9) {
-      g.rect(fx, BASE - 4, 2, 5, 'z');
-      g.px(fx, BASE - 5, 'z');
+      g.rect(fx, BASE - 6, 2, 7, 'z');
+      g.px(fx, BASE - 7, 'z');
     }
-    g.hline(0, BASE - 3, VW, 'a');
-    g.hline(0, BASE - 1, VW, 'a');
+    g.hline(0, BASE - 5, VW, 'a');
+    g.hline(0, BASE - 2, VW, 'a');
 
     /* 흙바닥 */
     var GY = BASE + 1;
     g.rect(0, GY, VW, VH - GY, 'k');
     g.hline(0, GY, VW, 'A');
     g.hline(0, GY + 1, VW, 'h');
-    // 흙 텍스처 — 성기게 찍어 도트 결을 준다
     for (var ty = GY + 2; ty < VH; ty++) {
       for (var tx = 0; tx < VW; tx++) {
         var v = r();
-        if (v > .965) g.px(tx, ty, 'A');
-        else if (v > .94) g.px(tx, ty, 'h');
+        if (v > .968) g.px(tx, ty, 'A');
+        else if (v > .945) g.px(tx, ty, 'h');
       }
     }
     /* 흙길 — 살짝 밝은 띠 하나(가운데를 가로질러). 점선처럼 성기게 찍는다. */
     for (var px2 = 0; px2 < VW; px2++) {
-      var py2 = 45 + Math.round(Math.sin(px2 / 11) * 1.2);
+      var py2 = 84 + Math.round(Math.sin(px2 / 11) * 1.6);
       if (px2 % 3) g.px(px2, py2, 'h');
       if (px2 % 4 === 0) g.px(px2, py2 + 1, 'A');
     }
 
     /* 잡초 — 몇 군데 뭉치 */
-    [[3, 41], [17, 52], [30, 39], [48, 50], [66, 41], [80, 53], [88, 46], [58, 56]].forEach(function (w) {
+    [[3, 74], [17, 96], [30, 66], [48, 92], [66, 70], [80, 100], [88, 80], [58, 106], [24, 104]].forEach(function (w) {
       var wx = w[0], wy = w[1];
       g.px(wx, wy, 'l'); g.px(wx, wy - 1, 'L'); g.px(wx + 1, wy - 1, 'l');
       g.px(wx - 1, wy, 'l'); g.px(wx + 2, wy, 'l');
@@ -171,17 +167,16 @@
     });
 
     /* 가로등 — 왼쪽, 공터를 비춘다 */
-    var lx = 10;
-    g.vline(lx, 30, 16, 'f');
-    g.hline(lx - 1, 29, 4, 'f');
-    g.px(lx + 2, 30, 'f'); g.px(lx + 2, 31, 'o');
-    g.rect(lx - 1, 25, 5, 4, 'A');
-    g.rect(lx, 26, 3, 2, 'G');
-    // 빛 번짐
-    g.px(lx + 4, 27, 'o'); g.px(lx + 5, 28, 'o'); g.px(lx + 3, 29, 'o');
-    g.px(lx + 6, 30, 'o'); g.px(lx + 5, 31, 'o');
-    g.px(lx - 2, 27, 'o'); g.px(lx - 1, 28, 'o');
-    g.hline(lx - 2, 33, 9, 'A');
+    var lx = 9;
+    g.vline(lx, 58, 22, 'f');
+    g.hline(lx - 1, 57, 4, 'f');
+    g.px(lx + 2, 58, 'f'); g.px(lx + 2, 59, 'o');
+    g.rect(lx - 1, 51, 5, 5, 'A');
+    g.rect(lx, 52, 3, 3, 'G');
+    g.px(lx + 4, 54, 'o'); g.px(lx + 5, 55, 'o'); g.px(lx + 3, 57, 'o');
+    g.px(lx + 6, 58, 'o'); g.px(lx + 5, 60, 'o');
+    g.px(lx - 2, 54, 'o'); g.px(lx - 1, 56, 'o');
+    g.hline(lx - 3, 66, 9, 'A');
 
     return svg(g);
   }
@@ -549,7 +544,148 @@
     return g;
   }
 
-  var DRAW = { house: house, shop: shop, court: court, field: field, gym: gym, booth: booth };
+  /* 마당 — 텃밭 / 잔디마당 / 연못 정원 */
+  function yardDraw(g, lv) {
+    if (lv === 1) {
+      pad(g, 5, 14, 24, 6, 'l', 'L');
+      g.frame(6, 15, 22, 4, '4');
+      for (var x = 8; x < 27; x += 3) {
+        g.px(x, 16, 'L'); g.px(x, 17, 'L'); g.px(x + 1, 17, 't');
+      }
+      g.px(9, 13, 'f'); g.px(9, 14, 'f'); g.px(10, 14, 'e');   // 물조리개
+      fence(g, 5, 10, 24);
+      return g;
+    }
+    if (lv === 2) {
+      pad(g, 3, 14, 28, 6, 'L', 'l');
+      g.hline(4, 15, 26, 'l');
+      // 돗자리
+      g.rect(8, 16, 9, 3, 'Q'); g.rect(9, 17, 7, 1, 'F');
+      // 파라솔
+      g.vline(24, 8, 8, 'f');
+      g.rect(20, 6, 9, 2, 'E'); g.rect(22, 5, 5, 1, 'E');
+      g.px(20, 7, 'Q'); g.px(28, 7, 'Q');
+      // 의자 두 개
+      g.rect(14, 17, 2, 2, 'z'); g.rect(18, 17, 2, 2, 'z');
+      fence(g, 3, 10, 28);
+      return g;
+    }
+    pad(g, 2, 13, 30, 7, 'L', 'l');
+    // 연못
+    g.rect(9, 15, 14, 4, 'O');
+    g.rect(10, 15, 12, 1, 'v');
+    g.rect(12, 16, 3, 1, 'Q'); g.rect(17, 17, 2, 1, 'Q');
+    g.px(11, 17, 't'); g.px(20, 16, 't');
+    g.rect(8, 19, 16, 1, 'e');                                  // 돌
+    // 등불 두 개
+    [6, 27].forEach(function (lx) {
+      g.vline(lx, 11, 4, 'f');
+      g.rect(lx - 1, 9, 3, 2, 'G');
+    });
+    g.rect(25, 15, 4, 2, 'z');                                  // 벤치
+    fence(g, 2, 9, 30);
+    return g;
+  }
+
+  /* 응원석 — 깃발 / 북 / 서포터즈 스탠드 */
+  function standDraw(g, lv) {
+    if (lv === 1) {
+      pad(g, 7, 14, 20, 6, 'A', 'e');
+      g.rect(7, 15, 20, 1, 'Q');
+      stand(g, 8, 11, 18, 1, 41);
+      // 깃발
+      [10, 16, 22].forEach(function (fx) {
+        g.vline(fx, 7, 4, 'f');
+        g.px(fx + 1, 7, 'E'); g.px(fx + 2, 7, 'E'); g.px(fx + 1, 8, 'E');
+      });
+      return g;
+    }
+    if (lv === 2) {
+      pad(g, 4, 13, 26, 7, 'A', 'e');
+      g.rect(4, 14, 26, 1, 'Q');
+      stand(g, 5, 8, 24, 2, 52);
+      // 북
+      g.rect(15, 16, 5, 4, 'x'); g.hline(15, 16, 5, 'Q'); g.px(17, 17, 'Q');
+      // 깃발 띠
+      g.rect(4, 6, 26, 1, 'a');
+      [6, 12, 18, 24].forEach(function (fx) { g.rect(fx, 6, 2, 1, 'E'); });
+      return g;
+    }
+    pad(g, 2, 12, 30, 8, 'A', 'e');
+    g.rect(2, 13, 30, 1, 'Q');
+    stand(g, 3, 6, 28, 3, 63);
+    // 지붕
+    g.rect(1, 3, 32, 2, 'D');
+    for (var rx = 3; rx < 32; rx += 3) g.px(rx, 2, 'A');
+    // 서포터즈 깃발·현수막
+    g.rect(5, 15, 9, 2, 'E'); g.rect(6, 15, 7, 1, 'Q');
+    g.rect(20, 15, 9, 2, 'T'); g.rect(21, 15, 7, 1, 'l');
+    return g;
+  }
+
+  /* 라운지 — 벤치 / 카페 / VIP */
+  function loungeDraw(g, lv) {
+    if (lv === 1) {
+      pad(g, 8, 14, 18, 6, 'x', 'w');
+      g.rect(9, 15, 16, 1, 'e');
+      g.rect(10, 12, 6, 2, 'w'); g.rect(10, 11, 6, 1, 'z');   // 벤치
+      g.vline(22, 8, 7, 'f');                                  // 파라솔
+      g.rect(18, 6, 9, 2, 'T'); g.rect(20, 5, 5, 1, 'T');
+      g.rect(18, 16, 3, 3, 'Q');                               // 테이블
+      return g;
+    }
+    if (lv === 2) {
+      // 카페 건물 + 테라스
+      g.rect(6, 8, 22, 11, 'e');
+      g.rect(5, 6, 24, 2, 'Q');
+      for (var ax = 5; ax < 29; ax += 3) g.rect(ax, 6, 2, 2, 'E');   // 차양
+      g.rect(8, 10, 8, 5, 'O'); g.rect(8, 10, 8, 1, 'v');
+      g.rect(19, 10, 3, 4, 'G');                                // 전광판
+      g.rect(23, 11, 3, 8, 'K');                                // 문
+      g.rect(17, 15, 2, 1, 'z');
+      g.rect(19, 16, 1, 2, 'f');
+      g.rect(4, 19, 26, 1, 'D');
+      return g;
+    }
+    // VIP — 유리 라운지
+    g.rect(3, 7, 28, 12, 'e');
+    g.rect(2, 5, 30, 2, 'A');
+    g.rect(4, 8, 26, 7, 'O');
+    for (var vx = 6; vx < 30; vx += 4) g.vline(vx, 8, 7, 'Q');
+    g.rect(4, 8, 26, 1, 'v');
+    g.px(8, 11, 'G'); g.px(14, 12, 'G'); g.px(20, 11, 'G');     // 사람·불빛
+    g.rect(4, 15, 26, 4, 'Q');
+    g.rect(8, 16, 8, 3, 'x'); g.rect(19, 16, 8, 3, 'x');        // 소파
+    g.rect(3, 19, 28, 1, 'D');
+    g.rect(12, 4, 8, 1, 'G');                                    // 간판
+    return g;
+  }
+
+  /* 동상 — 1억 달성 기념비. 공터 가운데에 세운다(34×20 격자, 바닥 정렬). */
+  function monument(g) {
+    g.rect(11, 17, 12, 2, 'e');            // 받침
+    g.rect(12, 16, 10, 1, 'Q');
+    g.rect(13, 13, 8, 3, 'A');             // 대좌
+    g.rect(14, 14, 6, 1, 'Q');
+    // 사람(동상)
+    g.rect(15, 6, 4, 2, 'Q');              // 머리
+    g.rect(15, 8, 4, 3, 'e');              // 몸
+    g.px(14, 8, 'e'); g.px(19, 8, 'e');    // 팔
+    g.rect(15, 11, 1, 2, 'e'); g.rect(18, 11, 1, 2, 'e');
+    // 트로피를 든 손
+    g.rect(19, 5, 2, 2, 'G');
+    g.px(19, 7, 'o'); g.px(20, 7, 'o');
+    // 빛
+    g.px(12, 4, 'G'); g.px(22, 3, 'G'); g.px(13, 2, 'X'); g.px(21, 6, 'X');
+    return g;
+  }
+
+  var DRAW = {
+    house: house, shop: shop, court: court, field: field, gym: gym, booth: booth,
+    yard: yardDraw, stand: standDraw, lounge: loungeDraw
+  };
+
+  function monumentSprite() { var g = g0(); monument(g); return svg(g); }
 
   function sprite(id, level) {
     var fn = DRAW[id];
@@ -562,6 +698,7 @@
   window.VERSUS_HOME_ART = {
     scene: scene,
     sprite: sprite,
+    monument: monumentSprite,
     VIEW: { w: VW, h: VH }
   };
 })();
