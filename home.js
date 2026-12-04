@@ -160,10 +160,14 @@
     }
   }
 
-  function cardMeta(b) {
-    var inc = H.incomeOf(b.id, b.level);
+  /* 카드 한 줄 — 지금 단계의 하루 수익과 '회수 며칠'.
+     아직 안 지었으면 그 단계(Lv1)를 지을 때의 회수 기간, 지었으면 다음 단계로 올릴 때의
+     회수 기간을 적는다(카드에서 바로 결정하는 숫자). */
+  function cardMeta(id, level, built) {
+    var inc = H.incomeOf(id, level);
     var t = '하루 <b>+' + fmt(inc) + 'P</b>';
-    if (b.level < H.MAX_LEVEL) t += ' · 회수 ' + H.paybackDays(b.id, b.level + 1) + '일';
+    var target = built ? level + 1 : level;
+    if (target <= H.MAX_LEVEL) t += ' · 회수 ' + H.paybackDays(id, target) + '일';
     return t;
   }
 
@@ -196,11 +200,11 @@
         '<div class="hb-txt">' +
           '<span class="hb-kind">' + esc(def.kind) + (b ? ' · LV' + lv : '') + '</span>' +
           '<span class="hb-name">' + esc(H.levelName(def.id, lv)) + '</span>' +
-          '<span class="hb-meta">' + cardMeta({ id: def.id, level: lv }) + '</span>' +
+          '<span class="hb-meta">' + cardMeta(def.id, lv, !!b) + '</span>' +
         '</div>' +
         '<div class="hb-act">' +
           '<button type="button" class="hb-btn' + (b && !next ? ' ghost' : '') + '" ' +
-            'data-build="' + esc(def.id) + '"' + (can ? '' : ' disabled') + '>' + btn + '</button>' +
+            'data-build="' + esc(def.id) + '"' + ((!S.me || can) ? '' : ' disabled') + '>' + btn + '</button>' +
           cost +
         '</div>' +
       '</div>');
@@ -349,6 +353,7 @@
     if (!H.claimReady(b)) return 0;
     var uref = userRef(), ref = buildingRef(id);
     var gained = 0;
+    try {
     await db.runTransaction(async function (tx) {
       var u = await tx.get(uref);
       var bd = await tx.get(ref);
@@ -363,6 +368,24 @@
       tx.update(ref, { lastYieldAt: firebase.firestore.FieldValue.serverTimestamp() });
       tx.update(uref, { points: pts + gained, lastClaimId: id });
     });
+    } catch (e) {
+      /* 거절이 '규칙 미게시'인지 '아직 24시간이 안 됨'인지 가른다 —
+         기기 시계가 서버보다 앞서 있으면 화면은 수확 가능으로 보이는데 서버가 막는다.
+         그때는 건물의 마지막 수확 시각을 다시 읽어 시간 안내로 바꿔 준다. */
+      var code = String((e && (e.code || (e.error && e.error.code))) || '');
+      if (/permission|denied|insufficient/i.test(code)) {
+        try {
+          var fresh = await ref.get();
+          var fv = (fresh.exists && fresh.data()) || {};
+          if (fv.lastYieldAt && !H.claimReady({ lastYieldAt: fv.lastYieldAt })) {
+            throw Object.assign(new Error('아직 수확 시간이 아닙니다. 기기 시각이 서버와 다를 수 있어요.'), { friendly: 1 });
+          }
+        } catch (inner) {
+          if (inner && inner.friendly) throw inner;
+        }
+      }
+      throw e;
+    }
     return gained;
   }
 
