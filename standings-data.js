@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-04T15:27:49+09:00
+   생성 시각(기준): 2026-12-04T17:59:01+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-04T15:27:49+09:00",
+  "updated": "2026-12-04T17:59:01+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -574,14 +574,14 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 20,
-              "name": "Leif Davis",
-              "id": "283086",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/283086.png",
-              "team": "입스위치 타운",
-              "teamAbbr": "IPS",
-              "value": 3.0,
-              "display": "3골",
-              "played": 13
+              "name": "Rodrigo Muniz",
+              "id": "301525",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/301525.png",
+              "team": "풀럼",
+              "teamAbbr": "FUL",
+              "value": 4.0,
+              "display": "4골",
+              "played": 11
             }
           ]
         },
@@ -791,17 +791,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 19,
-              "name": "Iliman Ndiaye",
-              "id": "268641",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/268641.png",
-              "team": "맨체스터 시티",
-              "teamAbbr": "MNC",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 11
-            },
-            {
-              "rank": 20,
               "name": "Andy Robertson",
               "id": "104943",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/104943.png",
@@ -809,7 +798,18 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "TOT",
               "value": 3.0,
               "display": "3도움",
-              "played": 11
+              "played": 12
+            },
+            {
+              "rank": 20,
+              "name": "Mohammed Kudus",
+              "id": "266599",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/266599.png",
+              "team": "토트넘 홋스퍼",
+              "teamAbbr": "TOT",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 12
             }
           ]
         }
