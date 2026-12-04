@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-05T06:43:31+09:00",
+  updatedAt: "2026-12-05T07:36:43+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20519,6 +20519,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "볼로냐 1-0 로마: 가스페리니의 팀은 세리에 A 정상에 도달할 기회를 놓쳤습니다.",
+              "description": "로마는 금요일에 세리에 A 정상에 오를 수 있었지만 도니엘 말렌이 페널티킥을 놓치면서 복귀에 실패했습니다.",
+              "titleEn": "Bologna 1-0 Roma: Gasperini's side miss chance to reach Serie A summit",
+              "descriptionEn": "Roma could have finished Friday on top of Serie A, but they failed to mount a comeback, with Donyell Malen missing a penalty.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/16el3qp90dvif1kqykl9vgqp9j-bologna-1-0-roma-gasperinis-side-miss-chance-reach-serie-summit",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-04T22:01:28Z"
+            },
             "playerOfTheMatch": {
               "name": "Łukasz Skorupski",
               "teamEn": "Bologna",
@@ -20652,6 +20663,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 알라베스가 9위(승점 19, 득실 +1)로 중위권, 에스파뇰이 11위(승점 16, 득실 0)로 중위권입니다. 홈에서 알라베스는 4승 1무 2패, 원정에서 에스파뇰은 3승 1무 3패이고, 최근 5경기는 알라베스 4승 1무, 에스파뇰 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 2.4골, 평균 실점은 2.4골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -20765,7 +20793,93 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Clemens Riedel",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Hernández",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roberto Fernández",
+                    "rating": 7.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Edu Expósito",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Santiago",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pere Milla",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vanja Drkušić",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Fortuño",
+                    "rating": 7.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pol Lozano",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gabriel Moscardo",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Omar El Hilali",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jofre Carreras",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marcos Fernández",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Tyrhys Dolan",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "ALA",
@@ -20883,7 +20997,93 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Toni Martínez",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Pérez",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nahuel Tenaglia",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abderrahman Rebbach",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Boyé",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Denis Suárez",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Sivera",
+                    "rating": 6.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mariano Díaz",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ander Guevara",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Antonio Blanco",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonny Otto",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ville Koski",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Ibáñez",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssef Enríquez",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -20928,6 +21128,37 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868151,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Javi Hernández",
+              "teamEn": "Espanyol",
+              "team": "에스파뇰",
+              "side": "away",
+              "rating": 8.1
+            },
+            "carry": {
+              "name": "Clemens Riedel",
+              "team": "에스파뇰",
+              "side": "away",
+              "tag": "top",
+              "line": "Clemens Riedel의 평점 8.1이 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
+              "facts": [
+                "평점 8.1",
+                "골 1",
+                "유효슈팅 1",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.1,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 1,
+              "chancesCreated": 0
+            }
           }
         },
         {
