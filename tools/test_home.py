@@ -160,13 +160,9 @@ class HomeCatalog(unittest.TestCase):
         self.assertLessEqual(fast, 14, '매일 접속 졸업이 너무 느리다: %d일' % fast)
         self.assertLessEqual(normal, 30, '3일마다 접속 졸업이 한 달을 넘는다: %d일' % normal)
 
-    def test_house_is_unique(self):
-        """집은 한 채만 — 건물 문서 id 가 곧 종류라 규칙의 !exists 가 두 번째 집을 막는다."""
-        rules = rules_src()
-        self.assertIn("!exists(/databases/$(database)/documents/users/$(uid)/buildings/$(bid))", rules)
-        js = read('home.js')
-        self.assertIn("id === 'house' && S.buildings.house", js)
-        self.assertIn('집은 한 채만 지을 수 있어요', js)
+    def test_building_doc_is_one_per_type_for_now(self):
+        """지금은 건물 문서 id 가 곧 종류 — 종류마다 1채. 여러 채(격자 footprint)는 다음 조각에서."""
+        self.assertIn("!exists(/databases/$(database)/documents/users/$(uid)/buildings/$(bid))", rules_src())
 
     def test_rules_tables_match_catalog(self):
         price = rules_table('buildingPrice')

@@ -356,13 +356,10 @@
     var owned = S.buildings[def.id];
     var buffTxt = '<b>' + pctSign(lv1.buff) + '</b>';
     var incTxt = lv1.income ? ' <i>하루 +' + fmt(lv1.income) + 'P</i>' : '';
-    var isHouseTaken = def.id === 'house' && !!S.buildings.house;
     var right = owned
       ? '<span class="bc-owned">지음 · Lv' + owned.level + '</span>'
-      : isHouseTaken
-        ? '<span class="bc-owned">한 채만</span>'
-        : '<span class="bc-cost">' + fmt(lv1.price) + 'P</span>';
-    return '<button type="button" class="hs-bcard' + (owned ? ' is-owned' : '') + (isHouseTaken && !owned ? ' is-locked' : '') + '" data-pick="' + esc(def.id) + '"' +
+      : '<span class="bc-cost">' + fmt(lv1.price) + 'P</span>';
+    return '<button type="button" class="hs-bcard' + (owned ? ' is-owned' : '') + '" data-pick="' + esc(def.id) + '"' +
       (owned || busyBuild ? '' : '') + '>' +
       '<span class="bc-art">' + ART.sprite(def.id, owned ? owned.level : 1) + '</span>' +
       '<span class="bc-main">' +
@@ -918,7 +915,6 @@
       var pick = t.closest('[data-pick]');
       if (pick) {
         var id = pick.getAttribute('data-pick');
-        if (id === 'house' && S.buildings.house) { banner('집은 한 채만 지을 수 있어요.'); return; }
         if (S.buildings[id]) { S.sheet = { type: 'building', id: id }; renderSheet(); }
         else if (S.sheet && S.sheet.type === 'zone') build(id, S.sheet.slot);
         else if (S.sheet && S.sheet.type === 'zone-full') banner('이 구역은 자리가 다 찼어요. 지은 건물을 눌러 올려 주세요.');
