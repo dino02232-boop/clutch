@@ -178,7 +178,13 @@
     }
     var chip = $('lotChip');
     if (chip) {
-      chip.innerHTML = '총 배당 <b>' + pctSign(sum.buff) + '</b>';
+      var next = '총 배당 <b>' + pctSign(sum.buff) + '</b>';
+      if (chip.innerHTML !== next) {
+        chip.innerHTML = next;
+        chip.classList.remove('is-up');
+        void chip.offsetWidth;
+        chip.classList.add('is-up');
+      }
       chip.classList.toggle('is-zero', !sum.buff);
     }
     var hint = $('lotHint');
@@ -263,7 +269,14 @@
   }
   function renderPoints() {
     var el = $('homePts');
-    if (el) el.textContent = S.me ? fmt(S.points) + 'P' : '로그인하면 100,000P';
+    if (!el) return;
+    var txt = S.me ? fmt(S.points) + 'P' : '로그인하면 100,000P';
+    if (el.textContent !== txt) {
+      el.textContent = txt;
+      el.classList.remove('is-pop');
+      void el.offsetWidth;                 // 애니메이션 다시 트리거
+      el.classList.add('is-pop');
+    }
   }
 
   /* ── 시트 ─────────────────────────────────────────────────── */
@@ -354,7 +367,10 @@
             (ready ? '지금 수확 +' + fmt(amount) + 'P' : '아직 받을 게 없어요') + '</button>'
         : '') +
       (next
-        ? '<button type="button" class="hs-up" id="hsUp"' + (S.me && S.points >= next.price && !S.busy ? '' : ' disabled') + '>' +
+        ? '<div class="hs-prog"><span>다음 단계까지</span><b>' +
+            (S.me ? (S.points >= next.price ? '지을 수 있어요' : '+' + fmt(next.price - S.points) + 'P') : fmt(next.price) + 'P') +
+            '</b><i style="width:' + Math.max(3, Math.min(100, Math.round((S.points / next.price) * 100))) + '%"></i></div>' +
+          '<button type="button" class="hs-up" id="hsUp"' + (S.me && S.points >= next.price && !S.busy ? '' : ' disabled') + '>' +
             esc(next.name) + '로 올리기 · ' + fmt(next.price) + 'P' +
             '<small>배당 ' + pctSign(next.buff) + (next.income ? ' · 하루 +' + fmt(next.income) + 'P' : '') + ' · 회수 ' +
             (next.income ? H.paybackDays(sh.id, b.level + 1) + '일' : '—') + '</small></button>'
