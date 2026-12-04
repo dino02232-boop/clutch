@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-04T17:59:01+09:00
+   생성 시각(기준): 2026-12-04T21:30:48+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-04T17:59:01+09:00",
+  "updated": "2026-12-04T21:30:48+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6058,9 +6058,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 28.421053,
+              "value": 28.45,
               "display": "28.4점",
-              "played": 19
+              "played": 20
             },
             {
               "rank": 5,
@@ -6108,28 +6108,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "name": "Anthony Davis",
-              "id": "6583",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
-              "team": "워싱턴 위저즈",
-              "teamAbbr": "WSH",
-              "value": 25.277779,
-              "display": "25.3점",
-              "played": 18
-            },
-            {
-              "rank": 10,
-              "name": "Donovan Mitchell",
-              "id": "3908809",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png",
-              "team": "클리블랜드 캐벌리어스",
-              "teamAbbr": "CLE",
-              "value": 25.2,
-              "display": "25.2점",
-              "played": 20
-            },
-            {
-              "rank": 11,
               "name": "Tyrese Maxey",
               "id": "4431678",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
@@ -6140,7 +6118,18 @@ window.CLUTCH_STANDINGS = {
               "played": 22
             },
             {
-              "rank": 12,
+              "rank": 10,
+              "name": "Donovan Mitchell",
+              "id": "3908809",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png",
+              "team": "클리블랜드 캐벌리어스",
+              "teamAbbr": "CLE",
+              "value": 25.047619,
+              "display": "25.0점",
+              "played": 21
+            },
+            {
+              "rank": 11,
               "name": "Darius Acuff Jr.",
               "id": "5142620",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
@@ -6149,6 +6138,17 @@ window.CLUTCH_STANDINGS = {
               "value": 25.047619,
               "display": "25.0점",
               "played": 21
+            },
+            {
+              "rank": 12,
+              "name": "Anthony Davis",
+              "id": "6583",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
+              "team": "워싱턴 위저즈",
+              "teamAbbr": "WSH",
+              "value": 24.947369,
+              "display": "24.9점",
+              "played": 19
             },
             {
               "rank": 13,
@@ -6207,6 +6207,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 18,
+              "name": "Deni Avdija",
+              "id": "4683021",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
+              "team": "포틀랜드 트레일블레이저스",
+              "teamAbbr": "POR",
+              "value": 23.9,
+              "display": "23.9점",
+              "played": 20
+            },
+            {
+              "rank": 19,
               "name": "Austin Reaves",
               "id": "4066457",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
@@ -6215,17 +6226,6 @@ window.CLUTCH_STANDINGS = {
               "value": 23.8125,
               "display": "23.8점",
               "played": 16
-            },
-            {
-              "rank": 19,
-              "name": "Deni Avdija",
-              "id": "4683021",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
-              "team": "포틀랜드 트레일블레이저스",
-              "teamAbbr": "POR",
-              "value": 23.736841,
-              "display": "23.7점",
-              "played": 19
             },
             {
               "rank": 20,
@@ -6275,9 +6275,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 12.842105,
+              "value": 12.85,
               "display": "12.8리바운드",
-              "played": 19
+              "played": 20
             },
             {
               "rank": 4,
@@ -6297,9 +6297,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
               "team": "포틀랜드 트레일블레이저스",
               "teamAbbr": "POR",
-              "value": 11.333333,
-              "display": "11.3리바운드",
-              "played": 21
+              "value": 11.454545,
+              "display": "11.5리바운드",
+              "played": 22
             },
             {
               "rank": 6,
@@ -6347,6 +6347,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 10,
+              "name": "Anthony Davis",
+              "id": "6583",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
+              "team": "워싱턴 위저즈",
+              "teamAbbr": "WSH",
+              "value": 10.315789,
+              "display": "10.3리바운드",
+              "played": 19
+            },
+            {
+              "rank": 11,
               "name": "Rudy Gobert",
               "id": "3032976",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
@@ -6355,17 +6366,6 @@ window.CLUTCH_STANDINGS = {
               "value": 10.238095,
               "display": "10.2리바운드",
               "played": 21
-            },
-            {
-              "rank": 11,
-              "name": "Anthony Davis",
-              "id": "6583",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
-              "team": "워싱턴 위저즈",
-              "teamAbbr": "WSH",
-              "value": 10.111111,
-              "display": "10.1리바운드",
-              "played": 18
             },
             {
               "rank": 12,
@@ -6418,9 +6418,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png",
               "team": "클리블랜드 캐벌리어스",
               "teamAbbr": "CLE",
-              "value": 8.555555,
-              "display": "8.6리바운드",
-              "played": 18
+              "value": 8.736842,
+              "display": "8.7리바운드",
+              "played": 19
             },
             {
               "rank": 17,
@@ -6429,9 +6429,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 8.4,
-              "display": "8.4리바운드",
-              "played": 20
+              "value": 8.619047,
+              "display": "8.6리바운드",
+              "played": 21
             },
             {
               "rank": 18,
@@ -6481,12 +6481,23 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
               "team": "시카고 불스",
               "teamAbbr": "CHI",
-              "value": 9.368421,
-              "display": "9.4어시스트",
-              "played": 19
+              "value": 9.15,
+              "display": "9.2어시스트",
+              "played": 20
             },
             {
               "rank": 2,
+              "name": "Davion Mitchell",
+              "id": "4278053",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278053.png",
+              "team": "마이애미 히트",
+              "teamAbbr": "MIA",
+              "value": 8.904762,
+              "display": "8.9어시스트",
+              "played": 21
+            },
+            {
+              "rank": 3,
               "name": "Nikola Jokic",
               "id": "3112335",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
@@ -6497,26 +6508,15 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 3,
+              "rank": 4,
               "name": "Trae Young",
               "id": "4277905",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png",
               "team": "워싱턴 위저즈",
               "teamAbbr": "WSH",
-              "value": 8.761905,
+              "value": 8.818182,
               "display": "8.8어시스트",
-              "played": 21
-            },
-            {
-              "rank": 4,
-              "name": "Davion Mitchell",
-              "id": "4278053",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278053.png",
-              "team": "마이애미 히트",
-              "teamAbbr": "MIA",
-              "value": 8.75,
-              "display": "8.8어시스트",
-              "played": 20
+              "played": 22
             },
             {
               "rank": 5,
@@ -6663,17 +6663,28 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 18,
+              "name": "James Harden",
+              "id": "3992",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
+              "team": "클리블랜드 캐벌리어스",
+              "teamAbbr": "CLE",
+              "value": 6.4,
+              "display": "6.4어시스트",
+              "played": 20
+            },
+            {
+              "rank": 19,
               "name": "Keyonte George",
               "id": "4433627",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
               "team": "유타 재즈",
               "teamAbbr": "UTAH",
-              "value": 6.4761906,
-              "display": "6.5어시스트",
-              "played": 21
+              "value": 6.318182,
+              "display": "6.3어시스트",
+              "played": 22
             },
             {
-              "rank": 19,
+              "rank": 20,
               "name": "Jamal Shead",
               "id": "4432241",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
@@ -6682,17 +6693,6 @@ window.CLUTCH_STANDINGS = {
               "value": 6.285714,
               "display": "6.3어시스트",
               "played": 21
-            },
-            {
-              "rank": 20,
-              "name": "James Harden",
-              "id": "3992",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
-              "team": "클리블랜드 캐벌리어스",
-              "teamAbbr": "CLE",
-              "value": 6.263158,
-              "display": "6.3어시스트",
-              "played": 19
             }
           ]
         }
@@ -6730,15 +6730,15 @@ window.CLUTCH_STANDINGS = {
               "team": "삼성화재",
               "abbr": "SAM",
               "logo": "https://cdn.kovo.co.kr/emblems/bluefangs.svg",
-              "played": 8,
+              "played": 9,
               "win": 6,
               "draw": null,
-              "loss": 2,
+              "loss": 3,
               "diff": null,
               "points": 17,
               "pct": null,
               "gb": null,
-              "sets": "20-11",
+              "sets": "20-14",
               "zone": null
             },
             {
@@ -6810,15 +6810,15 @@ window.CLUTCH_STANDINGS = {
               "team": "KB손해보험",
               "abbr": "KB",
               "logo": "https://cdn.kovo.co.kr/emblems/stars.svg",
-              "played": 8,
-              "win": 1,
+              "played": 9,
+              "win": 2,
               "draw": null,
               "loss": 7,
               "diff": null,
-              "points": 2,
+              "points": 5,
               "pct": null,
               "gb": null,
-              "sets": "9-23",
+              "sets": "12-23",
               "zone": null
             }
           ]
@@ -6879,15 +6879,15 @@ window.CLUTCH_STANDINGS = {
               "team": "흥국생명",
               "abbr": "HUN",
               "logo": "https://cdn.kovo.co.kr/emblems/pinkspiders.svg",
-              "played": 8,
-              "win": 3,
+              "played": 9,
+              "win": 4,
               "draw": null,
               "loss": 5,
               "diff": null,
-              "points": 9,
+              "points": 12,
               "pct": null,
               "gb": null,
-              "sets": "11-16",
+              "sets": "14-16",
               "zone": null
             },
             {
@@ -6927,15 +6927,15 @@ window.CLUTCH_STANDINGS = {
               "team": "SOOP",
               "abbr": "SOOP",
               "logo": "https://cdn.kovo.co.kr/emblems/soopers.svg",
-              "played": 8,
+              "played": 9,
               "win": 1,
               "draw": null,
-              "loss": 7,
+              "loss": 8,
               "diff": null,
               "points": 4,
               "pct": null,
               "gb": null,
-              "sets": "9-21",
+              "sets": "9-24",
               "zone": null
             }
           ]
