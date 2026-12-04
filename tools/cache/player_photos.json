@@ -9,6 +9,15 @@
    "espnId": "338854",
    "checked": "2026-11-20T23:23:22+09:00"
   },
+  "adam hlozek": {
+   "name": "Adam Hlozek",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Adam_Hlo%C5%BEek%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%282%29_%28cropped%29.jpg/120px-Adam_Hlo%C5%BEek%2C_2022-07-31%2C_Saisoner%C3%B6ffnung_Bayer_04%2C_Leverkusen_%282%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Adam Hložek",
+   "espnId": "292169",
+   "checked": "2026-12-05T06:17:15+09:00"
+  },
   "adam wharton": {
    "name": "Adam Wharton",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Fredrikstad_Fotballklubb_v_Crystal_Palace_FC%2C_28_August_2025_B06_%28cropped%29.jpg/120px-Fredrikstad_Fotballklubb_v_Crystal_Palace_FC%2C_28_August_2025_B06_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -270,6 +279,15 @@
    "espnId": "310452",
    "checked": "2026-11-20T23:26:16+09:00"
   },
+  "armando gonzález": {
+   "name": "Armando González",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ff6mdb1780286472.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": null,
+   "espnId": "376110",
+   "checked": "2026-12-05T06:17:21+09:00"
+  },
   "armando obispo": {
    "name": "Armando Obispo",
    "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F245918.png&w=120&h=120&scale=crop",
@@ -279,6 +297,15 @@
    "espnId": "245918",
    "checked": "2026-11-20T23:32:09+09:00"
   },
+  "artur serobyan": {
+   "name": "Artur Serobyan",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Artur_Serobyan%2C_Balazs_Toth_YantsImages_-_Asatur_Yesayants_602_%28cropped%29.jpg/120px-Artur_Serobyan%2C_Balazs_Toth_YantsImages_-_Asatur_Yesayants_602_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Artur Serobyan",
+   "espnId": "305632",
+   "checked": "2026-12-05T06:17:17+09:00"
+  },
   "ayoze pérez": {
    "name": "Ayoze Pérez",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ayoze_Perez_20150710.jpg/120px-Ayoze_Perez_20150710.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -287,6 +314,15 @@
    "title": "Ayoze Pérez",
    "espnId": "192133",
    "checked": "2026-11-20T23:32:22+09:00"
+  },
+  "bartosz mazurek": {
+   "name": "Bartosz Mazurek",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/FC_Red_Bull_Salzburg_gegen_TSV_Hartberg_%28Bundesliga_2026-27_Erste_Runde%29_53.jpg/120px-FC_Red_Bull_Salzburg_gegen_TSV_Hartberg_%28Bundesliga_2026-27_Erste_Runde%29_53.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Bartosz Mazurek",
+   "espnId": "375380",
+   "checked": "2026-12-05T06:17:35+09:00"
   },
   "besfort zeneli": {
    "name": "Besfort Zeneli",
@@ -1143,6 +1179,15 @@
    "espnId": "241032",
    "checked": "2026-11-26T09:25:20+09:00"
   },
+  "jhon durán": {
+   "name": "Jhon Durán",
+   "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F285629.png&w=120&h=120&scale=crop",
+   "src": "espn",
+   "conf": "espn",
+   "title": null,
+   "espnId": "285629",
+   "checked": "2026-12-05T06:17:30+09:00"
+  },
   "joaquin seys": {
    "name": "Joaquin Seys",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg/120px-Joaquin_Seys_Belgium_v_USA_6_July_2026-033.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1187,6 +1232,15 @@
    "title": "Jon Ander Olasagasti",
    "espnId": "317784",
    "checked": "2026-11-20T23:31:32+09:00"
+  },
+  "jonatan brunes": {
+   "name": "Jonatan Brunes",
+   "photo": null,
+   "src": "none",
+   "conf": "",
+   "title": null,
+   "espnId": "312933",
+   "checked": "2026-12-05T06:17:37+09:00"
   },
   "jonathan burkardt": {
    "name": "Jonathan Burkardt",
@@ -1322,6 +1376,15 @@
    "title": "Kai Havertz",
    "espnId": "231182",
    "checked": "2026-12-01T06:17:14+09:00"
+  },
+  "kamil jozwiak": {
+   "name": "Kamil Jozwiak",
+   "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F235672.png&w=120&h=120&scale=crop",
+   "src": "espn",
+   "conf": "espn",
+   "title": null,
+   "espnId": "235672",
+   "checked": "2026-12-05T06:17:18+09:00"
   },
   "kasper jørgensen": {
    "name": "Kasper Jørgensen",
@@ -1521,6 +1584,24 @@
    "espnId": "297220",
    "checked": "2026-11-20T23:28:45+09:00"
   },
+  "louis patris": {
+   "name": "Louis Patris",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Louis_Patris_Union_Saint-Gilloise_2026.jpg/120px-Louis_Patris_Union_Saint-Gilloise_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Louis Patris",
+   "espnId": "306031",
+   "checked": "2026-12-05T06:17:34+09:00"
+  },
+  "lubomir satka": {
+   "name": "Lubomir Satka",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%C3%87ift-%C5%A0atka-K%C4%B1l%C4%B1n%C3%A7_%28%C5%A0atka_cropped%29.jpg/120px-%C3%87ift-%C5%A0atka-K%C4%B1l%C4%B1n%C3%A7_%28%C5%A0atka_cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Ľubomír Šatka",
+   "espnId": "204701",
+   "checked": "2026-12-05T06:17:23+09:00"
+  },
   "luca weinhandl": {
    "name": "Luca Weinhandl",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Luca_Weinhandl_39_SK_Sturm_Graz_20260805_%284%29_%28cropped%29.JPG/120px-Luca_Weinhandl_39_SK_Sturm_Graz_20260805_%284%29_%28cropped%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1547,6 +1628,15 @@
    "title": null,
    "espnId": "319296",
    "checked": "2026-11-20T23:32:00+09:00"
+  },
+  "luis palma": {
+   "name": "Luis Palma",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Celtic-20240722-056_%28cropped%29.jpg/120px-Celtic-20240722-056_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Luis Palma",
+   "espnId": "133852",
+   "checked": "2026-12-05T06:17:31+09:00"
   },
   "luis suárez": {
    "name": "Luis Suárez",
@@ -1971,6 +2061,15 @@
    "espnId": "258158",
    "checked": "2026-11-20T23:29:07+09:00"
   },
+  "nilson angulo": {
+   "name": "Nilson Angulo",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Nilson_Angulo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-32.jpg/120px-Nilson_Angulo_Cote_D%27Ivoire_v_Ecuador_14_June_2026-32.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Nilson Angulo",
+   "espnId": "318090",
+   "checked": "2026-12-05T06:17:27+09:00"
+  },
   "noah sadiki": {
    "name": "Noah Sadiki",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Noah_Sadiki_05092026_%283%29.jpg/120px-Noah_Sadiki_05092026_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1997,6 +2096,15 @@
    "title": "Oli McBurnie",
    "espnId": "193010",
    "checked": "2026-11-20T23:26:51+09:00"
+  },
+  "omari hutchinson": {
+   "name": "Omari Hutchinson",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Omari_Hutchinson%2C_Ipswich_Town.jpg/120px-Omari_Hutchinson%2C_Ipswich_Town.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Omari Hutchinson",
+   "espnId": "322771",
+   "checked": "2026-12-05T06:17:25+09:00"
   },
   "oumar diakité": {
    "name": "Oumar Diakité",
@@ -2150,6 +2258,15 @@
    "title": null,
    "espnId": "287830",
    "checked": "2026-11-26T09:22:48+09:00"
+  },
+  "remo freuler": {
+   "name": "Remo Freuler",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/RemoFreuler.jpg/120px-RemoFreuler.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Remo Freuler",
+   "espnId": "152600",
+   "checked": "2026-12-05T06:17:22+09:00"
   },
   "ricardo mangas": {
    "name": "Ricardo Mangas",
@@ -2421,6 +2538,15 @@
    "espnId": "310419",
    "checked": "2026-11-20T23:31:54+09:00"
   },
+  "svetoslav vutsov": {
+   "name": "Svetoslav Vutsov",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Svetoslav_Vutsov_in_Levsli.jpg/120px-Svetoslav_Vutsov_in_Levsli.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Svetoslav Vutsov",
+   "espnId": "326583",
+   "checked": "2026-12-05T06:17:32+09:00"
+  },
   "svit seslar": {
    "name": "Svit Seslar",
    "photo": null,
@@ -2502,6 +2628,15 @@
    "espnId": "323113",
    "checked": "2026-11-23T06:13:58+09:00"
   },
+  "tim lemperle": {
+   "name": "Tim Lemperle",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_%28DFB-Pokal%29_by_Sandro_Halank%E2%80%93100.jpg/120px-2021-08-08_FC_Carl_Zeiss_Jena_gegen_1._FC_K%C3%B6ln_%28DFB-Pokal%29_by_Sandro_Halank%E2%80%93100.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Tim Lemperle",
+   "espnId": "303792",
+   "checked": "2026-12-05T06:17:15+09:00"
+  },
   "tobias guddal": {
    "name": "Tobias Guddal",
    "photo": null,
@@ -2510,6 +2645,15 @@
    "title": "Tobias Guddal",
    "espnId": "382244",
    "checked": "2026-11-26T09:25:33+09:00"
+  },
+  "tymur tutierov": {
+   "name": "Tymur Tutierov",
+   "photo": null,
+   "src": "none",
+   "conf": "",
+   "title": null,
+   "espnId": "387460",
+   "checked": "2026-12-05T06:17:27+09:00"
   },
   "tyrick mitchell": {
    "name": "Tyrick Mitchell",
@@ -2683,5 +2827,5 @@
    "checked": "2026-11-20T23:22:31+09:00"
   }
  },
- "updatedAt": "2026-12-04T08:33:18+09:00"
+ "updatedAt": "2026-12-05T06:18:49+09:00"
 }
