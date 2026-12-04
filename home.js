@@ -84,7 +84,8 @@
   function nextText(ms) {
     var left = ms - Date.now();
     if (left <= 0) return '지금';
-    var h = Math.floor(left / 3600000), m = Math.round((left % 3600000) / 60000);
+    var mins = Math.max(1, Math.round(left / 60000));   // 분으로 먼저 반올림해야 '60분'이 안 나온다
+    var h = Math.floor(mins / 60), m = mins % 60;
     if (h <= 0) return m + '분 뒤';
     return h + '시간' + (m ? ' ' + m + '분' : '') + ' 뒤';
   }
