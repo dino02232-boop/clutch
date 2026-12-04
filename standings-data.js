@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T06:43:30+09:00
+   생성 시각(기준): 2026-12-05T07:39:58+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T06:43:30+09:00",
+  "updated": "2026-12-05T07:39:58+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -942,6 +942,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 7,
+              "team": "알라베스",
+              "abbr": "ALA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+              "played": 15,
+              "win": 5,
+              "draw": 5,
+              "loss": 5,
+              "points": 20,
+              "diff": 1,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "컨퍼런스리그 예선",
+                "color": "#B2BFD0",
+                "src": "Conference League qualifying"
+              }
+            },
+            {
+              "rank": 8,
               "team": "라싱 산탄데르",
               "abbr": "RAC",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
@@ -953,14 +972,10 @@ window.CLUTCH_STANDINGS = {
               "diff": -10,
               "pct": null,
               "gb": null,
-              "zone": {
-                "label": "컨퍼런스리그 예선",
-                "color": "#B2BFD0",
-                "src": "Conference League qualifying"
-              }
+              "zone": null
             },
             {
-              "rank": 8,
+              "rank": 9,
               "team": "아틀레틱 빌바오",
               "abbr": "ATH",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
@@ -970,21 +985,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 4,
               "points": 19,
               "diff": 4,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 9,
-              "team": "알라베스",
-              "abbr": "ALA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
-              "played": 14,
-              "win": 5,
-              "draw": 4,
-              "loss": 5,
-              "points": 19,
-              "diff": 1,
               "pct": null,
               "gb": null,
               "zone": null
@@ -1013,11 +1013,11 @@ window.CLUTCH_STANDINGS = {
               "team": "에스파뇰",
               "abbr": "ESP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-              "played": 14,
+              "played": 15,
               "win": 4,
-              "draw": 4,
+              "draw": 5,
               "loss": 6,
-              "points": 16,
+              "points": 17,
               "diff": 0,
               "pct": null,
               "gb": null,
