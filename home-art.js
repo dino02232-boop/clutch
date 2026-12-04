@@ -679,6 +679,87 @@
     return g;
   }
 
+  /* ── 꾸미기형 ───────────────────────────────────────────────
+     수입도 배당도 없다. 마이타운을 꾸미는 값만 하는 작은 구조물들(34×20). */
+  function parkDraw(g) {
+    pad(g, 1, 13, 32, 7, 'L', 'l');                        // 잔디
+    g.hline(2, 17, 30, '5');                               // 산책로
+    g.hline(2, 18, 30, 'x');
+    [[6, 11], [17, 9], [27, 11]].forEach(function (t) {    // 나무 세 그루
+      var tx = t[0], ty = t[1];
+      g.rect(tx, ty + 3, 2, 4, 'z');
+      g.rect(tx - 2, ty + 1, 6, 2, 'l');
+      g.rect(tx - 1, ty - 1, 4, 2, 'L');
+      g.px(tx + 1, ty - 2, 'L');
+      g.px(tx + 3, ty + 2, 't');
+    });
+    g.rect(10, 15, 5, 1, 'w'); g.rect(10, 16, 5, 1, 'z');  // 벤치
+    g.px(10, 17, 'z'); g.px(14, 17, 'z');
+    fence(g, 2, 12, 30);
+    return g;
+  }
+
+  function fountainDraw(g) {
+    pad(g, 4, 15, 26, 5, 'e', 'Q');                        // 돌바닥
+    g.rect(8, 13, 18, 4, 'Q');                             // 수반
+    g.rect(9, 12, 16, 2, 'e');
+    g.rect(10, 14, 14, 2, 'O');                            // 물
+    g.hline(10, 14, 14, 'v');
+    g.px(12, 15, 'v'); g.px(21, 15, 'v');
+    g.rect(16, 7, 2, 6, 'O');                              // 물줄기
+    g.px(15, 8, 'v'); g.px(18, 8, 'v');
+    g.px(15, 6, 'Q'); g.px(18, 6, 'Q');
+    g.px(14, 9, 'v'); g.px(19, 9, 'v');
+    g.px(13, 7, 'Q'); g.px(20, 7, 'Q');
+    g.rect(11, 16, 3, 1, 'f'); g.rect(20, 16, 3, 1, 'f');  // 돌
+    return g;
+  }
+
+  function lightDraw(g) {
+    pad(g, 8, 16, 18, 4, 'A', 'e');                        // 받침
+    g.rect(15, 16, 4, 2, 'z');                             // 기둥 밑동
+    g.vline(16, 7, 10, 'f');
+    g.vline(17, 7, 10, 'A');
+    g.rect(11, 4, 12, 3, 'A');                             // 등 판
+    g.rect(12, 5, 10, 1, 'G');
+    g.px(12, 4, 'G'); g.px(23, 4, 'G');
+    g.px(11, 3, 'o'); g.px(24, 3, 'o');                    // 번지는 빛
+    g.px(13, 2, 'o'); g.px(22, 2, 'o');
+    g.px(16, 2, 'o'); g.px(19, 2, 'o');
+    g.px(9, 8, 'o'); g.px(26, 8, 'o');
+    g.rect(10, 18, 14, 1, 'D');
+    return g;
+  }
+
+  function flowerDraw(g) {
+    pad(g, 3, 14, 28, 6, 'L', 'l');
+    g.frame(5, 15, 24, 4, 'z');                            // 화단 울타리
+    var cols = ['E', 'F', 'G', 'P', 'Q'];
+    for (var i = 0; i < 10; i++) {
+      var fx = 6 + (i * 2);
+      g.px(fx, 17, 'L');
+      g.px(fx, 16, cols[i % cols.length]);
+      if (i % 3 === 0) g.px(fx + 1, 16, cols[(i + 2) % cols.length]);
+    }
+    g.rect(3, 19, 28, 1, 'D');
+    fence(g, 3, 11, 28);
+    return g;
+  }
+
+  function benchDraw(g) {
+    pad(g, 7, 15, 20, 5, 'x', 'w');                        // 흙바닥
+    g.rect(9, 12, 10, 1, 'w');                             // 등받이
+    g.rect(9, 13, 10, 1, 'z');
+    g.rect(9, 14, 10, 1, 'w');                             // 앉는 판
+    g.rect(9, 15, 10, 1, 'z');
+    g.vline(9, 15, 4, 'A'); g.vline(18, 15, 4, 'A');       // 다리
+    g.vline(22, 9, 10, 'f');                               // 가로등
+    g.rect(21, 7, 3, 2, 'G');
+    g.px(20, 9, 'o'); g.px(24, 9, 'o'); g.px(22, 10, 'o');
+    g.rect(8, 19, 18, 1, 'D');
+    return g;
+  }
+
   /* 동상 — 1억 달성 기념비. 공터 가운데에 세운다(34×20 격자, 바닥 정렬). */
   function monument(g) {
     g.rect(11, 17, 12, 2, 'e');            // 받침
@@ -780,7 +861,8 @@
 
   var DRAW = {
     house: house, shop: shop, court: court, field: field, gym: gym, booth: booth,
-    yard: yardDraw, stand: standDraw, lounge: loungeDraw
+    yard: yardDraw, stand: standDraw, lounge: loungeDraw,
+    park: parkDraw, fountain: fountainDraw, light: lightDraw, flower: flowerDraw, bench: benchDraw
   };
 
   function monumentSprite() { var g = g0(); monument(g); return svg(g); }

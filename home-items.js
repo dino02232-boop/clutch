@@ -1,10 +1,17 @@
 /* =============================================================
-   VERSUS — 공터(홈) 건물 도감 + 계산 (한 곳에서 관리)
+   VERSUS — 마이타운(홈) 건물 도감 + 계산 (한 곳에서 관리)
    -------------------------------------------------------------
-   건물은 두 갈래다.
+   건물은 세 갈래다.
      · 생활용(life)  : 배당 보너스만 준다. 집·마당·응원석·라운지.
      · 돈벌이용(money): 배당 보너스 + 하루 수입. 농구장·축구장·상가·체육관·중계 부스.
+     · 꾸미기용(decor): 수입·버프 없이 자리만 차지한다. 공원·분수·조명탑·꽃밭·벤치.
+       (단계 없음 — Lv1 하나. 수확·업그레이드 대상이 아니다.)
    단계는 셋(Lv1~3)이고, 올릴수록 배당 보너스(와 수입)가 커진다.
+
+   ★ 땅은 6칸 × 8칸 격자다. 칸에 용도는 없고, 건물마다 차지하는 칸 수(footprint)만 다르다.
+     집 1×1 · 마당/응원석 2×1 · 상가/중계부스 1×2 · 라운지/농구장/축구장/체육관/공원 2×2 ·
+     분수/조명탑/꽃밭/벤치 1×1. 같은 건물을 여러 채 지어도 된다(개수 제한 없음).
+     화면 위치(%)는 cellRect(gx, gy, fw, fh) 한 곳에서만 만든다 — 무대는 5:6 세로 판.
 
    ★ firestore.rules 의 buildingPrice / buildingIncome / buildingBuff 와 값이 정확히 같아야 한다.
      포인트 차감·단계·수입은 서버(규칙)가 다시 검사하므로, 한쪽만 고치면
@@ -16,24 +23,31 @@
    수입은 '하루(24시간) 블록'으로만 쌓인다. 마지막 수확(지은) 시각에서 지난 시간으로
    몇 일치인지 세고, 최대 3일치까지 한 번에 받는다(그 뒤는 사라진다 — 자주 들어오는 게 이득).
 
-   문서 (users/{uid}/buildings/{id}) — 건물 한 채 = 문서 하나, id 가 문서 id(종류별 1채)
-     { id, slot, level, yield, buff, builtAt, lastYieldAt, upgradedAt? }
-     · slot    공터 자리 0~8 (사용자가 빈 자리를 골라 지을 때 정해진다)
-     · yield   지금 단계의 하루 수입(P, 생활용은 0)
+   문서 (users/{uid}/buildings/{autoId}) — 건물 한 채 = 문서 하나(같은 종류 여러 채 가능)
+     { type, gx, gy, fw, fh, level, yield, buff, builtAt, lastYieldAt, upgradedAt? }
+     · type    건물 도감의 id ('house', 'court' …)
+     · gx, gy  격자에서 차지하는 왼쪽 위 칸(0부터). gx 0~5, gy 0~7(뒤가 0, 앞이 7)
+     · fw, fh  차지하는 칸 수(도감 FOOT 과 같아야 한다)
+     · yield   지금 단계의 하루 수입(P, 생활용·꾸미기용은 0)
      · buff    지금 단계의 배당 보너스(천분율)
      · lastYieldAt  마지막 수확 시각(지을 때 builtAt 과 같이 찍는다)
+     예전 문서(id=종류, slot=자리)는 읽을 때 type=id, gx/gy=legacyCell(slot) 로 승격한다.
 
    window.VERSUS_HOME
      .buildings        건물 도감(BUILDINGS)
-     .life / .money    갈래별 목록
+     .life / .money / .decor  갈래별 목록
      .byId(id) · .levelsOf(id) · .step(id, level)
      .priceOf / .incomeOf / .buffOf(id, level)   (buffOf(id,level) = 그 건물 하나의 천분율)
+     .maxLevelOf(id) · .nextOf(id, level) · .paybackDays(id, level)
      .buffTotal(list)  내 건물 전체의 배당 보너스 합(천분율)
-     .nextOf(id, level) · .paybackDays(id, level)
+     .footprint(id)    { w, h } 칸 수 — 화면은 .cellRect() 로 %
+     .cellRect(gx,gy,fw,fh) { left, bottom, width, height } 무대 %
+     .cellAt(px,py)    무대 % → 칸 { gx, gy }
+     .legacyCell(slot) 예전 자리 번호 → { gx, gy }
      .claimDays(b, now?)   지금 받을 수 있는 일수(0~3)
      .claimAmount(b, now?) 그 일수만큼의 포인트
      .summary(list, now?)  { count, perDay, ready, nextAt, buff }
-     .SLOTS            공터 자리 수(9)
+     .GRID             { cols, rows }
      .CLAIM_MAX_DAYS   3
      .CLAIM_MS         24시간
    ============================================================= */
@@ -43,7 +57,19 @@
   var CLAIM_MS = 24 * 60 * 60 * 1000;
   var CLAIM_MAX_DAYS = 3;
   var MAX_LEVEL = 3;
-  var SLOTS = 9;
+
+  /* ── 격자 ───────────────────────────────────────────────────
+     6칸 × 8칸. 무대(5:6 세로 판)에서 땅이 차지하는 곳에만 놓는다.
+       GRID.padX  좌우 여백(%) · GRID.bottom  땅의 아래(%) · GRID.height  땅의 높이(%)
+     gy 는 뒤(0)에서 앞(7)으로 간다. 건물 그림은 footprint 의 '앞쪽 아래'에 선다. */
+  var GRID = { cols: 6, rows: 8, padX: 2.5, bottom: 2, height: 49 };
+
+  /* 건물이 차지하는 칸 수 — 가로 × 세로 */
+  var FOOT = {
+    house: [1, 1], yard: [2, 1], stand: [2, 1], lounge: [2, 2],
+    court: [2, 2], field: [2, 2], shop: [1, 2], gym: [2, 2], booth: [1, 2],
+    park: [2, 2], fountain: [1, 1], light: [1, 1], flower: [1, 1], bench: [1, 1]
+  };
 
   /* ── 건물 도감 ───────────────────────────────────────────────
      kind: life | money — 짓기 시트의 두 탭.
@@ -133,31 +159,103 @@
         { name: '해설 부스', price: 390000, income: 210000, buff: 8, note: '해설까지 붙은 2인 중계 부스.' },
         { name: 'VERSUS 스튜디오', price: 1050000, income: 550000, buff: 12, note: '공터 경기가 전국에 나갑니다.' }
       ]
-    }
-  ];
-
-  /* 공터 위 자리 — 두 구획(존). 집 구역은 땅 위쪽 한 줄(0~3), 경기장 구역은
-     아래쪽 두 줄(4~6 뒷줄, 7~8 앞줄). x 는 가로 중심(%), b 는 바닥에서 띄운 높이(%), w 는 폭(%). */
-  var POS = [
-    { x: 14, b: 34, w: 19 }, { x: 38, b: 35, w: 19 }, { x: 62, b: 34, w: 19 }, { x: 86, b: 35, w: 19 },
-    { x: 22, b: 18, w: 20 }, { x: 50, b: 19, w: 20 }, { x: 82, b: 18, w: 20 },
-    { x: 38, b: 6, w: 26 }, { x: 72, b: 5, w: 26 }
-  ];
-
-  /* 구획(존) — 사용자가 짚은 대로 '집 구역'을 누르면 집 종류, '경기장 구역'을 누르면
-     경기장·상가 종류가 뜬다. 존마다 자기 자리(슬롯)를 갖는다. */
-  var ZONES = [
+    },
+    /* ── 꾸미기형 ────────────────────────────────────────────
+       수입도 배당 보너스도 없다. 마이타운을 내 것처럼 꾸미는 값만 한다.
+       단계는 없고(Lv1 하나), 수확·업그레이드 대상이 아니다. 가격은 집(154,000P)의 1/3~1/2. */
     {
-      key: 'life', name: '집 구역', emoji: '🏠', kinds: ['house', 'yard', 'stand', 'lounge'],
-      slots: [0, 1, 2, 3], note: '생활용 — 지으면 베팅 배당이 올라요',
-      plate: { left: 2, right: 2, bottom: 28, height: 22 }
+      id: 'park', kind: 'decor', tag: '꾸미기', emoji: '🌳', name: '공원',
+      blurb: '나무와 산책로가 있는 공원. 수입은 없지만 마이타운이 넓어 보입니다.',
+      levels: [
+        { name: '공원', price: 76000, income: 0, buff: 0, note: '나무 몇 그루와 산책로. 쉬어 가는 자리.' }
+      ]
     },
     {
-      key: 'money', name: '경기장 구역', emoji: '🏟', kinds: ['court', 'field', 'shop', 'gym', 'booth'],
-      slots: [4, 5, 6, 7, 8], note: '돈벌이용 — 배당도 오르고 하루 수입이 생겨요',
-      plate: { left: 2, right: 2, bottom: 0.5, height: 26 }
+      id: 'fountain', kind: 'decor', tag: '꾸미기', emoji: '⛲', name: '분수',
+      blurb: '가운데서 물이 솟는 분수. 가까이 가면 시원합니다.',
+      levels: [
+        { name: '분수', price: 60000, income: 0, buff: 0, note: '둥근 수반에 물줄기 하나.' }
+      ]
+    },
+    {
+      id: 'light', kind: 'decor', tag: '꾸미기', emoji: '🔦', name: '조명탑',
+      blurb: '밤에 마이타운을 밝히는 조명탑.',
+      levels: [
+        { name: '조명탑', price: 66000, income: 0, buff: 0, note: '기둥 위에 등 네 개. 밤에 환합니다.' }
+      ]
+    },
+    {
+      id: 'flower', kind: 'decor', tag: '꾸미기', emoji: '🌷', name: '꽃밭',
+      blurb: '작은 꽃밭 하나. 색을 입히는 값만 합니다.',
+      levels: [
+        { name: '꽃밭', price: 54000, income: 0, buff: 0, note: '울타리 친 꽃밭 한 칸.' }
+      ]
+    },
+    {
+      id: 'bench', kind: 'decor', tag: '꾸미기', emoji: '🪑', name: '벤치',
+      blurb: '경기 보러 온 사람이 앉는 벤치. 제일 싼 꾸미기.',
+      levels: [
+        { name: '벤치', price: 52000, income: 0, buff: 0, note: '나무 벤치 하나와 가로등.' }
+      ]
     }
   ];
+
+  /* ── 격자 계산 (화면 % 는 여기서만) ──────────────────────── */
+  function footprint(id) {
+    var f = FOOT[id];
+    return f ? { w: f[0], h: f[1] } : { w: 1, h: 1 };
+  }
+  var cellW = (100 - GRID.padX * 2) / GRID.cols;      // 칸 하나의 폭(%)
+  var cellH = GRID.height / GRID.rows;                // 칸 하나의 높이(%)
+
+  /* gx, gy, fw, fh → 무대 안 위치(%, left/bottom 은 무대 왼쪽·아래 기준) */
+  function cellRect(gx, gy, fw, fh) {
+    var w = Math.max(1, Math.min(GRID.cols, fw == null ? 1 : fw));
+    var h = Math.max(1, Math.min(GRID.rows, fh == null ? 1 : fh));
+    var x = Math.max(0, Math.min(GRID.cols - w, gx == null ? 0 : gx));
+    var y = Math.max(0, Math.min(GRID.rows - h, gy == null ? 0 : gy));
+    return {
+      left: GRID.padX + x * cellW,
+      width: w * cellW,
+      bottom: GRID.bottom + (GRID.rows - y - h) * cellH,
+      height: h * cellH
+    };
+  }
+
+  /* 무대 안 지점(%) → 칸 번호. 빈 땅을 눌렀을 때 어느 칸인지 찾는 데 쓴다. */
+  function cellAt(px, py) {
+    var x = Math.floor((px - GRID.padX) / cellW);
+    var y = GRID.rows - 1 - Math.floor((py - GRID.bottom) / cellH);
+    if (x < 0 || x >= GRID.cols || y < 0 || y >= GRID.rows) return null;
+    return { gx: x, gy: y };
+  }
+
+  /* 예전 자리 번호(0~8) → 칸. 2×2 블록 아홉 자리로 펼친 뒤 footprint 에 맞게 당긴다.
+     (예전 문서는 slot 만 가지고 있다 — 읽을 때 이 값으로 자리를 잡아 준다.) */
+  function legacyCell(slot) {
+    var s = Number(slot) | 0;
+    if (s < 0 || s > 8) s = 0;
+    return { gx: (s % 3) * 2, gy: Math.floor(s / 3) * 2 };
+  }
+
+  /* 칸 안에 들어가는지 */
+  function fits(gx, gy, fw, fh) {
+    return gx >= 0 && gy >= 0 && gx + fw <= GRID.cols && gy + fh <= GRID.rows;
+  }
+
+  /* 칸 범위 안으로 밀어 넣기(넘치면 당긴다) */
+  function clampCell(gx, gy, fw, fh) {
+    return {
+      gx: Math.max(0, Math.min(GRID.cols - fw, Number(gx) || 0)),
+      gy: Math.max(0, Math.min(GRID.rows - fh, Number(gy) || 0))
+    };
+  }
+
+  /* 두 footprint 가 칸을 나눠 쓰는지 */
+  function overlap(a, b) {
+    return a.gx < b.gx + b.fw && b.gx < a.gx + a.fw &&
+           a.gy < b.gy + b.fh && b.gy < a.gy + a.fh;
+  }
 
   var byIdMap = {};
   BUILDINGS.forEach(function (b) { byIdMap[b.id] = b; });
@@ -165,6 +263,7 @@
   function byId(id) { return byIdMap[id] || null; }
   function list(kind) { return kind ? BUILDINGS.filter(function (b) { return b.kind === kind; }) : BUILDINGS; }
   function levelsOf(id) { var b = byId(id); return b ? b.levels : []; }
+  function maxLevelOf(id) { var b = byId(id); return b ? b.levels.length : 0; }
   function maxLevel() { return MAX_LEVEL; }
   function step(id, level) { return levelsOf(id)[Number(level) - 1] || null; }
   function priceOf(id, level) { var s = step(id, level); return s ? s.price : 0; }
@@ -173,12 +272,7 @@
   function levelName(id, level) { var s = step(id, level); return s ? s.name : ''; }
   function nextOf(id, level) {
     var n = Number(level) + 1;
-    return n > MAX_LEVEL ? null : step(id, n);
-  }
-  function pos(slot) { return POS[Number(slot) | 0] || POS[0]; }
-  function slotOf(id) {                     // 도감 순서 = 기본 자리(처음 지을 때 제안)
-    var i = BUILDINGS.map(function (b) { return b.id; }).indexOf(id);
-    return i < 0 ? 0 : i;
+    return n > maxLevelOf(id) ? null : step(id, n);
   }
 
   /* 배당 보너스 합 — list 는 [{ id, buff }] 또는 [{ id, level }]. 천분율 정수. */
@@ -270,28 +364,25 @@
     buildings: BUILDINGS,
     life: list('life'),
     money: list('money'),
+    decor: list('decor'),
     byId: byId,
     list: list,
     levelsOf: levelsOf,
     step: step,
     maxLevel: maxLevel,
+    maxLevelOf: maxLevelOf,
     priceOf: priceOf,
     incomeOf: incomeOf,
     buffOf: buffOf,
     levelName: levelName,
     nextOf: nextOf,
-    pos: pos,
-    slotOf: slotOf,
-    zones: ZONES,
-    zoneByKey: function (k) { return ZONES.filter(function (z) { return z.key === k; })[0] || null; },
-    zoneOf: function (id) {
-      var b = byId(id); if (!b) return null;
-      return ZONES.filter(function (z) { return z.kinds.indexOf(id) >= 0; })[0] || null;
-    },
-    slotsOfZone: function (key) {
-      var z = ZONES.filter(function (x) { return x.key === key; })[0];
-      return z ? z.slots : [];
-    },
+    footprint: footprint,
+    cellRect: cellRect,
+    cellAt: cellAt,
+    legacyCell: legacyCell,
+    fits: fits,
+    clampCell: clampCell,
+    overlap: overlap,
     buffTotal: buffTotal,
     claimDays: claimDays,
     claimAmount: claimAmount,
@@ -299,15 +390,14 @@
     paybackDays: paybackDays,
     summary: summary,
     atMs: atMs,
-    POS: POS,
-    SLOTS: SLOTS,
-    ZONES: ZONES,
+    GRID: GRID,
+    FOOT: FOOT,
     MAX_LEVEL: MAX_LEVEL,
     CLAIM_MAX_DAYS: CLAIM_MAX_DAYS,
     CLAIM_MS: CLAIM_MS,
     MILESTONES: MILESTONES,
     reachedMilestone: reachedMilestone,
     nextMilestone: nextMilestone,
-    KIND_NAME: { life: '생활용', money: '돈벌이용' }
+    KIND_NAME: { life: '생활용', money: '돈벌이용', decor: '꾸미기' }
   };
 })();

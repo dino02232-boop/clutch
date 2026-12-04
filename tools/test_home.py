@@ -22,6 +22,7 @@ import quickjs
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIFE = ['house', 'yard', 'stand', 'lounge']
 MONEY = ['court', 'field', 'shop', 'gym', 'booth']
+DECOR = ['park', 'fountain', 'light', 'flower', 'bench']
 
 
 def read(*parts):
@@ -77,14 +78,15 @@ class HomeCatalog(unittest.TestCase):
         self.ctx = load_home()
         self.data, self.steps = catalog()
 
-    def test_nine_buildings_two_kinds_three_levels(self):
-        self.assertEqual([b['id'] for b in self.data], LIFE + MONEY)
-        self.assertEqual([b['kind'] for b in self.data], ['life'] * 4 + ['money'] * 5)
+    def test_buildings_three_kinds_and_grid(self):
+        self.assertEqual([b['id'] for b in self.data], LIFE + MONEY + DECOR)
+        self.assertEqual([b['kind'] for b in self.data], ['life'] * 4 + ['money'] * 5 + ['decor'] * 5)
         for b in self.data:
-            self.assertEqual(len(b['levels']), 3, b['id'])
-        # 구획: 집 4칸 + 경기장 5칸 = 9칸
-        zones = self.ctx.eval('JSON.stringify(window.VERSUS_HOME.ZONES.map(function(z){return z.slots.length}))')
-        self.assertEqual(json.loads(str(zones)), [4, 5])
+            want = 1 if b['kind'] == 'decor' else 3
+            self.assertEqual(len(b['levels']), want, b['id'])
+        # 건물 개수 제한 없음 — 격자만 6×8
+        self.assertEqual(self.ctx.eval('window.VERSUS_HOME.GRID.cols'), 6)
+        self.assertEqual(self.ctx.eval('window.VERSUS_HOME.GRID.rows'), 8)
 
     def test_prices_income_buff_rise(self):
         for bid in LIFE + MONEY:
@@ -96,10 +98,23 @@ class HomeCatalog(unittest.TestCase):
                 self.assertGreater(buff, prev[2], '%s Lv%d 배당' % (bid, lv))
                 prev = (price, income, buff)
 
+    def test_decor_is_cheap_and_plain(self):
+        """꾸미기형 — 수입·버프 없음, 집(154,000P)의 1/3~1/2 가격, 단계 없음."""
+        house = self.steps[('house', 1)][0]
+        for bid in DECOR:
+            price, income, buff, _ = self.steps[(bid, 1)]
+            self.assertEqual(income, 0, bid)
+            self.assertEqual(buff, 0, bid)
+            self.assertGreaterEqual(price, house / 3.0, bid)
+            self.assertLessEqual(price, house / 2.0, bid)
+            self.assertIsNone(self.ctx.eval('window.VERSUS_HOME.nextOf("%s", 1)' % bid), bid)
+
     def test_life_earns_nothing_money_earns(self):
         for bid in LIFE:
             for lv in (1, 2, 3):
                 self.assertEqual(self.steps[(bid, lv)][1], 0, '%s 는 생활용(수입 0)' % bid)
+        for bid in DECOR:
+            self.assertEqual(self.steps[(bid, 1)][1], 0, '%s 는 꾸미기용(수입 0)' % bid)
         for bid in MONEY:
             for lv in (1, 2, 3):
                 self.assertGreater(self.steps[(bid, lv)][1], 0, '%s 는 돈벌이용' % bid)
@@ -160,17 +175,23 @@ class HomeCatalog(unittest.TestCase):
         self.assertLessEqual(fast, 14, '매일 접속 졸업이 너무 느리다: %d일' % fast)
         self.assertLessEqual(normal, 30, '3일마다 접속 졸업이 한 달을 넘는다: %d일' % normal)
 
-    def test_building_doc_is_one_per_type_for_now(self):
-        """지금은 건물 문서 id 가 곧 종류 — 종류마다 1채. 여러 채(격자 footprint)는 다음 조각에서."""
-        self.assertIn("!exists(/databases/$(database)/documents/users/$(uid)/buildings/$(bid))", rules_src())
+    def test_building_doc_is_one_per_auto_id(self):
+        """건물 문서 id 는 autoId — 같은 종류를 여러 채 지어도 된다(개수 제한 없음).
+        규칙은 종류(type)·footprint·값을 보고, 종류당 1채를 강제하지 않는다."""
+        rules = rules_src()
+        self.assertIn("request.resource.data.type is string", rules)
+        self.assertNotIn("b.id == bid", rules)              # 예전 '문서 id = 종류' 검사는 없다
+        js = read('home.js')
+        self.assertIn("uref.collection('buildings').doc()", js)
+        self.assertIn('lastBuildId: docId', js)
 
     def test_rules_tables_match_catalog(self):
         price = rules_table('buildingPrice')
         income = rules_table('buildingIncome')
         buff = rules_table('buildingBuff')
-        self.assertEqual(len(price), 27)
-        self.assertEqual(len(income), 27)
-        self.assertEqual(len(buff), 27)
+        self.assertEqual(len(price), 32)
+        self.assertEqual(len(income), 32)
+        self.assertEqual(len(buff), 32)
         for key, (p, inc, bf, _) in self.steps.items():
             self.assertEqual(price.get(key), p, 'price %s' % (key,))
             self.assertEqual(income.get(key), inc, 'income %s' % (key,))
@@ -231,6 +252,86 @@ class HomeArt(unittest.TestCase):
                 self.assertGreater(svg.count('<rect'), 22, '%s Lv%d too plain' % (bid, lv))
 
 
+class HomeGrid(unittest.TestCase):
+    """격자 6×8 — footprint·겹침·경계·예전 자리 승격·수익 합산."""
+
+    def setUp(self):
+        self.ctx = load_home()
+
+    def ev(self, expr):
+        return self.ctx.eval(expr)
+
+    def foot(self, bid):
+        return json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.footprint("%s"))' % bid)))
+
+    def test_footprints(self):
+        want = {'house': (1, 1), 'yard': (2, 1), 'stand': (2, 1), 'lounge': (2, 2),
+                'court': (2, 2), 'field': (2, 2), 'shop': (1, 2), 'gym': (2, 2), 'booth': (1, 2),
+                'park': (2, 2), 'fountain': (1, 1), 'light': (1, 1), 'flower': (1, 1), 'bench': (1, 1)}
+        for bid, (w, h) in want.items():
+            f = self.foot(bid)
+            self.assertEqual((f['w'], f['h']), (w, h), bid)
+
+    def test_cell_rect_stays_inside_stage(self):
+        for bid in LIFE + MONEY + DECOR:
+            f = self.foot(bid)
+            for gy in range(0, 8 - f['h'] + 1):
+                for gx in range(0, 6 - f['w'] + 1):
+                    r = json.loads(str(self.ev(
+                        'JSON.stringify(window.VERSUS_HOME.cellRect(%d,%d,%d,%d))' % (gx, gy, f['w'], f['h']))))
+                    self.assertGreaterEqual(r['left'], 0, bid)
+                    self.assertLessEqual(r['left'] + r['width'], 100.0001, bid)
+                    self.assertGreaterEqual(r['bottom'], 0, bid)
+                    self.assertLessEqual(r['bottom'] + r['height'], 100.0001, bid)
+
+    def test_bounds(self):
+        fits = lambda a, b, c, d: self.ev('window.VERSUS_HOME.fits(%d,%d,%d,%d)' % (a, b, c, d))
+        self.assertTrue(fits(0, 0, 1, 1))
+        self.assertTrue(fits(4, 6, 2, 2))
+        self.assertFalse(fits(5, 0, 2, 2), '오른쪽 경계를 넘는다')
+        self.assertFalse(fits(0, 7, 1, 2), '앞쪽 경계를 넘는다')
+        self.assertFalse(fits(-1, 0, 1, 1))
+
+    def test_no_overlap(self):
+        a = '({gx:2,gy:2,fw:2,fh:2})'
+        ov = lambda b: self.ev('window.VERSUS_HOME.overlap(%s,%s)' % (a, b))
+        self.assertTrue(ov('{gx:3,gy:3,fw:1,fh:1}'), '안쪽 칸은 겹친다')
+        self.assertTrue(ov('{gx:1,gy:1,fw:2,fh:2}'), '모서리로 걸치면 겹친다')
+        self.assertFalse(ov('{gx:4,gy:2,fw:2,fh:2}'), '옆자리는 안 겹친다')
+        self.assertFalse(ov('{gx:2,gy:4,fw:2,fh:2}'), '앞자리는 안 겹친다')
+
+    def test_legacy_slots_are_promoted_inside_grid(self):
+        for slot in range(9):
+            lc = json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.legacyCell(%d))' % slot)))
+            self.assertIn(lc['gx'], (0, 2, 4), slot)
+            self.assertIn(lc['gy'], (0, 2, 4), slot)
+            for bid in LIFE + MONEY + DECOR:
+                f = self.foot(bid)
+                c = json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.clampCell(%d,%d,%d,%d))'
+                                           % (lc['gx'], lc['gy'], f['w'], f['h']))))
+                self.assertTrue(self.ev('window.VERSUS_HOME.fits(%d,%d,%d,%d)'
+                                        % (c['gx'], c['gy'], f['w'], f['h'])), '%s slot %d' % (bid, slot))
+
+    def test_cell_at_round_trip(self):
+        for gy in range(8):
+            for gx in range(6):
+                r = json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.cellRect(%d,%d,1,1))' % (gx, gy))))
+                c = json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.cellAt(%f,%f))'
+                                           % (r['left'] + r['width'] / 2, r['bottom'] + r['height'] / 2))))
+                self.assertEqual((c['gx'], c['gy']), (gx, gy))
+
+    def test_same_type_many_and_income_sum(self):
+        raw = self.ev('JSON.stringify(window.VERSUS_HOME.summary(['
+                      '{id:"court",level:1,yield:68000,buff:10,lastYieldAt:null},'
+                      '{id:"court",level:1,yield:68000,buff:10,lastYieldAt:null},'
+                      '{id:"house",level:1,yield:0,buff:4,lastYieldAt:null},'
+                      '{id:"bench",level:1,yield:0,buff:0,lastYieldAt:null}], 1700000000000))')
+        s = json.loads(str(raw))
+        self.assertEqual(s['count'], 4)
+        self.assertEqual(s['perDay'], 136000)      # 농구장 둘 다 들어간다
+        self.assertEqual(s['buff'], 24)            # 10 + 10 + 4 + 0
+
+
 class HomeRules(unittest.TestCase):
     def setUp(self):
         self.src = rules_src()
@@ -243,6 +344,24 @@ class HomeRules(unittest.TestCase):
     def test_guards(self):
         for fn in ('matchingNewBuilding', 'matchingUpgrade', 'matchingClaim'):
             self.assertTrue(self.body(fn).strip(), fn)
+
+    def test_rules_footprint_matches_catalog(self):
+        src = rules_src()
+        fw = re.search(r'function buildingFw\(type\) \{(.*?)\n    \}', src, re.S).group(1)
+        fh = re.search(r'function buildingFh\(type\) \{(.*?)\n    \}', src, re.S).group(1)
+        wide = set(re.findall(r"type == '([a-z]+)'", fw))
+        tall = set(re.findall(r"type == '([a-z]+)'", fh))
+        ctx = load_home()
+        for bid in LIFE + MONEY + DECOR:
+            f = json.loads(str(ctx.eval('JSON.stringify(window.VERSUS_HOME.footprint("%s"))' % bid)))
+            self.assertEqual(f['w'], 2 if bid in wide else 1, 'fw %s' % bid)
+            self.assertEqual(f['h'], 2 if bid in tall else 1, 'fh %s' % bid)
+
+    def test_rules_max_level_matches_decor(self):
+        src = rules_src()
+        body = re.search(r'function buildingMaxLevel\(type\) \{(.*?)\n    \}', src, re.S).group(1)
+        one_level = set(re.findall(r"type == '([a-z]+)'", body))
+        self.assertEqual(one_level, set(DECOR))
 
     def test_user_update_branches(self):
         for key in ("hasOnly(['points','lastBuildId'])", "hasOnly(['points','lastUpgradeId'])",
@@ -260,10 +379,12 @@ class HomeRules(unittest.TestCase):
 
     def test_building_doc(self):
         self.assertIn('match /buildings/{bid}', self.src)
-        self.assertIn("hasOnly(['id','slot','level','yield','buff','builtAt','lastYieldAt'])", self.src)
+        self.assertIn("hasOnly(['type','gx','gy','fw','fh','level','yield','buff','builtAt','lastYieldAt'])", self.src)
         self.assertIn("hasOnly(['level','yield','buff','upgradedAt'])", self.src)
         m = re.search(r'match /buildings/\{bid\} \{(.*?)\n      \}', self.src, re.S)
-        self.assertIn('allow delete: if false;', m.group(1))
+        self.assertIn('allow delete: if owner(uid)', m.group(1))     # 철거(환불 없음)는 본인만
+        self.assertIn('buildingFw(request.resource.data.type)', m.group(1))
+        self.assertIn('buildingMaxLevel(bType(resource.data))', m.group(1))
 
     def test_signup_100k_and_support(self):
         self.assertIn('request.resource.data.points == 100000', self.src)
@@ -329,13 +450,13 @@ class HomeWiring(unittest.TestCase):
         m = re.search(r'tx\.set\(ref, \{(.*?)\n        \}\);', self.js, re.S)
         self.assertIsNotNone(m)
         payload = m.group(1)
-        for key in ('id:', 'slot:', 'level: 1', 'yield:', 'buff:', 'builtAt:', 'lastYieldAt:'):
+        for key in ('type:', 'gx:', 'gy:', 'fw:', 'fh:', 'level: 1', 'yield:', 'buff:', 'builtAt:', 'lastYieldAt:'):
             self.assertIn(key, payload, key)
 
     def test_writes_are_transactions(self):
-        self.assertIn('lastBuildId: id', self.js)
-        self.assertIn('lastUpgradeId: id', self.js)
-        self.assertIn('lastClaimId: id, lastClaimDays: nowDays', self.js)
+        self.assertIn('lastBuildId: docId', self.js)
+        self.assertIn('lastUpgradeId: docId', self.js)
+        self.assertIn('lastClaimId: docId, lastClaimDays: nowDays', self.js)
         self.assertIn('serverTimestamp()', self.js)
 
     def test_rules_banner(self):
