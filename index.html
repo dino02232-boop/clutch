@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="betting.css?v=20261205-crown1">
 <link rel="stylesheet" href="messages.css?v=20261130-dmx1">
 <link rel="stylesheet" href="shop.css?v=20261202-tiers1">
-<link rel="stylesheet" href="home.css?v=20261205-zone5">
+<link rel="stylesheet" href="home.css?v=20261205-zone6">
 </head>
 <body>
 <div class="page-shell home-page">
@@ -94,6 +94,30 @@
   </p>
 </div>
 
+<!-- 건물 안 구경(실내) -->
+<div class="room" id="room" hidden>
+  <div class="room-bg" data-room-close></div>
+  <div class="room-card" role="dialog" aria-modal="true" aria-label="건물 안">
+    <div class="room-stage" id="roomStage">
+      <div class="room-art" id="roomArt"></div>
+      <div class="room-char" id="roomChar"></div>
+      <button class="room-hoop" id="roomHoop" type="button" aria-label="골대에 공 던지기" hidden></button>
+      <span class="room-score" id="roomScore" hidden>🏀 0</span>
+      <span class="room-ball" id="roomBall" hidden></span>
+    </div>
+    <div class="room-info">
+      <span class="room-kind" id="roomKind">집</span>
+      <h2 id="roomName">벽돌집</h2>
+      <p class="room-stats" id="roomStats">배당 +8%</p>
+    </div>
+    <div class="room-actions">
+      <button type="button" class="room-up" id="roomUp">업그레이드</button>
+      <button type="button" class="room-out" id="roomOut">나가기</button>
+    </div>
+    <p class="room-hint" id="roomHint">문 앞에서 건물을 누르면 들어옵니다</p>
+  </div>
+</div>
+
 <!-- 마일스톤 축하 -->
 <div class="celebrate" id="celebrate" hidden>
   <div class="cf-wrap" id="cfWrap" aria-hidden="true"></div>
@@ -128,9 +152,9 @@
 <script src="charmodal.js?v=20261202-dotv8"></script>
 <script src="boardunread.js?v=20261205-home1"></script>
 <script src="messages.js?v=20261130-dmx2"></script>
-<script src="home-items.js?v=20261205-zone3"></script>
-<script src="home-art.js?v=20261205-zone3"></script>
-<script src="home.js?v=20261205-zone4"></script>
+<script src="home-items.js?v=20261205-zone6"></script>
+<script src="home-art.js?v=20261205-zone6"></script>
+<script src="home.js?v=20261205-zone6"></script>
 <script src="visits.js?v=20261120-visits4" defer></script>
 <script>
   /* 요일 칸 — 오늘부터 10일. 누르면 games.html?day=YYYY-MM-DD 로 그 날짜의 경기·배당을 연다. */

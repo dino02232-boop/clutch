@@ -49,6 +49,7 @@
     userUnsub: null,
     bUnsub: null,
     lastBuilt: '',
+    room: null,         // { id } — 실내 구경 중인 건물
     milestone: 0            // users/{uid}.milestone — 이미 도달한 마일스톤(포인트)
   };
 
@@ -103,13 +104,82 @@
     if (scene && !scene.firstChild) scene.innerHTML = ART.scene();
   }
 
+  /* ── 캐릭터 걷기 ────────────────────────────────────────────
+     무대(공터) 안을 눌러 그 지점으로 걸어간다. 방향키도 된다.
+     건물 박스는 못 지나가고, 가까이 가면 그 건물 이름표가 살짝 뜬다.
+     위치는 저장하지 않는다(새로 열면 가운데 아래). */
+  var A = { x: 50, y: 4, tx: 50, ty: 4, walking: false, flip: false, raf: 0, frame: 0 };
+  var ACTOR_W = 15;                                  // 무대 폭 대비 캐릭터 폭(%)
+
+  function actorBoxes() {
+    var out = [];
+    list().forEach(function (b) {
+      var p = H.pos(b.slot);
+      if (!p) return;
+      var hgt = p.w * 0.5;                           // 스프라이트 34×20 → 무대 5:6 보정
+      out.push({ id: b.id, x0: p.x - p.w / 2 - 1, x1: p.x + p.w / 2 + 1, y0: p.b - 2, y1: p.b + hgt });
+    });
+    return out;
+  }
+  function blocked(x, y) {
+    return actorBoxes().some(function (r) { return x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1; });
+  }
+  function clampSpot(x, y) {
+    x = Math.max(6, Math.min(94, x));
+    y = Math.max(3, Math.min(88, y));
+    return { x: x, y: y };
+  }
+  function placeActor() {
+    var actor = $('lotActor');
+    if (!actor) return;
+    actor.style.left = A.x + '%';
+    actor.style.bottom = A.y + '%';
+    actor.style.width = ACTOR_W + '%';
+    actor.classList.toggle('is-flip', A.flip);
+    actor.classList.toggle('is-walk', A.walking);
+    actor.classList.toggle('step-b', A.walking && A.frame % 2 === 0);
+    var near = null, best = 99;
+    actorBoxes().forEach(function (r) {
+      var cx = (r.x0 + r.x1) / 2, cy = (r.y0 + r.y1) / 2;
+      var d = Math.abs(cx - A.x) + Math.abs(cy - A.y);
+      if (d < best) { best = d; near = r.id; }
+    });
+    document.querySelectorAll('.lot-item').forEach(function (el) {
+      el.classList.toggle('is-near', best < 13 && el.getAttribute('data-lot-id') === near);
+    });
+  }
+  function walkLoop() {
+    A.raf = 0;
+    var dx = A.tx - A.x, dy = A.ty - A.y;
+    var d = Math.hypot(dx, dy);
+    if (d < 0.6) {
+      A.x = A.tx; A.y = A.ty; A.walking = false;
+      placeActor();
+      return;
+    }
+    var stepPx = 0.55;
+    var nx = A.x + (dx / d) * stepPx, ny = A.y + (dy / d) * stepPx;
+    if (blocked(nx, ny)) { A.walking = false; placeActor(); return; }   // 건물에 막히면 멈춘다
+    A.flip = dx < -0.2;
+    A.x = nx; A.y = ny; A.walking = true; A.frame++;
+    placeActor();
+    A.raf = requestAnimationFrame(walkLoop);
+  }
+  function walkTo(x, y) {
+    var spot = clampSpot(x, y);
+    if (blocked(spot.x, spot.y)) return;             // 건물 자리는 목적지가 될 수 없다
+    A.tx = spot.x; A.ty = spot.y;
+    if (!A.raf) A.raf = requestAnimationFrame(walkLoop);
+  }
+
   function renderActor() {
     var actor = $('lotActor'), frame = $('lotFrame');
     if (!actor || !frame || !C) return;
     var w = frame.clientWidth || 360;
-    var h = Math.max(44, Math.round(w * 0.16));      // 360 → 58px (땅이 넓어 보이게 작게)
+    var h = Math.max(40, Math.round(w * 0.15));      // 360 → 54px (땅이 넓어 보이게 작게)
     actor.innerHTML = C.html(S.char, h, 'lot-avt', { plain: true });
     actor.hidden = false;
+    placeActor();
   }
 
   function renderZones() {
@@ -375,6 +445,7 @@
             '<small>배당 ' + pctSign(next.buff) + (next.income ? ' · 하루 +' + fmt(next.income) + 'P' : '') + ' · 회수 ' +
             (next.income ? H.paybackDays(sh.id, b.level + 1) + '일' : '—') + '</small></button>'
         : '<p class="hs-max">최고 단계입니다 — 이 건물은 여기까지 키웠어요.</p>') +
+      '<button type="button" class="hs-in" id="hsIn">🚪 안으로 들어가 보기</button>' +
       '<p class="hs-msg" id="hsMsg"></p>';
   }
 
@@ -386,6 +457,85 @@
     renderPoints();
     renderMilestone();
     renderSheet();
+  }
+
+  /* ── 실내 구경 ──────────────────────────────────────────────
+     문 앞(건물 가까이)에서 건물을 누르면 그 건물 안으로 들어간다. 방 한 장 + 캐릭터 +
+     건물 정보 + 업그레이드(기존 시트 그대로) + 나가기. 농구장에서는 골대를 눌러 공을 던진다.
+     보상은 이번엔 없다(ROOM_REWARD=false) — 파밍 밸런스는 따로 정할 일. */
+  var ROOM_REWARD = false;          // 나중에 하루 상한 보상(+500P)을 붙일 자리
+  var roomShots = { made: 0, tried: 0 };
+  var ROOM_KIND = { house: '집', yard: '마당', stand: '응원석', lounge: '라운지',
+                    court: '농구장', field: '축구장', shop: '상가', gym: '체육관', booth: '중계 부스' };
+
+  function nearBuilding(id) {
+    var b = S.buildings[id]; if (!b) return false;
+    var p = H.pos(b.slot); if (!p) return false;
+    var hgt = p.w * 0.5;
+    var cx = p.x, cy = p.b + hgt / 2;
+    return Math.abs(cx - A.x) + Math.abs(cy - A.y) < 14;
+  }
+  function openRoom(id) {
+    var b = S.buildings[id], def = H.byId(id);
+    if (!b || !def) return;
+    S.room = { id: id };
+    S.sheet = null;
+    renderSheet();
+    var box = $('room');
+    if (!box) return;
+    box.hidden = false;
+    document.body.classList.add('hs-open');
+    if ($('roomArt')) $('roomArt').innerHTML = ART.room(id === 'court' ? 'court' : id);
+    var step = H.step(id, b.level);
+    if ($('roomChar')) $('roomChar').innerHTML = C ? C.html(S.char, Math.round((($('roomStage') || {}).clientWidth || 320) * 0.17), 'room-avt', { plain: true }) : '';
+    if ($('roomKind')) $('roomKind').textContent = ROOM_KIND[id] || def.tag;
+    if ($('roomName')) $('roomName').textContent = step.name;
+    if ($('roomStats')) $('roomStats').textContent =
+      '배당 +' + (step.buff / 10).toFixed(1) + '%' +
+      (step.income ? ' · 하루 +' + fmt(step.income) + 'P' : '') +
+      ' · Lv' + b.level + (H.nextOf(id, b.level) ? ' · 다음 단계 ' + fmt(H.nextOf(id, b.level).price) + 'P' : '');
+    var hoop = $('roomHoop'), score = $('roomScore');
+    var isCourt = id === 'court';
+    if (hoop) hoop.hidden = !isCourt;
+    if (score) { score.hidden = !isCourt; score.textContent = '🏀 ' + roomShots.made + ' / ' + roomShots.tried; }
+    if ($('roomHint')) $('roomHint').textContent = isCourt
+      ? '골대를 누르면 공을 던집니다 (성공은 세션에서만 셉니다)'
+      : '문 앞에서 건물을 누르면 들어옵니다';
+  }
+  function closeRoom() {
+    S.room = null;
+    var box = $('room');
+    if (box) box.hidden = true;
+    document.body.classList.remove('hs-open');
+  }
+  /* 농구 슛 — 골대 위치를 누른 지점과 겨냥이 맞으면 들어간다(가볍게). */
+  function shoot(target) {
+    var ball = $('roomBall'), stage = $('roomStage'), hoop = $('roomHoop');
+    if (!ball || !stage || !hoop) return;
+    var sr = stage.getBoundingClientRect(), hr = hoop.getBoundingClientRect();
+    var hx = (hr.left + hr.width / 2 - sr.left) / sr.width * 100;
+    var hy = (hr.top + hr.height / 2 - sr.top) / sr.height * 100;
+    var tx = target && target.x != null ? target.x : hx;
+    var ty = target && target.y != null ? target.y : hy;
+    var made = Math.abs(tx - hx) < 9 && Math.abs(ty - hy) < 14;
+    roomShots.tried++;
+    if (made) roomShots.made++;
+    ball.hidden = false;
+    ball.style.setProperty('--bx', tx + '%');
+    ball.style.setProperty('--by', ty + '%');
+    ball.classList.remove('is-fly');
+    void ball.offsetWidth;
+    ball.classList.add('is-fly');
+    if (made && window.clutchToast) window.clutchToast('들어갔다! 🏀');
+    if (ROOM_REWARD && made) { /* 하루 상한 보상 자리 — 지금은 꺼 둠 */ }
+    setTimeout(function () {
+      ball.hidden = true;
+      var score = $('roomScore');
+      if (score) score.textContent = '🏀 ' + roomShots.made + ' / ' + roomShots.tried;
+      var item = document.querySelector('.lot-item[data-lot-id="court"]');
+      if (item) item.classList.add('is-cheer');
+      setTimeout(function () { if (item) item.classList.remove('is-cheer'); }, 500);
+    }, 700);
   }
 
   /* ── 짓기 · 올리기 · 수확 ─────────────────────────────────── */
@@ -638,7 +788,27 @@
       if (t.closest('[data-hs-close]')) { S.sheet = null; renderSheet(); return; }
 
       var item = t.closest('[data-lot-id]');
-      if (item) { S.sheet = { type: 'building', id: item.getAttribute('data-lot-id') }; banner(''); renderSheet(); return; }
+      if (item) {
+        var lid = item.getAttribute('data-lot-id');
+        banner('');
+        if (nearBuilding(lid)) { openRoom(lid); return; }       // 문 앞이면 안으로
+        S.sheet = { type: 'building', id: lid }; renderSheet(); return;
+      }
+      if (t.closest('[data-room-close]') || t.id === 'roomOut') { closeRoom(); return; }
+      if (t.id === 'roomUp') {
+        var rid = S.room && S.room.id;
+        closeRoom();
+        if (rid) { S.sheet = { type: 'building', id: rid }; renderSheet(); }
+        return;
+      }
+      if (t.id === 'roomHoop') {
+        var sr = $('roomStage'), hr = $('roomHoop');
+        if (!sr || !hr) return;
+        var a = sr.getBoundingClientRect(), b2 = hr.getBoundingClientRect();
+        shoot({ x: (b2.left + b2.width / 2 - a.left) / a.width * 100 + (Math.random() * 8 - 4),
+                y: (b2.top + b2.height / 2 - a.top) / a.height * 100 + (Math.random() * 8 - 4) });
+        return;
+      }
 
       var plot = t.closest('[data-plot]');
       if (plot) { openZone(plot.getAttribute('data-zone'), Number(plot.getAttribute('data-plot'))); banner(''); return; }
@@ -658,9 +828,41 @@
       if (t.id === 'cfClose') { closeCelebrate(); return; }
       if (t.id === 'lsClaim') { claimAll(); return; }
       if (t.id === 'hsClaim') { claimAll(); return; }
+      if (t.id === 'hsIn') { if (S.sheet && S.sheet.id) openRoom(S.sheet.id); return; }
       if (t.id === 'hsUp') { if (!S.me) return login(); if (S.sheet && S.sheet.type === 'building') upgrade(S.sheet.id); return; }
     });
 
+    /* 무대를 누르거나 끌면 그 지점으로 걸어간다(모바일 기본). */
+    var frame = $('lotFrame');
+    if (frame) {
+      var aim = function (e) {
+        var r = frame.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = (e.touches ? e.touches[0].clientX : e.clientX);
+        var py = (e.touches ? e.touches[0].clientY : e.clientY);
+        walkTo((px - r.left) / r.width * 100, (r.bottom - py) / r.height * 100);
+      };
+      frame.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('.lot-item, .lot-plot, .lot-zone, .lot-chip')) return;
+        aim(e);
+      });
+      frame.addEventListener('pointermove', function (e) {
+        if (e.buttons !== 1) return;                 // 누르고 끄는 동안만 따라온다
+        if (e.target.closest('.lot-item, .lot-plot, .lot-zone')) return;
+        aim(e);
+      });
+    }
+    /* PC — 방향키로도 한 칸씩 */
+    document.addEventListener('keydown', function (e) {
+      var k = e.key;
+      if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      if (!S.me && !S.preview) return;
+      e.preventDefault();
+      walkTo(A.x + (k === 'ArrowLeft' ? -4 : k === 'ArrowRight' ? 4 : 0),
+             A.y + (k === 'ArrowDown' ? -4 : k === 'ArrowUp' ? 4 : 0));
+    });
     window.addEventListener('resize', function () { renderActor(); });
     setInterval(function () { if (S.me) renderSummary(); }, 60000);
   }

@@ -123,7 +123,7 @@
 
 /* 내 캐릭터 — 땅이 넓어 보이게 상대적으로 작게 */
 .lot-actor {
-  position: absolute; left: 7%; bottom: 3%;
+  position: absolute; left: 50%; bottom: 4%;
   transform: translateX(-50%);
   z-index: 5; line-height: 0;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5));
@@ -373,4 +373,80 @@ body.hs-open { overflow: hidden; }
   position: absolute; left: 0; bottom: 0; height: 4px; border-radius: 999px;
   background: linear-gradient(90deg, #6ADFC2 0%, #0B7A54 100%);
   transition: width .5s ease;
+}
+
+/* ── 걷는 캐릭터 ──────────────────────────────────────────── */
+.lot-actor {
+  transform: translateX(-50%);
+  transition: none;
+  will-change: left, bottom;
+  z-index: 5;
+}
+.lot-actor.is-flip .lot-avt { transform: scaleX(-1); }
+.lot-actor.is-walk .lot-avt { animation: walkBob .28s steps(2, end) infinite; }
+.lot-actor.is-walk.step-b .lot-avt { animation-name: walkBob2; }
+@keyframes walkBob { 0% { transform: translateY(0); } 100% { transform: translateY(-1.5px); } }
+@keyframes walkBob2 { 0% { transform: translateY(0); } 100% { transform: translateY(1px); } }
+.lot-actor.is-flip.is-walk .lot-avt { animation-name: walkBobFlip; }
+@keyframes walkBobFlip { 0% { transform: scaleX(-1) translateY(0); } 100% { transform: scaleX(-1) translateY(-1.5px); } }
+
+/* 가까이 가면 그 건물 이름표가 살짝 뜬다 */
+.lot-item .li-tag { transition: transform .18s ease, box-shadow .18s ease; }
+.lot-item.is-near .li-tag { transform: scale(1.08); box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+
+/* ── 건물 안(실내) ─────────────────────────────────────────── */
+.room { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; }
+.room[hidden] { display: none; }
+.room-bg { position: absolute; inset: 0; background: rgba(5, 8, 15, .72); }
+.room-card {
+  position: relative; width: min(420px, calc(100vw - 20px));
+  background: #fff; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+  display: flex; flex-direction: column;
+}
+.room-stage { position: relative; aspect-ratio: 68 / 40; background: #0d1526; overflow: hidden; }
+.room-art, .room-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.room-char { position: absolute; left: 46%; bottom: 5%; width: 15%; z-index: 3; }
+.room-char .room-avt svg { display: block; width: 100%; height: auto; }
+.room-hoop {
+  position: absolute; left: 76%; top: 16%; width: 18%; height: 34%;
+  background: transparent; border: 0; cursor: pointer; z-index: 4;
+}
+.room-hoop[hidden] { display: none; }
+.room-score {
+  position: absolute; right: 8px; top: 8px; z-index: 5;
+  padding: 3px 8px; border-radius: 999px; background: rgba(4, 7, 14, .72);
+  color: #FFE9A8; font-size: 10.5px; font-weight: 900;
+}
+.room-score[hidden] { display: none; }
+.room-ball {
+  position: absolute; left: 46%; bottom: 12%; width: 6%; aspect-ratio: 1; z-index: 6;
+  background: radial-gradient(circle at 35% 30%, #ffb26b, #c2410c 70%);
+  border-radius: 50%; border: 1px solid rgba(0, 0, 0, .25);
+  --bx: 76%; --by: 20%;
+}
+.room-ball[hidden] { display: none; }
+.room-ball.is-fly { animation: shoot 0.65s cubic-bezier(.3, -0.2, .7, 1) forwards; }
+@keyframes shoot {
+  0% { left: 46%; bottom: 12%; transform: scale(1); }
+  50% { left: calc((46% + var(--bx)) / 2); bottom: calc(var(--by) + 18%); transform: scale(.9); }
+  100% { left: var(--bx); bottom: var(--by); transform: scale(.8); }
+}
+.room-info { padding: 10px 14px 2px; }
+.room-kind { font-size: 10px; font-weight: 800; color: var(--text-3); }
+.room-info h2 { margin: 2px 0 2px; font-size: 17px; letter-spacing: -.02em; }
+.room-stats { margin: 0; font-size: 11.5px; color: var(--text-2); font-weight: 700; }
+.room-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px max(12px, env(safe-area-inset-bottom)); }
+.room-actions button { border: 0; border-radius: 12px; padding: 12px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+.room-up { background: var(--accent); color: #fff; }
+.room-out { background: #EEF2F0; color: var(--text-2); }
+.room-hint { margin: 0 14px 10px; font-size: 10px; color: var(--text-3); }
+.lot-item.is-cheer { animation: cheerPop .5s ease-out 1; }
+@keyframes cheerPop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* 시트의 '안으로 들어가기' */
+.hs-in {
+  width: 100%; margin-top: 8px; border: 1px solid rgba(11, 122, 84, .22);
+  background: #F3F9F6; color: var(--accent); border-radius: 12px; padding: 11px;
+  font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
 }

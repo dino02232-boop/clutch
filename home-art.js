@@ -680,6 +680,86 @@
     return g;
   }
 
+  /* ── 실내(건물 안) ───────────────────────────────────────────
+     건물 문을 열면 보이는 방 한 장. 종류별로 68×40 격자, 발끝이 바닥에 닿게 그린다.
+     너무 자세히 그리지 않는다 — 한 장면이면 충분(사용자: '집 구경, 농구장 구경 정도'). */
+  var ROOM_W = 68, ROOM_H = 40;
+
+  function room(kind) {
+    var g = new Grid(ROOM_W, ROOM_H, 'g');         // 벽
+    var r = rng(kind === 'house' ? 3141 : kind === 'shop' ? 2718 : 1618);
+    var FLOOR = 28;
+
+    /* 바닥 */
+    g.rect(0, FLOOR, ROOM_W, ROOM_H - FLOOR, 'h');
+    g.hline(0, FLOOR, ROOM_W, 'A');
+    for (var y = FLOOR + 2; y < ROOM_H; y++) {
+      for (var x = 0; x < ROOM_W; x++) if (r() > .955) g.px(x, y, 'A');
+    }
+
+    if (kind === 'house') {
+      /* 창문 + 커튼 */
+      g.rect(6, 6, 14, 11, 'k'); g.rect(7, 7, 12, 9, 'u');
+      g.px(13, 7, 'u'); g.vline(12, 6, 11, 'k'); g.hline(6, 11, 14, 'k');
+      g.rect(4, 5, 2, 13, 'X'); g.rect(20, 5, 2, 13, 'X');
+      /* 소파 */
+      g.rect(40, 20, 20, 8, 'o'); g.rect(39, 18, 3, 10, 'o'); g.rect(58, 18, 3, 10, 'o');
+      g.rect(41, 19, 18, 3, 'Y'); g.rect(41, 21, 8, 6, 'Y'); g.rect(51, 21, 8, 6, 'W');
+      /* 러그 · 화분 */
+      g.rect(20, 31, 18, 5, 'A'); g.rect(22, 30, 14, 4, 'o');
+      g.rect(3, 24, 4, 4, 'o'); g.px(4, 23, 'L'); g.px(5, 22, 'L'); g.px(3, 22, 'l');
+      /* 액자 */
+      g.rect(26, 8, 10, 7, 'A'); g.rect(27, 9, 8, 5, 'u'); g.px(30, 12, 'G');
+    } else if (kind === 'shop') {
+      /* 카운터 */
+      g.rect(4, 20, 30, 9, 'A'); g.rect(4, 19, 30, 2, 'Q');
+      g.rect(8, 24, 6, 4, 'k'); g.rect(10, 25, 3, 2, 'G');
+      g.rect(18, 24, 5, 3, 'X'); g.rect(26, 24, 6, 3, 'l');
+      /* 진열장 */
+      g.rect(40, 6, 24, 14, 'k');
+      for (var sy = 8; sy < 19; sy += 4) {
+        g.hline(41, sy, 22, 'A');
+        for (var sx = 42; sx < 62; sx += 4) g.rect(sx, sy - 2, 2, 2, r() > .5 ? 'G' : 'Q');
+      }
+      /* 가격표 */
+      g.rect(47, 3, 10, 3, 'Q'); g.px(49, 4, 'k'); g.px(51, 4, 'k'); g.px(53, 4, 'k');
+    } else if (kind === 'court' || kind === 'gym') {
+      /* 코트 바닥 */
+      g.rect(0, FLOOR, ROOM_W, ROOM_H - FLOOR, 'o');
+      g.hline(0, FLOOR, ROOM_W, 'Y'); g.hline(0, ROOM_H - 2, ROOM_W, 'Y');
+      g.vline(33, FLOOR + 2, ROOM_H - FLOOR - 4, 'Y');
+      g.hline(12, 32, 44, 'Y');
+      /* 골대 */
+      g.vline(60, 8, 20, 'e'); g.rect(55, 6, 7, 6, 'u'); g.rect(56, 7, 5, 2, 'k');
+      g.hline(52, 13, 7, 'k'); g.px(53, 14, 'k'); g.px(57, 14, 'k');
+      g.rect(52, 12, 8, 1, 'A'); g.px(51, 15, 'A'); g.px(60, 15, 'A');
+      /* 관중석 */
+      g.rect(0, 4, 26, 14, 'k');
+      for (var cy = 6; cy < 17; cy += 3) for (var cx = 1; cx < 25; cx += 3) g.rect(cx, cy, 2, 2, r() > .5 ? 'm' : 'n');
+    } else if (kind === 'field') {
+      /* 잔디 + 골대 */
+      g.rect(0, FLOOR, ROOM_W, ROOM_H - FLOOR, 'l');
+      for (var gy = FLOOR; gy < ROOM_H; gy += 3) g.hline(0, gy, ROOM_W, 'L');
+      g.hline(0, FLOOR, ROOM_W, 'L');
+      g.rect(52, 14, 12, 8, 'k'); g.hline(52, 14, 12, 'Q');
+      g.vline(56, 15, 0, 'Q'); g.vline(60, 15, 0, 'Q');
+      g.rect(53, 15, 10, 6, 'g'); g.hline(53, 21, 10, 'Q');
+      /* 공 */
+      g.rect(30, 34, 3, 3, 'k'); g.px(31, 35, 'Q');
+    } else {
+      /* 기본 — 벤치와 화분이 있는 방 */
+      g.rect(8, 20, 22, 6, 'A'); g.rect(8, 18, 3, 8, 'A'); g.rect(27, 18, 3, 8, 'A');
+      g.rect(40, 8, 16, 12, 'u'); g.rect(41, 9, 14, 10, 'k');
+      g.rect(50, 24, 6, 5, 'o'); g.px(52, 23, 'L'); g.px(53, 22, 'l');
+    }
+
+    /* 문(왼쪽 아래) — 나가는 곳 */
+    g.rect(0, 12, 8, FLOOR - 12, 'o'); g.rect(1, 13, 6, FLOOR - 14, 'A');
+    g.px(6, 22, 'G');
+
+    return svg(g);
+  }
+
   var DRAW = {
     house: house, shop: shop, court: court, field: field, gym: gym, booth: booth,
     yard: yardDraw, stand: standDraw, lounge: loungeDraw
@@ -699,6 +779,7 @@
     scene: scene,
     sprite: sprite,
     monument: monumentSprite,
+    room: room,
     VIEW: { w: VW, h: VH }
   };
 })();
