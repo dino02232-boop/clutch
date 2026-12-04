@@ -67,7 +67,7 @@
   /* 건물이 차지하는 칸 수 — 가로 × 세로 */
   var FOOT = {
     house: [1, 1], yard: [2, 1], stand: [2, 1], lounge: [2, 2],
-    court: [2, 2], field: [2, 2], shop: [1, 2], gym: [2, 2], booth: [1, 2],
+    court: [2, 2], field: [2, 2], shop: [1, 2], gym: [2, 2], booth: [1, 2], train: [2, 2],
     park: [2, 2], fountain: [1, 1], light: [1, 1], flower: [1, 1], bench: [1, 1]
   };
 
@@ -158,6 +158,18 @@
         { name: '중계 부스', price: 150000, income: 85000, buff: 5, note: '카메라 한 대로 내 구장을 중계합니다.' },
         { name: '해설 부스', price: 390000, income: 210000, buff: 8, note: '해설까지 붙은 2인 중계 부스.' },
         { name: 'VERSUS 스튜디오', price: 1050000, income: 550000, buff: 12, note: '공터 경기가 전국에 나갑니다.' }
+      ]
+    },
+    /* ── 훈련장 ────────────────────────────────────────────────
+       캐릭터를 훈련해 베팅 배당을 올리는 시설. 건물 단계(1~3)는 시설 크기이고,
+       훈련 단계(users.train, 1~20)는 따로 올린다 — 1단계당 +0.5%, 최대 +10%(별합산). */
+    {
+      id: 'train', kind: 'life', tag: '훈련', emoji: '🏋️‍♂️', name: '훈련장',
+      blurb: '캐릭터를 훈련시키는 곳. 훈련 단계가 오를수록 내 베팅 배당이 올라갑니다.',
+      levels: [
+        { name: '동네 훈련장', price: 180000, income: 0, buff: 4, note: '철봉과 매트뿐인 작은 훈련장.' },
+        { name: '실내 훈련장', price: 480000, income: 0, buff: 8, note: '러닝머신과 웨이트가 들어왔습니다.' },
+        { name: '종합 훈련 센터', price: 1200000, income: 0, buff: 12, note: '코치와 회복실까지. 캐릭터가 확실히 달라집니다.' }
       ]
     },
     /* ── 꾸미기형 ────────────────────────────────────────────
@@ -255,6 +267,20 @@
   function overlap(a, b) {
     return a.gx < b.gx + b.fw && b.gx < a.gx + a.fw &&
            a.gy < b.gy + b.fh && b.gy < a.gy + a.fh;
+  }
+
+  /* ── 훈련 ─────────────────────────────────────────────────
+     훈련장을 지으면 캐릭터를 훈련할 수 있다. 1단계 +0.5%(5‰) · 최대 20단계 +10%(100‰).
+     비용은 오를 단계로 정한다: 5,000 + 5,000×단계 (1단계 10,000P … 20단계 105,000P).
+     ★ firestore.rules 의 trainPrice·matchingTrain 과 값이 같아야 한다. */
+  var TRAIN_MAX = 20, TRAIN_PERMILLE = 5;
+  function trainPrice(level) {
+    var n = Math.max(1, Math.min(TRAIN_MAX, Number(level) || 1));
+    return 5000 + 5000 * n;
+  }
+  function trainPct(level) {
+    var n = Math.max(0, Math.min(TRAIN_MAX, Number(level) || 0));
+    return n * TRAIN_PERMILLE;
   }
 
   var byIdMap = {};
@@ -393,6 +419,10 @@
     GRID: GRID,
     FOOT: FOOT,
     MAX_LEVEL: MAX_LEVEL,
+    TRAIN_MAX: TRAIN_MAX,
+    TRAIN_PERMILLE: TRAIN_PERMILLE,
+    trainPrice: trainPrice,
+    trainPct: trainPct,
     CLAIM_MAX_DAYS: CLAIM_MAX_DAYS,
     CLAIM_MS: CLAIM_MS,
     MILESTONES: MILESTONES,

@@ -734,6 +734,27 @@
     return g;
   }
 
+  /* 훈련장 — 철봉·트랙·웨이트가 보이는 훈련 시설 */
+  function trainDraw(g) {
+    pad(g, 2, 13, 30, 7, 'L', 'l');                          // 운동장 잔디
+    g.hline(3, 16, 28, '5');                                 // 트랙
+    g.hline(3, 17, 28, 'w');
+    g.rect(4, 8, 12, 6, 'e');                                // 훈련관 건물
+    g.rect(3, 6, 14, 2, 'A');
+    g.rect(5, 9, 4, 3, 'O'); g.rect(5, 9, 4, 1, 'v');       // 창
+    g.rect(11, 10, 3, 4, 'K');                               // 문
+    // 철봉
+    g.vline(20, 9, 6, 'f'); g.vline(25, 9, 6, 'f');
+    g.hline(20, 9, 6, 'f');
+    g.px(22, 11, 'A'); g.px(23, 11, 'A');
+    // 웨이트(바+원판)
+    g.rect(20, 16, 8, 1, 'A');
+    g.rect(19, 15, 2, 3, 'H'); g.rect(27, 15, 2, 3, 'H');
+    fence(g, 2, 12, 30);
+    g.rect(2, 19, 30, 1, 'D');
+    return g;
+  }
+
   /* ── 꾸미기형 ───────────────────────────────────────────────
      수입도 배당도 없다. 마이타운을 꾸미는 값만 하는 작은 구조물들(34×20). */
   function parkDraw(g) {
@@ -916,7 +937,7 @@
 
   var DRAW = {
     house: house, shop: shop, court: court, field: field, gym: gym, booth: booth,
-    yard: yardDraw, stand: standDraw, lounge: loungeDraw,
+    yard: yardDraw, stand: standDraw, lounge: loungeDraw, train: trainDraw,
     park: parkDraw, fountain: fountainDraw, light: lightDraw, flower: flowerDraw, bench: benchDraw
   };
 

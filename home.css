@@ -580,3 +580,20 @@ body.hs-open { overflow: hidden; }
 .mg-cell.is-taken { background: rgba(11, 122, 84, .34); }
 .mg-cell.is-new { background: var(--accent); box-shadow: 0 0 0 2px rgba(11, 122, 84, .18); }
 .mg + .hs-place { text-align: center; }
+
+/* 훈련장 시트의 훈련 칸 */
+.hs-train {
+  margin: 10px 0 4px; padding: 10px 12px;
+  background: #F6F3FF; border: 1px solid rgba(124, 92, 214, .18); border-radius: 14px;
+}
+.ht-k { font-size: 10.5px; font-weight: 800; color: #6B48C8; }
+.ht-v { display: block; margin-top: 2px; font-size: 18px; font-weight: 900; color: #4C2FA8; letter-spacing: -.02em; }
+.ht-bar { display: block; height: 6px; margin: 6px 0 6px; border-radius: 999px; background: #E4DEFA; overflow: hidden; }
+.ht-bar em { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #B39DFF 0%, #6B48C8 100%); }
+.ht-note { margin: 0 0 8px; font-size: 10.5px; line-height: 1.5; color: #6F6786; }
+.hs-train-go {
+  width: 100%; border: 0; border-radius: 12px; padding: 11px;
+  background: #6B48C8; color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+}
+.hs-train-go[disabled] { background: #E3E0EE; color: #9C97AE; cursor: default; }
+.hs-train-go small { font-size: 10px; font-weight: 700; opacity: .9; margin-left: 2px; }

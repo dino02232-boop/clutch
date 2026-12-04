@@ -99,6 +99,9 @@ service cloud.firestore {
            (id == 'booth' && level == 1) ? 150000 :
            (id == 'booth' && level == 2) ? 390000 :
            (id == 'booth' && level == 3) ? 1050000 :
+           (id == 'train' && level == 1) ? 180000 :
+           (id == 'train' && level == 2) ? 480000 :
+           (id == 'train' && level == 3) ? 1200000 :
            (id == 'park' && level == 1) ? 76000 :
            (id == 'fountain' && level == 1) ? 60000 :
            (id == 'light' && level == 1) ? 66000 :
@@ -134,6 +137,9 @@ service cloud.firestore {
            (id == 'booth' && level == 1) ? 85000 :
            (id == 'booth' && level == 2) ? 210000 :
            (id == 'booth' && level == 3) ? 550000 :
+           (id == 'train' && level == 1) ? 0 :
+           (id == 'train' && level == 2) ? 0 :
+           (id == 'train' && level == 3) ? 0 :
            (id == 'park' && level == 1) ? 0 :
            (id == 'fountain' && level == 1) ? 0 :
            (id == 'light' && level == 1) ? 0 :
@@ -145,11 +151,11 @@ service cloud.firestore {
        꾸미기형(공원·분수·조명탑·꽃밭·벤치)은 1단계뿐이라 올리기가 막힌다. */
     function buildingFw(type) {
       return (type == 'yard' || type == 'stand' || type == 'lounge' || type == 'court' ||
-              type == 'field' || type == 'gym' || type == 'park') ? 2 : 1;
+              type == 'field' || type == 'gym' || type == 'park' || type == 'train') ? 2 : 1;
     }
     function buildingFh(type) {
       return (type == 'lounge' || type == 'court' || type == 'field' || type == 'gym' ||
-              type == 'park' || type == 'shop' || type == 'booth') ? 2 : 1;
+              type == 'park' || type == 'shop' || type == 'booth' || type == 'train') ? 2 : 1;
     }
     function buildingMaxLevel(type) {
       return (type == 'park' || type == 'fountain' || type == 'light' ||
@@ -182,6 +188,19 @@ service cloud.firestore {
       let c = get(/databases/$(database)/documents/users/$(uid)).data.get('char', {});
       return gearCap(gearIncome(c.get('hat', '')), 8) + gearCap(gearIncome(c.get('shoes', '')), 6);
     }
+    /* ══ 훈련 ══════════════════════════════════════════════
+       훈련장에서 캐릭터를 키운다 — 1단계 +0.5%(5‰), 20단계까지(+10%).
+       정복자·장비·공터와는 따로 곱해 합산한다(정산이 bet.trainPct 를 users.train 과 대조).
+       ★ home-items.js 의 trainPrice·TRAIN_PERMILLE 과 값이 같아야 한다. */
+    function trainPrice(level) { return 5000 + 5000 * level; }
+    function matchingTrain(uid) {
+      let before = get(/databases/$(database)/documents/users/$(uid)).data;
+      let train = request.resource.data.train;
+      return train is int
+        && train == before.get('train', 0) + 1
+        && train <= 20
+        && request.resource.data.points == before.points - trainPrice(train);
+    }
     function buildingBuff(id, level) {
       return (id == 'house' && level == 1) ? 4 :
            (id == 'house' && level == 2) ? 8 :
@@ -210,6 +229,9 @@ service cloud.firestore {
            (id == 'booth' && level == 1) ? 5 :
            (id == 'booth' && level == 2) ? 8 :
            (id == 'booth' && level == 3) ? 12 :
+           (id == 'train' && level == 1) ? 4 :
+           (id == 'train' && level == 2) ? 8 :
+           (id == 'train' && level == 3) ? 12 :
            (id == 'park' && level == 1) ? 0 :
            (id == 'fountain' && level == 1) ? 0 :
            (id == 'light' && level == 1) ? 0 :
@@ -407,6 +429,9 @@ service cloud.firestore {
           && matchingUpgrade(uid))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','lastClaimId','lastClaimDays'])
           && matchingClaim(uid))
+        /* 훈련 — 훈련장에서 단계를 하나 올린다(points + train). */
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','train'])
+          && matchingTrain(uid))
         /* 하루 지원금 — 잔고가 100P 미만일 때만, 24시간에 한 번, 10,000P.
            (betting.js 의 #betSupport 버튼·VERSUS_SHOP.SUPPORT_POINTS 와 같은 값) */
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points','supportAt'])
@@ -556,7 +581,7 @@ service cloud.firestore {
         && request.resource.data.combinedOdds is number
         && request.resource.data.createdAt == request.time
         && request.resource.data.weekKey is string
-        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield','homePct','gearPct'])
+        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield','homePct','gearPct','trainPct'])
         && (!('boost' in request.resource.data) || request.resource.data.boost is bool)
         && (!('shield' in request.resource.data) || request.resource.data.shield is bool)
         /* 내 공터 배당 보너스(천분율) — 정산이 서버의 건물 기록과 대조해 이 값 이하로만 적용한다. */
@@ -566,6 +591,9 @@ service cloud.firestore {
            이 값 이하로만 적용한다(0~20). */
         && (!('gearPct' in request.resource.data)
             || (request.resource.data.gearPct is int && request.resource.data.gearPct >= 0 && request.resource.data.gearPct <= 20))
+        /* 훈련 보너스(천분율) — 정산이 서버의 users.train 과 대조해 이 값 이하로만 적용한다(0~100). */
+        && (!('trainPct' in request.resource.data)
+            || (request.resource.data.trainPct is int && request.resource.data.trainPct >= 0 && request.resource.data.trainPct <= 100))
         /* 한폴낙 방지권은 2픽 이상 조합 베팅에만 붙일 수 있다. */
         && (request.resource.data.get('shield', false) == false || request.resource.data.picks.size() >= 2)
         && !exists(/databases/$(database)/documents/bets/$(uid)/items/$(betId))

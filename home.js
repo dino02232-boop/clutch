@@ -50,6 +50,7 @@
     bUnsub: null,
     lastBuilt: '',
     room: null,         // { docId } — 실내 구경 중인 건물
+    train: 0,           // users/{uid}.train — 훈련 단계(0~20), 1단계 +0.5% 배당
     milestone: 0            // users/{uid}.milestone — 이미 도달한 마일스톤(포인트)
   };
 
@@ -487,6 +488,27 @@
     return '<div class="mg" aria-hidden="true">' + out.join('') + '</div>';
   }
 
+  /* 훈련 — 훈련장 건물 시트에 들어가는 칸. 1단계 +0.5%, 최대 20단계(+10%). */
+  function trainBlock() {
+    var lv = S.train | 0;
+    var pct = H.trainPct(lv);
+    var max = H.TRAIN_MAX;
+    var price = lv >= max ? 0 : H.trainPrice(lv + 1);
+    var can = S.me && lv < max && S.points >= price && !S.busy;
+    return '<div class="hs-train">' +
+      '<span class="ht-k">훈련 · Lv' + lv + ' / ' + max + '</span>' +
+      '<b class="ht-v">배당 +' + (pct / 10).toFixed(1) + '%</b>' +
+      '<i class="ht-bar"><em style="width:' + Math.round(lv / max * 100) + '%"></em></i>' +
+      '<p class="ht-note">1단계마다 배당 <b>+0.5%</b> — 최대 +10%. 정복자·장비·공터 보너스와 따로 더해집니다.</p>' +
+      (lv >= max
+        ? '<p class="hs-max">훈련 최고 단계입니다.</p>'
+        : '<button type="button" class="hs-train-go" id="hsTrain"' + (can ? '' : ' disabled') + '>' +
+            '훈련하기 · ' + fmt(price) + 'P' +
+            (S.me && S.points < price ? ' <small>(' + fmt(price - S.points) + 'P 부족)</small>' : '') +
+          '</button>') +
+      '</div>';
+  }
+
   function renderSheet() {
     var wrap = $('homeSheet');
     var body = $('hsBody');
@@ -594,6 +616,7 @@
             '<small>배당 ' + pctSign(next.buff) + (next.income ? ' · 하루 +' + fmt(next.income) + 'P' : '') + ' · 회수 ' +
             (next.income ? H.paybackDays(b.type, b.level + 1) + '일' : '—') + '</small></button>'
         : '<p class="hs-max">' + (def.kind === 'decor' ? '꾸미기용 — 단계 없이 이 모습 그대로예요.' : '최고 단계입니다 — 이 건물은 여기까지 키웠어요.') + '</p>') +
+      (b.type === 'train' ? trainBlock() : '') +
       '<button type="button" class="hs-in" id="hsIn">🚪 안으로 들어가 보기</button>' +
       '<button type="button" class="hs-demolish" id="hsRemove">철거하기 (환불 없음)</button>' +
       '<p class="hs-msg" id="hsMsg"></p>';
@@ -727,7 +750,7 @@
   var roomShots = { made: 0, tried: 0 };
   var ROOM_KIND = { house: '집', yard: '마당', stand: '응원석', lounge: '라운지',
                     court: '농구장', field: '축구장', shop: '상가', gym: '체육관', booth: '중계 부스',
-                    park: '공원', fountain: '분수', light: '조명탑', flower: '꽃밭', bench: '벤치' };
+                    park: '공원', fountain: '분수', light: '조명탑', flower: '꽃밭', bench: '벤치', train: '훈련장' };
 
   /* 캐릭터가 건물 가까이에 있는지 — footprint 중심과의 거리 */
   function nearBuilding(docId) {
@@ -904,6 +927,38 @@
     }
   }
 
+  /* 훈련 — 훈련장에서 한 단계 올린다. 포인트 = 5,000 + 5,000×단계, 규칙이 같은 값으로 검증. */
+  async function trainUp() {
+    if (!S.me) return login();
+    if (S.busy) return;
+    var lv = S.train | 0;
+    if (lv >= H.TRAIN_MAX) return;
+    var price = H.trainPrice(lv + 1);
+    if (S.points < price) { banner('포인트가 부족합니다. 지금 ' + fmt(price - S.points) + 'P 모자랍니다.'); return; }
+    S.busy = true; banner('');
+    renderSheet();
+    var uref = userRef();
+    try {
+      await db.runTransaction(async function (tx) {
+        var u = await tx.get(uref);
+        var v = u.data() || {};
+        var cur = Number(v.train) || 0;
+        var pts = Number(v.points) || 0;
+        if (cur >= H.TRAIN_MAX) throw Object.assign(new Error('훈련은 여기까지입니다.'), { friendly: 1 });
+        var cost = H.trainPrice(cur + 1);
+        if (pts < cost) throw Object.assign(new Error('포인트가 부족합니다.'), { friendly: 1 });
+        tx.update(uref, { points: pts - cost, train: cur + 1 });
+      });
+      toast('훈련 Lv' + (lv + 1) + ' — 배당 +' + (H.trainPct(lv + 1) / 10).toFixed(1) + '%');
+    } catch (e) {
+      if (e && e.friendly) banner(e.message);
+      else fail(e, '훈련하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      S.busy = false;
+      render();
+    }
+  }
+
   /* 철거 — 환불 없음. 문서를 지우면 그 자리가 비어 다른 건물을 지을 수 있다. */
   async function demolish(docId) {
     if (!S.me) return login();
@@ -1005,6 +1060,7 @@
       S.points = Number(v.points) || 0;
       S.nickname = v.nickname || '';
       S.char = v.char || null;
+      S.train = Number(v.train) || 0;
       S.milestone = Number(v.milestone) || 0;
       window.clutchNickname = S.nickname || (u.displayName || '');
       renderActor();
@@ -1141,6 +1197,7 @@
         if (S.sheet && S.sheet.type === 'remove') demolish(S.sheet.docId);
         return;
       }
+      if (t.id === 'hsTrain') { trainUp(); return; }
 
       if (t.id === 'cfClose') { closeCelebrate(); return; }
       if (t.closest('[data-sched-close]')) { closeSched(); return; }

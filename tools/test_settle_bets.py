@@ -425,6 +425,16 @@ class ConquerorBonus(unittest.TestCase):
         self.assertEqual(sb.gear_odds(None), 0)
         self.assertEqual(sb.GEAR_CAP, {"body": 8, "acc": 6})
 
+    def test_train_bonus_multiplies_combined_odds(self):
+        """🏋️ 훈련 20단계(+10%, 100‰) — 합산 8.1225 × 1.1 = 8.93475 → 8.93 → 1,000P = 8,930P."""
+        picks, games = self.win_two()
+        d = sb.settle_bet_detail(picks, games, BET_AT, 1000, train_pct=100)
+        self.assertEqual(d["status"], "won")
+        self.assertEqual(d["payout"], 8930)
+        # 장비·훈련·공터는 서로 곱해진다(더하지 않는다)
+        d2 = sb.settle_bet_detail(picks, games, BET_AT, 1000, train_pct=100, gear_pct=14)
+        self.assertEqual(d2["payout"], 9060)   # 8.1225 × 1.014 × 1.1 = 9.0598 → 9.06 → 9,060
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

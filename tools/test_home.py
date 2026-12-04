@@ -21,8 +21,10 @@ import quickjs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIFE = ['house', 'yard', 'stand', 'lounge']
+TRAIN = ['train']
 MONEY = ['court', 'field', 'shop', 'gym', 'booth']
 DECOR = ['park', 'fountain', 'light', 'flower', 'bench']
+ALL = LIFE + MONEY + TRAIN + DECOR          # BUILDINGS 순서와 같다
 
 
 def read(*parts):
@@ -79,8 +81,9 @@ class HomeCatalog(unittest.TestCase):
         self.data, self.steps = catalog()
 
     def test_buildings_three_kinds_and_grid(self):
-        self.assertEqual([b['id'] for b in self.data], LIFE + MONEY + DECOR)
-        self.assertEqual([b['kind'] for b in self.data], ['life'] * 4 + ['money'] * 5 + ['decor'] * 5)
+        self.assertEqual([b['id'] for b in self.data], ALL)
+        self.assertEqual([b['kind'] for b in self.data],
+                         ['life'] * 4 + ['money'] * 5 + ['life'] + ['decor'] * 5)
         for b in self.data:
             want = 1 if b['kind'] == 'decor' else 3
             self.assertEqual(len(b['levels']), want, b['id'])
@@ -89,7 +92,7 @@ class HomeCatalog(unittest.TestCase):
         self.assertEqual(self.ctx.eval('window.VERSUS_HOME.GRID.rows'), 8)
 
     def test_prices_income_buff_rise(self):
-        for bid in LIFE + MONEY:
+        for bid in LIFE + TRAIN + MONEY:
             prev = (0, 0, 0)
             for lv in (1, 2, 3):
                 price, income, buff, _ = self.steps[(bid, lv)]
@@ -115,6 +118,8 @@ class HomeCatalog(unittest.TestCase):
                 self.assertEqual(self.steps[(bid, lv)][1], 0, '%s 는 생활용(수입 0)' % bid)
         for bid in DECOR:
             self.assertEqual(self.steps[(bid, 1)][1], 0, '%s 는 꾸미기용(수입 0)' % bid)
+        for lv in (1, 2, 3):
+            self.assertEqual(self.steps[('train', lv)][1], 0, '훈련장은 수입 0')
         for bid in MONEY:
             for lv in (1, 2, 3):
                 self.assertGreater(self.steps[(bid, lv)][1], 0, '%s 는 돈벌이용' % bid)
@@ -189,9 +194,9 @@ class HomeCatalog(unittest.TestCase):
         price = rules_table('buildingPrice')
         income = rules_table('buildingIncome')
         buff = rules_table('buildingBuff')
-        self.assertEqual(len(price), 32)
-        self.assertEqual(len(income), 32)
-        self.assertEqual(len(buff), 32)
+        self.assertEqual(len(price), 35)
+        self.assertEqual(len(income), 35)
+        self.assertEqual(len(buff), 35)
         for key, (p, inc, bf, _) in self.steps.items():
             self.assertEqual(price.get(key), p, 'price %s' % (key,))
             self.assertEqual(income.get(key), inc, 'income %s' % (key,))
@@ -231,7 +236,7 @@ class HomeClaimMath(unittest.TestCase):
 
     def test_buff_total_permille(self):
         raw = self.ev('window.VERSUS_HOME.buffTotal(window.VERSUS_HOME.buildings.map(function(b){return {id:b.id, level:3}}))')
-        self.assertEqual(raw, 152)          # 만렙 9채 합계 = +15.2%
+        self.assertEqual(raw, 164)          # 만렙 건물 10채 합계 = +16.4% (훈련장 +1.2% 포함, 꾸미기는 0)
 
 
 class HomeArt(unittest.TestCase):
@@ -287,7 +292,7 @@ class HomeGrid(unittest.TestCase):
             self.assertEqual((f['w'], f['h']), (w, h), bid)
 
     def test_cell_rect_stays_inside_stage(self):
-        for bid in LIFE + MONEY + DECOR:
+        for bid in ALL:
             f = self.foot(bid)
             for gy in range(0, 8 - f['h'] + 1):
                 for gx in range(0, 6 - f['w'] + 1):
@@ -319,7 +324,7 @@ class HomeGrid(unittest.TestCase):
             lc = json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.legacyCell(%d))' % slot)))
             self.assertIn(lc['gx'], (0, 2, 4), slot)
             self.assertIn(lc['gy'], (0, 2, 4), slot)
-            for bid in LIFE + MONEY + DECOR:
+            for bid in ALL:
                 f = self.foot(bid)
                 c = json.loads(str(self.ev('JSON.stringify(window.VERSUS_HOME.clampCell(%d,%d,%d,%d))'
                                            % (lc['gx'], lc['gy'], f['w'], f['h']))))
@@ -366,7 +371,7 @@ class HomeRules(unittest.TestCase):
         wide = set(re.findall(r"type == '([a-z]+)'", fw))
         tall = set(re.findall(r"type == '([a-z]+)'", fh))
         ctx = load_home()
-        for bid in LIFE + MONEY + DECOR:
+        for bid in ALL:
             f = json.loads(str(ctx.eval('JSON.stringify(window.VERSUS_HOME.footprint("%s"))' % bid)))
             self.assertEqual(f['w'], 2 if bid in wide else 1, 'fw %s' % bid)
             self.assertEqual(f['h'], 2 if bid in tall else 1, 'fh %s' % bid)
@@ -564,6 +569,54 @@ class GearBonus(unittest.TestCase):
         self.assertIn('partBonus', read('shop.js'))
         self.assertIn('pc-bonus', read('shop.js'))
         self.assertIn("'gearPct'", rules_src())
+
+
+class TrainHall(unittest.TestCase):
+    """훈련장 — 1단계 +0.5%, 최대 20단계(+10%). 비용·규칙·정산이 같은 값이어야 한다."""
+
+    def setUp(self):
+        self.ctx = load_home()
+
+    def test_scale(self):
+        H = 'window.VERSUS_HOME'
+        self.assertEqual(self.ctx.eval('%s.TRAIN_MAX' % H), 20)
+        self.assertEqual(self.ctx.eval('%s.TRAIN_PERMILLE' % H), 5)
+        self.assertEqual(self.ctx.eval('%s.trainPct(0)' % H), 0)
+        self.assertEqual(self.ctx.eval('%s.trainPct(1)' % H), 5)
+        self.assertEqual(self.ctx.eval('%s.trainPct(20)' % H), 100)
+        self.assertEqual(self.ctx.eval('%s.trainPct(99)' % H), 100)      # 상한
+        self.assertEqual(self.ctx.eval('%s.trainPrice(1)' % H), 10000)
+        self.assertEqual(self.ctx.eval('%s.trainPrice(20)' % H), 105000)
+
+    def test_rules_price_matches(self):
+        src = rules_src()
+        self.assertIn('function trainPrice(level) { return 5000 + 5000 * level; }', src)
+        self.assertIn('function matchingTrain(uid)', src)
+        self.assertIn("hasOnly(['points','train'])", src)
+        body = re.search(r'function matchingTrain\(uid\) \{(.*?)\n    \}', src, re.S).group(1)
+        self.assertIn('train <= 20', body)
+        self.assertIn('before.points - trainPrice(train)', body)
+
+    def test_home_ui_has_training(self):
+        js = read('home.js')
+        self.assertIn("b.type === 'train' ? trainBlock()", js)
+        self.assertIn('async function trainUp()', js)
+        self.assertIn('train: cur + 1', js)
+        self.assertIn('S.train = Number(v.train) || 0', js)
+
+    def test_betting_sends_train_pct(self):
+        bet = read('betting.js')
+        self.assertIn('trainPct', bet)
+        self.assertIn('betTrainRow', bet)
+        self.assertIn('betDoc.trainPct=trainPct', bet)
+        self.assertIn("'trainPct'", rules_src())
+
+    def test_settle_caps_train(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('settle_train', os.path.join(ROOT, 'tools', 'settle_bets.py'))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertEqual((mod.TRAIN_MAX, mod.TRAIN_PERMILLE), (20, 5))
 
 
 if __name__ == '__main__':

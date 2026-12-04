@@ -303,7 +303,7 @@ def bet_cost(stake, boost=False, shield=False):
     return cost
 
 
-def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, home_pct=0, gear_pct=0):
+def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, home_pct=0, gear_pct=0, train_pct=0):
     """슬립 하나를 정산한다. dict 또는 아직 기다려야 하면 None.
 
     돌려주는 값:
@@ -360,6 +360,9 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, h
     # 👕 장비(옷·장신구) 배당 보너스 — 천분율. 화면과 같은 순서로 마지막에 곱한다.
     if gear_pct:
         factor *= 1 + gear_pct / 1000.0
+    # 🏋️ 훈련 — 1단계 +0.5%(5‰), 최대 20단계. 정복자·장비·공터와 별합산.
+    if train_pct:
+        factor *= 1 + train_pct / 1000.0
     if factor != 1.0:
         # 화면(betting.js·crown.js)과 같은 순서로 계산한다: 합산 배당 ×배율 → 소수 둘째 자리 한 번.
         mult = round_half_up(mult * factor, 2)
@@ -424,6 +427,23 @@ def char_of(uid):
     return (snap.to_dict() or {}).get("char")
 
 
+# 🏋️ 훈련 — 1단계 +0.5%(5‰), 최대 20단계(+10%). home-items.js·firestore.rules 와 같은 값.
+TRAIN_MAX = 20
+TRAIN_PERMILLE = 5
+
+
+def train_level(uid):
+    """그 사람의 훈련 단계(0~20). 서버 조회 — 없으면 0."""
+    snap = _HOME_DB.collection("users").document(uid).get()
+    if not snap.exists:
+        return 0
+    try:
+        lv = int((snap.to_dict() or {}).get("train") or 0)
+    except (TypeError, ValueError):
+        return 0
+    return max(0, min(TRAIN_MAX, lv))
+
+
 
 _HOME_DB = None
 
@@ -469,9 +489,14 @@ def main():
             gear_pct = min(int(bet.get("gearPct") or 0), gear_odds(char_of(uid)))
         except Exception:
             gear_pct = 0
+        # 🏋️ 훈련 보너스 — 베팅 문서 값과 지금 users.train 에서 나오는 값 중 작은 쪽만 인정한다.
+        try:
+            train_pct = min(int(bet.get("trainPct") or 0), TRAIN_PERMILLE * train_level(uid))
+        except Exception:
+            train_pct = 0
         try:
             detail = settle_bet_detail(picks, games, bet.get("createdAt"), stake, boost=boost, shield=shield,
-                                       home_pct=home_pct, gear_pct=gear_pct)
+                                       home_pct=home_pct, gear_pct=gear_pct, train_pct=train_pct)
         except (KeyError, TypeError, ValueError):
             # Do not pay malformed or forged client documents.
             unverified += 1
