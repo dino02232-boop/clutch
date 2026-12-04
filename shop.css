@@ -181,6 +181,12 @@
 .pc-img { line-height: 0; margin-bottom: 2px; }
 .pc-img .char-svg { border-radius: 12px; }
 .pc-name { font-size: 11.5px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pc-bonus {
+  font-size: 9.5px; font-weight: 800; color: #6B48C8; letter-spacing: -.01em;
+  background: rgba(124, 92, 214, .1); border-radius: 999px; padding: 1px 6px;
+  white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+}
+.pc-bonus.none { color: var(--text-3); background: #F1F3F5; font-weight: 700; }
 .pc-price { font-size: 10.5px; font-weight: 700; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .pc-price.free { color: var(--accent); }
 .pc-act {

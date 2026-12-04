@@ -520,6 +520,15 @@
 .bp-crown { font-style: normal; }
 .bet-item-note { margin: 0 2px; font-size: 10.5px; line-height: 1.5; color: var(--text-3); }
 .bet-item-note:empty { display: none; }
+/* 계산식 — 배당 × 아이템 × 정복자 × 장비 × 공터 */
+.bet-formula {
+  margin: 6px 2px 0; padding: 4px 6px; border-radius: 6px;
+  background: #F6F8F7; color: var(--text-3);
+  font-size: 9.5px; font-weight: 700; letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums; line-height: 1.4;
+}
+.bet-formula[hidden] { display: none; }
+.bet-item.gear .bi-t b { color: #7C5CD6; }
 .bet-pay { margin: 7px 0 0; font-size: 11.5px; color: var(--text-2); }
 .bet-pay[hidden] { display: none; }
 .bet-pay b { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums; }

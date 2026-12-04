@@ -95,6 +95,27 @@
     return best;
   }
   function rectOf(b) { return H.cellRect(b.gx, b.gy, b.fw, b.fh); }
+  /* 👕 장비(모자·신발) 보너스 — 마이타운 하루 수익에만 붙는다(천분율). 서버 규칙도 같은 값으로 검증. */
+  function gearIncomePct() {
+    var S_ = window.VERSUS_SHOP;
+    return (S_ && S_.gearBonus) ? S_.gearBonus(S.char).income : 0;
+  }
+  function withGear(amount) {
+    var n = Number(amount) || 0;
+    if (!n) return 0;
+    return n + Math.floor(n * gearIncomePct() / 1000);
+  }
+  function incomeSum(now) {
+    var perDay = 0, ready = 0;
+    list().forEach(function (b) {
+      var y = Number(b.yield) || 0;
+      if (!y) return;
+      perDay += withGear(y);
+      var d = H.claimDays(b, now);
+      if (d) ready += withGear(d * y);
+    });
+    return { perDay: perDay, ready: ready, gear: gearIncomePct() };
+  }
   function toast(t) { if (window.clutchToast) window.clutchToast(t); }
   function login() { if (window.clutchLogin) window.clutchLogin('login'); }
 
@@ -296,18 +317,24 @@
 
   function renderSummary() {
     var sum = H.summary(list(), Date.now());
-    if ($('lsDay')) $('lsDay').textContent = fmt(sum.perDay) + 'P';
-    if ($('lsReady')) $('lsReady').textContent = fmt(sum.ready) + 'P';
+    var inc = incomeSum(Date.now());
+    if ($('lsDay')) $('lsDay').textContent = fmt(inc.perDay) + 'P';
+    var gearEl = $('lsGear');
+    if (gearEl) {
+      gearEl.hidden = !inc.gear;
+      if (inc.gear) gearEl.textContent = '장비 +' + (inc.gear / 10).toFixed(1) + '%';
+    }
+    if ($('lsReady')) $('lsReady').textContent = fmt(inc.ready) + 'P';
     var nxt = $('lsNext');
     if (nxt) {
-      var showNext = !sum.ready && sum.nextAt;
+      var showNext = !inc.ready && sum.nextAt;
       nxt.hidden = !showNext;
       if (showNext) nxt.textContent = '다음 ' + nextText(sum.nextAt);
     }
     var claim = $('lsClaim');
     if (claim) {
-      claim.disabled = !(S.me && sum.ready > 0) || S.busy;
-      claim.textContent = sum.ready > 0 ? '수확 ' + fmt(sum.ready) + 'P' : '수확';
+      claim.disabled = !(S.me && inc.ready > 0) || S.busy;
+      claim.textContent = inc.ready > 0 ? '수확 ' + fmt(inc.ready) + 'P' : '수확';
     }
     var chip = $('lotChip');
     if (chip) {
@@ -541,7 +568,7 @@
     var step = H.step(b.type, b.level);
     var next = H.nextOf(b.type, b.level);
     var days = H.claimDays(b);
-    var amount = H.claimAmount(b);
+    var amount = withGear(H.claimAmount(b));
     var ready = days > 0;
     body.innerHTML =
       '<div class="hs-art">' + ART.sprite(b.type, b.level) + '</div>' +
@@ -915,7 +942,7 @@
         var nowDays = Math.min(H.CLAIM_MAX_DAYS, Math.max(0, Math.floor((Date.now() - from) / H.CLAIM_MS)));
         if (nowDays < 1) throw Object.assign(new Error('아직 수확할 시간이 되지 않았습니다.'), { friendly: 1 });
         var pts = Number((u.data() || {}).points) || 0;
-        gained = nowDays * (Number(d.yield) || 0);
+        gained = withGear(nowDays * (Number(d.yield) || 0));   // 장비(모자·신발) 보너스 포함
         tx.update(ref, { lastYieldAt: firebase.firestore.FieldValue.serverTimestamp() });
         tx.update(uref, { points: pts + gained, lastClaimId: docId, lastClaimDays: nowDays });
       });

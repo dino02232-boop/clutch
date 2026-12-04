@@ -3,6 +3,8 @@
   var db = window.clutchDb, auth = window.clutchAuth, slip = [], me = null, balance = 0, userUnsub = null, myChar = null;
   // 🏟 내 공터의 배당 보너스(천분율). home-items.js 의 건물 buff 합 — users/{uid}/buildings 를 구독해 채운다.
   var homePct = 0, homeUnsub = null;
+  // 👕 장비(옷·장신구) 배당 보너스(천분율) — shop-items.js GEAR. 모자·신발은 마이타운 하루 수익 쪽.
+  var gearPct = 0;
   // 베팅 아이템 — 재고가 아니라 '이 베팅에서 함께 결제'하는 옵션이다.
   //   boost : +1,000P 정액, 합산 배당 ×1.1
   //   shield: 건 금액만큼 추가, 한 경기만 틀려 낙첨되면 정산 때 stake 환불
@@ -16,10 +18,10 @@
   /* 슬립에 든 리그 중 내 최고 순위의 보너스 % (1위 30 · 2위 20 · 3위 10 · 그 아래 0) */
   function crownPctOf(leagues) { return (CROWN && me) ? CROWN.pctFor(me.uid, leagues) : 0; }
   function combined(baseMult, boostOn, crownOn) {
-    // 부스터(×1.1) · 정복자(×1.1) · 내 공터(+N%)를 모두 곱한 뒤 소수 둘째 자리에서 한 번만 반올림.
+    // 부스터(×1.1) · 정복자(×1.1) · 내 공터(+N%) · 장비(+N‰)를 모두 곱한 뒤 소수 둘째 자리에서 한 번만 반올림.
     // 정산(tools/settle_bets.py)도 같은 순서로 계산해야 화면 배당과 실제 지급이 같다.
     var pct = Array.isArray(crownOn) ? crownPctOf(crownOn) : (Number(crownOn) || 0);
-    var f = (boostOn ? ITEM.BOOST_MULT : 1) * (pct ? 1 + pct / 100 : 1) * (1 + homePct / 1000);
+    var f = (boostOn ? ITEM.BOOST_MULT : 1) * (pct ? 1 + pct / 100 : 1) * (1 + homePct / 1000) * (1 + gearPct / 1000);
     return f === 1 ? baseMult : Math.round(baseMult * f * 100) / 100;
   }
   /* 아이템 값 — 이제 정액이 아니라 베팅액에 비례한다.
@@ -168,7 +170,7 @@
     var home = !!document.querySelector('.top');
     if (home && !document.getElementById('betDock')) {
       var n = document.createElement('aside'); n.id='betDock'; n.className='bet-dock is-min';
-      n.innerHTML='<div class="bet-dock-head"><b id="betDockTitle" role="button" tabindex="0">🧾 Bet</b><span id="betAuthState">로그인하면 100,000P 지급</span><button type="button" id="betDockToggle" class="bet-dock-toggle" aria-label="Bet 펼치기">펼치기</button></div><div id="betPicks"></div><div class="bet-stake"><label for="betStake">베팅 금액</label><input id="betStake" type="number" min="100" step="100" value="1000"><button id="betHalf">50%</button><button id="betAll">올인</button></div><div class="bet-items"><label class="bet-item" id="betBoostRow"><input type="checkbox" id="betBoost"><span class="bi-t">🚀 배당 부스터 <b>×1.1</b></span><em class="bi-cost" id="betBoostCost">+1,000P</em></label><label class="bet-item" id="betShieldRow"><input type="checkbox" id="betShield"><span class="bi-t">🛡 한폴낙 방지권</span><em class="bi-cost" id="betShieldCost">+0P</em></label><div class="bet-item crown" id="betCrownRow" hidden title="내가 점령한 리그의 경기를 담으면 합산 배당 ×1.1 (슬립당 한 번, 무료)"><span class="bi-t">👑 정복자 <b>×1.1</b></span><em class="bi-cost" id="betCrownCost">자동 적용</em></div><div class="bet-item home" id="betHomeRow" hidden title="마이타운 건물의 배당 보너스 — 모든 베팅 슬립에 붙습니다"><span class="bi-t">🏟 내 공터 <b id="betHomePct">+0%</b></span><em class="bi-cost">자동 적용</em></div><p class="bet-item-note" id="betItemNote"></p></div><div class="bet-total"><span>총 배당</span><b id="betOdds">1.00배</b><span>예상 획득</span><b id="betReturn">0P</b></div><p class="bet-crown-note" id="betCrownNote" hidden></p><p class="bet-pay" id="betPay"></p><button id="betSubmit" class="bet-submit">로그인 후 베팅 확정</button><p class="bet-money-note">가상 포인트로만 참여합니다. 충전·환전·현금화는 되지 않습니다.</p><p id="betNotice" aria-live="polite"></p></aside>';
+      n.innerHTML='<div class="bet-dock-head"><b id="betDockTitle" role="button" tabindex="0">🧾 Bet</b><span id="betAuthState">로그인하면 100,000P 지급</span><button type="button" id="betDockToggle" class="bet-dock-toggle" aria-label="Bet 펼치기">펼치기</button></div><div id="betPicks"></div><div class="bet-stake"><label for="betStake">베팅 금액</label><input id="betStake" type="number" min="100" step="100" value="1000"><button id="betHalf">50%</button><button id="betAll">올인</button></div><div class="bet-items"><label class="bet-item" id="betBoostRow"><input type="checkbox" id="betBoost"><span class="bi-t">🚀 배당 부스터 <b>×1.1</b></span><em class="bi-cost" id="betBoostCost">+1,000P</em></label><label class="bet-item" id="betShieldRow"><input type="checkbox" id="betShield"><span class="bi-t">🛡 한폴낙 방지권</span><em class="bi-cost" id="betShieldCost">+0P</em></label><div class="bet-item crown" id="betCrownRow" hidden title="내가 점령한 리그의 경기를 담으면 합산 배당 ×1.1 (슬립당 한 번, 무료)"><span class="bi-t">👑 정복자 <b>×1.1</b></span><em class="bi-cost" id="betCrownCost">자동 적용</em></div><div class="bet-item home" id="betHomeRow" hidden title="마이타운 건물의 배당 보너스 — 모든 베팅 슬립에 붙습니다"><span class="bi-t">🏟 내 공터 <b id="betHomePct">+0%</b></span><em class="bi-cost">자동 적용</em></div><div class="bet-item gear" id="betGearRow" hidden title="착용한 옷·장신구의 배당 보너스 — 등급이 높을수록 큽니다"><span class="bi-t">👕 장비 <b id="betGearPct">+0%</b></span><em class="bi-cost">자동 적용</em></div><p class="bet-formula" id="betFormula" hidden></p><p class="bet-item-note" id="betItemNote"></p></div><div class="bet-total"><span>총 배당</span><b id="betOdds">1.00배</b><span>예상 획득</span><b id="betReturn">0P</b></div><p class="bet-crown-note" id="betCrownNote" hidden></p><p class="bet-pay" id="betPay"></p><button id="betSubmit" class="bet-submit">로그인 후 베팅 확정</button><p class="bet-money-note">가상 포인트로만 참여합니다. 충전·환전·현금화는 되지 않습니다.</p><p id="betNotice" aria-live="polite"></p></aside>';
       document.body.appendChild(n);
     }
     if (!document.getElementById('betNav')) {
@@ -272,14 +274,14 @@
     }
     if(el('betReturn'))el('betReturn').textContent=fmt(payout(stake,mult))+'P';
     // 알약은 paintNav 가 칠한다(슬립이 없는 화면에서도 닉네임·포인트·로그아웃 자리가 보이도록).
-    paintItems(stake, mult, crownLeagues, crownPct);
+    paintItems(stake, mult, crownLeagues, crownPct, baseMult, mult);
     var submit=el('betSubmit'); if(submit)submit.textContent=me?(betCost(stake)>stake?fmt(betCost(stake))+'P로 베팅 확정':'베팅 확정'):'로그인 후 베팅 확정';
   }
   /* ── 베팅 아이템(부스터·방지권) ─────────────────────────
      부스터는 슬립에 픽이 있을 때만, 방지권은 '2경기 이상 조합'일 때만 켤 수 있다.
      방지권은 켜 두면 정산 때 자동으로 쓰인다 — 여기서는 켜고 끄는 표시와
      추가로 나가는 금액만 보여 준다. */
-  function paintItems(stake, mult, crownLeagues, crownPct) {
+  function paintItems(stake, mult, crownLeagues, crownPct, baseMultAll, multAll) {
     var boostRow = el('betBoostRow'), shieldRow = el('betShieldRow');
     var bBox = el('betBoost'), sBox = el('betShield');
     // 👑 정복자 줄 — 점령한 리그 경기가 슬립에 있을 때만 보인다(결제 없음, 자동 적용).
@@ -294,6 +296,23 @@
     var homeRow = el('betHomeRow'), homePctEl = el('betHomePct');
     if (homeRow) homeRow.hidden = !(homePct > 0);
     if (homePctEl && homePct > 0) homePctEl.textContent = '+' + (homePct / 10).toFixed(1) + '%';
+    // 👕 장비(옷·장신구) — 착용한 파츠 등급에서 나오는 배당 보너스(자동 적용)
+    var gearRow = el('betGearRow'), gearPctEl = el('betGearPct');
+    if (gearRow) gearRow.hidden = !(gearPct > 0);
+    if (gearPctEl && gearPct > 0) gearPctEl.textContent = '+' + (gearPct / 10).toFixed(1) + '%';
+    // 계산식 — 어느 배율이 붙었는지 작게 보여 준다(배당 × 아이템 × 정복자 × 장비 × 공터)
+    var formula = el('betFormula');
+    if (formula) {
+      var bits = ['배당 ' + (Math.round(baseMultAll * 100) / 100).toFixed(2)];
+      if (useBoost && slip.length) bits.push('부스터 ×' + Number(ITEM.BOOST_MULT || 1));
+      if (crownPct > 0) bits.push('정복자 ×' + (1 + crownPct / 100).toFixed(2));
+      if (gearPct > 0) bits.push('장비 ×' + (1 + gearPct / 1000).toFixed(3));
+      if (homePct > 0) bits.push('공터 ×' + (1 + homePct / 1000).toFixed(3));
+      formula.hidden = !(bits.length > 1 && slip.length);
+      if (bits.length > 1 && slip.length) {
+        formula.textContent = bits.join(' × ') + ' = ' + (Math.round(multAll * 100) / 100).toFixed(2) + '배';
+      }
+    }
     if (!boostRow || !shieldRow) return;
     var hasPick = slip.length > 0;
     var multi = distinctGames() >= 2;
@@ -340,7 +359,7 @@
     try{return auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}
     catch(e){say('로그인에 실패했습니다: '+e.message);}
   }
-  async function onUser(user){me=user;if(userUnsub){userUnsub();userUnsub=null;}if(homeUnsub){homeUnsub();homeUnsub=null;}homePct=0;if(!user){balance=0;window.clutchNickname='';closeBets();paint();return;}var ref=db.collection('users').doc(user.uid);try{await db.runTransaction(async function(tx){var d=await tx.get(ref);if(!d.exists)tx.set(ref,{uid:user.uid,displayName:user.displayName||'회원',photoURL:user.photoURL||'',points:100000,createdAt:firebase.firestore.FieldValue.serverTimestamp(),weekProfit:0,totalProfit:0,winRate:0,maxOdds:0});});}catch(e){say('회원 정보를 불러오지 못했습니다: '+e.message);}userUnsub=ref.onSnapshot(function(d){if(d.exists){var v=d.data()||{};balance=Number(v.points)||0;myChar=v.char||null;window.clutchNickname=v.nickname||'';if(!v.nickname&&me&&!sessionStorage.getItem('clutchNickSkip')&&!document.getElementById('nickModal'))openNick();paint();}});/* 🏟 내 공터 배당 보너스 — 건물 문서의 buff(천분율) 합. 규칙 미게시·오프라인이면 0 으로 둔다. */homeUnsub=ref.collection('buildings').onSnapshot(function(snap){var t=0;snap.docs.forEach(function(doc){var b=doc.data()||{};t+=Number(b.buff)||0;});homePct=t;paint();},function(){homePct=0;paint();});paint();}
+  async function onUser(user){me=user;if(userUnsub){userUnsub();userUnsub=null;}if(homeUnsub){homeUnsub();homeUnsub=null;}homePct=0;gearPct=0;if(!user){balance=0;window.clutchNickname='';closeBets();paint();return;}var ref=db.collection('users').doc(user.uid);try{await db.runTransaction(async function(tx){var d=await tx.get(ref);if(!d.exists)tx.set(ref,{uid:user.uid,displayName:user.displayName||'회원',photoURL:user.photoURL||'',points:100000,createdAt:firebase.firestore.FieldValue.serverTimestamp(),weekProfit:0,totalProfit:0,winRate:0,maxOdds:0});});}catch(e){say('회원 정보를 불러오지 못했습니다: '+e.message);}userUnsub=ref.onSnapshot(function(d){if(d.exists){var v=d.data()||{};balance=Number(v.points)||0;myChar=v.char||null;gearPct=(window.VERSUS_SHOP&&window.VERSUS_SHOP.gearBonus)?window.VERSUS_SHOP.gearBonus(v.char).odds:0;window.clutchNickname=v.nickname||'';if(!v.nickname&&me&&!sessionStorage.getItem('clutchNickSkip')&&!document.getElementById('nickModal'))openNick();paint();}});/* 🏟 내 공터 배당 보너스 — 건물 문서의 buff(천분율) 합. 규칙 미게시·오프라인이면 0 으로 둔다. */homeUnsub=ref.collection('buildings').onSnapshot(function(snap){var t=0;snap.docs.forEach(function(doc){var b=doc.data()||{};t+=Number(b.buff)||0;});homePct=t;paint();},function(){homePct=0;paint();});paint();}
   function openNick(){
     if(!me)return; var wrap=document.createElement('div'); wrap.id='nickModal'; wrap.className='nick-modal';
     wrap.innerHTML='<div class="nick-box"><h2>닉네임 정하기</h2><p>랭킹과 게시판에 이 이름으로 보입니다.</p><input id="nickInput" maxlength="20" placeholder="2~20자"><p id="nickNotice" class="nick-notice"></p><div class="nick-actions"><button id="nickSave">저장</button><button id="nickClose">나중에</button></div></div>';
@@ -382,6 +401,8 @@
     if(shieldOn)betDoc.shield=true;
     // 내 공터 배당 보너스(천분율) — 정산이 서버의 건물 기록과 대조해 이 값 이하로만 적용한다.
     if(homePct>0)betDoc.homePct=homePct;
+    // 장비(옷·장신구) 배당 보너스(천분율) — 정산이 서버의 착용 기록과 상한으로 다시 계산해 이 값 이하로만 적용한다.
+    if(gearPct>0)betDoc.gearPct=gearPct;
     try{await db.runTransaction(async function(tx){var u=await tx.get(userRef);var p=Number(u.data().points)||0;if(p<cost)throw Error('포인트가 부족합니다.');if(picks.some(function(x){return Date.parse(x.start)<=Date.now();}))throw Error('경기가 시작됐습니다.');tx.update(userRef,{points:p-cost,lastBetId:id,lastStake:stake});tx.set(betRef,betDoc);});slip=[];useBoost=false;useShield=false;paint();say((crownOn?'👑 정복자 +'+crownPct+'%가 붙어 베팅이 확정되었습니다.':(boostOn||shieldOn?'아이템을 얹어 베팅이 확정되었습니다.':'베팅이 확정되었습니다.')));}catch(e){var em=String((e&&(e.code||e.message))||'');say(/permission|insufficient/i.test(em)&&(boostOn||shieldOn)?'아이템이 붙은 베팅은 아직 서버 규칙이 준비되지 않아 확정되지 않았습니다. 아이템을 끄고 다시 시도해 주세요.':'베팅을 확정하지 못했습니다: '+e.message);}
   }
   async function support(){if(!me||balance>=100)return;var ref=db.collection('users').doc(me.uid);var gain=Number(ITEM.SUPPORT_POINTS)||10000;try{await db.runTransaction(async function(tx){var d=await tx.get(ref),v=d.data(),now=Date.now();if(Number(v.points)>=100)throw Error('잔고가 100P 이상입니다.');if(v.supportAt&&now-v.supportAt.toMillis()<86400000)throw Error('지원금은 24시간에 한 번 받을 수 있습니다.');tx.update(ref,{points:Number(v.points)+gain,supportAt:firebase.firestore.FieldValue.serverTimestamp()});});say(fmt(gain)+'P 지원금을 받았습니다.');}catch(e){var em=String((e&&(e.code||e.message))||'');say(/permission|insufficient/i.test(em)?'지원금은 Firebase 규칙을 새로 게시한 뒤 받을 수 있습니다.':e.message);}}

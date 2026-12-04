@@ -409,6 +409,22 @@ class ConquerorBonus(unittest.TestCase):
         self.assertEqual(d["status"], "won")
         self.assertEqual(d["payout"], 10560)   # 최상위 crown 필드 없이도 픽 표시 하나로 +30%
 
+    def test_gear_bonus_multiplies_combined_odds(self):
+        """👕 장비(옷·장신구) +1.4%(14‰) — 합산 8.1225 × 1.014 = 8.2358 → 8.24 → 1,000P = 8,240P."""
+        picks, games = self.win_two()
+        d = sb.settle_bet_detail(picks, games, BET_AT, 1000, gear_pct=14)
+        self.assertEqual(d["status"], "won")
+        self.assertEqual(d["payout"], 8240)
+        # 장비가 없으면 예전 값 그대로(곱셈 1)
+        self.assertEqual(sb.settle_bet_detail(picks, games, BET_AT, 1000)["payout"], 8122)
+
+    def test_gear_table_matches_shop(self):
+        """옷·장신구 표·칸 상한이 shop-items.js 와 같아야 한다(서버가 이 표로만 보너스를 준다)."""
+        self.assertEqual(sb.gear_odds({"body": "body-gold", "acc": "acc-sun"}), 14)
+        self.assertEqual(sb.gear_odds({"body": "body-tee", "acc": "acc-none"}), 0)
+        self.assertEqual(sb.gear_odds(None), 0)
+        self.assertEqual(sb.GEAR_CAP, {"body": 8, "acc": 6})
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

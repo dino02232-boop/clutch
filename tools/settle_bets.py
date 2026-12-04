@@ -303,7 +303,7 @@ def bet_cost(stake, boost=False, shield=False):
     return cost
 
 
-def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, home_pct=0):
+def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, home_pct=0, gear_pct=0):
     """슬립 하나를 정산한다. dict 또는 아직 기다려야 하면 None.
 
     돌려주는 값:
@@ -357,6 +357,9 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, h
     # 🏟 내 공터 배당 보너스 — 천분율(10 = +1.0%). 화면(betting.js combined)과 같은 순서로 곱한다.
     if home_pct:
         factor *= 1 + home_pct / 1000.0
+    # 👕 장비(옷·장신구) 배당 보너스 — 천분율. 화면과 같은 순서로 마지막에 곱한다.
+    if gear_pct:
+        factor *= 1 + gear_pct / 1000.0
     if factor != 1.0:
         # 화면(betting.js·crown.js)과 같은 순서로 계산한다: 합산 배당 ×배율 → 소수 둘째 자리 한 번.
         mult = round_half_up(mult * factor, 2)
@@ -390,6 +393,36 @@ def home_buff(uid):
         except (TypeError, ValueError):
             pass
     return total
+
+
+# 👕 장비(옷·장신구) 배당 보너스 — shop-items.js 의 GEAR·TIER_BONUS 와 같은 값(천분율).
+#    옷(body)·장신구(acc)만 배당에 붙고, 모자·신발은 마이타운 하루 수익 쪽(규칙이 검증)이다.
+GEAR_ODDS = {
+    "body-tee": 0, "body-stripe": 2, "body-hoodie": 2, "body-jersey": 4, "body-school": 4,
+    "body-suit": 4, "body-gala": 6, "body-dragon": 8, "body-gold": 8,
+    "acc-glasses": 2, "acc-sunglasses": 2, "acc-mask": 2, "acc-earring": 2,
+    "acc-necklace": 4, "acc-bracelet": 4, "acc-headphone": 4, "acc-gem-earring": 6, "acc-sun": 6,
+}
+GEAR_CAP = {"body": 8, "acc": 6}
+
+
+def gear_odds(char):
+    """착용한 옷·장신구의 배당 보너스 합(천분율) — 칸별 상한 적용."""
+    if not isinstance(char, dict):
+        return 0
+    total = 0
+    for slot, cap in GEAR_CAP.items():
+        total += min(cap, GEAR_ODDS.get(str(char.get(slot) or ""), 0))
+    return total
+
+
+def char_of(uid):
+    """그 사람이 지금 착용한 char(맵). 서버 조회 — 없으면 None."""
+    snap = _HOME_DB.collection("users").document(uid).get()
+    if not snap.exists:
+        return None
+    return (snap.to_dict() or {}).get("char")
+
 
 
 _HOME_DB = None
@@ -431,8 +464,14 @@ def main():
             home_pct = min(int(bet.get("homePct") or 0), home_buff(uid))
         except Exception:
             home_pct = 0
+        # 👕 장비 배당 보너스 — 베팅 문서 값과 지금 착용한 옷·장신구(서버 기록) 중 작은 쪽만 인정한다.
         try:
-            detail = settle_bet_detail(picks, games, bet.get("createdAt"), stake, boost=boost, shield=shield, home_pct=home_pct)
+            gear_pct = min(int(bet.get("gearPct") or 0), gear_odds(char_of(uid)))
+        except Exception:
+            gear_pct = 0
+        try:
+            detail = settle_bet_detail(picks, games, bet.get("createdAt"), stake, boost=boost, shield=shield,
+                                       home_pct=home_pct, gear_pct=gear_pct)
         except (KeyError, TypeError, ValueError):
             # Do not pay malformed or forged client documents.
             unverified += 1

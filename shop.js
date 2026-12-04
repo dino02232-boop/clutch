@@ -232,6 +232,10 @@
     var previewing = S.preview[p.slot] === p.id;
     var have = owns(p.id);
     var tier = C.TIERS[p.tier] || C.TIERS.basic;
+    // 👕 장비 보너스 — 옷·장신구는 배당, 모자·신발은 마이타운 하루 수익. 고를 때 기준이 되게 카드에 적는다.
+    var bonus = (window.VERSUS_SHOP && window.VERSUS_SHOP.partBonus) ? window.VERSUS_SHOP.partBonus(p.id) : 0;
+    var axis = (window.VERSUS_SHOP && window.VERSUS_SHOP.GEAR[p.slot] || {}).axis;
+    var bonusTxt = bonus ? ((axis === 'odds' ? '배당 +' : '마이타운 +') + (bonus / 10).toFixed(1) + '%') : '보너스 없음';
     var label, cls = '', dis = '';
     if (equipped) { label = '착용 중'; cls = 'owned'; dis = ' disabled'; }
     else if (have) { label = '입기'; cls = 'owned'; }
@@ -240,6 +244,7 @@
       '<span class="pc-tier">' + esc(tier.name) + '</span>' +
       '<span class="pc-img">' + C.svg(demo, 72) + '</span>' +
       '<span class="pc-name">' + esc(p.name) + '</span>' +
+      '<span class="pc-bonus' + (bonus ? '' : ' none') + '">' + esc(bonusTxt) + '</span>' +
       '<span class="pc-price' + (p.price ? '' : ' free') + '">' + (p.price ? fmt(p.price) + 'P' : '무료') + '</span>' +
       '<button type="button" class="pc-act' + cls + '" data-act="' + p.id + '"' + dis + '>' + esc(label) + '</button>' +
       '</div>';

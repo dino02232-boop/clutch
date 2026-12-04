@@ -342,6 +342,45 @@
     SIGNUP_POINTS: 100000     // 가입 지급(규칙 validUserCreate 와 같아야 함)
   };
 
+  /* ── 장비(옷) 보너스 ─────────────────────────────────────
+     산도 확정: 장비는 **배당**과 **마이타운 하루 수익** 두 축만 올린다.
+       옷(body)·장신구(acc) → 베팅 배당
+       모자(hat)·신발(shoes)   → 마이타운 하루 수익
+       배경·머리·표정·등 장식은 보너스 없음(꾸미기 전용)
+     값은 등급에서 나오고(기본 0 · 일반 +0.2% · 고급 +0.4% · 희귀 +0.6% · 전설 +0.8%),
+     칸마다 상한이 있다. 단위는 천분율(2 = +0.2%).
+     ★ firestore.rules 의 gearIncome(모자·신발) 과 tools/settle_bets.py 의 GEAR_ODDS(옷·장신구),
+       그리고 칸별 상한이 정확히 같아야 한다(서버가 이 값으로만 계산·검증한다). */
+  var GEAR = {
+    body:  { axis: 'odds',   cap: 8 },
+    acc:   { axis: 'odds',   cap: 6 },
+    hat:   { axis: 'income', cap: 8 },
+    shoes: { axis: 'income', cap: 6 }
+  };
+  var TIER_BONUS = { basic: 0, normal: 2, high: 4, rare: 6, legend: 8 };
+
+  /* 파츠 하나의 보너스(천분율) — 그 칸의 상한까지만 */
+  function partBonus(id) {
+    var p = part(id);
+    if (!p) return 0;
+    var g = GEAR[p.slot];
+    if (!g) return 0;
+    var v = TIER_BONUS[p.tier] || 0;
+    return Math.min(g.cap, v);
+  }
+  function gearBonus(char) {
+    var c = char && typeof char === 'object' ? char : {};
+    var out = { odds: 0, income: 0 };
+    Object.keys(GEAR).forEach(function (slot) {
+      out[GEAR[slot].axis] += partBonus(c[slot]);
+    });
+    return out;
+  }
+  window.VERSUS_SHOP.GEAR = GEAR;
+  window.VERSUS_SHOP.TIER_BONUS = TIER_BONUS;
+  window.VERSUS_SHOP.partBonus = partBonus;
+  window.VERSUS_SHOP.gearBonus = gearBonus;
+
   /* 아이템 값 — 부스터는 10%(최소 1,000), 방지권은 베팅액과 같은 금액.
      firestore.rules 의 boostFee·shieldFee 와 같은 계산이다. */
   window.VERSUS_SHOP.itemFees = function (stake, opt) {

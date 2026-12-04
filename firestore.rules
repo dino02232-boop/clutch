@@ -157,6 +157,31 @@ service cloud.firestore {
     }
     /* 문서 안의 종류 — 새 문서는 type, 예전 문서(id=종류)는 id 로 읽는다. */
     function bType(d) { return d.get('type', d.get('id', '')); }
+    /* ══ 장비(옷) 보너스 ══════════════════════════════════════
+       산도 확정: 장비는 배당과 마이타운 하루 수익 두 축만 올린다.
+         모자·신발 → 마이타운 하루 수익 (여기서 검증)
+         옷·장신구 → 베팅 배당 (정산 tools/settle_bets.py 가 서버에서 다시 계산)
+       값은 등급에서 나온다: 기본 0 · 일반 2 · 고급 4 · 희귀 6 · 전설 8 (천분율).
+       칸 상한은 모자 8 · 신발 6 — 클라이언트가 상한을 넘겨 계산하면 수확이 막힌다.
+       ★ shop-items.js 의 GEAR·TIER_BONUS 와 같은 값이어야 한다(tools/test_home.py 가 대조). */
+    function gearIncome(partId) {
+      return (partId == 'hat-beanie') ? 2 :
+             (partId == 'hat-cap') ? 2 :
+             (partId == 'hat-grad') ? 4 :
+             (partId == 'hat-crown') ? 6 :
+             (partId == 'hat-horn') ? 6 :
+             (partId == 'hat-dragoncrown') ? 8 :
+             (partId == 'shoes-runner') ? 2 :
+             (partId == 'shoes-boots') ? 2 :
+             (partId == 'shoes-loafer') ? 4 :
+             (partId == 'shoes-wing') ? 6 :
+             (partId == 'shoes-dragon') ? 8 : 0;
+    }
+    function gearCap(v, cap) { return v > cap ? cap : v; }
+    function gearIncomePct(uid) {
+      let c = get(/databases/$(database)/documents/users/$(uid)).data.get('char', {});
+      return gearCap(gearIncome(c.get('hat', '')), 8) + gearCap(gearIncome(c.get('shoes', '')), 6);
+    }
     function buildingBuff(id, level) {
       return (id == 'house' && level == 1) ? 4 :
            (id == 'house' && level == 2) ? 8 :
@@ -362,6 +387,7 @@ service cloud.firestore {
         && before.yield is int
         && before.yield > 0
         && request.resource.data.points == resource.data.points + before.yield * days
+           + ((before.yield * days * gearIncomePct(uid)) / 1000)
         && ((days == 1 && before.lastYieldAt + duration.value(24, 'h') <= request.time)
          || (days == 2 && before.lastYieldAt + duration.value(48, 'h') <= request.time)
          || (days == 3 && before.lastYieldAt + duration.value(72, 'h') <= request.time));
@@ -530,12 +556,16 @@ service cloud.firestore {
         && request.resource.data.combinedOdds is number
         && request.resource.data.createdAt == request.time
         && request.resource.data.weekKey is string
-        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield','homePct'])
+        && request.resource.data.keys().hasOnly(['uid','stake','picks','combinedOdds','potential','status','createdAt','weekKey','boost','shield','homePct','gearPct'])
         && (!('boost' in request.resource.data) || request.resource.data.boost is bool)
         && (!('shield' in request.resource.data) || request.resource.data.shield is bool)
         /* 내 공터 배당 보너스(천분율) — 정산이 서버의 건물 기록과 대조해 이 값 이하로만 적용한다. */
         && (!('homePct' in request.resource.data)
             || (request.resource.data.homePct is int && request.resource.data.homePct >= 0 && request.resource.data.homePct <= 200))
+        /* 장비(옷·장신구) 배당 보너스(천분율) — 정산이 서버의 착용 기록과 상한으로 다시 계산해
+           이 값 이하로만 적용한다(0~20). */
+        && (!('gearPct' in request.resource.data)
+            || (request.resource.data.gearPct is int && request.resource.data.gearPct >= 0 && request.resource.data.gearPct <= 20))
         /* 한폴낙 방지권은 2픽 이상 조합 베팅에만 붙일 수 있다. */
         && (request.resource.data.get('shield', false) == false || request.resource.data.picks.size() >= 2)
         && !exists(/databases/$(database)/documents/bets/$(uid)/items/$(betId))

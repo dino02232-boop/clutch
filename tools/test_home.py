@@ -490,6 +490,82 @@ class HomeWiring(unittest.TestCase):
             self.assertIn(label, self.betting)
 
 
+class GearBonus(unittest.TestCase):
+    """장비(옷) 보너스 — 배당(옷·장신구)·마이타운 하루 수익(모자·신발) 두 축만. 서버가 칸 상한으로 검증한다."""
+
+    def setUp(self):
+        self.ctx = load_ctx('char-parts.js', 'shop-items.js')
+
+    def parts(self, slot):
+        return json.loads(str(self.ctx.eval('JSON.stringify(window.VERSUS_CHAR.partsOf("%s"))' % slot)))
+
+    def bonus(self, pid):
+        return self.ctx.eval('window.VERSUS_SHOP.partBonus("%s")' % pid)
+
+    def test_axes(self):
+        gear = json.loads(str(self.ctx.eval('JSON.stringify(window.VERSUS_SHOP.GEAR)')
+                               .replace('true', 'true')))
+        self.assertEqual(dict((k, v['axis']) for k, v in gear.items()),
+                         {'body': 'odds', 'acc': 'odds', 'hat': 'income', 'shoes': 'income'})
+        for slot in ('bg', 'hair', 'face', 'back'):
+            self.assertNotIn(slot, gear)          # 꾸미기 칸은 보너스 없음
+
+    def test_caps_and_tiers(self):
+        for slot, cap in (('body', 8), ('acc', 6), ('hat', 8), ('shoes', 6)):
+            for p in self.parts(slot):
+                b = self.bonus(p['id'])
+                self.assertLessEqual(b, cap, p['id'])
+                if p['tier'] == 'basic':
+                    self.assertEqual(b, 0, p['id'])
+
+    def test_total_caps(self):
+        raw = self.ctx.eval('JSON.stringify(window.VERSUS_SHOP.gearBonus('
+                            '{body:"body-gold",acc:"acc-sun",hat:"hat-dragoncrown",shoes:"shoes-dragon"}))')
+        self.assertEqual(json.loads(str(raw)), {'odds': 14, 'income': 14})
+        raw = self.ctx.eval('JSON.stringify(window.VERSUS_SHOP.gearBonus(null))')
+        self.assertEqual(json.loads(str(raw)), {'odds': 0, 'income': 0})
+
+    def test_rules_income_table_matches(self):
+        src = rules_src()
+        body = re.search(r'function gearIncome\(partId\) \{(.*?)\n    \}', src, re.S).group(1)
+        table = dict((pid, int(v)) for pid, v in re.findall(r"\(partId == '([a-z-]+)'\) \? (\d+)", body))
+        for slot, cap in (('hat', 8), ('shoes', 6)):
+            for p in self.parts(slot):
+                self.assertEqual(min(cap, table.get(p['id'], 0)), self.bonus(p['id']), p['id'])
+        for pid in table:
+            self.assertIn(pid.split('-')[0], ('hat', 'shoes'), pid)   # 배당 쪽 파츠는 규칙에 없다
+
+    def test_rules_claim_includes_gear(self):
+        body = re.search(r'function matchingClaim\(uid\) \{(.*?)\n    \}', rules_src(), re.S).group(1)
+        self.assertIn('gearIncomePct(uid)', body)
+        self.assertIn('/ 1000', body)
+        js = read('home.js')
+        self.assertIn('gearBonus(S.char).income', js)
+        self.assertIn('Math.floor(n * gearIncomePct() / 1000)', js)
+
+    def test_settle_table_matches_shop(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('settle_gear', os.path.join(ROOT, 'tools', 'settle_bets.py'))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        self.assertEqual(mod.GEAR_CAP, {'body': 8, 'acc': 6})
+        for slot, cap in (('body', 8), ('acc', 6)):
+            for p in self.parts(slot):
+                self.assertEqual(min(cap, mod.GEAR_ODDS.get(p['id'], 0)), self.bonus(p['id']), p['id'])
+        for pid in mod.GEAR_ODDS:
+            self.assertIn(pid.split('-')[0], ('body', 'acc'), pid)
+
+    def test_betting_and_shop_show_gear(self):
+        bet = read('betting.js')
+        self.assertIn('gearPct', bet)
+        self.assertIn('betGearRow', bet)
+        self.assertIn('betFormula', bet)
+        self.assertIn('betDoc.gearPct=gearPct', bet)
+        self.assertIn('partBonus', read('shop.js'))
+        self.assertIn('pc-bonus', read('shop.js'))
+        self.assertIn("'gearPct'", rules_src())
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
 
