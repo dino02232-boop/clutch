@@ -610,3 +610,13 @@
   .bet-nav .nav-menu { gap: 4px; }
   .bet-nav .nav-menu a { font-size: 11.5px; padding: 3px 0; }
 }
+
+/* 👑 슬립 요약 한 줄 — 왕관이 배당을 얼마나 올렸는지 */
+.bet-crown-note {
+  margin: 2px 0 0; padding: 5px 8px; border-radius: 8px;
+  background: #FFF8E6; border: 1px solid rgba(180, 130, 10, .22);
+  font-size: 10.5px; color: #7A5200; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.bet-crown-note b { color: #8A5A00; font-weight: 900; }
+.bet-crown-note b.up { color: #0B7A54; }
+.bet-crown-note[hidden] { display: none; }

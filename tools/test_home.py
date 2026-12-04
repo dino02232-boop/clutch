@@ -113,9 +113,11 @@ class HomeCatalog(unittest.TestCase):
                 self.assertLessEqual(round(days, 1), 6.0, '%s Lv%d 회수 %.1f일' % (bid, lv, days))
 
     def test_first_day_buildable(self):
-        # 가입 100,000P 로 기본 집(70,000P) 하나는 지을 수 있어야 한다(사용자 기준).
-        self.assertLessEqual(self.steps[('house', 1)][0], 100000)
-        self.assertLessEqual(self.steps[('court', 1)][0], 100000)
+        """가입 100,000P — 집(154,000P)은 못 짓고, 가장 싼 상가(90,000P) 하나로 시작한다.
+        (사용자: '첫 10만으로는 집을 못 짓게, 그래도 시작은 되게')"""
+        self.assertGreater(self.steps[('house', 1)][0], 100000)
+        cheapest = min(self.steps[(b, 1)][0] for b in LIFE + MONEY)
+        self.assertLessEqual(cheapest, 100000)
 
     def test_graduation_band(self):
         """농구장 Lv3(홈구장)까지 — 매일 접속은 5~14일, 3일에 한 번은 30일 안(사용자 목표)."""

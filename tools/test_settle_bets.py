@@ -351,7 +351,7 @@ class BetItems(unittest.TestCase):
 
 
 class ConquerorBonus(unittest.TestCase):
-    """👑 정복자 — 점령 리그(픽의 crown 표시)가 있으면 합산 배당 ×1.1, 슬립당 한 번·무료."""
+    """👑 정복자 — 영토 순위 보너스(1위 +30 · 2위 +20 · 3위 +10%)가 슬립당 한 번·무료."""
 
     def game(self, gid, away, home):
         return make_game(id=gid, start="2026-11-25T05:00:00+09:00",
@@ -365,26 +365,26 @@ class ConquerorBonus(unittest.TestCase):
 
     def test_crown_multiplies_combined_odds(self):
         picks, games = self.win_two()
-        # 2.85 × 2.85 = 8.1225 → ×1.1 = 8.93 (소수 둘째 자리) → 1,000P = 8,930P
-        picks[0]["crown"] = True
-        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8930))
+        # 2.85 × 2.85 = 8.1225 → 1위 +30% = 10.56 → 1,000P = 10,560P
+        picks[0]["crown"] = 30
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 10560))
 
     def test_crown_once_per_slip(self):
         picks, games = self.win_two()
-        for p in picks:                     # 두 leg 모두 점령 리그여도 ×1.1 은 한 번
-            p["crown"] = True
-        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8930))
+        for p in picks:                     # 두 leg 모두 점령 리그여도 보너스는 한 번(가장 큰 % 하나)
+            p["crown"] = 20
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 9750))
 
     def test_crown_with_boost_rounds_once(self):
         picks, games = self.win_two()
         picks[0]["crown"] = True
-        # 8.1225 × 2.0 × 1.1 = 17.8695 → 17.87 (중간 반올림 없이 마지막 한 번)
-        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 17870))
+        # 8.1225 × 2.0 × 1.3 = 21.1185 → 21.12 (중간 반올림 없이 마지막 한 번)
+        self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000, boost=True), ("won", 21120))
 
     def test_crown_needs_a_marker(self):
         picks, games = self.win_two()
         self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8122))
-        picks[0]["crown"] = False           # True 가 아니면 보너스 없음
+        picks[0]["crown"] = 0               # 0 이면 보너스 없음
         self.assertEqual(sb.settle_bet(picks, games, BET_AT, 1000), ("won", 8122))
 
     def test_crown_does_not_pay_a_losing_slip(self):
@@ -407,7 +407,7 @@ class ConquerorBonus(unittest.TestCase):
         picks[0]["crown"] = True
         d = sb.settle_bet_detail(picks, games, BET_AT, 1000)
         self.assertEqual(d["status"], "won")
-        self.assertEqual(d["payout"], 8930)   # 최상위 crown 필드 없이도 픽 표시 하나로 ×1.1
+        self.assertEqual(d["payout"], 10560)   # 최상위 crown 필드 없이도 픽 표시 하나로 +30%
 
 
 if __name__ == "__main__":

@@ -72,33 +72,33 @@ service cloud.firestore {
        (tools/test_home.py 가 대조한다). price 는 그 단계로 올리는 비용 —
        Lv1 은 짓는 값, Lv2·Lv3 은 업그레이드 값. buff 는 배당 보너스의 천분율(10 = +1.0%). */
     function buildingPrice(id, level) {
-      return (id == 'house' && level == 1) ? 70000 :
-           (id == 'house' && level == 2) ? 210000 :
-           (id == 'house' && level == 3) ? 560000 :
-           (id == 'yard' && level == 1) ? 30000 :
-           (id == 'yard' && level == 2) ? 90000 :
-           (id == 'yard' && level == 3) ? 240000 :
-           (id == 'stand' && level == 1) ? 95000 :
-           (id == 'stand' && level == 2) ? 280000 :
-           (id == 'stand' && level == 3) ? 700000 :
-           (id == 'lounge' && level == 1) ? 140000 :
-           (id == 'lounge' && level == 2) ? 400000 :
-           (id == 'lounge' && level == 3) ? 950000 :
-           (id == 'court' && level == 1) ? 22000 :
-           (id == 'court' && level == 2) ? 70000 :
-           (id == 'court' && level == 3) ? 220000 :
-           (id == 'field' && level == 1) ? 26000 :
-           (id == 'field' && level == 2) ? 78000 :
-           (id == 'field' && level == 3) ? 240000 :
-           (id == 'shop' && level == 1) ? 16000 :
-           (id == 'shop' && level == 2) ? 48000 :
-           (id == 'shop' && level == 3) ? 150000 :
-           (id == 'gym' && level == 1) ? 35000 :
-           (id == 'gym' && level == 2) ? 100000 :
-           (id == 'gym' && level == 3) ? 300000 :
-           (id == 'booth' && level == 1) ? 29000 :
-           (id == 'booth' && level == 2) ? 88000 :
-           (id == 'booth' && level == 3) ? 260000 :
+      return (id == 'house' && level == 1) ? 154000 :
+           (id == 'house' && level == 2) ? 460000 :
+           (id == 'house' && level == 3) ? 1230000 :
+           (id == 'yard' && level == 1) ? 110000 :
+           (id == 'yard' && level == 2) ? 300000 :
+           (id == 'yard' && level == 3) ? 800000 :
+           (id == 'stand' && level == 1) ? 210000 :
+           (id == 'stand' && level == 2) ? 620000 :
+           (id == 'stand' && level == 3) ? 1540000 :
+           (id == 'lounge' && level == 1) ? 310000 :
+           (id == 'lounge' && level == 2) ? 880000 :
+           (id == 'lounge' && level == 3) ? 2090000 :
+           (id == 'court' && level == 1) ? 120000 :
+           (id == 'court' && level == 2) ? 310000 :
+           (id == 'court' && level == 3) ? 820000 :
+           (id == 'field' && level == 1) ? 130000 :
+           (id == 'field' && level == 2) ? 340000 :
+           (id == 'field' && level == 3) ? 900000 :
+           (id == 'shop' && level == 1) ? 90000 :
+           (id == 'shop' && level == 2) ? 235000 :
+           (id == 'shop' && level == 3) ? 620000 :
+           (id == 'gym' && level == 1) ? 190000 :
+           (id == 'gym' && level == 2) ? 490000 :
+           (id == 'gym' && level == 3) ? 1300000 :
+           (id == 'booth' && level == 1) ? 150000 :
+           (id == 'booth' && level == 2) ? 390000 :
+           (id == 'booth' && level == 3) ? 1050000 :
            -1;
     }
     function buildingIncome(id, level) {
@@ -114,21 +114,21 @@ service cloud.firestore {
            (id == 'lounge' && level == 1) ? 0 :
            (id == 'lounge' && level == 2) ? 0 :
            (id == 'lounge' && level == 3) ? 0 :
-           (id == 'court' && level == 1) ? 12000 :
-           (id == 'court' && level == 2) ? 33000 :
-           (id == 'court' && level == 3) ? 66000 :
-           (id == 'field' && level == 1) ? 13000 :
-           (id == 'field' && level == 2) ? 36000 :
-           (id == 'field' && level == 3) ? 72000 :
-           (id == 'shop' && level == 1) ? 9000 :
-           (id == 'shop' && level == 2) ? 25000 :
-           (id == 'shop' && level == 3) ? 48000 :
-           (id == 'gym' && level == 1) ? 16000 :
-           (id == 'gym' && level == 2) ? 49000 :
-           (id == 'gym' && level == 3) ? 90000 :
-           (id == 'booth' && level == 1) ? 14000 :
-           (id == 'booth' && level == 2) ? 41000 :
-           (id == 'booth' && level == 3) ? 76000 :
+           (id == 'court' && level == 1) ? 68000 :
+           (id == 'court' && level == 2) ? 170000 :
+           (id == 'court' && level == 3) ? 440000 :
+           (id == 'field' && level == 1) ? 74000 :
+           (id == 'field' && level == 2) ? 185000 :
+           (id == 'field' && level == 3) ? 480000 :
+           (id == 'shop' && level == 1) ? 50000 :
+           (id == 'shop' && level == 2) ? 125000 :
+           (id == 'shop' && level == 3) ? 320000 :
+           (id == 'gym' && level == 1) ? 108000 :
+           (id == 'gym' && level == 2) ? 265000 :
+           (id == 'gym' && level == 3) ? 690000 :
+           (id == 'booth' && level == 1) ? 85000 :
+           (id == 'booth' && level == 2) ? 210000 :
+           (id == 'booth' && level == 3) ? 550000 :
            -1;
     }
     function buildingBuff(id, level) {

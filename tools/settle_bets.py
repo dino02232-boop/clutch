@@ -274,11 +274,12 @@ BOOST_MIN = 1000
 BOOST_MULT = 2.0
 # 한폴낙 방지권: 베팅할 때 건 금액(stake)과 같은 금액을 더 내고, 한 경기만 틀려 낙첨되면 stake 환불
 SHIELD_RATIO = 1        # shop-items.js 의 SHIELD_RATIO 와 같아야 함
-# 👑 정복자: 내가 점령한 리그(유럽 지도 1위)의 경기를 담으면 합산 배당 ×1.1 — 슬립당 1회, 결제 없음.
-#    클라이언트(crown.js)가 점령 리그에서 고른 픽에 crown=true 를 남기고, 여기서는 그 표시 하나로
-#    한 번만 얹는다. 새 필드를 만들지 않아 firestore.rules 를 다시 게시할 필요가 없다
-#    (규칙은 picks 가 목록인지만 보고 안의 항목 모양은 검사하지 않는다). crown.js 의 MULT 와 같아야 함.
-CONQUEROR_MULT = 1.1
+# 👑 정복자: 영토별 내 순위 보너스 — 1위 +30%, 2위 +20%, 3위 +10%, 4위 이하 0%. 슬립당 1회, 결제 없음.
+#    클라이언트(crown.js)가 그 리그의 픽에 crown=<퍼센트> 를 남기고, 여기서는 그 숫자 하나로 얹는다.
+#    새 필드를 만들지 않아 firestore.rules 를 다시 게시할 필요가 없다
+#    (규칙은 picks 가 목록인지만 보고 안의 항목 모양은 검사하지 않는다). crown.js 의 RANKS 와 같아야 함.
+CONQUEROR_PCT = {1: 30, 2: 20, 3: 10}
+CONQUEROR_MULT = 1.3           # 1위(호환용 이름)
 
 
 def round_half_up(value, digits=2):
@@ -328,8 +329,15 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, h
     outcomes = [settle_pick(p, games[p["gameId"]], created) for p in picks]
     losses = sum(1 for o in outcomes if o == "loss")
     ngames = len({str(p.get("gameId") or "") for p in picks})
-    # 👑 정복자 표시가 하나라도 있으면 ×1.1 — 같은 리그 여럿, 다른 리그 여럿이어도 슬립당 한 번.
-    crown = any(p.get("crown") is True for p in picks)
+    # 👑 정복자 — 픽에 남은 순위 보너스(%) 중 가장 큰 값 하나만, 슬립당 한 번.
+    #    예전 문서의 crown=true 는 1위(+30%)로 본다.
+    crown_pct = 0
+    for p in picks:
+        c = p.get("crown")
+        if c is True:
+            crown_pct = max(crown_pct, 30)
+        elif isinstance(c, (int, float)) and not isinstance(c, bool):
+            crown_pct = max(crown_pct, min(30, max(0, int(c))))
     stake = int(stake)
     if losses:
         # 한 경기만 틀렸고 2경기 이상 조합이면 방지권이 자동으로 쓰여 stake 를 돌려준다.
@@ -344,8 +352,8 @@ def settle_bet_detail(picks, games, created, stake, boost=False, shield=False, h
     factor = 1.0
     if boost:
         factor *= BOOST_MULT
-    if crown:
-        factor *= CONQUEROR_MULT
+    if crown_pct:
+        factor *= 1 + crown_pct / 100.0
     # 🏟 내 공터 배당 보너스 — 천분율(10 = +1.0%). 화면(betting.js combined)과 같은 순서로 곱한다.
     if home_pct:
         factor *= 1 + home_pct / 1000.0

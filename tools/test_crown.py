@@ -60,10 +60,14 @@ class CrownRulesTest(unittest.TestCase):
     def setUp(self):
         self.ctx = load()
 
-    def test_only_top_with_wins_is_conquered(self):
+    def test_ranked_leagues_and_percents(self):
         got = js(self.ctx, "window.VERSUS_CROWN.myLeagues('me', %s)" % json.dumps(FAKE_MAP))
-        # LALIGA 는 내가 2위, SERIEA 는 완승 0회(공석) → 점령이 아니다.
-        self.assertEqual(got, ['EPL', 'UCL'])
+        # EPL 1위(+30), LALIGA 2위(+20), UCL 1위(+30). 완승 0회(공석)·4위 이하는 빠진다.
+        self.assertEqual(got, ['EPL', 'LALIGA', 'UCL'])
+        self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.pctFor('me', ['LALIGA'], %s)" % json.dumps(FAKE_MAP)), 20)
+        self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.pctFor('me', ['EPL','UCL'], %s)" % json.dumps(FAKE_MAP)), 30)
+        self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.pctFor('me', ['SERIEA'], %s)" % json.dumps(FAKE_MAP)), 0)
+        self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.rankOf('me', 'laliga', %s)" % json.dumps(FAKE_MAP)), 2)
 
     def test_no_user_is_no_territory(self):
         self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.myLeagues('', %s)" % json.dumps(FAKE_MAP)), [])
@@ -73,46 +77,46 @@ class CrownRulesTest(unittest.TestCase):
         got = js(self.ctx, "window.VERSUS_CROWN.crownOf(%s, ['LALIGA','EPL'])" % json.dumps(picks))
         self.assertEqual(got, ['LALIGA', 'EPL'])
 
-    def test_mark_touches_only_conquered_picks(self):
+    def test_mark_writes_the_percent(self):
         picks = [{"league": "laliga", "pick": "home"}, {"league": "NBA", "pick": "away"}]
-        out = js(self.ctx, "window.VERSUS_CROWN.mark(%s, ['LALIGA'])" % json.dumps(picks))
-        self.assertEqual(out[0].get('crown'), True)
+        out = js(self.ctx, "window.VERSUS_CROWN.mark(%s, 'me', %s)" % (json.dumps(picks), json.dumps(FAKE_MAP)))
+        self.assertEqual(out[0].get('crown'), 20)          # LALIGA 2위 → +20%
         self.assertNotIn('crown', out[1])
-        # 원본은 그대로 — 슬립에 남은 픽을 오염시키지 않는다.
-        self.assertNotIn('crown', picks[0])
+        self.assertNotIn('crown', picks[0])                # 원본은 그대로
 
     def test_has_mark(self):
-        self.assertTrue(js(self.ctx, "window.VERSUS_CROWN.hasMark([{crown:true}])"))
-        self.assertFalse(js(self.ctx, "window.VERSUS_CROWN.hasMark([{crown:false},{}])"))
+        self.assertTrue(js(self.ctx, "window.VERSUS_CROWN.hasMark([{crown:30}])"))
+        self.assertFalse(js(self.ctx, "window.VERSUS_CROWN.hasMark([{crown:0},{}])"))
 
     def test_apply_multiplies_once_and_rounds_once(self):
-        # 2.85 × 2.85 = 8.1225 → 정복자만 8.93, 부스터만 8.93, 둘 다 9.83, 둘 다 없으면 그대로.
-        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1, true)"), 8.93)
-        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1.1, false)"), 8.93)
-        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1.1, true)"), 9.83)
-        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1, false)"), 8.1225)
+        # 2.85 × 2.85 = 8.1225 → 1위(+30%) 10.56, 부스터(×2)만 16.25, 둘 다 21.12, 없으면 그대로.
+        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1, 30)"), 10.56)
+        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 2, 0)"), 16.25)
+        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 2, 30)"), 21.12)
+        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1, 20)"), 9.75)
+        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.apply(8.1225, 1, 0)"), 8.1225)
 
     def test_apply_matches_server_rounding(self):
         """화면(crown.js)과 정산(settle_bets.round_half_up)이 모든 조합에서 같은 값."""
         bases = [1.01, 1.23, 1.005, 1.2345, 2.345, 3.4567, 8.1225, 9.999, 12.3456, 99.99]
         for boost in (False, True):
-            for crown in (False, True):
+            for pct in (0, 10, 20, 30):
                 for base in bases:
-                    expr = "window.VERSUS_CROWN.apply(%r, %r, %s)" % (
-                        base, sb.BOOST_MULT if boost else 1, 'true' if crown else 'false')
+                    expr = "window.VERSUS_CROWN.apply(%r, %r, %d)" % (
+                        base, sb.BOOST_MULT if boost else 1, pct)
                     got = js(self.ctx, expr)
                     factor = 1.0
                     if boost:
                         factor *= sb.BOOST_MULT
-                    if crown:
-                        factor *= sb.CONQUEROR_MULT
+                    if pct:
+                        factor *= 1 + pct / 100.0
                     want = base if factor == 1.0 else sb.round_half_up(base * factor, 2)
                     self.assertAlmostEqual(
                         got, want, places=9,
-                        msg='base=%s boost=%s crown=%s: js=%s py=%s' % (base, boost, crown, got, want))
+                        msg='base=%s boost=%s crown=%s: js=%s py=%s' % (base, boost, pct, got, want))
 
     def test_constants_match_server(self):
-        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.MULT"), sb.CONQUEROR_MULT)
+        self.assertAlmostEqual(js(self.ctx, "window.VERSUS_CROWN.MULT"), 1.3)
         self.assertEqual(js(self.ctx, "window.VERSUS_CROWN.LEAGUES"), bms.LEAGUE_IDS)
 
     def test_every_betting_page_loads_crown_first(self):

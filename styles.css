@@ -2203,3 +2203,22 @@ select {
 /* 회원 카드: 3단계는 접지 않고 늘 펼쳐 둔다 */
 .hh-card.is-mine .hh-lead { margin-top: 5px; font-size: 12px; }
 .hh-card.is-mine .hh-steps { margin-top: 10px; }
+
+/* ── 👑 점령 리그 경기 — 배당 화면에서 바로 보이게(정렬은 그대로, 배지·테두리만) ── */
+.crown-badge {
+  display: inline-block; margin-left: 5px; padding: 1px 6px;
+  max-width: 92px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+  font-size: 9.5px; font-weight: 900; letter-spacing: -.01em;
+  color: #0B7A54; background: #E8F7F1; border: 1px solid rgba(11, 122, 84, .28);
+  border-radius: 999px; white-space: nowrap; vertical-align: 1px;
+}
+.mrow-item.is-crown {
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(142, 247, 205, .10) 0%, rgba(142, 247, 205, 0) 70%);
+  box-shadow: inset 0 0 0 1px rgba(11, 122, 84, .22);
+}
+
+/* 순위별로 살짝만 다르게 — 색만으로 구분하지 않고 '1위 +30%' 글자가 함께 있다 */
+.crown-badge.r1 { background: #FFF4D6; border-color: rgba(180, 130, 10, .35); color: #8A5A00; }
+.crown-badge.r2 { background: #EEF3F8; border-color: rgba(70, 100, 140, .3); color: #35506E; }
+.crown-badge.r3 { background: #F3F0E8; border-color: rgba(120, 100, 70, .28); color: #6B5A3E; }

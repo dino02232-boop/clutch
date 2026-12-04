@@ -3431,11 +3431,23 @@
 
     var oddsChip = g.odds ? '<span class="mchip odds">배당</span>' : "";
 
-    return '<li class="mrow-item" data-id="' + esc(g.id) + '">' +
+    /* 👑 내가 점령한 리그(map.html 1위)의 경기 — 슬립에 담기 전에 '여기 걸면 +10%'가 보이게.
+       정렬은 건드리지 않고 배지·테두리만. 데이터는 crown.js(지도와 같은 소스). */
+    var crowned = false, crownRank = 0, crownPct = 0;
+    try {
+      var cu = window.clutchAuth && window.clutchAuth.currentUser;
+      if (window.VERSUS_CROWN && cu) {
+        crownRank = window.VERSUS_CROWN.rankOf(cu.uid, league) || 0;
+        crownPct = (window.VERSUS_CROWN.RANKS || {})[crownRank] || 0;
+        crowned = crownPct > 0;
+      }
+    } catch (e2) { /* 로그인 전·지도 데이터 없음 — 표시만 생략 */ }
+
+    return '<li class="mrow-item' + (crowned ? ' is-crown' : '') + '" data-id="' + esc(g.id) + '">' +
       '<div class="mrow">' +
         '<span class="mrow-meta">' +
           '<span class="mwhen">' + esc(when) + " · <b>" + p.hh + ":" + p.mm + "</b></span>" +
-          '<span class="mlg">' + esc(league) + "</span>" +
+          '<span class="mlg">' + esc(league) + (crowned ? '<span class="crown-badge r' + crownRank + '" title="내가 이 리그 ' + crownRank + '위 — 이 경기에 걸면 합산 배당 +' + crownPct + '%">👑 ' + crownRank + '위 +' + crownPct + '%</span>' : "") + "</span>" +
             '<span class="mpill" data-pill="' + esc(g.id) + '">' + livePillHTML(g) + "</span>" +
         "</span>" +
         '<button class="cbtn" type="button" aria-expanded="false" aria-controls="box-' + esc(g.id) + '"' +
