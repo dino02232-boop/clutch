@@ -59,6 +59,14 @@
       .sort(function (a, b) { return (a.slot | 0) - (b.slot | 0); });
   };
   function toast(t) { if (window.clutchToast) window.clutchToast(t); }
+  /* 방금 지은·올린 건물만 0.9초 '톡' 하고 튀어나오게 — 그 뒤엔 표시를 지워
+     포인트가 바뀔 때마다 애니메이션이 다시 돌지 않게 한다. */
+  function flash(id) {
+    S.lastBuilt = id;                 // 바로 뒤의 render() 가 이 건물을 '톡' 상태로 그린다
+    setTimeout(function () {
+      if (S.lastBuilt === id) { S.lastBuilt = ''; renderItems(); }
+    }, 900);
+  }
   function login() { if (window.clutchLogin) window.clutchLogin('login'); }
 
   /* ── 안내 ─────────────────────────────────────────────────── */
@@ -224,11 +232,16 @@
     var wrap = $('homeSheet');
     if (!wrap) return;
     var id = S.sheet;
-    if (!id || !S.buildings[id]) { wrap.hidden = true; S.sheet = null; return; }
+    if (!id || !S.buildings[id]) {
+      wrap.hidden = true; S.sheet = null;
+      document.body.classList.remove('hs-open');
+      return;
+    }
     var b = S.buildings[id], def = H.byId(id);
     var step = H.step(id, b.level);
     var next = H.nextOf(id, b.level);
     wrap.hidden = false;
+    document.body.classList.add('hs-open');
     $('hsArt').innerHTML = ART.sprite(id, b.level);
     $('hsKind').textContent = def.kind + ' · LV' + b.level;
     $('hsName').textContent = step.name;
@@ -296,7 +309,7 @@
         });
         tx.update(uref, { points: pts - price, lastBuildId: id });
       });
-      S.lastBuilt = id;
+      flash(id);
       banner('');
       toast(H.levelName(id, 1) + '을(를) 지었습니다. 하루 ' + fmt(H.incomeOf(id, 1)) + 'P');
     } catch (e) {
@@ -336,7 +349,7 @@
         });
         tx.update(uref, { points: pts - next.price, lastUpgradeId: id });
       });
-      S.lastBuilt = id;
+      flash(id);
       banner('');
       toast(next.name + '(으)로 올렸습니다. 하루 ' + fmt(next.income) + 'P');
     } catch (e) {

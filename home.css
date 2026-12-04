@@ -196,6 +196,9 @@
 .home-note { margin: 14px 0 0; font-size: 11px; color: var(--text-3); line-height: 1.6; }
 .home-note b { color: var(--text-2); }
 
+/* 시트가 열려 있는 동안 뒤 화면은 스크롤하지 않는다 */
+body.hs-open { overflow: hidden; }
+
 /* ── 건물 정보 시트 ───────────────────────────────────────── */
 .home-sheet { position: fixed; inset: 0; z-index: 80; }
 .home-sheet[hidden] { display: none; }
