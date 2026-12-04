@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-04T14:00:30+09:00",
+  updatedAt: "2026-12-04T15:27:49+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -10105,7 +10105,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 4승 4패·4위·승점 12, 한국전력(원정) 6승 3패·1위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 14:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 15:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -10460,7 +10460,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 7승 1패·2위·승점 20, IBK기업은행(원정) 5승 4패·3위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 14:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 15:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-03 END */,
@@ -21216,7 +21216,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 2패·2위·승점 17, KB손해보험(원정) 1승 7패·7위·승점 2."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 14:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 15:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -21518,7 +21518,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 7패·7위·승점 4, 흥국생명(원정) 3승 5패·4위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 14:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-04 15:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -22876,7 +22876,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-04T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Moda Center",
           "odds": {
             "provider": "DraftKings",
@@ -22941,6 +22941,83 @@ window.CLUTCH_DATA = {
               "text": "**포틀랜드 트레일블레이저스**(홈) 14승 7패(홈 6승 3패, 최근 5경기 4승 1패), **유타 재즈**(원정) 5승 17패(원정 3승 7패, 최근 5경기 2승 3패, 2연승). 직전 경기(12.02) **유타 재즈**는 골든스테이트 워리어스에 114-110로 이겼고, Ace Bailey 26점·6리바운드·0어시스트, Darryn Peterson 19점·5리바운드·4어시스트를 기록했습니다. 직전 경기(12.02) **포틀랜드 트레일블레이저스**는 미네소타 팀버울브스에 104-113로 졌고, Toumani Camara 26점·4리바운드·0어시스트, Deni Avdija 20점·15리바운드·7어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 109,
+            "homeScore": 118,
+            "lines": {
+              "away": [
+                "23",
+                "29",
+                "24",
+                "33"
+              ],
+              "home": [
+                "13",
+                "40",
+                "33",
+                "32"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Deni Avdija",
+                "team": "POR",
+                "min": "33",
+                "pts": 27,
+                "reb": "8",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+              },
+              {
+                "name": "Scoot Henderson",
+                "team": "POR",
+                "min": "33",
+                "pts": 26,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683678.png"
+              },
+              {
+                "name": "Darryn Peterson",
+                "team": "UTAH",
+                "min": "37",
+                "pts": 22,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png"
+              },
+              {
+                "name": "Keyonte George",
+                "team": "UTAH",
+                "min": "40",
+                "pts": 19,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+              },
+              {
+                "name": "Toumani Camara",
+                "team": "POR",
+                "min": "34",
+                "pts": 18,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
+              },
+              {
+                "name": "Cam Thomas",
+                "team": "UTAH",
+                "min": "19",
+                "pts": 17,
+                "reb": "0",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432174.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
