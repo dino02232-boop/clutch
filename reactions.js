@@ -154,6 +154,41 @@ window.CLUTCH_REACTIONS = {
     handle: "PropStreak",
     url: "https://x.com/PropStreak/status/2124359645129331002",
     at: "2026-11-22T04:29:42Z"
+  },
+  /* 2026-12-04 마이애미 125 : 121 워싱턴 — 16점 차 뒤집기, 클레이 톰슨 3점슛 역대 3위 */
+  "nba-was-mia-20261204|Bam Adebayo": {
+    text: "MIAMI (AP) — Giannis Antetokounmpo had 29 points and 13 rebounds, Bam Adebayo was an assist shy of a triple-double and the Miami Heat erased a 16-point deficit to beat the Washington Wizards, 125-121.",
+    ko: "지아니스 아데토쿤보가 29점 13리바운드, 뱀 아데바요가 트리플더블에 어시스트 1개 모자란 성적을 냈고, 마이애미 히트가 16점 차를 뒤집어 워싱턴 위저즈를 125-121로 이겼다.",
+    author: "mbsportsonline",
+    handle: "mbsportsonline",
+    url: "https://x.com/mbsportsonline/status/2128814467391824333",
+    at: "2026-12-04T11:31:35Z"
+  },
+  "nba-was-mia-20261204|Kyshawn George": {
+    text: "Dropped 28 PTS 6 REB 7 AST with 5/10 from three in 30 Minutes at Miami.",
+    ko: "마이애미전 30분 동안 28점 6리바운드 7어시스트, 3점슛 5/10.",
+    author: "Dynatyze",
+    handle: "Dynatyze",
+    url: "https://x.com/Dynatyze/status/2128844362490564925",
+    at: "2026-12-04T13:30:22Z"
+  },
+  /* 2026-12-04 클리블랜드 116 : 104 시카고 — 앨런 22점 12리바운드, 4연패 탈출 */
+  "nba-cle-chi-20261204|Jarrett Allen": {
+    text: "Jarrett Allen had 22 points and 12 rebounds, Donovan Mitchell also scored 22 points and the Cleveland Cavaliers snapped a four-game slide with a 116-104 victory over the Chicago Bulls on Thursday night.",
+    ko: "재럿 앨런이 22점 12리바운드, 도노반 미첼도 22점을 넣으며 클리블랜드 캐벌리어스가 시카고 불스를 116-104로 꺾고 4연패를 끊었다.",
+    author: "ABC7Chicago",
+    handle: "ABC7Chicago",
+    url: "https://x.com/ABC7Chicago/status/2128715989189599524",
+    at: "2026-12-04T05:00:16Z"
+  },
+  /* 2026-12-04 포틀랜드 118 : 109 유타 — 아브디아 27점 8리바운드 10어시스트 */
+  "nba-utah-por-20261204|Deni Avdija": {
+    text: "DENI AVDIJA FLIRTS WITH A TRIPLE-DOUBLE! Avdija recorded 27 points, eight rebounds and 10 assists, including three triples, as the Portland Trail Blazers defeated the Utah Jazz.",
+    ko: "데니 아브디아가 27점 8리바운드 10어시스트(3점슛 3개)로 포틀랜드 트레일블레이저스의 유타 재즈전 승리를 이끌었다.",
+    author: "AusBballnews",
+    handle: "AusBballnews",
+    url: "https://x.com/AusBballnews/status/2128795195634311215",
+    at: "2026-12-04T10:15:00Z"
   }
 
 };
