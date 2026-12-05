@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T14:52:16+09:00
+   생성 시각(기준): 2026-12-05T17:12:09+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T14:52:16+09:00",
+  "updated": "2026-12-05T17:12:09+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6759,6 +6759,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 4,
+              "team": "우리카드",
+              "abbr": "WOO",
+              "logo": "https://cdn.kovo.co.kr/emblems/wooriwon.svg",
+              "played": 9,
+              "win": 5,
+              "draw": null,
+              "loss": 4,
+              "diff": null,
+              "points": 14,
+              "pct": null,
+              "gb": null,
+              "sets": "17-18",
+              "zone": null
+            },
+            {
+              "rank": 5,
               "team": "대한항공",
               "abbr": "KAL",
               "logo": "https://cdn.kovo.co.kr/emblems/jumbos.svg",
@@ -6774,35 +6790,19 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 5,
-              "team": "우리카드",
-              "abbr": "WOO",
-              "logo": "https://cdn.kovo.co.kr/emblems/wooriwon.svg",
-              "played": 8,
-              "win": 4,
-              "draw": null,
-              "loss": 4,
-              "diff": null,
-              "points": 12,
-              "pct": null,
-              "gb": null,
-              "sets": "14-16",
-              "zone": null
-            },
-            {
               "rank": 6,
               "team": "OK저축은행",
               "abbr": "OK",
               "logo": "https://cdn.kovo.co.kr/emblems/okman.svg",
-              "played": 8,
+              "played": 9,
               "win": 2,
               "draw": null,
-              "loss": 6,
+              "loss": 7,
               "diff": null,
-              "points": 9,
+              "points": 10,
               "pct": null,
               "gb": null,
-              "sets": "15-20",
+              "sets": "17-23",
               "zone": null
             },
             {
