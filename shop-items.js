@@ -126,6 +126,7 @@
     var sp = spriteOf(id, g);
     return sp || pathsOf(partRows(id, g));
   }
+  function hasSprite(id, g) { return !!spriteOf(id, g); }
 
   /* 행 데이터 → 색깔별 <path> 목록.
      가로로 같은 색이 이어지면 한 칸, 세로로 같은 칸이 이어지면 높이를 늘려 합친 뒤
@@ -329,8 +330,10 @@
       partMarkup('core', g) +
       partMarkup(c.body, g) +
       partMarkup(c.shoes, g) +
-      partMarkup(c.face, g) +
+      // 벡터 표정은 헤어 밑(앞머리가 덮는다), 시트 표정 패치는 헤어 위(눈·입이 보여야 한다)
+      (hasSprite(c.face, g) ? '' : partMarkup(c.face, g)) +
       partMarkup(c.hair, g) +
+      (hasSprite(c.face, g) ? partMarkup(c.face, g) : '') +
       partMarkup(c.hat, g) +
       partMarkup(c.acc, g);
     if (cacheN > 400) { cache = {}; cacheN = 0; }   // 오래 켜 둔 탭 대비 상한
