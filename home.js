@@ -1316,7 +1316,7 @@
       /* 전광판 시트는 모달이 아니다 — 바깥(마을)을 누르면 닫히고, 그 누름은 마을에도 그대로 전달된다. */
       var sbx = $('sched');
       if (sbx && !sbx.hidden && !t.closest('#sched .hs-card') && !t.closest('#lotBoard')) closeSched();
-      if (t.closest('[data-hs-close]')) { S.sheet = null; renderSheet(); return; }
+      if (t.closest('[data-hs-close]')) { S.sheet = null; renderSheet(); renderGhost(); return; }
 
       var item = t.closest('[data-lot-id]');
       if (item) {
