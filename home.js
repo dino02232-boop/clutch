@@ -3,8 +3,10 @@
    -------------------------------------------------------------
    · 로그인한 사람의 v8 도트 캐릭터가 마이타운에 서 있고, 땅은 6×8 격자다.
      칸에 용도는 없다. 건물마다 차지하는 칸 수(footprint)만 다르고, 같은 건물을 여러 채 지어도 된다.
-   · 빈 칸을 누르면 건물 목록(크기·가격)이 뜨고, 고르면 놓일 자리를 미리 보여 준 뒤 확인을 받는다.
+   · 「건물 짓기」 버튼 → 건물 목록(크기·가격) → 배치 모드 → 원하는 빈 칸을 누르면 그 자리에 짓는다.
      지어진 건물을 누르면 정보·업그레이드·수확·철거 시트가 뜬다.
+   · 공터 안 전광판은 시설물 하나 — 첫 화면에는 아무것도 돌지 않고, 누르면 월~일 요일 칩과
+     그 날 경기 목록(팀·점수·배당)이 뜬다.
    · 짓기·올리기·수확은 트랜잭션 한 번 = ①건물 문서 ②users.points 두 곳을 같이 바꾼다.
      가격·수입·배당 보너스·footprint 는 firestore.rules 가 같은 값으로 다시 검사한다.
    · 수입은 '하루(24시간) 블록'으로 쌓이고, 마지막 수확에서 지난 일수만큼(최대 3일) 받는다.
@@ -44,7 +46,8 @@
     rulesMissing: false,
     preview: false,
     busy: false,
-    sheet: null,        // { type:'build', gx, gy } | { type:'place', id, gx, gy, at:{gx,gy} }
+    place: null,        // { id, gx, gy } — 배치 모드(목록에서 고른 건물을 놓는 중). gx/gy 는 마지막으로 짚은 칸
+    sheet: null,        // { type:'build' } | { type:'move', docId, at:{gx,gy} }
                         // | { type:'building', docId } | { type:'remove', docId }
     userUnsub: null,
     bUnsub: null,
@@ -100,6 +103,8 @@
     return best;
   }
   function rectOf(b) { return H.cellRect(b.gx, b.gy, b.fw, b.fh); }
+  /* 이 건물을 놓을 자리가 땅 어딘가에 있는지 — 목록의 '자리 없음' 판단 */
+  function hasSpot(type) { return !!placeFor(type, 0, 0); }
   /* 👕 장비(모자·신발) 보너스 — 마이타운 하루 수익에만 붙는다(천분율). 서버 규칙도 같은 값으로 검증. */
   function gearIncomePct() {
     var S_ = window.VERSUS_SHOP;
@@ -257,18 +262,47 @@
     if (box) box.innerHTML = '';          // 구역 없음 — 전부 같은 땅
   }
 
-  /* 빈 칸 — 은은한 자국만. 누르면 그 칸에 지을 건물을 고른다. */
+  /* 빈 칸 — 평소엔 은은한 자국만. 배치 중에는 놓을 수 있는 칸(초록)과 안 되는 칸(붉은)을 나눠 보여 준다. */
   function renderPlots() {
     var box = $('lotPlots');
     if (!box) return;
-    var out = [];
+    var out = [], p = S.place;
     freeCells().forEach(function (c) {
       var r = H.cellRect(c.gx, c.gy, 1, 1);
-      out.push('<button type="button" class="lot-cell" data-gx="' + c.gx + '" data-gy="' + c.gy + '" ' +
+      var cls = 'lot-cell', label = '빈 칸';
+      if (p) {
+        var ok = canPlace(p.id, c.gx, c.gy);
+        cls += ok ? ' is-ok' : ' is-no';
+        label = ok ? '여기에 짓기' : '자리가 좁아 지을 수 없음';
+      }
+      out.push('<button type="button" class="' + cls + '" data-gx="' + c.gx + '" data-gy="' + c.gy + '" ' +
         'style="left:' + r.left + '%;bottom:' + r.bottom + '%;width:' + r.width + '%;height:' + r.height + '%" ' +
-        'aria-label="빈 칸 — 건물 짓기"></button>');
+        'aria-label="' + label + '"></button>');
     });
     box.innerHTML = out.join('');
+  }
+
+  /* 「건물 짓기」 버튼 ↔ 배치 중 막대 — 무대 바로 아래 같은 자리에서 바뀐다. */
+  function renderActions() {
+    var box = $('lotActions');
+    if (!box) return;
+    var p = S.place;
+    if (!p) {
+      box.innerHTML = '<button type="button" class="lot-build" id="lotBuildBtn">' +
+        '<span class="lb-ico" aria-hidden="true">🏗️</span>' +
+        '<span class="lb-txt"><b>건물 짓기</b><i>건물을 고른 뒤 원하는 칸에 놓아요</i></span></button>';
+      return;
+    }
+    var def = H.byId(p.id) || { name: p.id };
+    var f = H.footprint(p.id), price = H.priceOf(p.id, 1);
+    var short = S.me && S.points < price;
+    var note = f.w + '×' + f.h + '칸 · ' + fmt(price) + 'P' +
+      (short ? ' — ' + fmt(price - S.points) + 'P 모자라요' : ' — 초록 칸을 눌러요');
+    box.innerHTML = '<div class="lot-place" role="group" aria-label="건물 놓는 중">' +
+      '<span class="lp-art" aria-hidden="true">' + ART.sprite(p.id, 1) + '</span>' +
+      '<span class="lp-txt"><b>' + esc(def.name) + '</b><i class="' + (short ? 'is-short' : '') + '">' +
+        esc(note) + '</i></span>' +
+      '<button type="button" class="lp-cancel" id="lotPlaceCancel">취소</button></div>';
   }
 
   /* 놓을 자리 미리보기 — 칸 테두리 + 반투명 그림자 건물 */
@@ -277,7 +311,9 @@
     if (!box) return;
     var sh = S.sheet, out = [];
     var mark = null;
-    if (sh && sh.type === 'place' && sh.at) mark = { type: sh.id, gx: sh.at.gx, gy: sh.at.gy };
+    if (S.place && S.place.gx != null) {
+      mark = { type: S.place.id, gx: S.place.gx, gy: S.place.gy };
+    }
     else if (sh && sh.type === 'move' && sh.at && S.buildings[sh.docId]) {
       mark = { type: S.buildings[sh.docId].type, gx: sh.at.gx, gy: sh.at.gy, move: sh.docId };
     }
@@ -359,9 +395,13 @@
     var hint = $('lotHint');
     if (hint) {
       var free = freeCells().length;
-      hint.textContent = free
-        ? '빈 칸을 눌러 건물을 지어요 · ' + free + '칸 남음'
-        : '땅이 다 찼어요. 건물을 눌러 올리거나 철거할 수 있어요.';
+      if (!free) hint.textContent = '땅이 다 찼어요. 건물을 눌러 올리거나 철거할 수 있어요.';
+      else if (S.place) {
+        var pd = H.byId(S.place.id) || { name: '' };
+        hint.textContent = pd.name + ' — 초록 칸을 누르면 지어져요 · 취소는 아래 버튼 · ' + free + '칸 남음';
+      } else {
+        hint.textContent = '「건물 짓기」를 눌러 건물을 고른 뒤 칸에 놓아요 · ' + free + '칸 남음';
+      }
     }
   }
 
@@ -449,10 +489,48 @@
   }
 
   /* ── 시트 ─────────────────────────────────────────────────── */
-  /* 빈 칸을 누르면 그 칸에 지을 수 있는 건물 전체 목록(크기·가격). */
-  function openBuild(gx, gy) {
-    S.sheet = { type: 'build', gx: gx, gy: gy };
+  /* 「건물 짓기」 → 건물 목록. 고르면 배치 모드로 넘어간다(여기서 바로 짓지 않는다). */
+  function openBuildList() {
+    if (S.move) cancelMove();
+    S.sheet = { type: 'build' };
     renderSheet();
+  }
+  /* 목록에서 고른 건물을 손에 들린 상태로 — 무대의 빈 칸을 누를 때까지 놓지 않는다. */
+  function enterPlace(id) {
+    if (!H.byId(id) || !hasSpot(id)) return;
+    S.place = { id: id, gx: null, gy: null };
+    S.sheet = null;
+    render();
+  }
+  function cancelPlace() {
+    if (!S.place) return;
+    S.place = null;
+    render();
+  }
+  /* 배치 모드에서 빈 칸을 누르면 — 들어가면 짓고, 안 들어가면 그 칸을 붉게 짚어 준다. */
+  function tryPlace(gx, gy) {
+    var p = S.place;
+    if (!p) return;
+    var def = H.byId(p.id);
+    if (!def) { cancelPlace(); return; }
+    if (!canPlace(p.id, gx, gy)) {
+      p.gx = gx; p.gy = gy;
+      renderGhost();
+      var f = H.footprint(p.id);
+      toast('여기엔 ' + f.w + '×' + f.h + '칸이 안 들어가요 — 초록 칸을 눌러 주세요.');
+      return;
+    }
+    build(p.id, gx, gy);
+  }
+  /* 배치 중이 아닐 때 빈 칸을 누르면 버튼을 깜빡여 순서를 알려 준다. */
+  function nudgeBuild() {
+    var b = $('lotBuildBtn');
+    if (b) {
+      b.classList.remove('is-nudge');
+      void b.offsetWidth;
+      b.classList.add('is-nudge');
+    }
+    toast('먼저 「건물 짓기」를 눌러 지을 건물을 골라 주세요.');
   }
   function openBuilding(docId) {
     if (!S.buildings[docId]) return;
@@ -462,23 +540,23 @@
 
   var KIND_ORDER = ['life', 'money', 'decor', 'special'];
 
-  function buildCard(def, target, busyBuild) {
+  function buildCard(def, busyBuild) {
     var lv1 = H.step(def.id, 1);
     var f = H.footprint(def.id);
     var owned = list().filter(function (b) { return b.type === def.id; }).length;
-    var place = target ? placeFor(def.id, target.gx, target.gy) : null;
+    var spot = hasSpot(def.id);
     var eff = def.kind === 'decor'
       ? '<i>수입·배당 없이 꾸미기만</i>'
       : '배당 <b>' + pctSign(lv1.buff) + '</b>' + (lv1.income ? ' <i>하루 +' + fmt(lv1.income) + 'P</i>' : '');
-    return '<button type="button" class="hs-bcard' + (place ? '' : ' is-locked') + '" data-pick="' + esc(def.id) + '"' +
-      (place && !busyBuild ? '' : ' disabled') + '>' +
+    return '<button type="button" class="hs-bcard' + (spot ? '' : ' is-locked') + '" data-pick="' + esc(def.id) + '"' +
+      (spot && !busyBuild ? '' : ' disabled') + '>' +
       '<span class="bc-art">' + ART.sprite(def.id, 1) + '</span>' +
       '<span class="bc-main">' +
         '<span class="bc-name">' + esc(def.name) + ' <em class="bc-size">' + f.w + '×' + f.h + '</em>' +
           (owned ? ' <i class="bc-have">' + owned + '채</i>' : '') + '</span>' +
         '<span class="bc-eff">' + eff + '</span>' +
       '</span>' +
-      '<span class="bc-cost">' + (place ? fmt(lv1.price) + 'P' : '자리 없음') + '</span>' +
+      '<span class="bc-cost">' + (spot ? fmt(lv1.price) + 'P' : '자리 없음') + '</span>' +
       '</button>';
   }
 
@@ -557,50 +635,23 @@
     wrap.hidden = false;
     document.body.classList.add('hs-open');
 
-    /* ① 빈 칸 → 건물 고르기 */
+    /* ① 건물 짓기 → 건물 고르기 */
     if (sh.type === 'build') {
       body.innerHTML =
         '<div class="hs-head">' +
-          '<span class="hs-kind">지을 건물 · ' + H.buildings.length + '종</span>' +
+          '<span class="hs-kind">지을 건물 · ' + H.buildings.length + '종' + (S.me ? ' · ' + fmt(S.points) + 'P' : '') + '</span>' +
           '<h2>무엇을 지을까요</h2>' +
-          '<p class="hs-note">크기(칸 수)만 다릅니다. 같은 건물을 여러 채 지어도 되고, 칸에 용도는 없어요.</p>' +
+          '<p class="hs-note">고르면 배치 모드로 바뀝니다. 초록 칸을 눌러 그 자리에 지어요. 초록으로 칠해지지 않은 곳에는 들어가지 않아요.</p>' +
         '</div>' +
         KIND_ORDER.map(function (k) {
           var arr = H.list(k);
           if (!arr.length) return '';
           return '<div class="hs-group"><span class="hs-gname">' + esc(H.KIND_NAME[k]) + '</span>' +
             '<div class="hs-build">' + arr.map(function (def) {
-              return buildCard(def, { gx: sh.gx, gy: sh.gy }, S.busy);
+              return buildCard(def, S.busy);
             }).join('') + '</div></div>';
         }).join('') +
-        '<p class="hs-msg">고르면 놓일 자리를 먼저 보여 드려요.</p>';
-      return;
-    }
-
-    /* ② 고른 건물 → 놓일 자리 미리보기 + 확인 */
-    if (sh.type === 'place') {
-      var pd = H.byId(sh.id);
-      if (!pd) { S.sheet = null; renderSheet(); return; }
-      var pf = H.footprint(sh.id), p1 = H.step(sh.id, 1);
-      var ok = !!(sh.at && canPlace(sh.id, sh.at.gx, sh.at.gy));
-      var enough = S.points >= p1.price;
-      body.innerHTML =
-        '<div class="hs-art">' + ART.sprite(sh.id, 1) + '</div>' +
-        '<span class="hs-kind">' + esc(H.KIND_NAME[pd.kind]) + ' · ' + pf.w + '×' + pf.h + '칸</span>' +
-        '<h2>' + esc(pd.name) + '</h2>' +
-        '<p class="hs-note">' + esc(pd.blurb) + '</p>' +
-        '<div class="hs-big">' +
-          '<div><span>배당 보너스</span><b>' + (pd.kind === 'decor' ? '—' : pctSign(p1.buff)) + '</b></div>' +
-          '<div><span>하루 수입</span><b>' + (p1.income ? '+' + fmt(p1.income) + 'P' : '—') + '</b></div>' +
-        '</div>' +
-        miniGrid(sh.id, sh.at) +
-        '<p class="hs-place' + (ok ? '' : ' is-no') + '">' + (ok
-          ? '진한 칸이 놓일 자리예요. 무대에도 초록으로 표시됩니다.'
-          : '이 근처에는 놓을 자리가 없어요. 다른 칸을 눌러 주세요.') + '</p>' +
-        '<button type="button" class="hs-build-go" id="hsPlace"' + (ok && !S.busy ? '' : ' disabled') + '>' +
-          (ok ? '여기에 짓기 · ' + fmt(p1.price) + 'P' : '자리 없음') + '</button>' +
-        (enough ? '' : '<p class="hs-msg">' + fmt(p1.price - S.points) + 'P 모자랍니다.</p>') +
-        '<button type="button" class="hs-back" id="hsBack">← 건물 다시 고르기</button>';
+        '<p class="hs-msg">고르면 건물을 손에 든 채로 무대로 돌아갑니다.</p>';
       return;
     }
 
@@ -688,6 +739,7 @@
   function render() {
     renderZones();
     renderPlots();
+    renderActions();
     renderItems();
     renderGhost();
     renderSummary();
@@ -697,14 +749,15 @@
   }
 
   /* ── 공터 안 전광판 ─────────────────────────────────────────
-     무대 위쪽에 세워진 판(그림은 home-art) 위에 경기 줄을 얹는다.
-     판을 누르면 요일 선택 → 그 요일 경기 목록 → 경기(배당·응원). */
+     판(그림은 home-art)은 마을의 시설물 하나다. 첫 화면에서는 아무 경기도 돌지 않는다(정적 판).
+     판을 누르면 월~일 요일 칩이 한 줄로 뜨고, 요일을 고르면 그 날 경기(시간·점수·배당)가 뜬다. */
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var S_DATA = window.CLUTCH_DATA || { days: [] };
-  var board = { day: null, list: [], i: 0, timer: 0, schedDay: null };
+  var board = { schedDay: null };
 
   function ymd(d) {
-    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).toString().padStart(2, '0') + '-' + d.getDate().toString().padStart(2, '0');
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
   }
   function gamesRaw(ds) {
     var d = (S_DATA.days || []).filter(function (x) { return x.date === ds; })[0];
@@ -716,92 +769,92 @@
     return live.length ? live.concat(list.filter(function (g) { return live.indexOf(g) < 0; })) : list;
   }
   function stateOf(g) { return (g.result || {}).state || g.status || ''; }
-  function rowHTML(g) {
-    var r = g.result || {}, st = stateOf(g);
-    var tag = st === 'live' ? 'LIVE' : st === 'final' ? '종료' : '예정';
-    return '<div class="lb-row ' + (st === 'live' ? 'is-live' : '') + '">' +
-      '<span class="lbr-l">' + esc(g.league || '') + '</span>' +
-      '<span class="lbr-t">' + esc((g.home && g.home.name || '홈').slice(0, 9)) + '</span>' +
-      '<b class="lbr-s">' + (r.homeScore == null ? '-' : r.homeScore) + '</b>' +
-      '<i>:</i>' +
-      '<b class="lbr-s">' + (r.awayScore == null ? '-' : r.awayScore) + '</b>' +
-      '<span class="lbr-t away">' + esc((g.away && g.away.name || '원정').slice(0, 9)) + '</span>' +
-      '<span class="lbr-st">' + tag + '</span>' +
-      '</div>';
+  /* 경기 시작 시각(KST) — 데이터의 start 는 '2026-12-05T10:00:00+09:00' */
+  function clockOf(g) {
+    var s = String(g.start || '');
+    var m = s.match(/T(\d{2}):(\d{2})/);
+    return m ? m[1] + ':' + m[2] : '';
   }
-  function paintBoard() {
+  /* 미국식 배당 → 소수 배당 (app.js 와 같은 식) — 있는 것만 */
+  function decOdds(v) {
+    var n = Number(v);
+    if (v == null || v === '' || !isFinite(n) || !n) return null;
+    return n > 0 ? n / 100 + 1 : 100 / Math.abs(n) + 1;
+  }
+  function oddsText(g) {
+    var ml = g && g.odds && g.odds.moneyline;
+    if (!ml) return '';
+    var out = [];
+    [['home', '홈'], ['draw', '무'], ['away', '원정']].forEach(function (p) {
+      var d = decOdds(ml[p[0]]);
+      if (d == null) return;
+      out.push(p[1] + ' ' + d.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));
+    });
+    return out.length ? '배당 ' + out.join(' · ') : '';
+  }
+  /* 첫 화면의 판 — 점수도 요일도 올리지 않는다. 시설물 이름만. */
+  function paintBoardIdle() {
     var box = $('lbRows');
-    if (!box) return;
-    if (!board.list.length) {
-      box.innerHTML = '<div class="lb-empty">오늘은 경기가 없어요 · 눌러서 일정 보기</div>';
-      return;
-    }
-    var n = Math.min(3, board.list.length);
-    var out = '';
-    for (var k = 0; k < n; k++) out += rowHTML(board.list[(board.i + k) % board.list.length]);
-    box.innerHTML = out;
-  }
-  function setBoardDay(ds) {
-    board.day = ds;
-    board.list = boardGames(ds);
-    board.i = 0;
-    paintBoard();
-  }
-  function tickBoard() {
-    if (board.list.length < 4) return;            // 3줄이 한 화면이면 천천히 넘긴다
-    board.i = (board.i + 1) % board.list.length;
-    paintBoard();
-  }
-  function bootBoard() {
-    setBoardDay(ymd(new Date()));
-    if (!board.list.length) {                     // 오늘 경기가 없으면 다음 경기 있는 날을 미리 보여 준다
-      var days = (S_DATA.days || []).map(function (d) { return d.date; }).sort();
-      for (var i = 0; i < days.length; i++) if (days[i] >= ymd(new Date()) && gamesRaw(days[i]).length) { setBoardDay(days[i]); break; }
-    }
-    if (board.timer) clearInterval(board.timer);
-    board.timer = setInterval(tickBoard, 3800);
+    if (box) box.innerHTML = '<div class="lb-idle">전광판</div>';
   }
 
-  /* ── 일정 시트 (요일 → 경기) ──────────────────────────────── */
+  /* ── 전광판 시트 (월~일 요일 칩 → 그 날 경기) ───────────────── */
   function openSched(ds) {
-    board.schedDay = ds || board.day || ymd(new Date());
+    board.schedDay = ds || ymd(new Date());          // 열면 오늘 요일이 선택돼 있다
     var box = $('sched');
     if (!box) return;
     box.hidden = false;
-    document.body.classList.add('hs-open');
     paintSched();
   }
   function closeSched() {
     var box = $('sched');
     if (box) box.hidden = true;
-    document.body.classList.remove('hs-open');
+  }
+  /* 이번 주 월요일부터 일요일까지 7일 */
+  function weekDays() {
+    var t = new Date();
+    var back = (t.getDay() + 6) % 7;                 // 월요일까지 며칠 전인지
+    var mon = new Date(t.getFullYear(), t.getMonth(), t.getDate() - back);
+    var out = [];
+    for (var i = 0; i < 7; i++) out.push(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i));
+    return out;
+  }
+  function schedRowHTML(g) {
+    var st = stateOf(g), r = g.result || {};
+    var scored = r.homeScore != null && r.awayScore != null;
+    var meta = [clockOf(g), oddsText(g)].filter(Boolean).join(' · ');
+    return '<div class="sched-row">' +
+      '<a class="sr-main" href="games.html?day=' + encodeURIComponent(board.schedDay) + '#' + encodeURIComponent(g.id) + '">' +
+        '<span class="sr-top"><i class="sr-live ' + (st === 'live' ? 'on' : '') + '">' +
+          (st === 'live' ? 'LIVE' : st === 'final' ? '종료' : '예정') + '</i>' +
+          '<em>' + esc(g.league || '') + '</em></span>' +
+        '<span class="sr-teams">' + esc((g.home && g.home.name) || '홈') +
+          (scored ? ' <b>' + r.homeScore + ' : ' + r.awayScore + '</b> ' : ' <i>vs</i> ') +
+          esc((g.away && g.away.name) || '원정') + '</span>' +
+        (meta ? '<span class="sr-meta">' + esc(meta) + '</span>' : '') +
+        '<span class="sr-go">배당 · 베팅 →</span>' +
+      '</a>' +
+      '<a class="sr-cheer" href="cheer.html?g=' + encodeURIComponent(g.id) + '">응원</a>' +
+      '</div>';
   }
   function paintSched() {
-    var t = new Date(), chips = '', list = '';
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(t.getFullYear(), t.getMonth(), t.getDate() + i);
+    var today = ymd(new Date()), chips = '';
+    weekDays().forEach(function (d) {
       var ds = ymd(d);
-      chips += '<button type="button" class="sd-chip' + (ds === board.schedDay ? ' on' : '') + '"' +
-        ' data-sched-day="' + ds + '">' + (i === 0 ? '오늘' : WD[d.getDay()]) + '</button>';
-    }
+      chips += '<button type="button" class="sd-chip' + (ds === board.schedDay ? ' on' : '') +
+        (ds === today ? ' is-today' : '') + '" data-sched-day="' + ds + '">' +
+        '<span class="sd-w">' + WD[d.getDay()] + '</span>' +
+        '<span class="sd-d">' + d.getDate() + '</span></button>';
+    });
     if ($('schedDays')) $('schedDays').innerHTML = chips;
+
+    var dt = new Date(board.schedDay + 'T00:00:00');
+    var head = '<div class="sched-dayhead"><b>' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + WD[dt.getDay()] + ')</b>' +
+      '<span>' + boardGames(board.schedDay).length + '경기</span></div>';
     var games = boardGames(board.schedDay);
-    if (!games.length) {
-      list = '<p class="sched-empty">이 날은 경기가 없어요.</p>';
-    } else {
-      list = games.map(function (g) {
-        var st = stateOf(g);
-        return '<div class="sched-row">' +
-          '<a class="sr-main" href="games.html?day=' + encodeURIComponent(board.schedDay) + '#' + encodeURIComponent(g.id) + '">' +
-            '<span class="sr-top"><i class="sr-live ' + (st === 'live' ? 'on' : '') + '">' + (st === 'live' ? 'LIVE' : st === 'final' ? '종료' : '예정') + '</i>' +
-            '<em>' + esc(g.league || '') + '</em></span>' +
-            '<span class="sr-teams">' + esc(g.home && g.home.name || '홈') + ' <b>' + ((g.result || {}).homeScore == null ? '' : (g.result.homeScore + ' : ' + g.result.awayScore + ' ')) + '</b>vs ' + esc(g.away && g.away.name || '원정') + '</span>' +
-            '<span class="sr-go">배당 · 베팅 →</span>' +
-          '</a>' +
-          '<a class="sr-cheer" href="cheer.html?g=' + encodeURIComponent(g.id) + '">응원</a>' +
-          '</div>';
-      }).join('');
-    }
+    var list = head + (games.length
+      ? games.map(schedRowHTML).join('')
+      : '<p class="sched-empty">이 날은 경기가 없어요. 다른 요일을 눌러 보세요.</p>');
     if ($('schedList')) $('schedList').innerHTML = list;
   }
 
@@ -890,6 +943,7 @@
   }
 
   /* ── 짓기 · 올리기 · 수확 ─────────────────────────────────── */
+  var pvSeq = 0;                              // 미리보기에서 지은 건물 id
   function userRef() { return db.collection('users').doc(S.me.uid); }
   function buildingRef(id) { return userRef().collection('buildings').doc(id); }
 
@@ -901,6 +955,21 @@
   }
 
   async function build(type, gx, gy) {
+    /* 스크린숏·자동 점검용(S.preview 일 때만) — 로그인·저장 없이 화면에만 올린다 */
+    if (S.preview) {
+      var def0 = H.byId(type);
+      if (!def0 || !canPlace(type, gx, gy)) { banner('그 자리에는 지을 수 없어요.'); return; }
+      var f0 = H.footprint(type);
+      var pid = 'pv-' + (++pvSeq);
+      S.buildings[pid] = { docId: pid, type: type, gx: gx, gy: gy, fw: f0.w, fh: f0.h, level: 1,
+        yield: H.incomeOf(type, 1), buff: H.buffOf(type, 1), lastYieldAt: null, builtAt: null };
+      S.place = null;
+      S.sheet = { type: 'building', docId: pid };
+      flash(pid);
+      render();
+      toast(H.levelName(type, 1) + ' 완성 — 배당 ' + pctSign(H.buffOf(type, 1)));
+      return;
+    }
     if (!S.me) return login();
     if (S.busy) return;
     var def = H.byId(type);
@@ -934,6 +1003,7 @@
         tx.update(uref, { points: pts - price, lastBuildId: docId });
       });
       flash(docId);
+      S.place = null;
       S.sheet = { type: 'building', docId: docId };
       banner('');
       toast(H.levelName(type, 1) + ' 완성 — 배당 ' + pctSign(H.buffOf(type, 1)) +
@@ -1026,6 +1096,7 @@
   function startMove(docId) {
     if (!S.me) return login();
     if (!S.buildings[docId]) return;
+    if (S.place) { S.place = null; }
     S.move = docId;
     S.sheet = null;
     renderSheet();
@@ -1153,7 +1224,7 @@
   function watchUser(u) {
     S.me = u;
     S.points = 0; S.char = null; S.nickname = '';
-    S.buildings = {}; S.loaded = false; S.rulesMissing = false;
+    S.buildings = {}; S.loaded = false; S.rulesMissing = false; S.place = null;
     if (S.userUnsub) { S.userUnsub(); S.userUnsub = null; }
     if (S.bUnsub) { S.bUnsub(); S.bUnsub = null; }
     banner('');
@@ -1242,12 +1313,16 @@
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      /* 전광판 시트는 모달이 아니다 — 바깥(마을)을 누르면 닫히고, 그 누름은 마을에도 그대로 전달된다. */
+      var sbx = $('sched');
+      if (sbx && !sbx.hidden && !t.closest('#sched .hs-card') && !t.closest('#lotBoard')) closeSched();
       if (t.closest('[data-hs-close]')) { S.sheet = null; renderSheet(); return; }
 
       var item = t.closest('[data-lot-id]');
       if (item) {
         var lid = item.getAttribute('data-lot-id');
         banner('');
+        if (S.place) cancelPlace();                  // 배치 중에 건물을 누르면 배치는 그만둔다
         if (S.move) {
           var wasMoving = S.move === lid;
           cancelMove();                      // 옮기는 중에 건물을 누르면 그만둔다
@@ -1272,15 +1347,18 @@
         return;
       }
 
-      /* 빈 칸 → 건물 고르기 (옮기는 중이면 옮길 자리) */
+      /* 빈 칸 — 배치 중이면 그 자리에 짓기, 옮기는 중이면 옮길 자리, 평소엔 「건물 짓기」를 먼저 누르라고 알려 준다 */
       var cell = t.closest('[data-gx]');
       if (cell) {
         banner('');
         var cgx = Number(cell.getAttribute('data-gx')), cgy = Number(cell.getAttribute('data-gy'));
         if (S.move) { openMoveAt(cgx, cgy); return; }
-        openBuild(cgx, cgy);
+        if (S.place) { tryPlace(cgx, cgy); return; }
+        nudgeBuild();
         return;
       }
+      if (t.closest('#lotBuildBtn')) { openBuildList(); return; }
+      if (t.closest('#lotPlaceCancel')) { cancelPlace(); return; }
       if (t.id === 'hsMove') { startMove(S.sheet && S.sheet.docId); return; }
       if (t.id === 'hsMoveGo') {
         if (S.sheet && S.sheet.type === 'move' && S.sheet.at) moveTo(S.sheet.docId, S.sheet.at);
@@ -1288,24 +1366,15 @@
       }
       if (t.id === 'hsMoveCancel') { cancelMove(); return; }
 
-      /* 건물 고르기 → 놓일 자리 미리보기 (바로 짓지 않는다) */
+      /* 건물 목록에서 고르기 → 배치 모드(무대로 돌아가 빈 칸을 누른다) */
       var pick = t.closest('[data-pick]');
       if (pick) {
-        var type = pick.getAttribute('data-pick');
         if (!S.sheet || S.sheet.type !== 'build') return;
-        var at = placeFor(type, S.sheet.gx, S.sheet.gy);
-        S.sheet = { type: 'place', id: type, gx: S.sheet.gx, gy: S.sheet.gy, at: at };
-        renderSheet(); renderGhost();
-        return;
-      }
-      if (t.id === 'hsPlace') {
-        if (!S.sheet || S.sheet.type !== 'place' || !S.sheet.at) return;
-        build(S.sheet.id, S.sheet.at.gx, S.sheet.at.gy);
+        enterPlace(pick.getAttribute('data-pick'));
         return;
       }
       if (t.id === 'hsBack') {
         if (S.sheet && S.sheet.type === 'remove') { openBuilding(S.sheet.docId); return; }
-        if (S.sheet && S.sheet.type === 'place') { openBuild(S.sheet.gx, S.sheet.gy); return; }
         if (S.sheet && S.sheet.type === 'move') { cancelMove(); return; }
         return;
       }
@@ -1322,13 +1391,35 @@
       if (t.id === 'cfClose') { closeCelebrate(); return; }
       if (t.closest('[data-sched-close]')) { closeSched(); return; }
       var sday = t.closest('[data-sched-day]');
-      if (sday) { board.schedDay = sday.getAttribute('data-sched-day'); setBoardDay(board.schedDay); paintSched(); return; }
-      if (t.closest('#lotBoard')) { openSched(board.day); return; }
+      if (sday) { board.schedDay = sday.getAttribute('data-sched-day'); paintSched(); return; }
+      if (t.closest('#lotBoard')) {
+        if (sbx && !sbx.hidden) closeSched(); else openSched();     // 같은 판을 다시 누르면 닫는다
+        return;
+      }
       if (t.id === 'lsClaim') { claimAll(); return; }
       if (t.id === 'hsClaim') { claimAll(); return; }
       if (t.id === 'hsIn') { if (S.sheet && S.sheet.docId) openRoom(S.sheet.docId); return; }
       if (t.id === 'hsUp') { if (!S.me) return login(); if (S.sheet && S.sheet.type === 'building') upgrade(S.sheet.docId); return; }
     });
+
+    /* 배치 중 — 마우스가 지나는 칸에 놓일 자리(그림자)를 미리 보여 준다. */
+    var plots = $('lotPlots');
+    if (plots) {
+      plots.addEventListener('pointerover', function (e) {
+        if (!S.place || !e.target.closest) return;
+        var c = e.target.closest('[data-gx]');
+        if (!c) return;
+        var gx = Number(c.getAttribute('data-gx')), gy = Number(c.getAttribute('data-gy'));
+        if (S.place.gx === gx && S.place.gy === gy) return;
+        S.place.gx = gx; S.place.gy = gy;
+        renderGhost();
+      });
+      plots.addEventListener('pointerleave', function () {
+        if (!S.place) return;
+        S.place.gx = null; S.place.gy = null;
+        renderGhost();
+      });
+    }
 
     /* 무대를 누르거나 끌면 그 지점으로 걸어간다(모바일 기본). */
     var frame = $('lotFrame');
@@ -1353,7 +1444,9 @@
     /* PC — 방향키로도 한 칸씩 */
     document.addEventListener('keydown', function (e) {
       var k = e.key;
+      if (k === 'Escape' && S.place) { cancelPlace(); return; }
       if (k === 'Escape' && S.move) { cancelMove(); return; }
+      if (k === 'Escape') { closeSched(); return; }
       if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'ArrowUp' && k !== 'ArrowDown') return;
       var t = e.target;
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
@@ -1368,7 +1461,7 @@
 
   function boot() {
     if ($('lotLoading')) $('lotLoading').hidden = true;
-    bootBoard();
+    paintBoardIdle();                      // 전광판은 정적 — 경기·점수는 누를 때만
     renderSceneOnce();
     setInterval(function () { renderSceneOnce(); }, 30 * 60 * 1000);   // 30분마다 때 다시 계산
     renderActor();
