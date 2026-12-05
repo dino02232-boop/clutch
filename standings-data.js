@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T21:20:16+09:00
+   생성 시각(기준): 2026-12-05T23:39:45+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T21:20:16+09:00",
+  "updated": "2026-12-05T23:39:45+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -64,12 +64,12 @@ window.CLUTCH_STANDINGS = {
               "team": "리버풀",
               "abbr": "LIV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-              "played": 13,
+              "played": 14,
               "win": 7,
               "draw": 4,
-              "loss": 2,
+              "loss": 3,
               "points": 25,
-              "diff": 9,
+              "diff": 6,
               "pct": null,
               "gb": null,
               "zone": {
@@ -118,6 +118,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "team": "첼시",
+              "abbr": "CHE",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+              "played": 14,
+              "win": 7,
+              "draw": 1,
+              "loss": 6,
+              "points": 22,
+              "diff": 3,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 7,
               "team": "브렌트퍼드",
               "abbr": "BRE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
@@ -132,7 +147,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 7,
+              "rank": 8,
               "team": "리즈 유나이티드",
               "abbr": "LEE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
@@ -147,7 +162,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 8,
+              "rank": 9,
               "team": "토트넘 홋스퍼",
               "abbr": "TOT",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
@@ -157,21 +172,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 4,
               "points": 19,
               "diff": 3,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 9,
-              "team": "첼시",
-              "abbr": "CHE",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-              "played": 13,
-              "win": 6,
-              "draw": 1,
-              "loss": 6,
-              "points": 19,
-              "diff": 0,
               "pct": null,
               "gb": null,
               "zone": null
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 31.40909,
-              "display": "31.4점",
-              "played": 22
+              "value": 31.0,
+              "display": "31.0점",
+              "played": 21
             },
             {
               "rank": 4,
@@ -6108,14 +6108,14 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "name": "Cooper Flagg",
-              "id": "5041939",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
-              "team": "댈러스 매버릭스",
-              "teamAbbr": "DAL",
-              "value": 25.238094,
-              "display": "25.2점",
-              "played": 21
+              "name": "Tyrese Maxey",
+              "id": "4431678",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
+              "team": "필라델피아 세븐티식서스",
+              "teamAbbr": "PHI",
+              "value": 25.136364,
+              "display": "25.1점",
+              "played": 22
             },
             {
               "rank": 10,
@@ -6152,22 +6152,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 13,
-              "name": "Tyrese Maxey",
-              "id": "4431678",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
-              "team": "필라델피아 세븐티식서스",
-              "teamAbbr": "PHI",
-              "value": 24.695652,
-              "display": "24.7점",
-              "played": 23
-            },
-            {
-              "rank": 14,
               "name": "Franz Wagner",
               "id": "4566434",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
               "team": "올랜도 매직",
               "teamAbbr": "ORL",
+              "value": 24.6,
+              "display": "24.6점",
+              "played": 20
+            },
+            {
+              "rank": 14,
+              "name": "Cooper Flagg",
+              "id": "5041939",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
+              "team": "댈러스 매버릭스",
+              "teamAbbr": "DAL",
               "value": 24.6,
               "display": "24.6점",
               "played": 20
