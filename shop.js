@@ -432,7 +432,12 @@
 
     S.itemsUnsub = userRef.collection('items').onSnapshot(function (s) {
       S.owned = {};
-      s.docs.forEach(function (doc) { S.owned[doc.id] = true; });
+      s.docs.forEach(function (doc) {
+        /* 상점 2차(C.SHOP_VERSION) — 지금 목록에 없는 id(1차 벡터 아이템)의 보유 기록은
+           읽기만 하고 없는 것으로 본다. Firestore 문서는 건드리지 않으므로 남의 기록도 안전하다. */
+        if (!part(doc.id)) return;
+        S.owned[doc.id] = true;
+      });
       S.itemsLoaded = true;
       renderGrid(); renderMe();
     }, function (e) {

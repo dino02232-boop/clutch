@@ -5,9 +5,7 @@
   python3 tools/dot/build_sheet_parts.py --preview   # 미리보기 PNG만(tmp)
 
 입력
-  - IMG_2567: 기본 체형(남/여). 몸통만 잘라 core 스프라이트로 쓴다.
-  - IMG_2565: 헤어스타일 15칸 · 얼굴 표정 15칸. 헤어는 '머리 전체'(머리카락+얼굴),
-    표정은 '얼굴 패치'(눈·코·입 영역)로 잘라 겹쳐 쓴다.
+  - IMG_2565: 헤어 15칸 · 표정 15칸 · 의복 12칸 · 신발 12칸 · 모자 · 장신구 · 등 장비.
   - legend-bald-cell4-v2.png: 사용자가 직접 편집한 '빛나는 대머리'(전설 헤어).
 
 좌표계
@@ -21,7 +19,7 @@ import io
 import json
 import os
 import sys
-from collections import deque
+from collections import Counter, deque
 
 import numpy as np
 from PIL import Image
@@ -33,67 +31,169 @@ CONFIG = {
     'body_sheet': '/workspace/attachments/2026-12-05/IMG_2570-d2881180b34442ccaf4a05ba1c9c02b5.jpg',
     'part_sheet': '/workspace/attachments/2026-12-05/IMG_2565-e4cb786541bb433da875b5093b7d940f.jpg',
     'bald': '/workspace/downloads/legend-bald-cell4-v2.png',
-    'bald_base': '/workspace/downloads/legend-bald-cell4.png',   # 후광이 약한 v1 — 얼굴 기준으로 쓴다
-    # BASE MALE / BASE FEMALE (32×52) — 시트 비율 그대로: 그림 높이 395px → 52행, 바닥을 63행에
-    'body': {
-        'm': dict(box=(336, 92, 504, 492), rows=(12, 63)),
-        'f': dict(box=(700, 92, 880, 492), rows=(12, 63)),
-    },
-    'hair_row': (138, 249),
-    'face_row': (250, 348),
-    'cols': [(141, 216), (223, 305), (311, 410), (423, 498), (504, 580), (587, 663),
-             (669, 745), (757, 827), (834, 903), (910, 979), (986, 1056), (1068, 1138),
-             (1144, 1220), (1224, 1297), (1303, 1384)],
-    'tile_scale': 0.50,       # 시트 1px → 캔버스 px (헤어·표정)
-    'face_y': 12.5,           # 볼(가장 넓은 피부 행)이 놓일 캔버스 행
-    'face_w': 9.0,           # 볼 폭(캔버스 px)
-    'face_patch': (11, 6, 21, 18),   # 표정 패치 사각형 (x0,y0,x1,y1) 캔버스 좌표
+    'bald_base': '/workspace/downloads/legend-bald-cell4.png',
+    # 시트 칸 좌표 (IMG_2565)
+    'hair_row': (140, 247),
+    'face_row': (250, 347),
+    'hair_cols': [(140, 217), (222, 306), (310, 411), (422, 499), (504, 581), (586, 664), (668, 745),
+                  (756, 828), (833, 904), (909, 980), (985, 1057), (1068, 1138), (1143, 1220),
+                  (1223, 1298), (1302, 1385)],
+    'cloth_row': (351, 452),
+    'shoe_row': (457, 540),
+    'cloth_cols': [(140, 223), (228, 317), (322, 411), (422, 516), (521, 611), (615, 705),
+                   (733, 828), (833, 931), (936, 1051), (1067, 1186), (1190, 1291), (1296, 1385)],
+    # 모자 — 시트에 일반(2줄)·고급(2줄)·전설(금 뿔 투구)만 있다. 칸을 직접 고른다.
+    'hat_cells': [((140, 223), (545, 607)), ((228, 317), (545, 607)), ((322, 411), (545, 607)),
+                  ((140, 223), (607, 669)), ((422, 516), (545, 607)), ((521, 611), (545, 607)),
+                  ((615, 705), (545, 607)), ((422, 516), (607, 669)), ((521, 611), (607, 669)),
+                  ((615, 705), (607, 669)), ((615, 705), (681, 748))],
+    'acc_cells': [((833, 931), (545, 628)), ((936, 1051), (545, 628)), ((1067, 1186), (545, 628)),
+                  ((1190, 1291), (545, 628)), ((1296, 1385), (545, 628))],
+    'back_cells': [((833, 931), (633, 751)), ((936, 1051), (633, 751)),
+                   ((1067, 1186), (633, 751)), ((1190, 1380), (633, 751))],
+    # 정렬값 — 캔버스(32×64)
+    'cloth_top': 26,        # 옷 그림의 깃(어깨)이 놓일 행, 발바닥은 63행
+    'body_bottom': 63,
+    'face_w': 9.0,          # 얼굴(볼) 폭 — 캔버스 px
+    'cheek_src': (38.0, 52.0),   # 머리 칸에서 볼 중심(시트 px) — 칸이 모두 같은 격자다
+    'cheek_wpx': 30.0,      # 그 볼 폭(시트 px)
+    'cheek_row': 22,        # 볼이 놓일 캔버스 행
+
+    'shoe_bottom': 63,
+    'shoe_w': 15,           # 신발 한 켤레의 캔버스 폭
+    'hat_brim': 17,         # 모자 챙(아래)이 놓일 행
+    'hat_w': 14,            # 모자 폭
+    'acc_row_dst': 33,      # 목걸이가 놓일 행
+    'acc_w': 9,             # 장신구 폭
+    'back_row_dst': 42,     # 등 장비 중심 행
+    'back_h': 30,           # 등 장비 세로(날개는 폭 기준)
 }
-BG_TILE = np.array([176, 136, 96])
-BG_PAGE = np.array([230, 209, 164])
-BG_BODY = np.array([232, 214, 183])
 
 
+# ── 기본 유틸 ────────────────────────────────────────────────
 def load(path):
     return np.asarray(Image.open(path).convert('RGB')).astype(int)
 
 
-def biggest_cc(m):
-    h, w = m.shape
-    seen = np.zeros_like(m, bool)
-    best = None
+BG_TILE = np.array([176, 141, 99])      # 칸(타일) 바탕
+BG_PAGE = np.array([230, 209, 164])     # 시트 바탕(칸 사이 여백)
+
+
+def tile_bg(sub):
+    """칸(타일) 바탕색 — 가장자리 테두리에서 가장 많은 색."""
+    pad = np.concatenate([sub[0:2, :].reshape(-1, 3), sub[-2:, :].reshape(-1, 3),
+                          sub[:, 0:2].reshape(-1, 3), sub[:, -2:].reshape(-1, 3)])
+    keys, counts = np.unique((pad // 8) * 8, axis=0, return_counts=True)
+    return keys[counts.argmax()].astype(int)
+
+
+def cell_mask(sub, tol=17):
+    """타일 배경을 가장자리에서 flood fill 로 빼고, 가장 큰 덩어리만 남긴다."""
+    h, w = sub.shape[:2]
+    bg = tile_bg(sub)
+    near = np.zeros(sub.shape[:2], bool)
+    for cand in (bg, BG_TILE, BG_PAGE):
+        near |= (np.abs(sub - cand).max(axis=2) < tol)
+    seen = np.zeros((h, w), bool); dq = deque()
+    # 칸 테두리에 어두운 선이 있으면 가장자리 한 줄에서는 씨앗을 못 잡는다 — 바깥 8px 띠에서 찾는다
+    ring = np.zeros((h, w), bool)
+    ring[:8, :] = ring[-8:, :] = ring[:, :8] = ring[:, -8:] = True
+    for y, x in zip(*np.where(near & ring)):
+        seen[y, x] = True; dq.append((int(y), int(x)))
+    while dq:
+        y, x = dq.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < h and 0 <= nx < w and near[ny, nx] and not seen[ny, nx]:
+                seen[ny, nx] = True; dq.append((ny, nx))
+    fig = ~seen
+    lab = np.zeros((h, w), int); n = 0; best = (0, 0)
     for y in range(h):
         for x in range(w):
-            if m[y, x] and not seen[y, x]:
-                dq = deque([(y, x)]); seen[y, x] = True; pts = []
+            if fig[y, x] and lab[y, x] == 0:
+                n += 1; dq = deque([(y, x)]); lab[y, x] = n; c = 0
                 while dq:
-                    cy, cx = dq.popleft(); pts.append((cy, cx))
+                    cy, cx = dq.popleft(); c += 1
                     for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                         ny, nx = cy + dy, cx + dx
-                        if 0 <= ny < h and 0 <= nx < w and m[ny, nx] and not seen[ny, nx]:
-                            seen[ny, nx] = True; dq.append((ny, nx))
-                if best is None or len(pts) > len(best):
-                    best = pts
-    return np.array(best)
+                        if 0 <= ny < h and 0 <= nx < w and fig[ny, nx] and lab[ny, nx] == 0:
+                            lab[ny, nx] = n; dq.append((ny, nx))
+                if c > best[0]:
+                    best = (c, n)
+    if best[1] == 0:
+        return ~near
+    return lab == best[1]
+
+
+def build_palette(pxs, n=30):
+    px = np.vstack([p.reshape(-1, 3) for p in pxs]).astype(np.uint8)
+    im = Image.fromarray(px.reshape(-1, 1, 3))
+    q = im.quantize(colors=n, method=Image.MEDIANCUT)
+    return np.array(q.getpalette()[:n * 3]).reshape(-1, 3).astype(int)
+
+
+def quant(c, pal):
+    return pal[((pal - np.asarray(c)) ** 2).sum(axis=1).argmin()]
+
+
+def render_aligned(sub, mask, pal, scale, anchor_src, anchor_dst, bg, cw=W, ch=H):
+    """시트의 anchor_src(px)를 캔버스 anchor_dst(px)에 맞춰 scale 로 줄여 그린다."""
+    out = np.zeros((ch, cw, 4), np.uint8)
+    ax, ay = anchor_src
+    dx, dy = anchor_dst
+    mh, mw = mask.shape
+    for py in range(ch):
+        iy0 = ay + (py - dy - 0.5) / scale
+        iy1 = ay + (py - dy + 0.5) / scale
+        y0, y1 = int(np.floor(iy0)), max(int(np.floor(iy1)), int(np.floor(iy0)) + 1)
+        if y1 <= 0 or y0 >= mh:
+            continue
+        for px in range(cw):
+            ix0 = ax + (px - dx - 0.5) / scale
+            ix1 = ax + (px - dx + 0.5) / scale
+            x0, x1 = int(np.floor(ix0)), max(int(np.floor(ix1)), int(np.floor(ix0)) + 1)
+            if x1 <= 0 or x0 >= mw:
+                continue
+            yy0, yy1 = max(0, y0), min(mh, y1)
+            xx0, xx1 = max(0, x0), min(mw, x1)
+            cell = sub[yy0:yy1, xx0:xx1]
+            m = mask[yy0:yy1, xx0:xx1]
+            if cell.size == 0:
+                continue
+            strong = m
+            if strong.mean() < 0.50:
+                continue
+            cols = cell[strong]
+            col = np.median(cols, axis=0)
+            q = quant(col, pal)
+            out[py, px] = (int(q[0]), int(q[1]), int(q[2]), 255)
+    return out
+
+
+def fit_sprite(sub, mask, pal, bg, top, bottom):
+    ys, xs = np.where(mask)
+    y0, y1, x0, x1 = ys.min(), ys.max(), xs.min(), xs.max()
+    s = (bottom - top + 1) / (y1 - y0 + 1)
+    return render_aligned(sub, mask, pal, s, ((x0 + x1) / 2, y1 + 1), (16, bottom + 1), bg)
 
 
 def skin_mask(t):
+    """피부(주황빛). 금발·베이지 바탕은 g-b 가 커서 걸러진다."""
     r, g, b = t[:, :, 0], t[:, :, 1], t[:, :, 2]
-    return (r > 185) & (r > g + 25) & (g > b + 20) & (r - b > 70)
+    return (r > 170) & (r > g + 20) & (g > b + 12) & (r - b > 55) & ((g - b) < 70)
 
 
-def cheek(t):
-    """가장 넓은 피부 가로 구간 → (중심x, 행y, 폭)"""
-    pts = biggest_cc(skin_mask(t))
-    rows = {}
-    for y, x in pts:
-        rows.setdefault(y, []).append(x)
-    best = None
-    for y, arr in rows.items():
-        arr = sorted(arr)
+def cheek(t, mask):
+    m = skin_mask(t) & mask
+    h, w = m.shape
+    best = (0, 0, 0)
+    for y in range(h):
+        xs = np.where(m[y])[0]
+        if len(xs) == 0:
+            continue
         run = 1; bs = 0; bl = 1; s = 0
-        for i in range(1, len(arr)):
-            if arr[i] == arr[i - 1] + 1:
+        for i in range(1, len(xs)):
+            if xs[i] == xs[i - 1] + 1:
                 run += 1
             else:
                 if run > bl:
@@ -101,242 +201,185 @@ def cheek(t):
                 run = 1; s = i
         if run > bl:
             bl, bs = run, s
-        if best is None or bl > best[2]:
-            best = ((arr[bs] + arr[bs + bl - 1]) / 2, y, bl)
+        if bl > best[0]:
+            best = (bl, y, (xs[bs] + xs[bs + bl - 1]) / 2)
     return best
 
 
-def palette(sheet_parts, n=26):
-    px = np.vstack([p.reshape(-1, 3) for p in sheet_parts])
-    q = (px // 20) * 20
-    keys, counts = np.unique(q, axis=0, return_counts=True)
-    order = np.argsort(-counts)
-    return keys[order][:n].astype(float)
-
-
-def quant(c, pal):
-    d = ((pal - c) ** 2).sum(axis=1)
-    return pal[d.argmin()]
-
-
-def render_head(t, cx, cy, s, pal, bgs=(BG_TILE, BG_PAGE), canvas=None):
-    out = np.zeros((H, W, 4), dtype=np.uint8) if canvas is None else canvas.copy()
-    r = max(1, int(round(0.6 / s)))
-    for py in range(H):
-        sy = cy + (py + 0.5 - CONFIG['face_y']) / s
-        for px in range(W):
-            sx = cx + (px + 0.5 - 16.0) / s
-            iy, ix = int(sy), int(sx)
-            if not (0 <= iy < t.shape[0] and 0 <= ix < t.shape[1]):
-                continue
-            rawc = t[max(0, iy - r):iy + r + 1, max(0, ix - r):ix + r + 1]
-            if rawc.ndim != 3 or rawc.size == 0:
-                continue
-            cell = rawc.reshape(-1, 3)
-            keep = np.ones(len(cell), bool)
-            for bg in bgs:
-                keep &= np.abs(cell - bg).max(axis=1) > 34
-            if keep.sum() == 0 or keep.sum() < len(cell) * 0.92:
-                continue
-            mean = cell[keep].mean(axis=0).reshape(3)
-            c = quant(mean, pal)
-            out[py, px] = (int(c[0]), int(c[1]), int(c[2]), 255)
-    return out
-
-
-def bg_mask(sub, tol=26):
-    """가장자리에서 번지는 배경(양피지·단색) — flood fill"""
-    h, w = sub.shape[:2]
-    near = np.abs(sub - BG_BODY).max(axis=2) < tol
-    seen = np.zeros((h, w), bool)
-    dq = deque()
-    for x in range(w):
-        for y in (0, h - 1):
-            if near[y, x] and not seen[y, x]:
-                seen[y, x] = True; dq.append((y, x))
-    for y in range(h):
-        for x in (0, w - 1):
-            if near[y, x] and not seen[y, x]:
-                seen[y, x] = True; dq.append((y, x))
+def bald_figure(img):
+    """사용자가 만든 대머리 그림 — 가장자리 바탕색을 flood 로 빼고 오른쪽 아래 워터마크를 자른다."""
+    h, w = img.shape[:2]
+    bg = np.median(np.concatenate([img[0:6, 0:6].reshape(-1, 3), img[0:6, -6:].reshape(-1, 3),
+                                   img[-6:, 0:6].reshape(-1, 3)]), axis=0)
+    near = np.abs(img - bg).max(axis=2) < 26
+    seen = np.zeros((h, w), bool); dq = deque()
+    ring = np.zeros((h, w), bool)
+    ring[:4, :] = ring[-4:, :] = ring[:, :4] = ring[:, -4:] = True
+    for y, x in zip(*np.where(near & ring)):
+        seen[y, x] = True; dq.append((int(y), int(x)))
     while dq:
         y, x = dq.popleft()
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             ny, nx = y + dy, x + dx
-            if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and near[ny, nx]:
+            if 0 <= ny < h and 0 <= nx < w and near[ny, nx] and not seen[ny, nx]:
                 seen[ny, nx] = True; dq.append((ny, nx))
-    return seen
+    fig = ~seen
+    fig[int(h * 0.90):, int(w * 0.55):] = False      # 워터마크
+    return fig
 
 
-def body_sprite(cfg, sheet, pal):
-    """시트에서 인물 하나를 잘라 32×64 캔버스에 배치한다(비율 유지, 바닥 정렬)."""
-    x0, y0, x1, y1 = cfg['box']
-    top, bottom = cfg['rows']
-    sub = sheet[y0:y1, x0:x1]
-    bg = bg_mask(sub, 26)
-    ys, xs = np.where(~bg)
-    if len(xs) == 0:
-        return np.zeros((H, W, 4), np.uint8)
-    # 그림자(어두운 베이지)는 뺀다 — 게임 쪽 그림자와 겹친다
-    rgb = sub.astype(int)
-    shadow = (rgb[:, :, 0] < 150) & (np.abs(rgb[:, :, 0] - rgb[:, :, 2]) < 40) & (rgb[:, :, 1] < 140)
-    solid = (~bg) & (~shadow)
-    ys, xs = np.where(solid)
-    h = ys.max() - ys.min() + 1
-    w = xs.max() - xs.min() + 1
-    sc = (bottom - top) / h
-    nw = max(1, int(round(w * sc)))
-    offx = (W - nw) // 2
-    out = np.zeros((H, W, 4), np.uint8)
-    for py in range(H):
-        sy = (py - top) / sc + ys.min()
-        if sy < ys.min() or sy > ys.max():
-            continue
-        for px in range(offx, offx + nw):
-            sx = (px - offx) / sc + xs.min()
-            iy, ix = int(round(sy)), int(round(sx))
-            if not (0 <= iy < solid.shape[0] and 0 <= ix < solid.shape[1]):
-                continue
-            if not solid[iy, ix]:
-                continue
-            c = quant(rgb[iy, ix], pal)
-            out[py, px] = (int(c[0]), int(c[1]), int(c[2]), 255)
-    return out
+def head_sprite_auto(sub, mask, pal, face_w=None):
+    """시트 칸이 아닌 그림(사용자가 만든 대머리) — 피부에서 얼굴 위치를 찾아 맞춘다."""
+    fw, fy, fx = cheek(sub, np.ones(sub.shape[:2], bool))
+    fw = fw or 30
+    sc = (face_w or CONFIG['face_w']) / fw
+    return render_aligned(sub, mask, pal, sc, (fx, fy), (16, CONFIG['cheek_row']), np.array([0, 0, 0]))
 
 
-def _old_body_sprite(cfg, sheet, pal):
-    x0, x1 = cfg['x']
-    ys = list(cfg['ys']); yd = list(cfg['yd'])
-    dstx0, dstx1 = cfg['dstx']
-    nx = dstx1 - dstx0
-    pw = (x1 - x0) / nx
-    out = np.zeros((H, W, 4), dtype=np.uint8)
-    for i in range(nx):
-        sx0 = x0 + i * pw; sx1 = sx0 + pw
-        for py in range(yd[0], H):
-            if py > yd[-1]:
-                sy0, sy1 = ys[-1] - 4, ys[-1] - 0.5
-            else:
-                sy0 = float(np.interp(py - 0.5, yd, ys)); sy1 = float(np.interp(py + 0.5, yd, ys))
-            sy1 = max(sy1, sy0 + 1)
-            cell = sheet[int(round(sy0)):int(round(sy1)),
-                         int(round(sx0)):max(int(round(sx1)), int(round(sx0)) + 1)]
-            if cell.size == 0:
-                continue
-            flat = cell.reshape(-1, 3)
-            keep = np.abs(flat - BG_BODY).max(axis=1) > 30
-            if keep.mean() < 0.72:
-                continue
-            c = quant(flat[keep].mean(axis=0), pal)
-            out[py, dstx0 + i] = (int(c[0]), int(c[1]), int(c[2]), 255)
-    return out
+def head_sprite(sub, mask, pal, bg, face_w=None):
+    sc = (face_w or CONFIG['face_w']) / CONFIG['cheek_wpx']
+    ax, ay = CONFIG['cheek_src']
+    return render_aligned(sub, mask, pal, sc, (ax, ay), (16, CONFIG['cheek_row']), bg)
 
 
-def despeckle(arr):
-    """혼자 떨어진 픽셀(둘레가 모두 투명)을 지운다 — JPEG 잡티 제거"""
-    a = arr.copy()
-    al = a[:, :, 3] > 0
-    for y in range(1, H - 1):
-        for x in range(1, W - 1):
-            if not al[y, x]:
-                continue
-            n = al[y-1:y+2, x-1:x+2].sum() - 1
-            if n <= 1:
+def despeckle(a):
+    a = a.copy(); al = a[:, :, 3] > 0
+    ys, xs = np.where(al)
+    if len(ys) == 0:
+        return a
+    for y in range(max(1, ys.min()), min(H - 1, ys.max()) + 1):
+        for x in range(max(1, xs.min()), min(W - 1, xs.max()) + 1):
+            if al[y, x] and al[y - 1:y + 2, x - 1:x + 2].sum() - 1 <= 1:
                 a[y, x] = (0, 0, 0, 0)
     return a
 
 
-def fit_rows(arr, top=0):
-    """스프라이트를 위/아래로만 옮겨 머리 꼭대기를 top 행에 맞춘다(대머리 원본은
-    턱·볼 기준 자동 정렬이 어긋나 얼굴이 화면 밖으로 밀린다)."""
-    ys = np.where(arr[:, :, 3].any(axis=1))[0]
-    if len(ys) == 0:
-        return arr
-    return np.roll(arr, top - int(ys.min()), axis=0)
-
-
-def render(canvas, hair, face):
-    out = canvas.copy()
-    for layer in (hair, face):
-        if layer is None:
-            continue
-        m = layer[:, :, 3] > 0
-        out[m] = layer[m]
+def cells(sheet, rects, y):
+    out = []
+    for (x0, x1) in rects:
+        sub = sheet[y[0]:y[1], x0:x1]
+        out.append((sub, cell_mask(sub), tile_bg(sub)))
     return out
 
 
 def main():
     preview = '--preview' in sys.argv
-    sheet67 = load(CONFIG['body_sheet'])
-    sheet65 = load(CONFIG['part_sheet'])
+    sheet = load(CONFIG['part_sheet'])
     bald = load(CONFIG['bald'])
     bald_base = load(CONFIG['bald_base'])
 
-    bx0, by0, bx1, by1 = CONFIG['body']['m']['box']
-    pal = palette([sheet65[CONFIG['hair_row'][0]:CONFIG['face_row'][1], 141:1385],
-                   bald[200:1200, 150:1000], sheet67[by0:by1, bx0:bx1]])
+    hair_cells = cells(sheet, CONFIG['hair_cols'], CONFIG['hair_row'])
+    face_cells = cells(sheet, CONFIG['hair_cols'], CONFIG['face_row'])
+    cloth_cells = cells(sheet, CONFIG['cloth_cols'], CONFIG['cloth_row'])
+    shoe_cells = cells(sheet, CONFIG['cloth_cols'], CONFIG['shoe_row'])
+    def pick(cell_list):
+        out = []
+        for (x0, x1), (y0, y1) in cell_list:
+            sub = sheet[y0:y1, x0:x1]
+            out.append((sub, cell_mask(sub), tile_bg(sub)))
+        return out
+    hat_cells = pick(CONFIG['hat_cells'])
+    acc_cells = pick(CONFIG['acc_cells'])
+    back_cells = pick(CONFIG['back_cells'])
 
-    bodies = {g: body_sprite(c, sheet67, pal) for g, c in CONFIG['body'].items()}
+    pxs = [sub[m] for sub, m, _ in (hair_cells + face_cells + cloth_cells)]
+    pxs += [sub[m] for sub, m, _ in hat_cells + acc_cells + back_cells]
+    pxs += [bald[200:1200, 150:1000]]
+    pal = build_palette(pxs, 96)
 
-    # 머리 기본형(대머리) — 편집본에서 후광을 빼고 피부색만 남긴다
-    bcx, bcy, bcw = cheek(bald_base)
-    base_head = fit_rows(despeckle(render_head(bald_base, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal)), 0)
+    # 옷 — 깃을 cloth_top 에, 발바닥을 63 에
+    cloths = [despeckle(fit_sprite(sub, m, pal, bg, CONFIG['cloth_top'], CONFIG['body_bottom']))
+              for sub, m, bg in cloth_cells]
 
-    hairs, faces = {}, {}
-    s = CONFIG['tile_scale']
-    for i in range(15):
-        y0, y1 = CONFIG['hair_row']
-        tx0, tx1 = CONFIG['cols'][i]
-        t = sheet65[y0:y1, tx0:tx1]
-        hx, hy, hw = cheek(t)
-        hairs[i + 1] = despeckle(render_head(t, hx, hy, s, pal))
-        y0, y1 = CONFIG['face_row']
-        t = sheet65[y0:y1, tx0:tx1]
-        fx, fy, fw = cheek(t)
-        full = despeckle(render_head(t, fx, fy, s, pal))
-        x0p, y0p, x1p, y1p = CONFIG['face_patch']
-        patch = np.zeros_like(full)
-        reg = full[y0p:y1p, x0p:x1p]
-        skin = reg[reg[:, :, 3] > 0][:, :3]
-        med = np.median(skin, axis=0) if len(skin) else np.array([220, 170, 130])
-        d = np.sqrt(((reg[:, :, :3] - med) ** 2).sum(axis=2))
-        lum = reg[:, :, :3].mean(axis=2)
-        # 눈·눈썹 띠와 입 띠 안쪽만 — 볼 음영까지 가져오면 얼굴에 네모 테두리가 보인다
-        band = np.zeros(reg.shape[:2], bool)
-        band[4:9, 2:-2] = True
-        band[9:12, 3:-3] = True
-        keep = (reg[:, :, 3] > 0) & (lum < 132) & band
-        out_reg = reg.copy()
-        out_reg[~keep] = (0, 0, 0, 0)
-        patch[y0p:y1p, x0p:x1p] = out_reg
-        faces[i + 1] = patch
+    # 신발 — 옷과 같은 시트 밀도. 부츠 높이를 옷 그림에서 재어 같은 축척을 쓴다.
+    ref_h = np.median([np.where(m)[0].max() - np.where(m)[0].min() + 1 for _, m, _ in cloth_cells])
+    s_sheet = (CONFIG['body_bottom'] - CONFIG['cloth_top'] + 1) / ref_h
+    shoes = []
+    for sub, m, bg in shoe_cells:
+        ys, xs = np.where(m)
+        sc = CONFIG['shoe_w'] / (xs.max() - xs.min() + 1)
+        shoes.append(despeckle(render_aligned(sub, m, pal, sc,
+                                              ((xs.min() + xs.max()) / 2, ys.max() + 1),
+                                              (16, CONFIG['shoe_bottom'] + 1), bg)))
 
-    # 전설 4번째 칸 = 사용자가 만든 빛나는 대머리(후광 포함)
-    # 전설 4번째(빛나는 대머리) — 후광은 살리되 얼굴은 기본 머리의 얼굴을 쓴다.
-    #   후광이 얼굴까지 덮으면 32px 에서 눈·입이 날아가 '얼굴 없는 대머리'가 된다.
-    s2x, s2y, s2w = cheek(bald)
-    shine = fit_rows(despeckle(render_head(bald, s2x, s2y, CONFIG['face_w'] / s2w * (CONFIG['tile_scale'] / 0.5), pal)), 0)
-    _x0, _y0, _x1, _y1 = CONFIG['face_patch']
-    shine[_y0:_y1, _x0:_x1] = base_head[_y0:_y1, _x0:_x1]
-    hairs[15] = shine
+    # 얼굴 = 머리(표정 칸 그대로). 머리카락은 그 위에 얹는다.
+    faces = [despeckle(head_sprite(sub, m, pal, bg)) for sub, m, bg in face_cells]
+    # 헤어 = 머리 칸에서 피부를 뺀 부분(머리카락·장식만)
+    hairs = [despeckle(head_sprite(sub, m & ~skin_mask(sub), pal, bg)) for sub, m, bg in hair_cells]
+
+    # 대머리(전설 4번째) — 사용자가 편집한 그림 그대로(빛나는 민머리 + 후광).
+    #   베이지 바탕만 빼고, 오른쪽 아래 제미나이 워터마크는 잘라 낸다.
+    #   얼굴(눈·코·입)은 후광이 약한 v1 에서 가져와 덮는다 — v2 그대로면 얼굴이 하얗게 날아간다
+    hairs[14] = despeckle(head_sprite_auto(bald, bald_figure(bald), pal))
+    base = head_sprite_auto(bald_base, bald_figure(bald_base), pal)
+    hairs[14][18:30, 11:22] = base[18:30, 11:22]
+
+    # 모자 — 챙(아래)을 hat_brim 에
+    hats = []
+    for sub, m, bg in hat_cells:
+        ys, xs = np.where(m)
+        sc = CONFIG['hat_w'] / (xs.max() - xs.min() + 1)
+        hats.append(despeckle(render_aligned(sub, m, pal, sc,
+                                             ((xs.min() + xs.max()) / 2, ys.max() + 1),
+                                             (16, CONFIG['hat_brim'] + 1), bg)))
+
+    # 장신구 — 폭 9px 로 줄여 목에
+    accs = []
+    for sub, m, bg in acc_cells:
+        ys, xs = np.where(m)
+        wpx = xs.max() - xs.min() + 1
+        sc = CONFIG['acc_w'] / wpx
+        accs.append(despeckle(render_aligned(sub, m, pal, sc,
+                                             ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2),
+                                             (16, CONFIG['acc_row_dst']), bg)))
+
+    # 등 장비 — 세로 24px 로 줄여 등 가운데에
+    backs = []
+    for sub, m, bg in back_cells:
+        ys, xs = np.where(m)
+        hpx = ys.max() - ys.min() + 1
+        wpx = xs.max() - xs.min() + 1
+        sc = min(CONFIG['back_h'] / hpx, 34.0 / wpx)
+        backs.append(despeckle(render_aligned(sub, m, pal, sc,
+                                              ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2),
+                                              (16, CONFIG['back_row_dst']), bg)))
 
     if preview:
-        sheet = Image.new('RGBA', (W * 12 * 6, H * 12 * 4), (238, 238, 244, 255))
-        for k, (g, b) in enumerate(bodies.items()):
-            for j, hi in enumerate((1, 9, 11, 15)):
-                comp = render(b, hairs[hi], faces[1])
-                im = Image.fromarray(comp, 'RGBA').resize((W * 12, H * 12), Image.NEAREST)
-                sheet.alpha_composite(im, (k * W * 12 * 4 + j * W * 12, 0))
+        rows = [cloths, shoes, hats, accs, backs]
+        ncol = max(len(r) for r in rows)
+        sheet_img = Image.new('RGBA', (W * 6 * ncol, H * 6 * len(rows)), (235, 235, 242, 255))
+        for ri, row in enumerate(rows):
+            for ci, sp in enumerate(row):
+                comp = np.zeros((H, W, 4), np.uint8)
+                m2 = sp[:, :, 3] > 0
+                comp[m2] = sp[m2]
+                if ri == 0:
+                    for layer in (hairs[0], faces[0]):
+                        mm = layer[:, :, 3] > 0
+                        comp[mm] = layer[mm]
+                im = Image.fromarray(comp, 'RGBA').resize((W * 6, H * 6), Image.NEAREST)
+                sheet_img.alpha_composite(im, (ci * W * 6, ri * H * 6))
         import time
-        p='/workspace/tmp-chibi/contact-%d.png'%int(time.time())
-        sheet.save(p)
+        p = '/workspace/tmp-chibi/parts-%d.png' % int(time.time())
+        sheet_img.save(p)
         print(p)
         return
 
-    sprites = {'core-m': bodies['m'], 'core-f': bodies['f'], 'head-base': base_head}
-    for i in range(1, 16):
-        sprites['hair-%02d' % i] = hairs[i]
-    for i in range(1, 16):
-        sprites['face-%02d' % i] = faces[i]
+    sprites = {}
+    for i, sp in enumerate(cloths):
+        sprites['cloth-%02d' % (i + 1)] = sp
+    for i, sp in enumerate(shoes):
+        sprites['shoe-%02d' % (i + 1)] = sp
+    for i, sp in enumerate(hats):
+        sprites['hat-%02d' % (i + 1)] = sp
+    for i, sp in enumerate(accs):
+        sprites['acc-%02d' % (i + 1)] = sp
+    for i, sp in enumerate(backs):
+        sprites['back-%02d' % (i + 1)] = sp
+    for i, sp in enumerate(hairs):
+        sprites['hair-%02d' % (i + 1)] = sp
+    for i, sp in enumerate(faces):
+        sprites['face-%02d' % (i + 1)] = sp
     out = {}
     for k, arr in sprites.items():
         buf = io.BytesIO()

@@ -547,7 +547,7 @@ class GearBonus(unittest.TestCase):
 
     def test_total_caps(self):
         raw = self.ctx.eval('JSON.stringify(window.VERSUS_SHOP.gearBonus('
-                            '{body:"body-gold",acc:"acc-sun",hat:"hat-dragoncrown",shoes:"shoes-dragon"}))')
+                            '{body:"body-gold",acc:"acc-orb",hat:"hat-horn-gold",shoes:"shoes-gold"}))')
         self.assertEqual(json.loads(str(raw)), {'odds': 14, 'income': 14})
         raw = self.ctx.eval('JSON.stringify(window.VERSUS_SHOP.gearBonus(null))')
         self.assertEqual(json.loads(str(raw)), {'odds': 0, 'income': 0})

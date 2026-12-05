@@ -401,10 +401,11 @@ def home_buff(uid):
 # 👕 장비(옷·장신구) 배당 보너스 — shop-items.js 의 GEAR·TIER_BONUS 와 같은 값(천분율).
 #    옷(body)·장신구(acc)만 배당에 붙고, 모자·신발은 마이타운 하루 수익 쪽(규칙이 검증)이다.
 GEAR_ODDS = {
-    "body-tee": 0, "body-stripe": 2, "body-hoodie": 2, "body-jersey": 4, "body-school": 4,
-    "body-suit": 4, "body-gala": 6, "body-dragon": 8, "body-gold": 8,
-    "acc-glasses": 2, "acc-sunglasses": 2, "acc-mask": 2, "acc-earring": 2,
-    "acc-necklace": 4, "acc-bracelet": 4, "acc-headphone": 4, "acc-gem-earring": 6, "acc-sun": 6,
+    "body-grey": 2, "body-tan": 2, "body-navy": 4, "body-cloak": 4,
+    "body-silver": 4, "body-leather": 6, "body-royal": 6, "body-hunter": 6,
+    "body-plate-gold": 8, "body-dark-plate": 8, "body-gold": 8,
+    "acc-ring": 2, "acc-necklace": 4, "acc-ruby": 6, "acc-sapphire": 6,
+    "acc-orb": 8,
 }
 GEAR_CAP = {"body": 8, "acc": 6}
 

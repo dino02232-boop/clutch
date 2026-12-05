@@ -13,62 +13,81 @@ service cloud.firestore {
        id·가격이 정확히 같아야 한다. 규칙은 서버에서 다시 검사하므로
        클라이언트가 가격을 낮춰 보내도 통과하지 않는다. */
     function paidPart(id, price) {
-      return           (id == 'bg-court'        && price == 1000) ||
-          (id == 'bg-night'        && price == 3000) ||
-          (id == 'bg-confetti'     && price == 4000) ||
-          (id == 'bg-sakura'       && price == 15000) ||
-          (id == 'bg-dragonfire'   && price == 80000) ||
-          (id == 'hair-bald'       && price == 600) ||
-          (id == 'hair-bob'        && price == 800) ||
-          (id == 'hair-bun'        && price == 1200) ||
-          (id == 'hair-spike'      && price == 1500) ||
-          (id == 'hair-wave'       && price == 4500) ||
-          (id == 'hair-pony'       && price == 6000) ||
-          (id == 'hair-star'       && price == 20000) ||
-          (id == 'hair-flame'      && price == 70000) ||
-          (id == 'hair-braid'      && price == 70000) ||
-          (id == 'hair-gold-wave'  && price == 70000) ||
-          (id == 'hair-shine'      && price == 70000) ||
-          (id == 'face-cool'       && price == 500) ||
-          (id == 'face-wink'       && price == 1000) ||
-          (id == 'face-cat'        && price == 1500) ||
-          (id == 'face-star'       && price == 5000) ||
-          (id == 'face-gold'       && price == 15000) ||
-          (id == 'face-dragon'     && price == 60000) ||
-          (id == 'body-stripe'     && price == 1000) ||
-          (id == 'body-hoodie'     && price == 1500) ||
-          (id == 'body-jersey'     && price == 3000) ||
-          (id == 'body-school'     && price == 3500) ||
-          (id == 'body-suit'       && price == 5000) ||
-          (id == 'body-gala'       && price == 25000) ||
-          (id == 'body-dragon'     && price == 90000) ||
-          (id == 'body-gold'       && price == 120000) ||
-          (id == 'shoes-runner'    && price == 800) ||
-          (id == 'shoes-boots'     && price == 1500) ||
-          (id == 'shoes-loafer'    && price == 3000) ||
-          (id == 'shoes-wing'      && price == 15000) ||
-          (id == 'shoes-dragon'    && price == 60000) ||
-          (id == 'hat-beanie'      && price == 800) ||
-          (id == 'hat-cap'         && price == 1000) ||
-          (id == 'hat-grad'        && price == 3000) ||
-          (id == 'hat-crown'       && price == 15000) ||
-          (id == 'hat-horn'        && price == 25000) ||
-          (id == 'hat-dragoncrown' && price == 90000) ||
-          (id == 'acc-glasses'     && price == 800) ||
-          (id == 'acc-sunglasses'  && price == 1200) ||
-          (id == 'acc-mask'        && price == 1200) ||
-          (id == 'acc-earring'     && price == 1500) ||
-          (id == 'acc-necklace'    && price == 3000) ||
-          (id == 'acc-bracelet'    && price == 3000) ||
-          (id == 'acc-headphone'   && price == 5000) ||
-          (id == 'acc-gem-earring' && price == 15000) ||
-          (id == 'acc-sun'         && price == 60000) ||
-          (id == 'back-pack'       && price == 1000) ||
-          (id == 'back-shoulder'   && price == 4000) ||
-          (id == 'back-cape'       && price == 15000) ||
-          (id == 'back-wings'      && price == 20000) ||
-          (id == 'back-aura'       && price == 30000) ||
-          (id == 'back-dragon'     && price == 120000);
+      return           (id == 'bg-court'         && price == 1000) ||
+          (id == 'bg-night'         && price == 3000) ||
+          (id == 'bg-confetti'      && price == 4000) ||
+          (id == 'bg-sakura'        && price == 15000) ||
+          (id == 'bg-dragonfire'    && price == 80000) ||
+          (id == 'hair-braid-silver' && price == 800) ||
+          (id == 'hair-messy'       && price == 1200) ||
+          (id == 'hair-green'       && price == 4500) ||
+          (id == 'hair-green-bang'  && price == 5000) ||
+          (id == 'hair-mane'        && price == 5500) ||
+          (id == 'hair-green-long'  && price == 6000) ||
+          (id == 'hair-red-spike'   && price == 15000) ||
+          (id == 'hair-brown-braid' && price == 18000) ||
+          (id == 'hair-curl'        && price == 20000) ||
+          (id == 'hair-lion'        && price == 22000) ||
+          (id == 'hair-flame'       && price == 70000) ||
+          (id == 'hair-gold-long'   && price == 70000) ||
+          (id == 'hair-gold-wave'   && price == 70000) ||
+          (id == 'hair-shine'       && price == 70000) ||
+          (id == 'face-neutral'     && price == 500) ||
+          (id == 'face-cool'        && price == 700) ||
+          (id == 'face-calm'        && price == 900) ||
+          (id == 'face-sad'         && price == 1200) ||
+          (id == 'face-blush'       && price == 4500) ||
+          (id == 'face-smirk'       && price == 5000) ||
+          (id == 'face-pout'        && price == 5500) ||
+          (id == 'face-surprise'    && price == 6000) ||
+          (id == 'face-angry'       && price == 15000) ||
+          (id == 'face-fury'        && price == 18000) ||
+          (id == 'face-grin'        && price == 20000) ||
+          (id == 'face-gold'        && price == 60000) ||
+          (id == 'face-shock'       && price == 60000) ||
+          (id == 'face-dragon'      && price == 60000) ||
+          (id == 'body-grey'        && price == 1000) ||
+          (id == 'body-tan'         && price == 1200) ||
+          (id == 'body-navy'        && price == 3000) ||
+          (id == 'body-cloak'       && price == 3500) ||
+          (id == 'body-silver'      && price == 5000) ||
+          (id == 'body-leather'     && price == 15000) ||
+          (id == 'body-royal'       && price == 18000) ||
+          (id == 'body-hunter'      && price == 22000) ||
+          (id == 'body-plate-gold'  && price == 90000) ||
+          (id == 'body-dark-plate'  && price == 100000) ||
+          (id == 'body-gold'        && price == 120000) ||
+          (id == 'shoes-dark'       && price == 800) ||
+          (id == 'shoes-leather'    && price == 1000) ||
+          (id == 'shoes-silver'     && price == 3000) ||
+          (id == 'shoes-wing-silver' && price == 3000) ||
+          (id == 'shoes-wing-brown' && price == 3500) ||
+          (id == 'shoes-traveler'   && price == 15000) ||
+          (id == 'shoes-rough'      && price == 18000) ||
+          (id == 'shoes-flower'     && price == 22000) ||
+          (id == 'shoes-plate'      && price == 28000) ||
+          (id == 'shoes-wing-gold'  && price == 70000) ||
+          (id == 'shoes-gold'       && price == 80000) ||
+          (id == 'hat-beanie'       && price == 800) ||
+          (id == 'hat-beanie-red'   && price == 900) ||
+          (id == 'hat-cap'          && price == 1000) ||
+          (id == 'hat-hunter'       && price == 1200) ||
+          (id == 'hat-witch'        && price == 3000) ||
+          (id == 'hat-witch-green'  && price == 3200) ||
+          (id == 'hat-wizard'       && price == 3500) ||
+          (id == 'hat-wizard-grey'  && price == 4000) ||
+          (id == 'hat-wizard-purple' && price == 4500) ||
+          (id == 'hat-horn'         && price == 15000) ||
+          (id == 'hat-horn-gold'    && price == 70000) ||
+          (id == 'acc-ring'         && price == 800) ||
+          (id == 'acc-necklace'     && price == 3000) ||
+          (id == 'acc-ruby'         && price == 15000) ||
+          (id == 'acc-sapphire'     && price == 18000) ||
+          (id == 'acc-orb'          && price == 60000) ||
+          (id == 'back-pack'        && price == 1000) ||
+          (id == 'back-cape'        && price == 4000) ||
+          (id == 'back-quiver'      && price == 15000) ||
+          (id == 'back-wings'       && price == 70000);
     }
     /* ══ 공터(홈) 건물 ══════════════════════════════════════
        건물 가격·하루 수입·배당 보너스 표는 home-items.js 의 BUILDINGS 와 값이 정확히 같아야 한다
@@ -178,17 +197,28 @@ service cloud.firestore {
        칸 상한은 모자 8 · 신발 6 — 클라이언트가 상한을 넘겨 계산하면 수확이 막힌다.
        ★ shop-items.js 의 GEAR·TIER_BONUS 와 같은 값이어야 한다(tools/test_home.py 가 대조). */
     function gearIncome(partId) {
-      return (partId == 'hat-beanie') ? 2 :
+      return              (partId == 'hat-beanie') ? 2 :
+             (partId == 'hat-beanie-red') ? 2 :
              (partId == 'hat-cap') ? 2 :
-             (partId == 'hat-grad') ? 4 :
-             (partId == 'hat-crown') ? 6 :
+             (partId == 'hat-hunter') ? 2 :
+             (partId == 'hat-witch') ? 4 :
+             (partId == 'hat-witch-green') ? 4 :
+             (partId == 'hat-wizard') ? 4 :
+             (partId == 'hat-wizard-grey') ? 4 :
+             (partId == 'hat-wizard-purple') ? 4 :
              (partId == 'hat-horn') ? 6 :
-             (partId == 'hat-dragoncrown') ? 8 :
-             (partId == 'shoes-runner') ? 2 :
-             (partId == 'shoes-boots') ? 2 :
-             (partId == 'shoes-loafer') ? 4 :
-             (partId == 'shoes-wing') ? 6 :
-             (partId == 'shoes-dragon') ? 8 : 0;
+             (partId == 'hat-horn-gold') ? 8 :
+             (partId == 'shoes-dark') ? 2 :
+             (partId == 'shoes-leather') ? 2 :
+             (partId == 'shoes-silver') ? 4 :
+             (partId == 'shoes-wing-silver') ? 4 :
+             (partId == 'shoes-wing-brown') ? 4 :
+             (partId == 'shoes-traveler') ? 6 :
+             (partId == 'shoes-rough') ? 6 :
+             (partId == 'shoes-flower') ? 6 :
+             (partId == 'shoes-plate') ? 6 :
+             (partId == 'shoes-wing-gold') ? 8 :
+             (partId == 'shoes-gold') ? 8 : 0;
     }
     function gearCap(v, cap) { return v > cap ? cap : v; }
     function gearIncomePct(uid) {

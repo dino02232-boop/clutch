@@ -107,31 +107,31 @@ out.savedOnlyPayload = api.savePayload();
 out.savedOnlyText = api.blockedText(api.unownedPreview());
 
 // ② 산 파츠는 통과, 안 산 미리보기는 잡는다.
-S.owned = { 'shoes-dragon': true, 'hair-bald': true };
+S.owned = { 'shoes-gold': true, 'hair-messy': true };
 S.saved = preview({ hair: 'hair-flame' });
-S.preview = preview({ hair: 'hair-bald', shoes: 'shoes-dragon', hat: 'hat-crown' });
+S.preview = preview({ hair: 'hair-messy', shoes: 'shoes-gold', hat: 'hat-horn' });
 out.mixedLacks = names(api.unownedPreview());
 out.mixedText = api.blockedText(api.unownedPreview());
 out.mixedPayload = api.savePayload();
 
 // ③ 저장값도 미리보기도 미보유인 칸은 무료 기본값으로, 미보유 미리보기는 저장값(무료)으로 되돌린다.
 S.owned = {};
-S.saved = preview({ body: 'body-suit' });
-S.preview = preview({ body: 'body-suit', hat: 'hat-cap' });
+S.saved = preview({ body: 'body-navy' });
+S.preview = preview({ body: 'body-navy', hat: 'hat-cap' });
 out.repairLacks = names(api.unownedPreview());
 out.repairPayload = api.savePayload();
 
 // ④ 여덟 칸이 모두 무료·보유 파츠면 아무 것도 잡지 않고 미리보기를 그대로 저장한다.
-S.owned = { 'shoes-dragon': true, 'hat-cap': true };
+S.owned = { 'shoes-gold': true, 'hat-cap': true };
 S.saved = preview();
-S.preview = preview({ shoes: 'shoes-dragon', hat: 'hat-cap' });
+S.preview = preview({ shoes: 'shoes-gold', hat: 'hat-cap' });
 out.allOwnedLacks = names(api.unownedPreview());
 out.allOwnedPayload = api.savePayload();
 
 // ⑤ 보유 목록을 아직 못 받았으면(S.itemsLoaded=false) 산 파츠도 미보유로 보인다 — 저장값을 지우지 않는다.
 S.owned = {}; S.itemsLoaded = false;
-S.saved = preview({ body: 'body-suit' });
-S.preview = preview({ body: 'body-suit', hat: 'hat-cap' });
+S.saved = preview({ body: 'body-navy' });
+S.preview = preview({ body: 'body-navy', hat: 'hat-cap' });
 out.unloadedPayload = api.savePayload();
 
 // ⑥ 여자 체형(gender:'f')도 그대로 보존되는지.
@@ -140,8 +140,8 @@ S.preview.gender = 'f';
 out.genderPayload = api.savePayload();
 
 // ⑦ 저장 거절 원인에 붙는 payload 요약 — 여덟 칸 순서 + gender 는 있을 때만.
-out.payloadText = api.payloadText(preview({ bg: 'bg-sakura', hair: 'hair-spike', face: 'face-wink',
-  body: 'body-hoodie', shoes: 'shoes-boots', hat: 'hat-cap', acc: 'acc-necklace', back: 'back-wings' }));
+out.payloadText = api.payloadText(preview({ bg: 'bg-sakura', hair: 'hair-messy', face: 'face-smirk',
+  body: 'body-grey', shoes: 'shoes-leather', hat: 'hat-cap', acc: 'acc-necklace', back: 'back-wings' }));
 var withGender = preview({ hair: 'hair-bob' });
 withGender.gender = 'f';
 out.payloadTextGender = api.payloadText(withGender);
@@ -180,30 +180,30 @@ class ShopUnownedParts(unittest.TestCase):
         self.assertIn('머리 칸에서 다른 파츠를 고르면', text)
 
     def test_owned_parts_pass_and_unowned_preview_is_caught(self):
-        self.assertEqual(self.out['mixedLacks'], ['왕관'])
+        self.assertEqual(self.out['mixedLacks'], ['뿔 투구'])
         self.assertNotIn('머리 칸에서', self.out['mixedText'])   # 방금 고른 미리보기에는 저장값 안내를 붙이지 않는다
         payload = self.out['mixedPayload']
-        self.assertEqual(payload['hair'], 'hair-bald')        # 산 파츠는 그대로
-        self.assertEqual(payload['shoes'], 'shoes-dragon')
+        self.assertEqual(payload['hair'], 'hair-messy')       # 산 파츠는 그대로
+        self.assertEqual(payload['shoes'], 'shoes-gold')
         self.assertEqual(payload['hat'], 'hat-none')          # 미보유 미리보기 → 저장값(무료)으로
 
     def test_saved_unowned_slot_is_repaired_on_auto_save(self):
         # 저장값도 미리보기도 미보유인 칸은 무료 기본값으로 내려야 규칙을 통과한다(예전엔 저장값을 그대로 다시 썼다).
-        self.assertEqual(self.out['repairLacks'], ['야구모자', '정장'])
+        self.assertEqual(self.out['repairLacks'], ['남색 제복', '야구모자'])
         payload = self.out['repairPayload']
-        self.assertEqual(payload['body'], 'body-tee')         # 저장값(body-suit)도 미보유 → 무료 기본값
+        self.assertEqual(payload['body'], 'body-linen')       # 저장값(body-navy)도 미보유 → 무료 기본값
         self.assertEqual(payload['hat'], 'hat-none')          # 미보유 미리보기 → 저장값(무료)
 
     def test_all_owned_keeps_preview_untouched(self):
         self.assertEqual(self.out['allOwnedLacks'], [])
         payload = self.out['allOwnedPayload']
-        self.assertEqual(payload['shoes'], 'shoes-dragon')
+        self.assertEqual(payload['shoes'], 'shoes-gold')
         self.assertEqual(payload['hat'], 'hat-cap')
 
     def test_unloaded_items_never_wipe_saved_paid_parts(self):
         # 보유 목록 스냅샷이 실패한 상태에서 자동 저장이 돌면 산 파츠를 기본값으로 지우면 안 된다.
         payload = self.out['unloadedPayload']
-        self.assertEqual(payload['body'], 'body-suit')         # 저장값 그대로
+        self.assertEqual(payload['body'], 'body-navy')         # 저장값 그대로
         self.assertEqual(payload['hat'], 'hat-none')           # 저장값 그대로
 
     def test_gender_is_kept_in_payload(self):
@@ -212,8 +212,8 @@ class ShopUnownedParts(unittest.TestCase):
     def test_cause_payload_text_lists_eight_slots_in_order(self):
         self.assertEqual(
             self.out['payloadText'],
-            'bg=bg-sakura,hair=hair-spike,face=face-wink,body=body-hoodie,'
-            'shoes=shoes-boots,hat=hat-cap,acc=acc-necklace,back=back-wings')
+            'bg=bg-sakura,hair=hair-messy,face=face-smirk,body=body-grey,'
+            'shoes=shoes-leather,hat=hat-cap,acc=acc-necklace,back=back-wings')
         # 여자 체형만 ,gender=f 가 따라붙는다(남자는 여덟 칸 그대로).
         self.assertTrue(self.out['payloadTextGender'].endswith(',' + 'gender=f'))
         self.assertEqual(self.out['payloadTextGender'].count('='), 9)

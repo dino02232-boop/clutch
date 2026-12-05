@@ -26,11 +26,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLOTS = ['bg', 'hair', 'face', 'body', 'shoes', 'hat', 'acc', 'back']
 TIERS = ['basic', 'normal', 'high', 'rare', 'legend']
 NONE_IDS = {'hat-none', 'acc-none', 'back-none'}
-# 시트 스프라이트(char-sprites.js)로 그리는 파츠 — 도트 행이 없다
-SPRITE_IDS = {'core', 'hair-short', 'hair-bald', 'hair-bob', 'hair-bun', 'hair-spike',
-              'hair-wave', 'hair-pony', 'hair-star', 'hair-flame', 'hair-braid',
-              'hair-gold-wave', 'hair-shine', 'face-smile', 'face-cool', 'face-wink',
-              'face-cat', 'face-star', 'face-gold', 'face-dragon'}
+# 시트 스프라이트(char-sprites.js)로 그리는 파츠 — 도트 행이 없다.
+# 어떤 id 가 스프라이트인지는 shop-items.js 의 SPRITE_OF 가 정하고,
+# 테스트는 VERSUS_CHAR.spriteOf(id) 로 확인한다(2026-12-05 2차).
 PRICE_BAND = {          # 등급별 가격대(0원은 기본)
     'normal': (500, 1500),
     'high': (3000, 6000),
@@ -42,7 +40,7 @@ PRICE_BAND = {          # 등급별 가격대(0원은 기본)
 def load():
     ctx = quickjs.Context()
     ctx.eval('var window = {}; var document = { body: null, addEventListener: function(){} };')
-    for name in ('char-parts.js', 'shop-items.js'):
+    for name in ('char-parts.js', 'char-sprites.js', 'shop-items.js'):
         path = os.path.join(ROOT, name)
         try:
             ctx.eval(open(path, encoding='utf-8').read())
@@ -118,12 +116,13 @@ def main():
         if pid in NONE_IDS:
             check(not has, 'none part should not draw: %s' % pid)
         elif not has:
-            # 시트 스프라이트로만 그리는 파츠(2026-12-05 헤어·표정)는 char-sprites.js 에 있다
-            check(pid in SPRITE_IDS, 'missing art data: %s (%s)' % (pid, slot))
+            # 시트 스프라이트로만 그리는 파츠는 char-sprites.js 에 있다
+            check(bool(ctx.eval('!!window.VERSUS_CHAR.spriteOf("%s")' % pid)),
+                  'missing art data: %s (%s)' % (pid, slot))
 
     # 2) 슬롯별 조합을 모두 그려 본다(기본 + 파츠 하나씩, 남/여)
-    base = {'bg': 'bg-mint', 'hair': 'hair-short', 'face': 'face-smile', 'body': 'body-tee',
-            'shoes': 'shoes-sneak', 'hat': 'hat-none', 'acc': 'acc-none', 'back': 'back-none'}
+    base = {'bg': 'bg-mint', 'hair': 'hair-short', 'face': 'face-smile', 'body': 'body-linen',
+            'shoes': 'shoes-brown', 'hat': 'hat-none', 'acc': 'acc-none', 'back': 'back-none'}
     allowed = set(re.findall(r'#[0-9a-fA-F]{6}', str(
         ctx.eval('JSON.stringify(Object.keys(window.VERSUS_CHAR_PAL).map(function(k){'
                  'return window.VERSUS_CHAR_PAL[k]}))'))))
@@ -214,7 +213,8 @@ def main():
     keys_m = ctx.eval('Object.keys(window.VERSUS_CHAR.norm({})).length')
     check(keys_m == 8, 'male char must keep 8 keys, got %s' % keys_m)
     fb = ctx.eval('window.VERSUS_CHAR.norm({body:"nope"}).body')
-    check(fb == 'body-tee', 'unknown part must fall back to default, got %s' % fb)
+    dflt = ctx.eval('window.VERSUS_CHAR.DEFAULT.body')
+    check(fb == dflt, 'unknown part must fall back to default, got %s' % fb)
 
     # 5) 작은 아바타(상반신)와 큰 미리보기
     for size, crop in ((20, 'bust'), (28, 'bust'), (72, None), (220, None)):

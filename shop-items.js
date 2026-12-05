@@ -6,8 +6,8 @@
    같은 벡터를 키워 쓰므로 도트가 흐려지지 않는다.
 
    그리는 순서 (아래에서 위로)
-     배경 → 등 장식(back: 망토·날개·오라) → 맨몸(피부·속옷)
-     → 옷(body) → 신발 → 표정 → 헤어 → 모자 → 장신구(acc)
+     배경 → 등 장식(back) → 몸(옷: body) → 신발 → 얼굴 → 헤어 → 모자 → 장신구(acc)
+     (2026-12-05 2차: 옛 벡터 몸통 대신 시트 의복 스프라이트가 몸이 된다)
 
    좌표계 CHAR.W × CHAR.H (지금 16 × 32, viewBox "0 0 16 32")
    — 픽셀 크기는 CHAR 한 곳에서만 정한다. 36×52 도트 세트가 오면 이 값과
@@ -99,24 +99,55 @@
      파츠 id → 스프라이트 이름. 스프라이트는 '캔버스 전체' PNG(32×64, 투명 배경)라
      위치 보정이 필요 없다. 여기 없는 파츠는 예전처럼 벡터로 그린다. */
   var SPRITES = (typeof window !== 'undefined' && window.VERSUS_CHAR_SPRITES) || {};
+
+  /* 상점 버전 — 2026-12-05 2차에서 옷·신발·모자·장신구·등 장비를 시트 스프라이트로
+     전면 교체했다(1차의 옛 벡터 아이템은 목록에서 사라졌다). 저장된 보유 목록에서
+     지금 목록에 없는 id(1차 아이템)는 없는 것으로 본다 — Firestore 문서는 그대로 두고
+     읽을 때만 무시하므로 남의 기록을 지우지 않고도 새 상태로 넘어간다. */
+  var SHOP_VERSION = 2;
+
   var SPRITE_OF = {
-    'core': { m: 'core-m', f: 'core-f' },
-    'head': { m: 'head-base', f: 'head-base' },
-    'hair-short': 'hair-01', 'hair-bald': 'head-base', 'hair-bob': 'hair-03',
-    'hair-bun': 'hair-02', 'hair-spike': 'hair-06', 'hair-wave': 'hair-04',
-    'hair-pony': 'hair-09', 'hair-star': 'hair-11',
-    'hair-flame': 'hair-12', 'hair-braid': 'hair-13', 'hair-gold-wave': 'hair-14',
-    'hair-shine': 'hair-15',
-    'face-smile': 'face-01', 'face-cool': 'face-02', 'face-wink': 'face-03',
-    'face-cat': 'face-06', 'face-star': 'face-09', 'face-gold': 'face-11',
-    'face-dragon': 'face-15'
+    'hair-short': 'hair-01', 'hair-braid-silver': 'hair-02', 'hair-messy': 'hair-03',
+    'hair-green': 'hair-04', 'hair-green-bang': 'hair-05', 'hair-mane': 'hair-06',
+    'hair-green-long': 'hair-07', 'hair-red-spike': 'hair-08', 'hair-brown-braid': 'hair-09',
+    'hair-curl': 'hair-10', 'hair-lion': 'hair-11', 'hair-flame': 'hair-12',
+    'hair-gold-long': 'hair-13', 'hair-gold-wave': 'hair-14', 'hair-shine': 'hair-15',
+
+    'face-smile': 'face-01', 'face-neutral': 'face-02', 'face-cool': 'face-03',
+    'face-calm': 'face-04', 'face-blush': 'face-05', 'face-smirk': 'face-06',
+    'face-angry': 'face-07', 'face-sad': 'face-08', 'face-pout': 'face-09',
+    'face-fury': 'face-10', 'face-surprise': 'face-11', 'face-grin': 'face-12',
+    'face-gold': 'face-13', 'face-shock': 'face-14', 'face-dragon': 'face-15',
+
+    'body-linen': 'cloth-01', 'body-grey': 'cloth-02', 'body-tan': 'cloth-03',
+    'body-navy': 'cloth-04', 'body-cloak': 'cloth-05', 'body-silver': 'cloth-06',
+    'body-leather': 'cloth-07', 'body-royal': 'cloth-08', 'body-hunter': 'cloth-09',
+    'body-plate-gold': 'cloth-10', 'body-dark-plate': 'cloth-11', 'body-gold': 'cloth-12',
+
+    'shoes-brown': 'shoe-01', 'shoes-dark': 'shoe-02', 'shoes-leather': 'shoe-03',
+    'shoes-silver': 'shoe-04', 'shoes-wing-silver': 'shoe-05', 'shoes-wing-brown': 'shoe-06',
+    'shoes-traveler': 'shoe-07', 'shoes-rough': 'shoe-08', 'shoes-flower': 'shoe-09',
+    'shoes-plate': 'shoe-10', 'shoes-wing-gold': 'shoe-11', 'shoes-gold': 'shoe-12',
+
+    'hat-beanie': 'hat-01', 'hat-cap': 'hat-02', 'hat-hunter': 'hat-03',
+    'hat-beanie-red': 'hat-04', 'hat-witch': 'hat-05', 'hat-wizard': 'hat-06',
+    'hat-wizard-grey': 'hat-07', 'hat-witch-green': 'hat-08', 'hat-wizard-purple': 'hat-09',
+    'hat-horn': 'hat-10', 'hat-horn-gold': 'hat-11',
+
+    'acc-ring': 'acc-01', 'acc-necklace': 'acc-02', 'acc-ruby': 'acc-03',
+    'acc-sapphire': 'acc-04', 'acc-orb': 'acc-05',
+
+    'back-pack': 'back-01', 'back-cape': 'back-02', 'back-quiver': 'back-03',
+    'back-wings': 'back-04'
   };
 
   function spriteOf(id, g) {
     var m = SPRITE_OF[id];
     if (!m) return '';
     var name = (typeof m === 'string') ? m : (m[g] || m.m);
-    var uri = SPRITES[name];
+    // 스크립트 순서에 기대지 않고 그때그때 읽는다(char-sprites.js 가 나중에 와도 된다)
+    var lib = (typeof window !== 'undefined' && window.VERSUS_CHAR_SPRITES) || SPRITES;
+    var uri = lib[name];
     if (!uri) return '';
     return '<image x="0" y="0" width="' + CHAR.W + '" height="' + CHAR.H +
       '" href="' + uri + '" class="char-spr" preserveAspectRatio="none"/>';
@@ -128,27 +159,6 @@
     return sp || pathsOf(partRows(id, g));
   }
   function hasSprite(id, g) { return !!spriteOf(id, g); }
-
-  /* 새 기본 몸통(32×52 시트)에 맞춘 벡터 옷 보정.
-     몸통이 바지·부츠까지 그리고 있어서, 옛 옷 파츠는 '상의'로만 올린다.
-       CLOTH_DY  : 옷을 아래로 옮기는 캔버스 픽셀(2 = 논리 1칸)
-       CLOTH_CLIP: 이 캔버스 행 아래는 잘라 낸다(하의는 몸통 것을 쓴다) */
-  var CLOTH_DY = 6, CLOTH_CLIP = 50;
-  function clothMarkup(id, g) {
-    var sp = spriteOf(id, g);
-    if (sp) return sp;
-    var rows = partRows(id, g);
-    if (!rows) return '';
-    var out = [];
-    for (var i = 0; i < rows.length; i++) {
-      var y = rows[i][0] * DOT_SCALE + CLOTH_DY;
-      if (y < 0 || y >= CLOTH_CLIP) continue;
-      out.push([y, rows[i][1] * DOT_SCALE, (function (s) {
-        var w = ''; for (var k = 0; k < s.length; k++) w += s.charAt(k) + s.charAt(k); return w;
-      })(rows[i][2])]);
-    }
-    return pathsOf(out);
-  }
 
   /* 행 데이터 → 색깔별 <path> 목록.
      가로로 같은 색이 이어지면 한 칸, 세로로 같은 칸이 이어지면 높이를 늘려 합친 뒤
@@ -216,20 +226,22 @@
   function genderOf(c) { return (c && c.gender === 'f') ? 'f' : 'm'; }
 
   var DEFAULT = {
-    bg: 'bg-mint', hair: 'hair-short', face: 'face-smile', body: 'body-tee',
-    shoes: 'shoes-sneak', hat: 'hat-none', acc: 'acc-none', back: 'back-none'
+    bg: 'bg-mint', hair: 'hair-short', face: 'face-smile', body: 'body-linen',
+    shoes: 'shoes-brown', hat: 'hat-none', acc: 'acc-none', back: 'back-none'
   };
 
   var byId = {};
 
   /* ── 파츠 목록 ──────────────────────────────────────────────
-     price 0 = 기본(무료). 등급은 tier, 가격은 price 하나로 관리한다. */
+     price 0 = 기본(무료). 등급은 tier, 가격은 price 하나로 관리한다.
+     그림은 모두 제미나이 시트(IMG_2565)에서 잘라 온 스프라이트다 —
+     옷·신발·모자·장신구·등 장비는 2026-12-05 2차에서 새로 넣었다. */
   function P(id, slot, name, tier, price) {
     return { id: id, slot: slot, name: name, tier: tier, price: price };
   }
 
   var PARTS = [
-    /* 배경 */
+    /* 배경 — 캐릭터 뒤 판(스프라이트 아님, 색 그라데이션) */
     P('bg-mint',     'bg',    '민트',        'basic',  0),
     P('bg-court',    'bg',    '코트',        'normal', 1000),
     P('bg-night',    'bg',    '밤하늘',      'high',   3000),
@@ -237,78 +249,96 @@
     P('bg-sakura',   'bg',    '금빛 꽃잎',    'rare',   15000),
     P('bg-dragonfire', 'bg',  '흑룡 화염',    'legend', 80000),
 
-    /* 머리 — 그림은 제미나이 시트(IMG_2565)에서 잘라 왔다. id·등급·가격은 그대로 두고
-       이름만 그림에 맞췄다(전설 4종은 2026-12-05 추가: hair-flame 은 그대로 유지). */
+    /* 머리 — 시트 헤어 15칸(전설 4번째는 사용자가 만든 빛나는 대머리) */
     P('hair-short',  'hair',  '짧은 머리',   'basic',  0),
-    P('hair-bald',   'hair',  '대머리',      'normal', 600),
-    P('hair-bob',    'hair',  '흑발 단발',   'normal', 800),
-    P('hair-bun',    'hair',  '은발',        'normal', 1200),
-    P('hair-spike',  'hair',  '삐죽 머리',   'normal', 1500),
-    P('hair-wave',   'hair',  '녹색 장발',   'high',   4500),
-    P('hair-pony',   'hair',  '붉은 땋은 머리', 'high', 6000),
-    P('hair-star',   'hair',  '불꽃 컬',     'rare',   20000),
+    P('hair-braid-silver', 'hair', '은발 땋은 머리', 'normal', 800),
+    P('hair-messy',  'hair',  '헝클머리',    'normal', 1200),
+    P('hair-green',  'hair',  '초록 짧은 머리', 'high', 4500),
+    P('hair-green-bang', 'hair', '초록 앞머리', 'high', 5000),
+    P('hair-mane',   'hair',  '갈기 머리',   'high',   5500),
+    P('hair-green-long', 'hair', '초록 장발', 'high',  6000),
+    P('hair-red-spike', 'hair', '붉은 스파이크', 'rare', 15000),
+    P('hair-brown-braid', 'hair', '갈색 땋은 머리', 'rare', 18000),
+    P('hair-curl',   'hair',  '곱슬 갈기',   'rare',   20000),
+    P('hair-lion',   'hair',  '사자 갈기',   'rare',   22000),
     P('hair-flame',  'hair',  '불꽃 갈기',   'legend', 70000),
-    P('hair-braid',  'hair',  '금발 땋은 머리', 'legend', 70000),
+    P('hair-gold-long', 'hair', '금발 장발',  'legend', 70000),
     P('hair-gold-wave', 'hair', '금발 웨이브', 'legend', 70000),
     P('hair-shine',  'hair',  '빛나는 대머리', 'legend', 70000),
 
-    /* 표정 */
+    /* 표정 — 시트 표정 15칸(얼굴 전체) */
     P('face-smile',  'face',  '미소',        'basic',  0),
-    P('face-cool',   'face',  '무표정',      'normal', 500),
-    P('face-wink',   'face',  '윙크',        'normal', 1000),
-    P('face-cat',    'face',  '수줍은 표정',  'normal', 1500),
-    P('face-star',   'face',  '화난 표정',   'high',   5000),
-    P('face-gold',   'face',  '노려보는 눈',  'rare',   15000),
+    P('face-neutral', 'face', '무표정',      'normal', 500),
+    P('face-cool',   'face',  '냉정',        'normal', 700),
+    P('face-calm',   'face',  '차분',        'normal', 900),
+    P('face-sad',    'face',  '시무룩',      'normal', 1200),
+    P('face-blush',  'face',  '수줍음',      'high',   4500),
+    P('face-smirk',  'face',  '썩소',        'high',   5000),
+    P('face-pout',   'face',  '삐침',        'high',   5500),
+    P('face-surprise', 'face', '놀람',       'high',   6000),
+    P('face-angry',  'face',  '화남',        'rare',   15000),
+    P('face-fury',   'face',  '격노',        'rare',   18000),
+    P('face-grin',   'face',  '활짝 웃음',   'rare',   20000),
+    P('face-gold',   'face',  '금빛 노려봄', 'legend', 60000),
+    P('face-shock',  'face',  '경악',        'legend', 60000),
     P('face-dragon', 'face',  '불꽃 표정',   'legend', 60000),
 
-    /* 옷 */
-    P('body-tee',    'body',  '흰 민소매',    'basic', 0),
-    P('body-stripe', 'body',  '줄무늬 셔츠', 'normal', 1000),
-    P('body-hoodie', 'body',  '회색 후디',   'normal', 1500),
-    P('body-jersey', 'body',  'VERSUS 저지', 'high',   3000),
-    P('body-school', 'body',  '교복',        'high',   3500),
-    P('body-suit',   'body',  '정장',        'high',   5000),
-    P('body-gala',   'body',  '금장 제복',    'rare',   25000),
-    P('body-dragon', 'body',  '흑룡 세트',   'legend', 90000),
+    /* 옷 — 시트 의복 12칸(몸통·팔·바지·부츠까지 한 장) */
+    P('body-linen',  'body',  '리넨 튜닉',   'basic',  0),
+    P('body-grey',   'body',  '회색 튜닉',   'normal', 1000),
+    P('body-tan',    'body',  '베이지 튜닉', 'normal', 1200),
+    P('body-navy',   'body',  '남색 제복',   'high',   3000),
+    P('body-cloak',  'body',  '초록 망토',   'high',   3500),
+    P('body-silver', 'body',  '은빛 갑옷',   'high',   5000),
+    P('body-leather', 'body', '가죽 조끼',   'rare',   15000),
+    P('body-royal',  'body',  '왕실 예복',   'rare',   18000),
+    P('body-hunter', 'body',  '사냥꾼 세트', 'rare',   22000),
+    P('body-plate-gold', 'body', '금장 판금', 'legend', 90000),
+    P('body-dark-plate', 'body', '흑철 갑옷', 'legend', 100000),
     P('body-gold',   'body',  '황금 갑옷',   'legend', 120000),
 
     /* 신발 */
-    P('shoes-sneak', 'shoes', '흰 운동화',   'basic',  0),
-    P('shoes-runner', 'shoes', '회색 러닝화', 'normal', 800),
-    P('shoes-boots', 'shoes', '회색 부츠',   'normal', 1500),
-    P('shoes-loafer', 'shoes', '블루 로퍼',  'high',   3000),
-    P('shoes-wing',  'shoes', '날개 신발',   'rare',   15000),
-    P('shoes-dragon', 'shoes', '흑룡 부츠',   'legend', 60000),
+    P('shoes-brown', 'shoes', '갈색 부츠',   'basic',  0),
+    P('shoes-dark',  'shoes', '검은 부츠',   'normal', 800),
+    P('shoes-leather', 'shoes', '가죽 신발', 'normal', 1000),
+    P('shoes-silver', 'shoes', '은빛 각반',  'high',   3000),
+    P('shoes-wing-silver', 'shoes', '은빛 날개 신발', 'high', 3000),
+    P('shoes-wing-brown', 'shoes', '갈색 날개 신발', 'high', 3500),
+    P('shoes-traveler', 'shoes', '여행자 부츠', 'rare', 15000),
+    P('shoes-rough', 'shoes', '투박한 부츠', 'rare',   18000),
+    P('shoes-flower', 'shoes', '꽃무늬 신발', 'rare',  22000),
+    P('shoes-plate', 'shoes', '은빛 판금 부츠', 'rare', 28000),
+    P('shoes-wing-gold', 'shoes', '황금 날개 신발', 'legend', 70000),
+    P('shoes-gold',  'shoes', '황금 부츠',   'legend', 80000),
 
     /* 모자 */
     P('hat-none',    'hat',   '없음',        'basic',  0),
-    P('hat-beanie',  'hat',   '비니',        'normal', 800),
+    P('hat-beanie',  'hat',   '회색 비니',   'normal', 800),
+    P('hat-beanie-red', 'hat', '빨간 비니',  'normal', 900),
     P('hat-cap',     'hat',   '야구모자',    'normal', 1000),
-    P('hat-grad',    'hat',   '학사모',      'high',   3000),
-    P('hat-crown',   'hat',   '왕관',        'rare',   15000),
-    P('hat-horn',    'hat',   '용 뿔',       'rare',   25000),
-    P('hat-dragoncrown', 'hat', '용왕관',     'legend', 90000),
+    P('hat-hunter',  'hat',   '사냥모자',    'normal', 1200),
+    P('hat-witch',   'hat',   '마녀 모자',   'high',   3000),
+    P('hat-witch-green', 'hat', '초록 마녀 모자', 'high', 3200),
+    P('hat-wizard',  'hat',   '마법사 모자', 'high',   3500),
+    P('hat-wizard-grey', 'hat', '회색 마법사 모자', 'high', 4000),
+    P('hat-wizard-purple', 'hat', '보라 마법사 모자', 'high', 4500),
+    P('hat-horn',    'hat',   '뿔 투구',     'rare',   15000),
+    P('hat-horn-gold', 'hat', '황금 뿔 투구', 'legend', 70000),
 
     /* 장신구 */
     P('acc-none',    'acc',   '없음',        'basic',  0),
-    P('acc-glasses', 'acc',   '둥근 안경',   'normal', 800),
-    P('acc-sunglasses', 'acc', '선글라스',   'normal', 1200),
-    P('acc-mask',    'acc',   '마스크',      'normal', 1200),
-    P('acc-earring', 'acc',   '귀걸이',      'normal', 1500),
-    P('acc-necklace', 'acc',  '목걸이',      'high',   3000),
-    P('acc-bracelet', 'acc',  '팔찌',        'high',   3000),
-    P('acc-headphone', 'acc', '헤드폰',      'high',   5000),
-    P('acc-gem-earring', 'acc', '보석 귀걸이', 'rare', 15000),
-    P('acc-sun',     'acc',   '태양 목걸이',  'legend', 60000),
+    P('acc-ring',    'acc',   '구리 반지',   'normal', 800),
+    P('acc-necklace', 'acc',  '은 목걸이',   'high',   3000),
+    P('acc-ruby',    'acc',   '루비 목걸이', 'rare',   15000),
+    P('acc-sapphire', 'acc',  '사파이어 반지', 'rare', 18000),
+    P('acc-orb',     'acc',   '보랏빛 오브', 'legend', 60000),
 
     /* 등 장식 */
     P('back-none',   'back',  '없음',        'basic',  0),
     P('back-pack',   'back',  '배낭',        'normal', 1000),
-    P('back-shoulder', 'back', '푸른 숄',    'high',   4000),
-    P('back-cape',   'back',  '망토',        'rare',   15000),
-    P('back-wings',  'back',  '천사 날개',   'rare',   20000),
-    P('back-aura',   'back',  '발광 오라',   'rare',   30000),
-    P('back-dragon', 'back',  '흑룡 날개',   'legend', 120000)
+    P('back-cape',   'back',  '초록 망토',   'high',   4000),
+    P('back-quiver', 'back',  '화살통',      'rare',   15000),
+    P('back-wings',  'back',  '날개',        'legend', 70000)
   ];
 
   PARTS.forEach(function (p) { byId[p.id] = p; });
@@ -347,15 +377,14 @@
     if (hit !== undefined) return hit;
     // 아래에서 위로: 배경 → 등 장식 → 맨몸 → 옷 → 신발 → 표정 → 헤어 → 모자 → 장신구
     // (plain: 배경 파츠는 16×32 네모 판이라 지도 위에서는 뺀다 — 캐릭터만 서 있게)
+    // 아래에서 위로: 배경 → 등 장식 → 몸(옷) → 신발 → 얼굴 → 머리 → 모자 → 장신구
+    // 시트 얼굴은 머리 전체(표정 포함)라 머리카락보다 먼저 깔고, 머리카락이 그 위에 앉는다.
     var out = (plain ? '' : pathsOf(partRows(c.bg, g))) +
       partMarkup(c.back, g) +
-      partMarkup('core', g) +
-      clothMarkup(c.body, g) +
+      partMarkup(c.body, g) +
       partMarkup(c.shoes, g) +
-      // 벡터 표정은 헤어 밑(앞머리가 덮는다), 시트 표정 패치는 헤어 위(눈·입이 보여야 한다)
-      (hasSprite(c.face, g) ? '' : partMarkup(c.face, g)) +
+      partMarkup(c.face, g) +
       partMarkup(c.hair, g) +
-      (hasSprite(c.face, g) ? partMarkup(c.face, g) : '') +
       partMarkup(c.hat, g) +
       partMarkup(c.acc, g);
     if (cacheN > 400) { cache = {}; cacheN = 0; }   // 오래 켜 둔 탭 대비 상한
@@ -398,7 +427,9 @@
     tierOf: tierOf,
     norm: norm,
     svg: svg,
-    html: html
+    html: html,
+    spriteOf: function (id, g) { return spriteOf(id, g); },
+    SHOP_VERSION: SHOP_VERSION
   };
 
   /* ── 베팅 아이템 설정 ──────────────────────────────────────

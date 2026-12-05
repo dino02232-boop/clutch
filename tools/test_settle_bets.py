@@ -420,7 +420,7 @@ class ConquerorBonus(unittest.TestCase):
 
     def test_gear_table_matches_shop(self):
         """옷·장신구 표·칸 상한이 shop-items.js 와 같아야 한다(서버가 이 표로만 보너스를 준다)."""
-        self.assertEqual(sb.gear_odds({"body": "body-gold", "acc": "acc-sun"}), 14)
+        self.assertEqual(sb.gear_odds({"body": "body-gold", "acc": "acc-orb"}), 14)
         self.assertEqual(sb.gear_odds({"body": "body-tee", "acc": "acc-none"}), 0)
         self.assertEqual(sb.gear_odds(None), 0)
         self.assertEqual(sb.GEAR_CAP, {"body": 8, "acc": 6})
