@@ -176,7 +176,16 @@
   function renderMe() {
     var ava = $('shopAva');
     // 전신이 또렷하게 보이도록 220px(모바일 390px 화면 기준)로 크게 그린다.
-    if (ava) ava.innerHTML = C.html(S.preview, 220, 'avt-lg');
+    if (ava) {
+      ava.innerHTML = C.html(S.preview, 220, 'avt-lg');
+      // 입고 있는 파츠 중 가장 높은 등급으로 캐릭터 테두리 광택을 정한다(희귀=보라, 전설=금색).
+      var rank = { basic: 0, normal: 0, high: 1, rare: 2, legend: 3 }, top = 0;
+      C.slots.forEach(function (sl) {
+        var p = C.part(S.preview[sl.key]);
+        if (p) top = Math.max(top, rank[p.tier] || 0);
+      });
+      ava.className = 'shop-ava' + (top >= 3 ? ' tier-glow-legend' : top === 2 ? ' tier-glow-rare' : top === 1 ? ' tier-glow-high' : '');
+    }
     var nm = $('shopName');
     if (nm) {
       if (S.me) {

@@ -62,7 +62,19 @@
   border: 1px solid var(--line); border-radius: 18px; padding: 14px;
   box-shadow: 0 4px 16px rgba(17, 24, 39, .05);
 }
-.shop-ava { flex: 0 0 auto; line-height: 0; display: flex; align-items: center; justify-content: center; }
+.shop-ava { flex: 0 0 auto; line-height: 0; display: flex; align-items: center; justify-content: center; border-radius: 26px; }
+/* 착용 중인 장비의 최고 등급이 캐릭터 테두리에도 보인다 — 고급=파랑, 희귀=보라, 전설=금색 */
+.shop-ava.tier-glow-high { box-shadow: 0 0 0 2px rgba(37, 99, 235, .35); }
+.shop-ava.tier-glow-rare { box-shadow: 0 0 0 2px rgba(124, 58, 237, .45), 0 0 18px rgba(124, 58, 237, .22); }
+.shop-ava.tier-glow-legend {
+  box-shadow: 0 0 0 2px rgba(232, 178, 58, .75), 0 0 22px rgba(240, 176, 40, .35);
+  animation: ava-legend 4.8s ease-in-out infinite;
+}
+@keyframes ava-legend {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(232, 178, 58, .7), 0 0 18px rgba(240, 176, 40, .28); }
+  50% { box-shadow: 0 0 0 2px rgba(255, 210, 96, .95), 0 0 26px rgba(240, 176, 40, .5); }
+}
+@media (prefers-reduced-motion: reduce) { .shop-ava.tier-glow-legend { animation: none; } }
 .shop-ava .avt-lg { width: auto !important; }
 .shop-me-txt { min-width: 0; display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
 .shop-name { font-size: 15px; font-weight: 800; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -142,39 +154,76 @@
   border-radius: 14px; cursor: pointer; text-align: center;
   transition: border-color .15s, box-shadow .15s, transform .12s;
 }
-/* 등급 — 디아블로식 5등급 색. 배지·테두리·이름이 같은 계열로 이어진다.
-   기본 = 차분한 민트 / 일반 = 무색·회색 / 고급 = 매직 블루
-   희귀 = 레어 옐로 / 전설 = 레전더리 오렌지(은은한 글로우) */
-.part-card.tier-basic { border-color: #D5E5DE; }
-.part-card.tier-normal { border-color: #D2D7DF; background: linear-gradient(180deg, #FFFFFF, #F7F8FA); }
-.part-card.tier-high { border-color: #93B4F5; background: linear-gradient(180deg, #FFFFFF, #F1F6FF); }
+/* ── 등급 5단계 — 색만이 아니라 테두리 두께·배지 모양·광택으로 구분한다
+   (색약 사용자도 배지 모양과 테두리 굵기로 읽을 수 있게).
+     기본  = 연한 민트 테두리 1px, 배지 없음
+     일반  = 무채색 회색 1px, 배지 = 작은 네모
+     고급  = 파랑 2px,        배지 = 마름모
+     희귀  = 보라 2px + 안쪽 링, 배지 = 겹마름모
+     전설  = 금색 2px + 바깥 광택 + 느린 반짝임, 배지 = 별 */
+.part-card.tier-basic {
+  border: 1px solid #D5E5DE; background: #fff;
+}
+.part-card.tier-normal {
+  border: 1px solid #CBD5E1; background: linear-gradient(180deg, #FFFFFF, #F8FAFC);
+}
+.part-card.tier-high {
+  border: 2px solid #93B4F5; background: linear-gradient(180deg, #FFFFFF, #F2F7FF);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, .10);
+}
 .part-card.tier-rare {
-  border-color: #E3C24B; background: linear-gradient(180deg, #FFFDF2, #FEF6D8);
-  box-shadow: 0 2px 10px rgba(202, 138, 4, .10);
+  border: 2px solid #A78BFA; background: linear-gradient(180deg, #FDFBFF, #F5EDFF);
+  box-shadow: 0 2px 10px rgba(124, 58, 237, .14), inset 0 0 0 1px rgba(167, 139, 250, .35);
 }
 .part-card.tier-legend {
-  border-color: #F59E42; background: linear-gradient(165deg, #FFF8EF, #FFE8CF);
-  box-shadow: 0 4px 18px rgba(234, 88, 12, .22), 0 0 0 1px rgba(249, 115, 22, .10) inset;
+  border: 2px solid #E8B23A; background: linear-gradient(165deg, #FFFCF0, #FFEFC7);
+  box-shadow: 0 4px 16px rgba(232, 178, 58, .28), inset 0 0 0 1px rgba(255, 255, 255, .7);
+}
+/* 전설 카드만 아주 느린 반짝임 — transform/opacity 만 써서 합성 레이어로 돈다 */
+.part-card.tier-legend::after {
+  content: ''; position: absolute; inset: 0; border-radius: 13px; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-120%); opacity: .9;
+  animation: pc-shine 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes pc-shine {
+  0%, 62% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .part-card.tier-legend::after { animation: none; opacity: 0; }
 }
 .pc-tier {
-  position: absolute; top: 5px; left: 6px; font-size: 9px; font-weight: 800; line-height: 1;
-  padding: 3px 5px; border-radius: 6px; color: #7A869A; background: #EEF2F6; letter-spacing: .02em;
+  position: absolute; top: 5px; left: 6px; display: inline-flex; align-items: center; gap: 3px;
+  font-size: 9px; font-weight: 800; line-height: 1; padding: 3px 5px; border-radius: 6px;
+  color: #7A869A; background: #EEF2F6; letter-spacing: .02em;
 }
+.pc-tier::before { content: ''; display: block; width: 5px; height: 5px; background: currentColor; }
 .tier-basic .pc-tier { color: #3F7A64; background: #EDF6F1; }
-.tier-normal .pc-tier { color: #656D7B; background: #ECEEF2; }
+.tier-basic .pc-tier::before { display: none; }
+.tier-normal .pc-tier { color: #64748B; background: #EEF2F6; border-radius: 4px; }
+.tier-normal .pc-tier::before { border-radius: 1px; }
 .tier-high .pc-tier { color: #1D4ED8; background: #DBEAFE; }
-.tier-rare .pc-tier { color: #7A4E00; background: linear-gradient(90deg, #FEF08A, #FDE047); }
-.tier-legend .pc-tier { color: #7C2D12; background: linear-gradient(90deg, #FDBA74, #FB923C); }
+.tier-high .pc-tier::before { transform: rotate(45deg); }
+.tier-rare .pc-tier { color: #6D28D9; background: #EDE9FE; }
+.tier-rare .pc-tier::before { transform: rotate(45deg); box-shadow: 0 0 0 1.5px #EDE9FE, 0 0 0 2.5px currentColor; }
+.tier-legend .pc-tier {
+  color: #92400E; background: linear-gradient(90deg, #FDE68A, #FBBF24);
+  border-radius: 999px; box-shadow: 0 0 0 1px rgba(146, 64, 14, .18);
+}
+.tier-legend .pc-tier::before { clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%); width: 7px; height: 7px; }
 .tier-basic .pc-name { color: var(--text); }
-.tier-normal .pc-name { color: #5A6371; }
+.tier-normal .pc-name { color: #475569; }
 .tier-high .pc-name { color: #1D4ED8; }
-.tier-rare .pc-name { color: #A16207; }
-.tier-legend .pc-name { color: #C2410C; }
-.tier-normal .pc-price { color: #7B8494; }
-.tier-high .pc-price { color: #3B6FD4; }
-.tier-rare .pc-price { color: #A16207; }
-.tier-legend .pc-price { color: #C2410C; }
-.tier-legend .pc-act { background: linear-gradient(180deg, #F97316, #EA580C); box-shadow: 0 2px 8px rgba(234, 88, 12, .28); }
+.tier-rare .pc-name { color: #6D28D9; }
+.tier-legend .pc-name { color: #92400E; font-weight: 800; }
+.tier-normal .pc-price { color: #64748B; }
+.tier-high .pc-price { color: #2563EB; }
+.tier-rare .pc-price { color: #6D28D9; }
+.tier-legend .pc-price { color: #92400E; }
+.tier-legend .pc-act { background: linear-gradient(180deg, #F2B93B, #D99A16); color: #3A2405; box-shadow: 0 2px 8px rgba(217, 154, 22, .3); }
+.tier-rare .pc-act { background: linear-gradient(180deg, #8B5CF6, #7C3AED); box-shadow: 0 2px 8px rgba(124, 58, 237, .25); }
 .part-card:active { transform: scale(.985); }
 /* 착용 중 — 등급 테두리는 그대로 두고 안쪽에 민트 링을 둘러 표시한다
    (전설 카드를 입어도 주황 테두리가 민트로 덮이지 않게). */
