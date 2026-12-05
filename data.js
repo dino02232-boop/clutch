@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T07:37:23+09:00",
+  updatedAt: "2026-12-06T08:34:30+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14845,7 +14845,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 08:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15197,7 +15197,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 08:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -23206,7 +23206,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 08:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23510,7 +23510,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 08:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -30690,6 +30690,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "바르셀로나 4-1 셀타 비고: 라피냐가 라리가 패배에서 세기에 도달",
+              "description": "라미네 야말이 빠진 부진한 기록에도 불구하고 바르셀로나는 라리가에서 셀타 비고를 상대로 홈에서 승리를 거두었습니다.",
+              "titleEn": "Barcelona 4-1 Celta Vigo: Raphinha reaches century in LaLiga rout",
+              "descriptionEn": "Despite their poor record without Lamine Yamal, Barcelona cruised to victory at home against Celta Vigo in LaLiga.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/an1o684vq83l1bw5vr1cfkt9t-barcelona-4-1-celta-vigo-raphinha-reaches-century-laliga-rout",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T22:39:02Z"
+            },
             "playerOfTheMatch": {
               "name": "Raphinha",
               "teamEn": "Barcelona",
