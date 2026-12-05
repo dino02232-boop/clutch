@@ -30,13 +30,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 W, H = 32, 64
 
 CONFIG = {
-    'body_sheet': '/workspace/attachments/2026-12-05/IMG_2567-c6ed553ed0284649a93f9b69a666e242.jpg',
+    'body_sheet': '/workspace/attachments/2026-12-05/IMG_2570-d2881180b34442ccaf4a05ba1c9c02b5.jpg',
     'part_sheet': '/workspace/attachments/2026-12-05/IMG_2565-e4cb786541bb433da875b5093b7d940f.jpg',
     'bald': '/workspace/downloads/legend-bald-cell4-v2.png',
     'bald_base': '/workspace/downloads/legend-bald-cell4.png',   # 후광이 약한 v1 — 얼굴 기준으로 쓴다
+    # BASE MALE / BASE FEMALE (32×52) — 시트 비율 그대로: 그림 높이 395px → 52행, 바닥을 63행에
     'body': {
-        'm': dict(x=(217, 333), ys=(178, 195, 245, 270, 313), yd=(20, 29, 40, 46, 60), dstx=(1, 31)),
-        'f': dict(x=(478, 592), ys=(182, 197, 252, 280, 311), yd=(20, 29, 40, 46, 60), dstx=(2, 30)),
+        'm': dict(box=(336, 92, 504, 492), rows=(12, 63)),
+        'f': dict(box=(700, 92, 880, 492), rows=(12, 63)),
     },
     'hair_row': (138, 249),
     'face_row': (250, 348),
@@ -44,13 +45,13 @@ CONFIG = {
              (669, 745), (757, 827), (834, 903), (910, 979), (986, 1056), (1068, 1138),
              (1144, 1220), (1224, 1297), (1303, 1384)],
     'tile_scale': 0.50,       # 시트 1px → 캔버스 px (헤어·표정)
-    'face_y': 9.0,           # 볼(가장 넓은 피부 행)이 놓일 캔버스 행
-    'face_w': 15.0,           # 볼 폭(캔버스 px)
-    'face_patch': (7, 2, 25, 19),   # 표정 패치 사각형 (x0,y0,x1,y1) 캔버스 좌표
+    'face_y': 12.5,           # 볼(가장 넓은 피부 행)이 놓일 캔버스 행
+    'face_w': 9.0,           # 볼 폭(캔버스 px)
+    'face_patch': (11, 6, 21, 18),   # 표정 패치 사각형 (x0,y0,x1,y1) 캔버스 좌표
 }
 BG_TILE = np.array([176, 136, 96])
 BG_PAGE = np.array([230, 209, 164])
-BG_BODY = np.array([230, 209, 164])
+BG_BODY = np.array([232, 214, 183])
 
 
 def load(path):
@@ -135,7 +136,7 @@ def render_head(t, cx, cy, s, pal, bgs=(BG_TILE, BG_PAGE), canvas=None):
             keep = np.ones(len(cell), bool)
             for bg in bgs:
                 keep &= np.abs(cell - bg).max(axis=1) > 34
-            if keep.sum() == 0 or keep.sum() < len(cell) * 0.55:
+            if keep.sum() == 0 or keep.sum() < len(cell) * 0.92:
                 continue
             mean = cell[keep].mean(axis=0).reshape(3)
             c = quant(mean, pal)
@@ -143,7 +144,66 @@ def render_head(t, cx, cy, s, pal, bgs=(BG_TILE, BG_PAGE), canvas=None):
     return out
 
 
+def bg_mask(sub, tol=26):
+    """가장자리에서 번지는 배경(양피지·단색) — flood fill"""
+    h, w = sub.shape[:2]
+    near = np.abs(sub - BG_BODY).max(axis=2) < tol
+    seen = np.zeros((h, w), bool)
+    dq = deque()
+    for x in range(w):
+        for y in (0, h - 1):
+            if near[y, x] and not seen[y, x]:
+                seen[y, x] = True; dq.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if near[y, x] and not seen[y, x]:
+                seen[y, x] = True; dq.append((y, x))
+    while dq:
+        y, x = dq.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and near[ny, nx]:
+                seen[ny, nx] = True; dq.append((ny, nx))
+    return seen
+
+
 def body_sprite(cfg, sheet, pal):
+    """시트에서 인물 하나를 잘라 32×64 캔버스에 배치한다(비율 유지, 바닥 정렬)."""
+    x0, y0, x1, y1 = cfg['box']
+    top, bottom = cfg['rows']
+    sub = sheet[y0:y1, x0:x1]
+    bg = bg_mask(sub, 26)
+    ys, xs = np.where(~bg)
+    if len(xs) == 0:
+        return np.zeros((H, W, 4), np.uint8)
+    # 그림자(어두운 베이지)는 뺀다 — 게임 쪽 그림자와 겹친다
+    rgb = sub.astype(int)
+    shadow = (rgb[:, :, 0] < 150) & (np.abs(rgb[:, :, 0] - rgb[:, :, 2]) < 40) & (rgb[:, :, 1] < 140)
+    solid = (~bg) & (~shadow)
+    ys, xs = np.where(solid)
+    h = ys.max() - ys.min() + 1
+    w = xs.max() - xs.min() + 1
+    sc = (bottom - top) / h
+    nw = max(1, int(round(w * sc)))
+    offx = (W - nw) // 2
+    out = np.zeros((H, W, 4), np.uint8)
+    for py in range(H):
+        sy = (py - top) / sc + ys.min()
+        if sy < ys.min() or sy > ys.max():
+            continue
+        for px in range(offx, offx + nw):
+            sx = (px - offx) / sc + xs.min()
+            iy, ix = int(round(sy)), int(round(sx))
+            if not (0 <= iy < solid.shape[0] and 0 <= ix < solid.shape[1]):
+                continue
+            if not solid[iy, ix]:
+                continue
+            c = quant(rgb[iy, ix], pal)
+            out[py, px] = (int(c[0]), int(c[1]), int(c[2]), 255)
+    return out
+
+
+def _old_body_sprite(cfg, sheet, pal):
     x0, x1 = cfg['x']
     ys = list(cfg['ys']); yd = list(cfg['yd'])
     dstx0, dstx1 = cfg['dstx']
@@ -211,9 +271,9 @@ def main():
     bald = load(CONFIG['bald'])
     bald_base = load(CONFIG['bald_base'])
 
-    x0, x1 = CONFIG['body']['m']['x']
+    bx0, by0, bx1, by1 = CONFIG['body']['m']['box']
     pal = palette([sheet65[CONFIG['hair_row'][0]:CONFIG['face_row'][1], 141:1385],
-                   bald[200:1200, 150:1000]])
+                   bald[200:1200, 150:1000], sheet67[by0:by1, bx0:bx1]])
 
     bodies = {g: body_sprite(c, sheet67, pal) for g, c in CONFIG['body'].items()}
 
@@ -242,8 +302,8 @@ def main():
         lum = reg[:, :, :3].mean(axis=2)
         # 눈·눈썹 띠와 입 띠 안쪽만 — 볼 음영까지 가져오면 얼굴에 네모 테두리가 보인다
         band = np.zeros(reg.shape[:2], bool)
-        band[4:12, 2:-2] = True
-        band[12:17, 4:-4] = True
+        band[4:9, 2:-2] = True
+        band[9:12, 3:-3] = True
         keep = (reg[:, :, 3] > 0) & (lum < 132) & band
         out_reg = reg.copy()
         out_reg[~keep] = (0, 0, 0, 0)

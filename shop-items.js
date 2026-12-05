@@ -100,6 +100,7 @@
      위치 보정이 필요 없다. 여기 없는 파츠는 예전처럼 벡터로 그린다. */
   var SPRITES = (typeof window !== 'undefined' && window.VERSUS_CHAR_SPRITES) || {};
   var SPRITE_OF = {
+    'core': { m: 'core-m', f: 'core-f' },
     'head': { m: 'head-base', f: 'head-base' },
     'hair-short': 'hair-01', 'hair-bald': 'head-base', 'hair-bob': 'hair-03',
     'hair-bun': 'hair-02', 'hair-spike': 'hair-06', 'hair-wave': 'hair-04',
@@ -127,6 +128,27 @@
     return sp || pathsOf(partRows(id, g));
   }
   function hasSprite(id, g) { return !!spriteOf(id, g); }
+
+  /* 새 기본 몸통(32×52 시트)에 맞춘 벡터 옷 보정.
+     몸통이 바지·부츠까지 그리고 있어서, 옛 옷 파츠는 '상의'로만 올린다.
+       CLOTH_DY  : 옷을 아래로 옮기는 캔버스 픽셀(2 = 논리 1칸)
+       CLOTH_CLIP: 이 캔버스 행 아래는 잘라 낸다(하의는 몸통 것을 쓴다) */
+  var CLOTH_DY = 6, CLOTH_CLIP = 50;
+  function clothMarkup(id, g) {
+    var sp = spriteOf(id, g);
+    if (sp) return sp;
+    var rows = partRows(id, g);
+    if (!rows) return '';
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var y = rows[i][0] * DOT_SCALE + CLOTH_DY;
+      if (y < 0 || y >= CLOTH_CLIP) continue;
+      out.push([y, rows[i][1] * DOT_SCALE, (function (s) {
+        var w = ''; for (var k = 0; k < s.length; k++) w += s.charAt(k) + s.charAt(k); return w;
+      })(rows[i][2])]);
+    }
+    return pathsOf(out);
+  }
 
   /* 행 데이터 → 색깔별 <path> 목록.
      가로로 같은 색이 이어지면 한 칸, 세로로 같은 칸이 이어지면 높이를 늘려 합친 뒤
@@ -328,7 +350,7 @@
     var out = (plain ? '' : pathsOf(partRows(c.bg, g))) +
       partMarkup(c.back, g) +
       partMarkup('core', g) +
-      partMarkup(c.body, g) +
+      clothMarkup(c.body, g) +
       partMarkup(c.shoes, g) +
       // 벡터 표정은 헤어 밑(앞머리가 덮는다), 시트 표정 패치는 헤어 위(눈·입이 보여야 한다)
       (hasSprite(c.face, g) ? '' : partMarkup(c.face, g)) +
