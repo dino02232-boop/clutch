@@ -177,7 +177,7 @@
     var ava = $('shopAva');
     // 전신이 또렷하게 보이도록 220px(모바일 390px 화면 기준)로 크게 그린다.
     if (ava) {
-      ava.innerHTML = C.html(S.preview, 220, 'avt-lg');
+      ava.innerHTML = C.html(S.preview, 192, 'avt-lg');   // 32×64 의 정수 3배
       // 입고 있는 파츠 중 가장 높은 등급으로 캐릭터 테두리 광택을 정한다(희귀=보라, 전설=금색).
       var rank = { basic: 0, normal: 0, high: 1, rare: 2, legend: 3 }, top = 0;
       C.slots.forEach(function (sl) {
@@ -251,7 +251,8 @@
     else { label = S.me ? fmt(p.price) + 'P 구매' : '로그인'; }
     return '<div class="part-card tier-' + p.tier + (equipped ? ' on' : '') + (previewing && !equipped ? ' previewing' : '') + '" data-part="' + p.id + '">' +
       '<span class="pc-tier">' + esc(tier.name) + '</span>' +
-      '<span class="pc-img">' + C.svg(demo, 72) + '</span>' +
+      // 썸네일은 스프라이트 32×64 의 정수 2배(64×128)로 그린다 — 픽셀이 뭉개지지 않는다.
+      '<span class="pc-img">' + C.svg(demo, 128) + '</span>' +
       '<span class="pc-name">' + esc(p.name) + '</span>' +
       '<span class="pc-bonus' + (bonus ? '' : ' none') + '">' + esc(bonusTxt) + '</span>' +
       '<span class="pc-price' + (p.price ? '' : ' free') + '">' + (p.price ? fmt(p.price) + 'P' : '무료') + '</span>' +

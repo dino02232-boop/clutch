@@ -229,8 +229,9 @@
    (전설 카드를 입어도 주황 테두리가 민트로 덮이지 않게). */
 .part-card.on { outline: 2px solid rgba(11, 122, 84, .5); outline-offset: -2px; }
 .part-card.previewing { border-style: dashed; border-color: rgba(11, 122, 84, .55); }
-.pc-img { line-height: 0; margin-bottom: 2px; }
-.pc-img .char-svg { border-radius: 12px; }
+.pc-img { line-height: 0; margin-bottom: 2px; height: 128px; display: flex; align-items: flex-end; justify-content: center; }
+/* 카드 그림은 종횡비를 절대 잃지 않게 — 높이만 정하고 폭은 비율대로 따라간다 */
+.pc-img .char-svg { border-radius: 12px; width: auto; height: 100%; max-width: 100%; }
 .pc-name { font-size: 11.5px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
 .pc-bonus {
   font-size: 9.5px; font-weight: 800; color: #6B48C8; letter-spacing: -.01em;
