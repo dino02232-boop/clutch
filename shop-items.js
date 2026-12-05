@@ -365,7 +365,8 @@
   function viewBox(crop) {
     if (crop !== 'bust') return '0 0 ' + CHAR.W + ' ' + CHAR.H;
     var bw = Math.round(CHAR.W * 0.75);
-    return Math.round(CHAR.W * 0.125) + ' ' + Math.round(CHAR.W * 0.125) + ' ' + bw + ' ' + bw;
+    // 2026-12-05 머리를 어깨 위로 올린 만큼 잘라 보는 위치도 올린다(모자 꼭대기까지 들어오게 y=0)
+    return Math.round(CHAR.W * 0.125) + ' 0 ' + bw + ' ' + bw;
   }
 
   /* 조립 — 같은 조합은 한 번만 만든다(게시판 목록 20개 아바타가 같은 기본 조합). */
