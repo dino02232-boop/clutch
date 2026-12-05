@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T04:46:32+09:00",
+  updatedAt: "2026-12-06T05:40:34+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -19219,7 +19219,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 04:46 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19571,7 +19571,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 04:46 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -27587,7 +27587,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 04:46 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -27891,7 +27891,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 04:46 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 05:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -32455,6 +32455,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "노팅엄 포레스트 0-0 브라이튼 : Hurzeler의 팀이 다시 한 번 공백을 그립니다.",
+              "description": "브라이튼은 Fabian Hurzeler의 팀이 네 번째 경기에서 골을 찾지 못해 두 번째 연속 무득점 무승부를 기록했습니다.",
+              "titleEn": "Nottingham Forest 0-0 Brighton: Hurzeler's side draw a blank once more",
+              "descriptionEn": "Brighton were held to their second straight goalless draw, as Fabian Hurzeler's side failed to find the net for the fourth match running.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1duc0ifgik2ip1j3bc1jyc7zv6-nottingham-forest-0-0-brighton-hurzelers-side-draw-blank-once-more",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T19:52:49Z"
+            },
             "playerOfTheMatch": {
               "name": "Luka Vušković",
               "teamEn": "Brighton & Hove Albion",
