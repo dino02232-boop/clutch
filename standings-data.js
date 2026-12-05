@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T00:37:23+09:00
+   생성 시각(기준): 2026-12-06T01:40:53+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T00:37:23+09:00",
+  "updated": "2026-12-06T01:40:53+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1664,6 +1664,44 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
+              "team": "바이어 레버쿠젠",
+              "abbr": "B04",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+              "played": 12,
+              "win": 8,
+              "draw": 1,
+              "loss": 3,
+              "points": 25,
+              "diff": 10,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "챔피언스리그",
+                "color": "#81D6AC",
+                "src": "Champions League"
+              }
+            },
+            {
+              "rank": 3,
+              "team": "프라이부르크",
+              "abbr": "SCF",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+              "played": 12,
+              "win": 7,
+              "draw": 3,
+              "loss": 2,
+              "points": 24,
+              "diff": 11,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "챔피언스리그",
+                "color": "#81D6AC",
+                "src": "Champions League"
+              }
+            },
+            {
+              "rank": 4,
               "team": "도르트문트",
               "abbr": "DOR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
@@ -1682,54 +1720,16 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 3,
-              "team": "프라이부르크",
-              "abbr": "SCF",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
-              "played": 11,
-              "win": 7,
-              "draw": 2,
-              "loss": 2,
-              "points": 23,
-              "diff": 11,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "챔피언스리그",
-                "color": "#81D6AC",
-                "src": "Champions League"
-              }
-            },
-            {
-              "rank": 4,
+              "rank": 5,
               "team": "RB 라이프치히",
               "abbr": "RBL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
-              "played": 11,
+              "played": 12,
               "win": 7,
               "draw": 1,
-              "loss": 3,
+              "loss": 4,
               "points": 22,
-              "diff": 18,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "챔피언스리그",
-                "color": "#81D6AC",
-                "src": "Champions League"
-              }
-            },
-            {
-              "rank": 5,
-              "team": "바이어 레버쿠젠",
-              "abbr": "B04",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-              "played": 11,
-              "win": 7,
-              "draw": 1,
-              "loss": 3,
-              "points": 22,
-              "diff": 8,
+              "diff": 16,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1759,6 +1759,40 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 7,
+              "team": "아우크스부르크",
+              "abbr": "FCA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
+              "played": 12,
+              "win": 5,
+              "draw": 3,
+              "loss": 4,
+              "points": 18,
+              "diff": 8,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "컨퍼런스리그 예선",
+                "color": "#B2BFD0",
+                "src": "Conference League qualifying"
+              }
+            },
+            {
+              "rank": 8,
+              "team": "마인츠",
+              "abbr": "M05",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png",
+              "played": 12,
+              "win": 5,
+              "draw": 1,
+              "loss": 6,
+              "points": 16,
+              "diff": 0,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 9,
               "team": "아인트라흐트 프랑크푸르트",
               "abbr": "SGE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/125.png",
@@ -1770,29 +1804,25 @@ window.CLUTCH_STANDINGS = {
               "diff": -4,
               "pct": null,
               "gb": null,
-              "zone": {
-                "label": "컨퍼런스리그 예선",
-                "color": "#B2BFD0",
-                "src": "Conference League qualifying"
-              }
+              "zone": null
             },
             {
-              "rank": 8,
-              "team": "아우크스부르크",
-              "abbr": "FCA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
-              "played": 11,
-              "win": 4,
-              "draw": 3,
-              "loss": 4,
-              "points": 15,
-              "diff": 6,
+              "rank": 10,
+              "team": "함부르크",
+              "abbr": "HSV",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
+              "played": 12,
+              "win": 5,
+              "draw": 1,
+              "loss": 6,
+              "points": 16,
+              "diff": -13,
               "pct": null,
               "gb": null,
               "zone": null
             },
             {
-              "rank": 9,
+              "rank": 11,
               "team": "슈투트가르트",
               "abbr": "VFB",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
@@ -1807,22 +1837,22 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 10,
+              "rank": 12,
               "team": "쾰른",
               "abbr": "KOE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/122.png",
-              "played": 11,
+              "played": 12,
               "win": 3,
               "draw": 4,
-              "loss": 4,
+              "loss": 5,
               "points": 13,
-              "diff": 1,
+              "diff": -1,
               "pct": null,
               "gb": null,
               "zone": null
             },
             {
-              "rank": 11,
+              "rank": 13,
               "team": "파더보른",
               "abbr": "SCP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3307.png",
@@ -1837,22 +1867,22 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 12,
-              "team": "마인츠",
-              "abbr": "M05",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2950.png",
-              "played": 11,
+              "rank": 14,
+              "team": "호펜하임",
+              "abbr": "TSG",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+              "played": 12,
               "win": 4,
               "draw": 1,
-              "loss": 6,
+              "loss": 7,
               "points": 13,
-              "diff": -2,
+              "diff": -6,
               "pct": null,
               "gb": null,
               "zone": null
             },
             {
-              "rank": 13,
+              "rank": 15,
               "team": "엘버스베르크",
               "abbr": "ELV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10388.png",
@@ -1862,36 +1892,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 6,
               "points": 13,
               "diff": -7,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 14,
-              "team": "함부르크",
-              "abbr": "HSV",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/127.png",
-              "played": 11,
-              "win": 4,
-              "draw": 1,
-              "loss": 6,
-              "points": 13,
-              "diff": -14,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 15,
-              "team": "호펜하임",
-              "abbr": "TSG",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
-              "played": 11,
-              "win": 4,
-              "draw": 0,
-              "loss": 7,
-              "points": 12,
-              "diff": -6,
               "pct": null,
               "gb": null,
               "zone": null
@@ -1920,12 +1920,12 @@ window.CLUTCH_STANDINGS = {
               "team": "우니온 베를린",
               "abbr": "FCU",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/598.png",
-              "played": 11,
+              "played": 12,
               "win": 1,
               "draw": 4,
-              "loss": 6,
+              "loss": 7,
               "points": 7,
-              "diff": -19,
+              "diff": -20,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1939,12 +1939,12 @@ window.CLUTCH_STANDINGS = {
               "team": "묀헨글라트바흐",
               "abbr": "BMG",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
-              "played": 11,
+              "played": 12,
               "win": 1,
               "draw": 2,
-              "loss": 8,
+              "loss": 9,
               "points": 5,
-              "diff": -14,
+              "diff": -16,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2507,12 +2507,12 @@ window.CLUTCH_STANDINGS = {
               "team": "코모",
               "abbr": "COMO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
-              "played": 13,
+              "played": 14,
               "win": 9,
               "draw": 2,
-              "loss": 2,
+              "loss": 3,
               "points": 29,
-              "diff": 13,
+              "diff": 11,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2654,12 +2654,12 @@ window.CLUTCH_STANDINGS = {
               "team": "몬차",
               "abbr": "MON",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-              "played": 13,
-              "win": 3,
+              "played": 14,
+              "win": 4,
               "draw": 1,
               "loss": 9,
-              "points": 10,
-              "diff": -9,
+              "points": 13,
+              "diff": -7,
               "pct": null,
               "gb": null,
               "zone": null
