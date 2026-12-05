@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T12:34:40+09:00
+   생성 시각(기준): 2026-12-05T14:52:16+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T12:34:40+09:00",
+  "updated": "2026-12-05T14:52:16+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5788,13 +5788,13 @@ window.CLUTCH_STANDINGS = {
               "team": "샌안토니오 스퍼스",
               "abbr": "SA",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
-              "played": 23,
-              "win": 18,
+              "played": 24,
+              "win": 19,
               "draw": null,
               "loss": 5,
               "points": null,
-              "diff": 242,
-              "pct": ".783",
+              "diff": 249,
+              "pct": ".792",
               "gb": "-",
               "zone": null
             },
@@ -5810,7 +5810,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 202,
               "pct": ".773",
-              "gb": "0.5",
+              "gb": "1",
               "zone": null
             },
             {
@@ -5825,7 +5825,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 126,
               "pct": ".773",
-              "gb": "0.5",
+              "gb": "1",
               "zone": null
             },
             {
@@ -5840,7 +5840,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 222,
               "pct": ".739",
-              "gb": "1",
+              "gb": "1.5",
               "zone": null
             },
             {
@@ -5855,7 +5855,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 140,
               "pct": ".682",
-              "gb": "2.5",
+              "gb": "3",
               "zone": null
             },
             {
@@ -5870,26 +5870,11 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 161,
               "pct": ".652",
-              "gb": "3",
+              "gb": "3.5",
               "zone": null
             },
             {
               "rank": 7,
-              "team": "댈러스 매버릭스",
-              "abbr": "DAL",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-              "played": 21,
-              "win": 12,
-              "draw": null,
-              "loss": 9,
-              "points": null,
-              "diff": -10,
-              "pct": ".571",
-              "gb": "5",
-              "zone": null
-            },
-            {
-              "rank": 8,
               "team": "덴버 너기츠",
               "abbr": "DEN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
@@ -5900,7 +5885,22 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -21,
               "pct": ".550",
-              "gb": "5.5",
+              "gb": "6",
+              "zone": null
+            },
+            {
+              "rank": 8,
+              "team": "댈러스 매버릭스",
+              "abbr": "DAL",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+              "played": 22,
+              "win": 12,
+              "draw": null,
+              "loss": 10,
+              "points": null,
+              "diff": -17,
+              "pct": ".545",
+              "gb": "6",
               "zone": null
             },
             {
@@ -5915,7 +5915,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -19,
               "pct": ".524",
-              "gb": "6",
+              "gb": "6.5",
               "zone": null
             },
             {
@@ -5930,7 +5930,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 42,
               "pct": ".500",
-              "gb": "6.5",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5945,7 +5945,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -27,
               "pct": ".476",
-              "gb": "7",
+              "gb": "7.5",
               "zone": null
             },
             {
@@ -5960,7 +5960,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -152,
               "pct": ".304",
-              "gb": "11",
+              "gb": "11.5",
               "zone": null
             },
             {
@@ -5975,7 +5975,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -122,
               "pct": ".238",
-              "gb": "12",
+              "gb": "12.5",
               "zone": null
             },
             {
@@ -5990,7 +5990,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -154,
               "pct": ".217",
-              "gb": "13",
+              "gb": "13.5",
               "zone": null
             },
             {
@@ -6005,7 +6005,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -273,
               "pct": ".095",
-              "gb": "15",
+              "gb": "15.5",
               "zone": null
             }
           ]

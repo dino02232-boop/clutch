@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-05T13:51:46+09:00",
+  updatedAt: "2026-12-05T14:52:16+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -15988,7 +15988,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 3패·2위·승점 17, KB손해보험(원정) 2승 7패·7위·승점 5."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 13:51 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 14:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -16341,7 +16341,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 8패·7위·승점 4, 흥국생명(원정) 4승 5패·4위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 13:51 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 14:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -18488,7 +18488,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-05T11:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "American Airlines Center",
           "odds": {
             "provider": "Draft Kings",
@@ -18553,6 +18553,83 @@ window.CLUTCH_DATA = {
               "text": "**댈러스 매버릭스**(홈) 12승 9패(홈 7승 4패, 최근 5경기 3승 2패, 2연패), **샌안토니오 스퍼스**(원정) 18승 5패(원정 8승 2패, 최근 5경기 3승 2패). 직전 경기(12.03) **샌안토니오 스퍼스**는 샌안토니오 스퍼스에 109-120로 졌고, Allen Graves 25점·8리바운드·3어시스트, Jamal Shead 23점·1리바운드·9어시스트를 기록했습니다. 직전 경기(12.03) **댈러스 매버릭스**는 올랜도 매직에 96-104로 졌고, Cooper Flagg 28점·8리바운드·10어시스트, P.J. Washington 19점·8리바운드·0어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 129,
+            "homeScore": 122,
+            "lines": {
+              "away": [
+                "34",
+                "29",
+                "37",
+                "29"
+              ],
+              "home": [
+                "33",
+                "15",
+                "38",
+                "36"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Victor Wembanyama",
+                "team": "SA",
+                "min": "36",
+                "pts": 40,
+                "reb": "6",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+              },
+              {
+                "name": "Cooper Flagg",
+                "team": "DAL",
+                "min": "41",
+                "pts": 38,
+                "reb": "7",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+              },
+              {
+                "name": "Daniel Gafford",
+                "team": "DAL",
+                "min": "33",
+                "pts": 32,
+                "reb": "11",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png"
+              },
+              {
+                "name": "Dylan Harper",
+                "team": "SA",
+                "min": "36",
+                "pts": 31,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
+              },
+              {
+                "name": "De'Aaron Fox",
+                "team": "SA",
+                "min": "34",
+                "pts": 19,
+                "reb": "10",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066259.png"
+              },
+              {
+                "name": "P.J. Washington",
+                "team": "DAL",
+                "min": "39",
+                "pts": 18,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278078.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -19088,7 +19165,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 4승 4패·5위·승점 12, OK저축은행(원정) 2승 6패·6위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 13:51 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 14:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19392,7 +19469,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 5패·6위·승점 8, 현대건설(원정) 3승 5패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 13:51 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 14:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
