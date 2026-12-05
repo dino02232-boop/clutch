@@ -189,6 +189,40 @@ window.CLUTCH_REACTIONS = {
     handle: "AusBballnews",
     url: "https://x.com/AusBballnews/status/2128795195634311215",
     at: "2026-12-04T10:15:00Z"
+  },
+  /* 2026-12-05 애틀랜타 107 : 98 필라델피아 — 3Q 13점 차 뒤집기, 위긴스 4Q에만 18점 */
+  "nba-phi-atl-20261205|Aaron Wiggins": {
+    text: "Wiggins' heroics in the fourth quarter secure the Atlanta Hawks' ticket into the NBA Cup semifinals",
+    ko: "위긴스의 4쿼터 활약으로 애틀랜타 호크스가 NBA 컵 준결승 진출권을 확보했다.",
+    author: "AthlonSports",
+    handle: "AthlonSports",
+    url: "https://x.com/AthlonSports/status/2129301733901844531",
+    at: "2026-12-05T19:47:48Z"
+  },
+  "nba-phi-atl-20261205|Kentavious Caldwell-Pope": {
+    text: "Pope had all four of his points by halftime. We went from up eight at the break to losing by nine.",
+    ko: "포프는 전반에 4점을 모두 기록했다. 전반에는 8점 앞섰지만 경기는 9점 차 패배로 끝났다.",
+    author: "alwaysssaugtss",
+    handle: "alwaysssaugtss",
+    url: "https://x.com/alwaysssaugtss/status/2129316272106348854",
+    at: "2026-12-05T20:45:34Z"
+  },
+  /* 2026-12-05 샌안토니오 129 : 122 댈러스 — 웸반야마 40점, NBA 컵 4강 */
+  "nba-sas-dal-20261205|Victor Wembanyama": {
+    text: "Cuarenta puntos de Victor Wembanyama y San Antonio Spurs se metió a las semifinales de la NBA Cup tras vencer 129-122 a Dallas Mavericks.",
+    ko: "빅터 웸반야마가 40점을 넣으며 샌안토니오 스퍼스가 댈러스 매버릭스를 129-122로 꺾고 NBA 컵 준결승에 올랐다.",
+    author: "canaltn8",
+    handle: "canaltn8",
+    url: "https://x.com/canaltn8/status/2129325981748043936",
+    at: "2026-12-05T21:24:09Z"
+  },
+  "nba-sas-dal-20261205|Daniel Gafford": {
+    text: "Cooper Flagg poured in 38 points, while Daniel Gafford posted a career-high 32 points and 11 rebounds. But it wasn't enough as the San Antonio Spurs defeated Dallas 129-122 in the NBA Cup quarterfinals.",
+    ko: "쿠퍼 플래그가 38점을 퍼부었고 대니얼 개포드는 커리어 하이인 32점 11리바운드를 기록했다. 하지만 샌안토니오 스퍼스가 NBA 컵 8강전에서 댈러스 매버릭스를 129-122로 꺾었다.",
+    author: "D210S",
+    handle: "D210S",
+    url: "https://x.com/D210S/status/2129254003112378750",
+    at: "2026-12-05T16:38:08Z"
   }
 
 };
