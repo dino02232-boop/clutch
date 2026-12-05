@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-05T23:39:46+09:00",
+  updatedAt: "2026-12-06T00:37:24+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -19219,7 +19219,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 23:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 00:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19571,7 +19571,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 23:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 00:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -22025,6 +22025,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "첼시 3-0 리버풀: 알론소가 전 클럽보다 압도적인 승리를 거두다",
+              "description": "첼시는 스탬포드 브릿지에서 10명이 넘는 리버풀을 상대로 경기를 펼쳤고 후반 2골이 득점선에 반영됐다.",
+              "titleEn": "Chelsea 3-0 Liverpool: Alonso gets the better of former club in thumping win",
+              "descriptionEn": "Chelsea were all over 10-man Liverpool throughout at Stamford Bridge, and two late goals made sure the scoreline reflected that.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/16yewhyim1eibzp5w97umb7pp-chelsea-3-0-liverpool-alonso-gets-better-former-club-thumping-win",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T15:04:58Z"
+            },
             "playerOfTheMatch": {
               "name": "Moisés Caicedo",
               "teamEn": "Chelsea",
@@ -22161,6 +22172,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 라싱 산탄데르가 7위(승점 20, 득실 -10)로 중위권, 데포르티보가 13위(승점 15, 득실 -5)로 중위권입니다. 홈에서 라싱 산탄데르는 4승 2무 1패, 원정에서 데포르티보는 1승 3무 3패이고, 최근 5경기는 라싱 산탄데르 3승 2패, 데포르티보 2승 1무 2패입니다. 두 팀 평균 득점을 합치면 2.8골, 평균 실점은 4.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -22269,7 +22297,87 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Giacomo Quagliata",
+                    "rating": 8.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lorenzo Amatucci",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pierre-Emerick Aubameyang",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leo Román",
+                    "rating": 7.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrià Altimira",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Casadó",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Soriano",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bil Nsongo",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miguel Loureiro",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "José Giménez",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Mella",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Villares",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Luismi Cruz",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "RAC",
@@ -22387,7 +22495,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Sergio Canales",
+                    "rating": 8.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iñigo Vicente",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iker Luque",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jorge Salinas",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iván Martín",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Julen Agirrezabala",
+                    "rating": 6.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "André Almeida",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jeanuël Belocian",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedro Felipe",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Ramón",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Pérez",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Yassir Zabiri",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Prati",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Asier Villalibre",
+                    "rating": 5.6,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -22401,7 +22595,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Yassir_Zabiri_%28cropped%29.jpg/120px-Yassir_Zabiri_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 12"
-                    ]
+                    ],
+                    "rating": 6.2
                   },
                   {
                     "name": "Iñigo Vicente",
@@ -22409,7 +22604,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://upload.wikimedia.org/wikipedia/commons/9/9d/I%C3%B1igo_Vicente.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
                     "stats": [
                       "도움 4"
-                    ]
+                    ],
+                    "rating": 8.0
                   }
                 ]
               },
@@ -22423,7 +22619,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg/120px-1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 8.0
                   },
                   {
                     "name": "Mario Soriano Carreno",
@@ -22477,6 +22674,59 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868157,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Giacomo Quagliata",
+              "teamEn": "Deportivo A Coruña",
+              "team": "데포르티보",
+              "side": "away",
+              "rating": 8.7
+            },
+            "carry": {
+              "name": "Giacomo Quagliata",
+              "team": "데포르티보",
+              "side": "away",
+              "tag": "up",
+              "line": "Giacomo Quagliata의 골(평점 8.7)에 힘입어 2-1 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.7",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 4",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.7,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 1,
+              "chancesCreated": 4,
+              "mvp": true
+            },
+            "low": {
+              "name": "Matteo Prati",
+              "team": "라싱 산탄데르",
+              "side": "home",
+              "tag": "down",
+              "line": "Matteo Prati의 평점 5.9가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.9",
+                "슈팅 1",
+                "59분"
+              ],
+              "pos": "MF",
+              "rating": 5.9,
+              "min": 59,
+              "goals": 0,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -25602,7 +25852,7 @@ window.CLUTCH_DATA = {
             "record": "4승 4패",
             "badges": [
               {
-                "text": "리그 4위",
+                "text": "리그 5위",
                 "tone": "rank"
               }
             ],
@@ -25706,12 +25956,12 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**현대캐피탈**(홈) 6승 3패(리그 3위, 최근 흐름 1승), **대한항공**(원정) 4승 4패(리그 4위, 최근 흐름 1패). V리그 남자부 2라운드 천안유관순체육관에서 열립니다."
+              "text": "**현대캐피탈**(홈) 6승 3패(리그 3위, 최근 흐름 1승), **대한항공**(원정) 4승 4패(리그 5위, 최근 흐름 1패). V리그 남자부 2라운드 천안유관순체육관에서 열립니다."
             },
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "리그 순위는 현대캐피탈(홈) 3위·대한항공(원정) 4위로 바로 옆, 세트 승리 수 차가 5입니다. 이 경기 결과가 순위표 승점에 바로 반영되는 구간입니다."
+              "text": "세트 승리 수 차가 5입니다. 이 경기 결과가 순위표 승점에 바로 반영되는 구간입니다."
             }
           ],
           "details": {
@@ -25723,7 +25973,7 @@ window.CLUTCH_DATA = {
                 "record": "4승 4패",
                 "badges": [
                   {
-                    "text": "리그 4위",
+                    "text": "리그 5위",
                     "tone": "rank"
                   }
                 ],
@@ -25734,7 +25984,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "리그 순위",
-                    "value": "4위"
+                    "value": "5위"
                   },
                   {
                     "label": "세트",
@@ -25885,9 +26135,9 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "**경기장** — 천안유관순체육관에서 열립니다.",
-              "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·4위·승점 12."
+              "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 00:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -26191,7 +26441,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 06:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 00:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
