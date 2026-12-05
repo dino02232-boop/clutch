@@ -27,7 +27,7 @@ SLOTS = ['hair', 'face', 'body', 'shoes', 'hat', 'acc', 'back']
 # 저장값(char)은 규칙(validChar)이 여덟 칸을 보므로 'bg' 키가 남아 있다(2026-12-05 배경 슬롯 제거)
 CHAR_KEYS = ['bg'] + SLOTS
 TIERS = ['basic', 'normal', 'high', 'rare', 'legend']
-NONE_IDS = {'hat-none', 'acc-none', 'back-none'}
+NONE_IDS = {'hat-none', 'acc-none', 'back-none', 'shoes-none'}
 # 시트 스프라이트(char-sprites.js)로 그리는 파츠 — 도트 행이 없다.
 # 어떤 id 가 스프라이트인지는 shop-items.js 의 SPRITE_OF 가 정하고,
 # 테스트는 VERSUS_CHAR.spriteOf(id) 로 확인한다(2026-12-05 2차).
@@ -123,7 +123,7 @@ def main():
                   'missing art data: %s (%s)' % (pid, slot))
 
     # 2) 슬롯별 조합을 모두 그려 본다(기본 + 파츠 하나씩, 남/여)
-    base = {'bg': 'bg-mint', 'hair': 'hair-short', 'face': 'face-smile', 'body': 'body-linen',
+    base = {'hair': 'hair-short', 'face': 'face-smile', 'body': 'body-linen',
             'shoes': 'shoes-brown', 'hat': 'hat-none', 'acc': 'acc-none', 'back': 'back-none'}
     allowed = set(re.findall(r'#[0-9a-fA-F]{6}', str(
         ctx.eval('JSON.stringify(Object.keys(window.VERSUS_CHAR_PAL).map(function(k){'

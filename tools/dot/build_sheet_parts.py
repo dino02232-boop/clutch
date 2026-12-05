@@ -32,6 +32,10 @@ CONFIG = {
     'part_sheet': '/workspace/attachments/2026-12-05/IMG_2565-e4cb786541bb433da875b5093b7d940f.jpg',
     'bald': '/workspace/downloads/legend-bald-cell4-v2.png',
     'bald_base': '/workspace/downloads/legend-bald-cell4.png',
+    # 기본 몸(속옷) — 2026-12-05 사용자 지시로 images 로 뽑은 남/여 속옷 몸.
+    'nude_m': '/workspace/downloads/body-nude-m.png',
+    'nude_f': '/workspace/downloads/body-nude-f.png',
+    'nude_neck': {'m': 378, 'f': 0},   # 그 그림에서 목(어깨선)이 있는 행(px)
     # 시트 칸 좌표 (IMG_2565)
     'hair_row': (140, 247),
     'face_row': (250, 347),
@@ -53,6 +57,8 @@ CONFIG = {
                    ((1067, 1186), (633, 751)), ((1190, 1380), (633, 751))],
     # 정렬값 — 캔버스(32×64)
     'cloth_top': 26,        # 옷 그림의 깃(어깨)이 놓일 행, 발바닥은 63행
+    'body_top': 20,         # 기본 몸(속옷)의 목이 놓일 행
+    'body_width': 0.66,     # 기본 몸의 가로 배율 — 시트 옷 체형 폭에 맞춘다
     'body_bottom': 63,
     'face_w': 9.0,          # 얼굴(볼) 폭 — 캔버스 px
     'cheek_src': (38.0, 52.0),   # 머리 칸에서 볼 중심(시트 px) — 칸이 모두 같은 격자다
@@ -136,9 +142,11 @@ def quant(c, pal):
     return pal[((pal - np.asarray(c)) ** 2).sum(axis=1).argmin()]
 
 
-def render_aligned(sub, mask, pal, scale, anchor_src, anchor_dst, bg, cw=W, ch=H):
-    """시트의 anchor_src(px)를 캔버스 anchor_dst(px)에 맞춰 scale 로 줄여 그린다."""
+def render_aligned(sub, mask, pal, scale, anchor_src, anchor_dst, bg, cw=W, ch=H, scale_x=None):
+    """시트의 anchor_src(px)를 캔버스 anchor_dst(px)에 맞춰 scale 로 줄여 그린다.
+    scale_x 를 주면 가로만 따로 늘린다(기본 몸을 시트 체형 폭에 맞출 때)."""
     out = np.zeros((ch, cw, 4), np.uint8)
+    sx = scale_x or scale
     ax, ay = anchor_src
     dx, dy = anchor_dst
     mh, mw = mask.shape
@@ -149,8 +157,8 @@ def render_aligned(sub, mask, pal, scale, anchor_src, anchor_dst, bg, cw=W, ch=H
         if y1 <= 0 or y0 >= mh:
             continue
         for px in range(cw):
-            ix0 = ax + (px - dx - 0.5) / scale
-            ix1 = ax + (px - dx + 0.5) / scale
+            ix0 = ax + (px - dx - 0.5) / sx
+            ix1 = ax + (px - dx + 0.5) / sx
             x0, x1 = int(np.floor(ix0)), max(int(np.floor(ix1)), int(np.floor(ix0)) + 1)
             if x1 <= 0 or x0 >= mw:
                 continue
@@ -242,6 +250,38 @@ def head_sprite(sub, mask, pal, bg, face_w=None):
     return render_aligned(sub, mask, pal, sc, (ax, ay), (16, CONFIG['cheek_row']), bg)
 
 
+def nude_body(img, pal, top, bottom, yneck=0):
+    """기본 몸(속옷) 그림 — 베이지 바탕을 빼고 목~발바닥을 캔버스에 맞춘다."""
+    h, w = img.shape[:2]
+    bg = np.median(np.concatenate([img[0:6, 0:6].reshape(-1, 3), img[0:6, -6:].reshape(-1, 3),
+                                   img[-6:, 0:6].reshape(-1, 3)]), axis=0)
+    near = np.abs(img - bg).max(axis=2) < 26
+    seen = np.zeros((h, w), bool); dq = deque()
+    ring = np.zeros((h, w), bool)
+    ring[:5, :] = ring[-5:, :] = ring[:, :5] = ring[:, -5:] = True
+    for y, x in zip(*np.where(near & ring)):
+        seen[y, x] = True; dq.append((int(y), int(x)))
+    while dq:
+        y, x = dq.popleft()
+        for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            ny, nx = y + dy, x + dx
+            if 0 <= ny < h and 0 <= nx < w and near[ny, nx] and not seen[ny, nx]:
+                seen[ny, nx] = True; dq.append((ny, nx))
+    mask = ~seen
+    ys, _ = np.where(mask)
+    if len(ys) == 0:
+        return np.zeros((H, W, 4), np.uint8)
+    y0, y1 = ys.min(), ys.max()
+    # 목(어깨선) 행은 CONFIG['nude_neck'] 에서 직접 정한다 —
+    #   머리 꼭대기(폭 1~2px)나 겨드랑이 홈을 목으로 잘못 잡기 쉽다.
+    m2 = mask.copy(); m2[:yneck + 1] = False
+    ys, xs = np.where(m2)
+    sc = (bottom - top + 1) / (ys.max() - yneck + 1)
+    # 가로는 시트 체형(옷 스프라이트) 폭에 맞춘다 — 옷·신발이 이 몸 위에 얹히므로
+    return render_aligned(img, m2, pal, sc, ((xs.min() + xs.max()) / 2, yneck), (16, top), bg,
+                          scale_x=sc * CONFIG['body_width'])
+
+
 def despeckle(a):
     a = a.copy(); al = a[:, :, 3] > 0
     ys, xs = np.where(al)
@@ -294,13 +334,21 @@ def main():
     # 신발 — 옷과 같은 시트 밀도. 부츠 높이를 옷 그림에서 재어 같은 축척을 쓴다.
     ref_h = np.median([np.where(m)[0].max() - np.where(m)[0].min() + 1 for _, m, _ in cloth_cells])
     s_sheet = (CONFIG['body_bottom'] - CONFIG['cloth_top'] + 1) / ref_h
+    # 신발 — 옷과 같은 시트 축척(고정). 신발 칸의 그림 크기가 제각각이라 폭 기준으로 맞추면
+    #   작은 아이콘이 부풀어 다리를 덮는다.
     shoes = []
     for sub, m, bg in shoe_cells:
         ys, xs = np.where(m)
-        sc = CONFIG['shoe_w'] / (xs.max() - xs.min() + 1)
-        shoes.append(despeckle(render_aligned(sub, m, pal, sc,
+        shoes.append(despeckle(render_aligned(sub, m, pal, s_sheet,
                                               ((xs.min() + xs.max()) / 2, ys.max() + 1),
                                               (16, CONFIG['shoe_bottom'] + 1), bg)))
+
+    # 기본 몸(속옷) — images 로 뽑은 남/여. 목(가장 좁은 행) 아래를 63행 발바닥에 맞춘다.
+    bodies = {}
+    for g, path in (('m', CONFIG['nude_m']), ('f', CONFIG['nude_f'])):
+        img = load(path)
+        bodies[g] = despeckle(nude_body(img, pal, CONFIG['body_top'], CONFIG['body_bottom'],
+                                        CONFIG['nude_neck'][g]))
 
     # 얼굴 = 머리(표정 칸 그대로). 머리카락은 그 위에 얹는다.
     faces = [despeckle(head_sprite(sub, m, pal, bg)) for sub, m, bg in face_cells]
@@ -365,7 +413,7 @@ def main():
         print(p)
         return
 
-    sprites = {}
+    sprites = {'body-m': bodies['m'], 'body-f': bodies['f']}
     for i, sp in enumerate(cloths):
         sprites['cloth-%02d' % (i + 1)] = sp
     for i, sp in enumerate(shoes):

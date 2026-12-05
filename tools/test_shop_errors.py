@@ -191,7 +191,7 @@ class ShopUnownedParts(unittest.TestCase):
         # 저장값도 미리보기도 미보유인 칸은 무료 기본값으로 내려야 규칙을 통과한다(예전엔 저장값을 그대로 다시 썼다).
         self.assertEqual(self.out['repairLacks'], ['남색 제복', '야구모자'])
         payload = self.out['repairPayload']
-        self.assertEqual(payload['body'], 'body-linen')       # 저장값(body-navy)도 미보유 → 무료 기본값
+        self.assertEqual(payload['body'], 'body-none')        # 저장값(body-navy)도 미보유 → 무료 기본값(속옷)
         self.assertEqual(payload['hat'], 'hat-none')          # 미보유 미리보기 → 저장값(무료)
 
     def test_all_owned_keeps_preview_untouched(self):

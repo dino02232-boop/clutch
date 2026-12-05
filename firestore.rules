@@ -41,6 +41,7 @@ service cloud.firestore {
           (id == 'face-gold'        && price == 60000) ||
           (id == 'face-shock'       && price == 60000) ||
           (id == 'face-dragon'      && price == 60000) ||
+          (id == 'body-linen'       && price == 1000) ||
           (id == 'body-grey'        && price == 1000) ||
           (id == 'body-tan'         && price == 1200) ||
           (id == 'body-navy'        && price == 3000) ||
@@ -52,6 +53,7 @@ service cloud.firestore {
           (id == 'body-plate-gold'  && price == 90000) ||
           (id == 'body-dark-plate'  && price == 100000) ||
           (id == 'body-gold'        && price == 120000) ||
+          (id == 'shoes-brown'      && price == 800) ||
           (id == 'shoes-dark'       && price == 800) ||
           (id == 'shoes-leather'    && price == 1000) ||
           (id == 'shoes-silver'     && price == 3000) ||
@@ -203,6 +205,7 @@ service cloud.firestore {
              (partId == 'hat-wizard-purple') ? 4 :
              (partId == 'hat-horn') ? 6 :
              (partId == 'hat-horn-gold') ? 8 :
+             (partId == 'shoes-brown') ? 2 :
              (partId == 'shoes-dark') ? 2 :
              (partId == 'shoes-leather') ? 2 :
              (partId == 'shoes-silver') ? 4 :

@@ -107,6 +107,9 @@
   var SHOP_VERSION = 2;
 
   var SPRITE_OF = {
+    /* 기본 몸(속옷) — 남/여 두 그림. 아무 옷도 안 입었을 때 이 몸이 보인다. */
+    'body-none': { m: 'body-m', f: 'body-f' },
+
     'hair-short': 'hair-01', 'hair-braid-silver': 'hair-02', 'hair-messy': 'hair-03',
     'hair-green': 'hair-04', 'hair-green-bang': 'hair-05', 'hair-mane': 'hair-06',
     'hair-green-long': 'hair-07', 'hair-red-spike': 'hair-08', 'hair-brown-braid': 'hair-09',
@@ -229,8 +232,8 @@
   function genderOf(c) { return (c && c.gender === 'f') ? 'f' : 'm'; }
 
   var DEFAULT = {
-    hair: 'hair-short', face: 'face-smile', body: 'body-linen',
-    shoes: 'shoes-brown', hat: 'hat-none', acc: 'acc-none', back: 'back-none'
+    hair: 'hair-short', face: 'face-smile', body: 'body-none',
+    shoes: 'shoes-none', hat: 'hat-none', acc: 'acc-none', back: 'back-none'
   };
 
   var byId = {};
@@ -278,8 +281,9 @@
     P('face-shock',  'face',  '경악',        'legend', 60000),
     P('face-dragon', 'face',  '불꽃 표정',   'legend', 60000),
 
-    /* 옷 — 시트 의복 12칸(몸통·팔·바지·부츠까지 한 장) */
-    P('body-linen',  'body',  '리넨 튜닉',   'basic',  0),
+    /* 옷 — 속옷(기본) + 시트 의복 12칸(몸통·팔·바지·부츠까지 한 장) */
+    P('body-none',   'body',  '속옷',        'basic',  0),
+    P('body-linen',  'body',  '리넨 튜닉',   'normal', 1000),
     P('body-grey',   'body',  '회색 튜닉',   'normal', 1000),
     P('body-tan',    'body',  '베이지 튜닉', 'normal', 1200),
     P('body-navy',   'body',  '남색 제복',   'high',   3000),
@@ -292,8 +296,9 @@
     P('body-dark-plate', 'body', '흑철 갑옷', 'legend', 100000),
     P('body-gold',   'body',  '황금 갑옷',   'legend', 120000),
 
-    /* 신발 */
-    P('shoes-brown', 'shoes', '갈색 부츠',   'basic',  0),
+    /* 신발 — 맨발(기본) + 시트 신발 12칸 */
+    P('shoes-none',  'shoes', '맨발',        'basic',  0),
+    P('shoes-brown', 'shoes', '갈색 부츠',   'normal', 800),
     P('shoes-dark',  'shoes', '검은 부츠',   'normal', 800),
     P('shoes-leather', 'shoes', '가죽 신발', 'normal', 1000),
     P('shoes-silver', 'shoes', '은빛 각반',  'high',   3000),
