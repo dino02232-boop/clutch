@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T07:39:58+09:00
+   생성 시각(기준): 2026-12-05T12:34:40+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T07:39:58+09:00",
+  "updated": "2026-12-05T12:34:40+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5558,13 +5558,13 @@ window.CLUTCH_STANDINGS = {
               "team": "필라델피아 세븐티식서스",
               "abbr": "PHI",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-              "played": 23,
+              "played": 24,
               "win": 18,
               "draw": null,
-              "loss": 5,
+              "loss": 6,
               "points": null,
-              "diff": 48,
-              "pct": ".783",
+              "diff": 39,
+              "pct": ".750",
               "gb": "-",
               "zone": null
             },
@@ -5580,7 +5580,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 30,
               "pct": ".667",
-              "gb": "3",
+              "gb": "2.5",
               "zone": null
             },
             {
@@ -5595,11 +5595,26 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 124,
               "pct": ".667",
-              "gb": "3",
+              "gb": "2.5",
               "zone": null
             },
             {
               "rank": 4,
+              "team": "애틀랜타 호크스",
+              "abbr": "ATL",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+              "played": 22,
+              "win": 14,
+              "draw": null,
+              "loss": 8,
+              "points": null,
+              "diff": 74,
+              "pct": ".636",
+              "gb": "3",
+              "zone": null
+            },
+            {
+              "rank": 5,
               "team": "보스턴 셀틱스",
               "abbr": "BOS",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
@@ -5610,22 +5625,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 178,
               "pct": ".636",
-              "gb": "3.5",
-              "zone": null
-            },
-            {
-              "rank": 5,
-              "team": "애틀랜타 호크스",
-              "abbr": "ATL",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-              "played": 21,
-              "win": 13,
-              "draw": null,
-              "loss": 8,
-              "points": null,
-              "diff": 65,
-              "pct": ".619",
-              "gb": "4",
+              "gb": "3",
               "zone": null
             },
             {
@@ -5640,7 +5640,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 72,
               "pct": ".545",
-              "gb": "5.5",
+              "gb": "5",
               "zone": null
             },
             {
@@ -5655,7 +5655,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -44,
               "pct": ".500",
-              "gb": "6.5",
+              "gb": "6",
               "zone": null
             },
             {
@@ -5670,7 +5670,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -3,
               "pct": ".455",
-              "gb": "7.5",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5685,7 +5685,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 19,
               "pct": ".381",
-              "gb": "9",
+              "gb": "8.5",
               "zone": null
             },
             {
@@ -5700,7 +5700,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -116,
               "pct": ".381",
-              "gb": "9",
+              "gb": "8.5",
               "zone": null
             },
             {
@@ -5715,7 +5715,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -60,
               "pct": ".364",
-              "gb": "9.5",
+              "gb": "9",
               "zone": null
             },
             {
@@ -5730,7 +5730,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -147,
               "pct": ".318",
-              "gb": "10.5",
+              "gb": "10",
               "zone": null
             },
             {
@@ -5745,7 +5745,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -160,
               "pct": ".286",
-              "gb": "11",
+              "gb": "10.5",
               "zone": null
             },
             {
@@ -5760,7 +5760,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -162,
               "pct": ".250",
-              "gb": "11.5",
+              "gb": "11",
               "zone": null
             },
             {
@@ -5775,7 +5775,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -201,
               "pct": ".217",
-              "gb": "13",
+              "gb": "12.5",
               "zone": null
             }
           ]

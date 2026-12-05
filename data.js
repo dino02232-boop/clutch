@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-05T11:27:34+09:00",
+  updatedAt: "2026-12-05T12:34:40+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -15988,7 +15988,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 6승 3패·2위·승점 17, KB손해보험(원정) 2승 7패·7위·승점 5."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 11:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -16341,7 +16341,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 1승 8패·7위·승점 4, 흥국생명(원정) 4승 5패·4위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 11:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-04 END */,
@@ -18106,7 +18106,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-05T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "State Farm Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -18171,6 +18171,83 @@ window.CLUTCH_DATA = {
               "text": "**애틀랜타 호크스**(홈) 13승 8패(홈 5승 4패, 최근 5경기 3승 2패, 2연패), **필라델피아 세븐티식서스**(원정) 18승 5패(원정 8승 2패, 최근 5경기 4승 1패, 2연승). 직전 경기(12.03) **필라델피아 세븐티식서스**는 덴버 너기츠에 119-103로 이겼고, Tyrese Maxey 26점·11리바운드·7어시스트, VJ Edgecombe 26점·3리바운드·4어시스트를 기록했습니다. 직전 경기(12.03) **애틀랜타 호크스**는 인디애나 페이서스에 119-127로 졌고, Jalen Johnson 26점·8리바운드·4어시스트, Dyson Daniels 16점·7리바운드·6어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 98,
+            "homeScore": 107,
+            "lines": {
+              "away": [
+                "28",
+                "31",
+                "23",
+                "16"
+              ],
+              "home": [
+                "28",
+                "23",
+                "26",
+                "30"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "LeBron James",
+                "team": "PHI",
+                "min": "36",
+                "pts": 28,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
+              },
+              {
+                "name": "Joel Embiid",
+                "team": "PHI",
+                "min": "35",
+                "pts": 24,
+                "reb": "7",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
+              },
+              {
+                "name": "Jalen Johnson",
+                "team": "ATL",
+                "min": "34",
+                "pts": 23,
+                "reb": "9",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png"
+              },
+              {
+                "name": "Nickeil Alexander-Walker",
+                "team": "ATL",
+                "min": "31",
+                "pts": 21,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png"
+              },
+              {
+                "name": "Aaron Wiggins",
+                "team": "ATL",
+                "min": "31",
+                "pts": 18,
+                "reb": "7",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397183.png"
+              },
+              {
+                "name": "Dyson Daniels",
+                "team": "ATL",
+                "min": "38",
+                "pts": 17,
+                "reb": "10",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -19011,7 +19088,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 4승 4패·5위·승점 12, OK저축은행(원정) 2승 6패·6위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 11:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19315,7 +19392,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 5패·6위·승점 8, 현대건설(원정) 3승 5패·5위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 11:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-05 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
