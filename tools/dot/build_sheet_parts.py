@@ -33,6 +33,7 @@ CONFIG = {
     'body_sheet': '/workspace/attachments/2026-12-05/IMG_2567-c6ed553ed0284649a93f9b69a666e242.jpg',
     'part_sheet': '/workspace/attachments/2026-12-05/IMG_2565-e4cb786541bb433da875b5093b7d940f.jpg',
     'bald': '/workspace/downloads/legend-bald-cell4-v2.png',
+    'bald_base': '/workspace/downloads/legend-bald-cell4.png',   # 후광이 약한 v1 — 얼굴 기준으로 쓴다
     'body': {
         'm': dict(x=(217, 333), ys=(178, 195, 245, 270, 313), yd=(20, 29, 40, 46, 60), dstx=(1, 31)),
         'f': dict(x=(478, 592), ys=(182, 197, 252, 280, 311), yd=(20, 29, 40, 46, 60), dstx=(2, 30)),
@@ -199,6 +200,7 @@ def main():
     sheet67 = load(CONFIG['body_sheet'])
     sheet65 = load(CONFIG['part_sheet'])
     bald = load(CONFIG['bald'])
+    bald_base = load(CONFIG['bald_base'])
 
     x0, x1 = CONFIG['body']['m']['x']
     pal = palette([sheet65[CONFIG['hair_row'][0]:CONFIG['face_row'][1], 141:1385],
@@ -207,8 +209,8 @@ def main():
     bodies = {g: body_sprite(c, sheet67, pal) for g, c in CONFIG['body'].items()}
 
     # 머리 기본형(대머리) — 편집본에서 후광을 빼고 피부색만 남긴다
-    bcx, bcy, bcw = cheek(bald)
-    base_head = despeckle(render_head(bald, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal))
+    bcx, bcy, bcw = cheek(bald_base)
+    base_head = despeckle(render_head(bald_base, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal))
 
     hairs, faces = {}, {}
     s = CONFIG['tile_scale']
