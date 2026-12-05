@@ -26,6 +26,9 @@ service cloud.firestore {
           (id == 'hair-pony'       && price == 6000) ||
           (id == 'hair-star'       && price == 20000) ||
           (id == 'hair-flame'      && price == 70000) ||
+          (id == 'hair-braid'      && price == 70000) ||
+          (id == 'hair-gold-wave'  && price == 70000) ||
+          (id == 'hair-shine'      && price == 70000) ||
           (id == 'face-cool'       && price == 500) ||
           (id == 'face-wink'       && price == 1000) ||
           (id == 'face-cat'        && price == 1500) ||

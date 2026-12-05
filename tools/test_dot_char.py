@@ -26,6 +26,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLOTS = ['bg', 'hair', 'face', 'body', 'shoes', 'hat', 'acc', 'back']
 TIERS = ['basic', 'normal', 'high', 'rare', 'legend']
 NONE_IDS = {'hat-none', 'acc-none', 'back-none'}
+# 시트 스프라이트(char-sprites.js)로 그리는 파츠 — 도트 행이 없다
+SPRITE_IDS = {'core', 'hair-short', 'hair-bald', 'hair-bob', 'hair-bun', 'hair-spike',
+              'hair-wave', 'hair-pony', 'hair-star', 'hair-flame', 'hair-braid',
+              'hair-gold-wave', 'hair-shine', 'face-smile', 'face-cool', 'face-wink',
+              'face-cat', 'face-star', 'face-gold', 'face-dragon'}
 PRICE_BAND = {          # 등급별 가격대(0원은 기본)
     'normal': (500, 1500),
     'high': (3000, 6000),
@@ -104,13 +109,17 @@ def main():
     ids = [pid for (pid, s, t, p) in parts]
     check(len(ids) == len(set(ids)), 'duplicate part id')
 
-    # 1) 파츠마다 도트 데이터가 있는지
+    # 1) 파츠마다 그림 데이터(도트 행 또는 시트 스프라이트)가 있는지
+    ctx.eval(open(os.path.join(ROOT, 'char-sprites.js'), encoding='utf-8').read())
+    n_spr = ctx.eval('Object.keys(window.VERSUS_CHAR_SPRITES||{}).length')
+    check(n_spr >= 20, 'sprite sheet missing: %s' % n_spr)
     for (pid, slot, tier, price) in parts:
         has = ctx.eval('!!window.VERSUS_CHAR_PARTS["%s"]' % pid)
         if pid in NONE_IDS:
             check(not has, 'none part should not draw: %s' % pid)
-        else:
-            check(has, 'missing dot data: %s (%s)' % (pid, slot))
+        elif not has:
+            # 시트 스프라이트로만 그리는 파츠(2026-12-05 헤어·표정)는 char-sprites.js 에 있다
+            check(pid in SPRITE_IDS, 'missing art data: %s (%s)' % (pid, slot))
 
     # 2) 슬롯별 조합을 모두 그려 본다(기본 + 파츠 하나씩, 남/여)
     base = {'bg': 'bg-mint', 'hair': 'hair-short', 'face': 'face-smile', 'body': 'body-tee',
@@ -135,10 +144,10 @@ def main():
                 continue
             count += 1
             check('shape-rendering="crispEdges"' in svg, 'no crispEdges: %s' % pid)
-            check('viewBox="0 0 16 32"' in svg, 'bad viewBox: %s' % pid)
-            check('<path' in svg and '<rect' not in svg, 'not path-based: %s' % pid)
+            check('viewBox="0 0 32 64"' in svg, 'bad viewBox: %s' % pid)
+            check('<path' in svg or '<image' in svg, 'no drawing in svg: %s' % pid)
             for (x, y, w, h) in re.findall(r'M(\d+) (\d+)h(\d+)v(\d+)', svg):
-                if int(x) + int(w) > 16 or int(y) + int(h) > 32:
+                if int(x) + int(w) > 32 or int(y) + int(h) > 64:
                     fails.append('out of grid %s: %s,%s %sx%s' % (pid, x, y, w, h))
                     break
             bad = [c for c in re.findall(r'fill="(#[0-9a-fA-F]{6})"', svg)
@@ -219,7 +228,7 @@ def main():
             if m:
                 x0, y0, vw, vh = [int(v) for v in m.groups()]
                 check(vw == vh, 'bust viewBox must be square: %s' % (m.group(0),))
-                check(x0 >= 0 and y0 >= 0 and x0 + vw <= 16 and y0 + vh <= 14,
+                check(x0 >= 0 and y0 >= 0 and x0 + vw <= 32 and y0 + vh <= 28,
                       'bust viewBox out of head area: %s' % (m.group(0),))
         else:
             check('width="%d"' % round(size * 0.5) in html, 'full width wrong at %d' % size)
@@ -229,7 +238,7 @@ def main():
               'body:"body-gold",shoes:"shoes-dragon",hat:"hat-dragoncrown",'
               'acc:"acc-sun",back:"back-dragon"}')
     svg = ctx.eval('window.VERSUS_CHAR.svg(%s, 220)' % legend)
-    check('viewBox="0 0 16 32"' in svg, 'legend svg broken')
+    check('viewBox="0 0 32 64"' in svg, 'legend svg broken')
     check(len(svg) < 60000, 'legend svg too heavy: %s bytes' % len(svg))
 
     if fails:

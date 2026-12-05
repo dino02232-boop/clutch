@@ -51,7 +51,11 @@
   /* ── 캐릭터 픽셀 크기 — 여기 한 곳만 바꾸면 전 화면이 따라온다 ─────────
      36×52 도트 세트가 오면 W/H 만 고치고 파츠 문자맵(행 문자열)을 같은 형식으로 넣는다.
      렌더러(svg/html)는 이 값으로 viewBox·가로/세로 비율을 계산하므로 화면 코드는 그대로. */
-  var CHAR = { W: 16, H: 32 };
+  var CHAR = { Sculpt: false, W: 32, H: 64 };
+  /* 벡터 파츠 데이터(char-parts.js)는 16×32 그대로다. 그리기 전에 가로·세로 2배로 늘려
+     캔버스(32×64)에 맞춘다 — 화면에 보이는 모양은 예전과 같고, 시트에서 잘라 온
+     비트맵 파츠만 1픽셀 단위의 세밀함을 얻는다. */
+  var DOT_SCALE = 2;
 
   /* ── 등급 ─────────────────────────────────────────────────
      기본(무료) · 일반 · 고급 · 희귀 · 전설. 카드 테두리·배경으로 구분한다. */
@@ -72,10 +76,55 @@
   var PAL = (typeof window !== 'undefined' && window.VERSUS_CHAR_PAL) || {};
 
   /* 성별에 맞는 행 데이터. 여자 전용이 없으면(f:"m") 남자 그림을 쓴다. */
+  var scaledRows = {};
   function partRows(id, g) {
     var e = PARTS_DOT[id];
     if (!e || !e.m) return null;
-    return (g === 'f' && e.f && e.f !== 'm') ? e.f : e.m;
+    var raw = (g === 'f' && e.f && e.f !== 'm') ? e.f : e.m;
+    if (DOT_SCALE === 1) return raw;
+    var k = id + '|' + g;
+    if (scaledRows[k]) return scaledRows[k];
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var y = raw[i][0], x0 = raw[i][1], str = raw[i][2], wide = '';
+      for (var j = 0; j < str.length; j++) wide += str.charAt(j) + str.charAt(j);
+      out.push([y * DOT_SCALE, x0 * DOT_SCALE, wide]);
+      out.push([y * DOT_SCALE + 1, x0 * DOT_SCALE, wide]);
+    }
+    scaledRows[k] = out;
+    return out;
+  }
+
+  /* ── 시트 스프라이트(char-sprites.js 가 생성) ───────────────
+     파츠 id → 스프라이트 이름. 스프라이트는 '캔버스 전체' PNG(32×64, 투명 배경)라
+     위치 보정이 필요 없다. 여기 없는 파츠는 예전처럼 벡터로 그린다. */
+  var SPRITES = (typeof window !== 'undefined' && window.VERSUS_CHAR_SPRITES) || {};
+  var SPRITE_OF = {
+    'head': { m: 'head-base', f: 'head-base' },
+    'hair-short': 'hair-01', 'hair-bald': 'head-base', 'hair-bob': 'hair-03',
+    'hair-bun': 'hair-02', 'hair-spike': 'hair-06', 'hair-wave': 'hair-04',
+    'hair-pony': 'hair-09', 'hair-star': 'hair-11',
+    'hair-flame': 'hair-12', 'hair-braid': 'hair-13', 'hair-gold-wave': 'hair-14',
+    'hair-shine': 'hair-15',
+    'face-smile': 'face-01', 'face-cool': 'face-02', 'face-wink': 'face-03',
+    'face-cat': 'face-06', 'face-star': 'face-09', 'face-gold': 'face-11',
+    'face-dragon': 'face-15'
+  };
+
+  function spriteOf(id, g) {
+    var m = SPRITE_OF[id];
+    if (!m) return '';
+    var name = (typeof m === 'string') ? m : (m[g] || m.m);
+    var uri = SPRITES[name];
+    if (!uri) return '';
+    return '<image x="0" y="0" width="' + CHAR.W + '" height="' + CHAR.H +
+      '" href="' + uri + '" class="char-spr" preserveAspectRatio="none"/>';
+  }
+
+  /* 파츠 한 칸 — 스프라이트가 있으면 그림, 없으면 벡터 */
+  function partMarkup(id, g) {
+    var sp = spriteOf(id, g);
+    return sp || pathsOf(partRows(id, g));
   }
 
   /* 행 데이터 → 색깔별 <path> 목록.
@@ -84,7 +133,7 @@
   function pathsOf(rows) {
     if (!rows) return [];
     var byRow = [], y;
-    for (y = 0; y < 32; y++) byRow[y] = null;
+    for (y = 0; y < CHAR.H; y++) byRow[y] = null;
     for (var i = 0; i < rows.length; i++) {
       var ry = rows[i][0], x0 = rows[i][1], str = rows[i][2];
       var list = byRow[ry] || (byRow[ry] = []);
@@ -98,7 +147,7 @@
     }
     // 세로 병합
     var live = [], boxes = [];
-    for (y = 0; y < 32; y++) {
+    for (y = 0; y < CHAR.H; y++) {
       var runs = byRow[y] || [], seen = [], next = [];
       for (var j = 0; j < runs.length; j++) {
         var r = runs[j], hit = -1;
@@ -165,25 +214,29 @@
     P('bg-sakura',   'bg',    '금빛 꽃잎',    'rare',   15000),
     P('bg-dragonfire', 'bg',  '흑룡 화염',    'legend', 80000),
 
-    /* 머리 */
+    /* 머리 — 그림은 제미나이 시트(IMG_2565)에서 잘라 왔다. id·등급·가격은 그대로 두고
+       이름만 그림에 맞췄다(전설 4종은 2026-12-05 추가: hair-flame 은 그대로 유지). */
     P('hair-short',  'hair',  '짧은 머리',   'basic',  0),
     P('hair-bald',   'hair',  '대머리',      'normal', 600),
-    P('hair-bob',    'hair',  '단발',        'normal', 800),
-    P('hair-bun',    'hair',  '똥머리',      'normal', 1200),
+    P('hair-bob',    'hair',  '흑발 단발',   'normal', 800),
+    P('hair-bun',    'hair',  '은발',        'normal', 1200),
     P('hair-spike',  'hair',  '삐죽 머리',   'normal', 1500),
-    P('hair-wave',   'hair',  '긴 웨이브',   'high',   4500),
-    P('hair-pony',   'hair',  '포니테일',    'high',   6000),
-    P('hair-star',   'hair',  '별빛 머리',   'rare',   20000),
+    P('hair-wave',   'hair',  '녹색 장발',   'high',   4500),
+    P('hair-pony',   'hair',  '붉은 땋은 머리', 'high', 6000),
+    P('hair-star',   'hair',  '불꽃 컬',     'rare',   20000),
     P('hair-flame',  'hair',  '불꽃 갈기',   'legend', 70000),
+    P('hair-braid',  'hair',  '금발 땋은 머리', 'legend', 70000),
+    P('hair-gold-wave', 'hair', '금발 웨이브', 'legend', 70000),
+    P('hair-shine',  'hair',  '빛나는 대머리', 'legend', 70000),
 
     /* 표정 */
     P('face-smile',  'face',  '미소',        'basic',  0),
     P('face-cool',   'face',  '무표정',      'normal', 500),
     P('face-wink',   'face',  '윙크',        'normal', 1000),
-    P('face-cat',    'face',  '고양이',      'normal', 1500),
-    P('face-star',   'face',  '별눈',        'high',   5000),
-    P('face-gold',   'face',  '금빛 눈',      'rare',   15000),
-    P('face-dragon', 'face',  '용의 눈',      'legend', 60000),
+    P('face-cat',    'face',  '수줍은 표정',  'normal', 1500),
+    P('face-star',   'face',  '화난 표정',   'high',   5000),
+    P('face-gold',   'face',  '노려보는 눈',  'rare',   15000),
+    P('face-dragon', 'face',  '불꽃 표정',   'legend', 60000),
 
     /* 옷 */
     P('body-tee',    'body',  '흰 민소매',    'basic', 0),
@@ -256,7 +309,9 @@
 
   /* 화면(viewBox) — 전신 16×32, 상반신은 머리·어깨를 정사각으로 자른다. */
   function viewBox(crop) {
-    return crop === 'bust' ? '2 2 12 12' : '0 0 ' + CHAR.W + ' ' + CHAR.H;
+    if (crop !== 'bust') return '0 0 ' + CHAR.W + ' ' + CHAR.H;
+    var bw = Math.round(CHAR.W * 0.75);
+    return Math.round(CHAR.W * 0.125) + ' ' + Math.round(CHAR.W * 0.125) + ' ' + bw + ' ' + bw;
   }
 
   /* 조립 — 같은 조합은 한 번만 만든다(게시판 목록 20개 아바타가 같은 기본 조합). */
@@ -270,14 +325,14 @@
     // 아래에서 위로: 배경 → 등 장식 → 맨몸 → 옷 → 신발 → 표정 → 헤어 → 모자 → 장신구
     // (plain: 배경 파츠는 16×32 네모 판이라 지도 위에서는 뺀다 — 캐릭터만 서 있게)
     var out = (plain ? '' : pathsOf(partRows(c.bg, g))) +
-      pathsOf(partRows(c.back, g)) +
-      pathsOf(partRows('core', g)) +
-      pathsOf(partRows(c.body, g)) +
-      pathsOf(partRows(c.shoes, g)) +
-      pathsOf(partRows(c.face, g)) +
-      pathsOf(partRows(c.hair, g)) +
-      pathsOf(partRows(c.hat, g)) +
-      pathsOf(partRows(c.acc, g));
+      partMarkup(c.back, g) +
+      partMarkup('core', g) +
+      partMarkup(c.body, g) +
+      partMarkup(c.shoes, g) +
+      partMarkup(c.face, g) +
+      partMarkup(c.hair, g) +
+      partMarkup(c.hat, g) +
+      partMarkup(c.acc, g);
     if (cacheN > 400) { cache = {}; cacheN = 0; }   // 오래 켜 둔 탭 대비 상한
     cache[key] = out;
     cacheN++;
