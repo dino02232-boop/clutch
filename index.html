@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="betting.css?v=20261205-train1">
 <link rel="stylesheet" href="messages.css?v=20261130-dmx1">
 <link rel="stylesheet" href="shop.css?v=20261205-tier2">
-<link rel="stylesheet" href="home.css?v=20261205-move1">
+<link rel="stylesheet" href="home.css?v=20261205-build1">
 </head>
 <body>
 <div class="page-shell home-page">
@@ -54,10 +54,13 @@
       <div class="lot-chip" id="lotChip">총 배당 <b>+0%</b></div>
       <div class="lot-board" id="lotBoard" role="button" tabindex="0" aria-label="경기 전광판 — 눌러서 요일별 일정 보기">
         <div class="lb-rows" id="lbRows"></div>
-        <span class="lb-hint">눌러서 전체 일정</span>
+        <span class="lb-hint">눌러서 경기 일정</span>
       </div>
       <p class="lot-loading" id="lotLoading">공터를 불러오는 중…</p>
     </div>
+
+    <!-- 건물 짓기(항상 보이는 버튼) ↔ 배치 중 막대 — home.js renderActions() 가 채운다 -->
+    <div class="lot-actions" id="lotActions"></div>
 
     <div class="lot-summary">
       <div class="ls-cell">
@@ -77,7 +80,7 @@
       <span class="ms-bar"><i id="msFill"></i></span>
       <b id="msPct">0%</b>
     </div>
-    <p class="lot-hint" id="lotHint">빈 땅이나 구역을 눌러 건물을 지어요</p>
+    <p class="lot-hint" id="lotHint">「건물 짓기」를 눌러 건물을 고른 뒤 원하는 칸에 놓아요</p>
   </section>
 
   <p class="home-banner" id="homeBanner" hidden></p>
@@ -91,11 +94,10 @@
 </div>
 
 <!-- 전광판 일정(요일 → 경기) -->
-<div class="home-sheet" id="sched" hidden>
-  <div class="hs-bg" data-sched-close></div>
-  <div class="hs-card" role="dialog" aria-modal="true" aria-label="경기 일정">
+<div class="home-sheet is-float" id="sched" hidden>
+  <div class="hs-card" role="dialog" aria-label="전광판 — 경기 일정">
     <div class="sched-head">
-      <h2>경기 일정</h2>
+      <h2>전광판 · 경기 일정</h2>
       <button type="button" class="sched-x" data-sched-close aria-label="닫기">×</button>
     </div>
     <div class="sched-days" id="schedDays" role="group" aria-label="요일 선택"></div>
@@ -159,14 +161,14 @@
 <script src="crown.js?v=20261203-crown1"></script>
 <script src="betting.js?v=20261205-train2"></script>
 <script src="char-parts.js?v=20261202-grades1"></script>
-<script src="char-sprites.js?v=20261205-nude"></script>
-<script src="shop-items.js?v=20261205-nude"></script>
+<script src="char-sprites.js?v=20261205-shoe1"></script>
+<script src="shop-items.js?v=20261205-shoe1"></script>
 <script src="charmodal.js?v=20261202-dotv8"></script>
 <script src="boardunread.js?v=20261205-home1"></script>
 <script src="messages.js?v=20261130-dmx2"></script>
 <script src="home-items.js?v=20261205-trophy1"></script>
 <script src="home-art.js?v=20261205-trophy1"></script>
-<script src="home.js?v=20261205-move1"></script>
+<script src="home.js?v=20261205-build1"></script>
 <script src="visits.js?v=20261120-visits4" defer></script>
 <script>
   /* 요일 칸 — 오늘부터 10일. 누르면 games.html?day=YYYY-MM-DD 로 그 날짜의 경기·배당을 연다. */
