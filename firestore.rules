@@ -13,12 +13,7 @@ service cloud.firestore {
        id·가격이 정확히 같아야 한다. 규칙은 서버에서 다시 검사하므로
        클라이언트가 가격을 낮춰 보내도 통과하지 않는다. */
     function paidPart(id, price) {
-      return           (id == 'bg-court'         && price == 1000) ||
-          (id == 'bg-night'         && price == 3000) ||
-          (id == 'bg-confetti'      && price == 4000) ||
-          (id == 'bg-sakura'        && price == 15000) ||
-          (id == 'bg-dragonfire'    && price == 80000) ||
-          (id == 'hair-braid-silver' && price == 800) ||
+      return           (id == 'hair-braid-silver' && price == 800) ||
           (id == 'hair-messy'       && price == 1200) ||
           (id == 'hair-green'       && price == 4500) ||
           (id == 'hair-green-bang'  && price == 5000) ||

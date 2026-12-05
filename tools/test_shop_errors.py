@@ -169,7 +169,7 @@ class ShopUnownedParts(unittest.TestCase):
     def test_saved_unowned_slot_falls_back_to_free_default(self):
         payload = self.out['savedOnlyPayload']
         self.assertEqual(payload['hair'], 'hair-short')       # 무료 기본값
-        self.assertEqual(payload['bg'], 'bg-mint')
+        self.assertEqual(payload['bg'], 'bg-none')      # 배경 슬롯은 2026-12-05 제거 — 저장 구조만 유지
         self.assertNotIn('gender', payload)                   # 남자는 8칸 그대로
 
     def test_message_names_the_part_and_the_saved_case(self):
@@ -212,11 +212,11 @@ class ShopUnownedParts(unittest.TestCase):
     def test_cause_payload_text_lists_eight_slots_in_order(self):
         self.assertEqual(
             self.out['payloadText'],
-            'bg=bg-sakura,hair=hair-messy,face=face-smirk,body=body-grey,'
+            'hair=hair-messy,face=face-smirk,body=body-grey,'
             'shoes=shoes-leather,hat=hat-cap,acc=acc-necklace,back=back-wings')
         # 여자 체형만 ,gender=f 가 따라붙는다(남자는 여덟 칸 그대로).
         self.assertTrue(self.out['payloadTextGender'].endswith(',' + 'gender=f'))
-        self.assertEqual(self.out['payloadTextGender'].count('='), 9)
+        self.assertEqual(self.out['payloadTextGender'].count('='), 8)
 
 
 if __name__ == '__main__':

@@ -37,7 +37,7 @@
      .norm(char)       빠진 칸을 기본값으로 채운 char
      .svg(char, size)  <svg …> 문자열 (size = 높이 px)
      .html(char, size, cls, opt)  감싼 span 문자열 (opt={crop:'bust'} 면 머리·어깨만,
-                                    opt={plain:true} 면 배경 파츠를 빼고 캐릭터만 — 지도 위 전신용)
+                                    opt 는 지금 crop 만 쓴다(배경 슬롯은 2026-12-05 제거))
    window.VERSUS_SHOP
      .DEFAULT_CHAR     기본 조합(저장 안 한 회원에게 보이는 캐릭터)
      .BOOST_MULT       배당 부스터 배율(2.0 — 합산 배당 두 배)
@@ -205,8 +205,11 @@
   }
 
   /* 슬롯 정의 — 저장·규칙의 칸 순서와 같다. */
+  /* 배경 슬롯은 2026-12-05 에 없앴다(사용자: "배경 탭은 다 없애버려. 너무 헷갈려").
+     저장값(char)에는 규칙(validChar)이 여덟 칸을 보므로 'bg' 키를 'bg-none' 으로만 남겨 두고
+     화면·상점·렌더 어디에도 쓰지 않는다. 읽을 때는 늘 무시하고 배경 없이 그린다. */
+  var BG_KEY = 'bg', BG_NONE = 'bg-none';
   var SLOTS = [
-    { key: 'bg',    name: '배경' },
     { key: 'hair',  name: '머리' },
     { key: 'face',  name: '표정' },
     { key: 'body',  name: '옷' },
@@ -226,7 +229,7 @@
   function genderOf(c) { return (c && c.gender === 'f') ? 'f' : 'm'; }
 
   var DEFAULT = {
-    bg: 'bg-mint', hair: 'hair-short', face: 'face-smile', body: 'body-linen',
+    hair: 'hair-short', face: 'face-smile', body: 'body-linen',
     shoes: 'shoes-brown', hat: 'hat-none', acc: 'acc-none', back: 'back-none'
   };
 
@@ -241,14 +244,6 @@
   }
 
   var PARTS = [
-    /* 배경 — 캐릭터 뒤 판(스프라이트 아님, 색 그라데이션) */
-    P('bg-mint',     'bg',    '민트',        'basic',  0),
-    P('bg-court',    'bg',    '코트',        'normal', 1000),
-    P('bg-night',    'bg',    '밤하늘',      'high',   3000),
-    P('bg-confetti', 'bg',    '축제',        'high',   4000),
-    P('bg-sakura',   'bg',    '금빛 꽃잎',    'rare',   15000),
-    P('bg-dragonfire', 'bg',  '흑룡 화염',    'legend', 80000),
-
     /* 머리 — 시트 헤어 15칸(전설 4번째는 사용자가 만든 빛나는 대머리) */
     P('hair-short',  'hair',  '짧은 머리',   'basic',  0),
     P('hair-braid-silver', 'hair', '은발 땋은 머리', 'normal', 800),
@@ -350,6 +345,7 @@
   function norm(char) {
     var c = char && typeof char === 'object' ? char : {};
     var out = {};
+    out[BG_KEY] = BG_NONE;      // 배경은 쓰지 않는다 — 저장 구조 호환용 빈 값
     SLOTS.forEach(function (s) {
       var id = c[s.key];
       var p = part(id);
@@ -369,18 +365,16 @@
 
   /* 조립 — 같은 조합은 한 번만 만든다(게시판 목록 20개 아바타가 같은 기본 조합). */
   var cache = {}, cacheN = 0;
-  function layer(c, crop, plain) {
+  function layer(c, crop) {
     var g = genderOf(c);
-    var key = c.bg + '|' + c.back + '|' + c.body + '|' + c.shoes + '|' +
-      c.face + '|' + c.hair + '|' + c.hat + '|' + c.acc + '|' + g + crop + (plain ? '|plain' : '');
+    var key = c.back + '|' + c.body + '|' + c.shoes + '|' +
+      c.face + '|' + c.hair + '|' + c.hat + '|' + c.acc + '|' + g + crop;
     var hit = cache[key];
     if (hit !== undefined) return hit;
     // 아래에서 위로: 배경 → 등 장식 → 맨몸 → 옷 → 신발 → 표정 → 헤어 → 모자 → 장신구
-    // (plain: 배경 파츠는 16×32 네모 판이라 지도 위에서는 뺀다 — 캐릭터만 서 있게)
     // 아래에서 위로: 배경 → 등 장식 → 몸(옷) → 신발 → 얼굴 → 머리 → 모자 → 장신구
     // 시트 얼굴은 머리 전체(표정 포함)라 머리카락보다 먼저 깔고, 머리카락이 그 위에 앉는다.
-    var out = (plain ? '' : pathsOf(partRows(c.bg, g))) +
-      partMarkup(c.back, g) +
+    var out = partMarkup(c.back, g) +
       partMarkup(c.body, g) +
       partMarkup(c.shoes, g) +
       partMarkup(c.face, g) +
@@ -401,7 +395,7 @@
     var w = bust ? h : Math.round(h * CHAR.W / CHAR.H);   // 세로 h 를 주면 가로는 비율로
     return '<svg class="char-svg" viewBox="' + viewBox(opt.crop) + '" width="' + w + '" height="' + h + '" ' +
       'shape-rendering="crispEdges" preserveAspectRatio="xMidYMid meet" role="img" aria-label="VERSUS 캐릭터" focusable="false">' +
-      layer(c, bust ? 'bust' : 'full', !!opt.plain) + '</svg>';
+      layer(c, bust ? 'bust' : 'full') + '</svg>';
   }
 
   function html(char, size, cls, opt) {

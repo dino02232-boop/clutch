@@ -23,7 +23,9 @@ import sys
 import quickjs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SLOTS = ['bg', 'hair', 'face', 'body', 'shoes', 'hat', 'acc', 'back']
+SLOTS = ['hair', 'face', 'body', 'shoes', 'hat', 'acc', 'back']
+# 저장값(char)은 규칙(validChar)이 여덟 칸을 보므로 'bg' 키가 남아 있다(2026-12-05 배경 슬롯 제거)
+CHAR_KEYS = ['bg'] + SLOTS
 TIERS = ['basic', 'normal', 'high', 'rare', 'legend']
 NONE_IDS = {'hat-none', 'acc-none', 'back-none'}
 # 시트 스프라이트(char-sprites.js)로 그리는 파츠 — 도트 행이 없다.
@@ -188,7 +190,7 @@ def main():
     #      보유한 파츠 조합인데도 저장이 permission-denied 로 막힌다(2026-12-03).
     body = valid_char_body()
     check(bool(body), 'rules: validChar() not found')
-    for s in SLOTS:
+    for s in CHAR_KEYS:
         check(re.search(r'c\.%s is string' % s, body),
               'rules: validChar does not check %s as string' % s)
         check(re.search(r'c\.%s\.size\(\) > 0' % s, body),
