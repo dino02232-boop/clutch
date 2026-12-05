@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T06:38:27+09:00",
+  updatedAt: "2026-12-06T07:37:23+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14845,7 +14845,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 06:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15197,7 +15197,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 06:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -23206,7 +23206,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 06:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23510,7 +23510,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 06:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -29530,6 +29530,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 나폴리가 9위(승점 19, 득실 +5)로 중위권, 레체가 15위(승점 10, 득실 -14)로 하위권입니다. 홈에서 나폴리는 3승 2무 1패, 원정에서 레체는 2승 1무 4패이고, 최근 5경기는 나폴리 1승 3무 1패, 레체 1무 4패입니다. 두 팀 평균 득점을 합치면 2.5골, 평균 실점은 3.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -29658,7 +29675,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 6명"
+                "injurySummary": "결장 6명",
+                "players": [
+                  {
+                    "name": "Wladimiro Falcone",
+                    "rating": 8.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jamil Siebert",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Willem Geubbels",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kialonda Gaspar",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssef Maleh",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lassana Coulibaly",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oumar Ngom",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonino Gallo",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Konan N’Dri",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ali Dembélé",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Corrie Ndaba",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sadik Fofana",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Medon Berisha",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joël Monteiro",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "NAP",
@@ -29785,7 +29888,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 5명 · 불확실 1명"
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Billy Gilmour",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amir Rrahmani",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Politano",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Noa Lang",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sam Beukema",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vanja Milinković-Savić",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rasmus Højlund",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Scott McTominay",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Costantino Favasuli",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giovanni Di Lorenzo",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mathías Olivera",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Neres",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Luca Marianucci",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Giovane Nascimento",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lorenzo Lucca",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Frank Anguissa",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -29830,6 +30031,69 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749778,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "나폴리 0-1 레체: 맥토미나이의 페널티킥 실패로 인해 비용이 많이 듭니다",
+              "description": "나폴리는 세리에 A의 부진한 레체에게 기습 패배를 당했고, 스콧 맥토미나이의 페널티킥 실축은 즉시 처벌됐다.",
+              "titleEn": "Napoli 0-1 Lecce: McTominay penalty miss proves costly",
+              "descriptionEn": "Napoli slipped to a surprise defeat to Serie A strugglers Lecce, with Scott McTominay's missed penalty instantly punished.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/h2ary7bz628h1w4gmpqe5qzed-napoli-0-1-lecce-mctominay-penalty-miss-proves-costly",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T21:48:50Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Wladimiro Falcone",
+              "teamEn": "Lecce",
+              "team": "레체",
+              "side": "away",
+              "rating": 8.9
+            },
+            "carry": {
+              "name": "Wladimiro Falcone",
+              "team": "레체",
+              "side": "away",
+              "tag": "up",
+              "line": "Wladimiro Falcone의 선방 4개(평점 8.9)로 무실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 8.9",
+                "선방 4",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 8.9,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 1,
+              "saves": 4,
+              "conceded": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Frank Anguissa",
+              "team": "나폴리",
+              "side": "home",
+              "tag": "down",
+              "line": "Frank Anguissa의 평점 5.9가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.9",
+                "슈팅 1",
+                "61분"
+              ],
+              "pos": "MF",
+              "rating": 5.9,
+              "min": 61,
+              "goals": 0,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -29915,6 +30179,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 바르셀로나가 1위(승점 42, 득실 +41)로 상위권, 셀타 비고가 15위(승점 13, 득실 -2)로 하위권입니다. 홈에서 바르셀로나는 7승 1패, 원정에서 셀타 비고는 4무 2패이고, 최근 5경기는 바르셀로나 5연승, 셀타 비고 1승 4패입니다. 두 팀 평균 득점을 합치면 4.8골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 4,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "1",
+                "3"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -30028,7 +30309,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Williot Swedberg",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Javi Rueda",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ilaix Moriba",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Couhaib Driouech",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Burcio",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Hugo Álvarez",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Iago Aspas",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sergio Carreira",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Durán",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Alonso",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrés Antañón",
+                    "rating": 5.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ionuț Radu",
+                    "rating": 5.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sebastián Cáceres",
+                    "rating": 5.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Rodríguez",
+                    "rating": 5.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Álvaro Núñez",
+                    "rating": 5.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Galán",
+                    "rating": 5.1,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "BAR",
@@ -30165,7 +30544,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 2월 말"
                   }
                 ],
-                "injurySummary": "결장 7명 · 불확실 1명"
+                "injurySummary": "결장 7명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Karim Adeyemi",
+                    "rating": 8.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Raphinha",
+                    "rating": 8.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Anthony Gordon",
+                    "rating": 8.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fermín López",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gavi",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joan García",
+                    "rating": 7.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodri",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "João Cancelo",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eric García",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pau Cubarsí",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jules Koundé",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gerard Martín",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pedri",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gabriel Jesus",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Olmo",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Brian Fariñas",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -30210,6 +30687,58 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868154,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Raphinha",
+              "teamEn": "Barcelona",
+              "team": "바르셀로나",
+              "side": "home",
+              "rating": 8.6
+            },
+            "carry": {
+              "name": "Raphinha",
+              "team": "바르셀로나",
+              "side": "home",
+              "tag": "up",
+              "line": "Raphinha의 멀티골(평점 8.6)에 힘입어 4-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 8.6",
+                "골 2",
+                "유효슈팅 2",
+                "34분"
+              ],
+              "pos": "FW",
+              "rating": 8.6,
+              "min": 34,
+              "goals": 2,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 2,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Ionuț Radu",
+              "team": "셀타 비고",
+              "side": "away",
+              "tag": "down",
+              "line": "Ionuț Radu의 선방 2개·4실점(평점 5.7)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 5.7",
+                "선방 2",
+                "실점 4",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.7,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 2,
+              "conceded": 4
+            }
           }
         },
         {
@@ -30295,6 +30824,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 브렌트퍼드가 8위(승점 21, 득실 +13)로 중위권, 맨체스터 시티가 2위(승점 26, 득실 +10)로 상위권입니다. 홈에서 브렌트퍼드는 4승 2무 1패, 원정에서 맨체스터 시티는 3승 1무 2패이고, 최근 5경기는 브렌트퍼드 3승 1무 1패, 맨체스터 시티 1승 3무 1패입니다. 두 팀 평균 득점을 합치면 3.9골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -30391,7 +30937,105 @@ window.CLUTCH_DATA = {
                 ],
                 "focus": "맨체스터 시티는 프리미어리그 2위(승점 26, 득실 +10)로 상위권이고, 선두 아스널과는 승점 4점 차입니다. 원정에서 3승 1무 2패를 기록 중이고, 최근 5경기는 1승 3무 1패입니다. FotMob 결장 명단에 올라온 선수가 없습니다.",
                 "injuryNote": "FotMob 결장 명단에 올라온 선수가 없습니다.",
-                "injuries": []
+                "injuries": [],
+                "players": [
+                  {
+                    "name": "Elliot Anderson",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Erling Haaland",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gianluigi Donnarumma",
+                    "rating": 7.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antoine Semenyo",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mateo Kovačić",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico O'Reilly",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Enzo Fernández",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rúben Dias",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matheus Nunes",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iliman Ndiaye",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Phil Foden",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marc Guéhi",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rayan Cherki",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ayyoub Bouaddi",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jérémy Doku",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Joško Gvardiol",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "BRE",
@@ -30514,7 +31158,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 초"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Caoimhín Kelleher",
+                    "rating": 7.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Igor Thiago",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kristoffer Ajer",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mikkel Damsgaard",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sepp van den Berg",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Keane Lewis-Potter",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vitaly Janelt",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Malick Diouf",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dango Ouattara",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mamadou Sangaré",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michael Kayode",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jaidon Anthony",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mathias Jensen",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kevin Schade",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Yehor Yarmoliuk",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -30559,6 +31295,47 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795547,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "브렌트포드 1-1 맨체스터 시티: 후반 티아고 골로 마레스카의 부하들을 거부",
+              "description": "맨체스터 시티는 토요일 브렌트포드와의 프리미어 리그 4경기에서 세 번째 무승부를 기록하면서 후반 동점골을 허용했습니다.",
+              "titleEn": "Brentford 1-1 Manchester City: Late Thiago goal denies Maresca's men",
+              "descriptionEn": "Manchester City conceded a late equaliser against Brentford on Saturday, as they played out their third draw in four Premier League games.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/tnaxbjbngno01t0imgi7cybby-brentford-1-1-manchester-city-late-thiago-goal-denies-marescas-men",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T22:20:43Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Caoimhín Kelleher",
+              "teamEn": "Brentford",
+              "team": "브렌트퍼드",
+              "side": "home",
+              "rating": 7.9
+            },
+            "carry": {
+              "name": "Caoimhín Kelleher",
+              "team": "브렌트퍼드",
+              "side": "home",
+              "tag": "top",
+              "line": "Caoimhín Kelleher의 평점 7.9가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 7.9",
+                "선방 6",
+                "실점 1",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 7.9,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 6,
+              "conceded": 1
+            }
           }
         },
         {

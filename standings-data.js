@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T04:46:32+09:00
+   생성 시각(기준): 2026-12-06T07:37:23+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T04:46:32+09:00",
+  "updated": "2026-12-06T07:37:23+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -45,11 +45,11 @@ window.CLUTCH_STANDINGS = {
               "team": "맨체스터 시티",
               "abbr": "MNC",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-              "played": 13,
+              "played": 14,
               "win": 8,
-              "draw": 2,
+              "draw": 3,
               "loss": 3,
-              "points": 26,
+              "points": 27,
               "diff": 10,
               "pct": null,
               "gb": null,
@@ -118,6 +118,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "team": "브렌트퍼드",
+              "abbr": "BRE",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+              "played": 14,
+              "win": 5,
+              "draw": 7,
+              "loss": 2,
+              "points": 22,
+              "diff": 13,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 7,
               "team": "첼시",
               "abbr": "CHE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
@@ -132,7 +147,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 7,
+              "rank": 8,
               "team": "본머스",
               "abbr": "BOU",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
@@ -142,21 +157,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 4,
               "points": 22,
               "diff": 3,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 8,
-              "team": "브렌트퍼드",
-              "abbr": "BRE",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-              "played": 13,
-              "win": 5,
-              "draw": 6,
-              "loss": 2,
-              "points": 21,
-              "diff": 13,
               "pct": null,
               "gb": null,
               "zone": null
@@ -831,12 +831,12 @@ window.CLUTCH_STANDINGS = {
               "team": "바르셀로나",
               "abbr": "BAR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-              "played": 15,
-              "win": 14,
+              "played": 16,
+              "win": 15,
               "draw": 0,
               "loss": 1,
-              "points": 42,
-              "diff": 41,
+              "points": 45,
+              "diff": 44,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1073,12 +1073,12 @@ window.CLUTCH_STANDINGS = {
               "team": "셀타 비고",
               "abbr": "CEL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-              "played": 14,
+              "played": 15,
               "win": 2,
               "draw": 7,
-              "loss": 5,
+              "loss": 6,
               "points": 13,
-              "diff": -2,
+              "diff": -5,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2579,12 +2579,12 @@ window.CLUTCH_STANDINGS = {
               "team": "나폴리",
               "abbr": "NAP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-              "played": 13,
+              "played": 14,
               "win": 5,
               "draw": 4,
-              "loss": 4,
+              "loss": 5,
               "points": 19,
-              "diff": 5,
+              "diff": 4,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2669,12 +2669,12 @@ window.CLUTCH_STANDINGS = {
               "team": "레체",
               "abbr": "LEC",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
-              "played": 13,
-              "win": 3,
+              "played": 14,
+              "win": 4,
               "draw": 1,
               "loss": 9,
-              "points": 10,
-              "diff": -14,
+              "points": 13,
+              "diff": -13,
               "pct": null,
               "gb": null,
               "zone": null
