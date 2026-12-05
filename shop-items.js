@@ -380,7 +380,11 @@
     // 아래에서 위로: 배경 → 등 장식 → 맨몸 → 옷 → 신발 → 표정 → 헤어 → 모자 → 장신구
     // 아래에서 위로: 배경 → 등 장식 → 몸(옷) → 신발 → 얼굴 → 머리 → 모자 → 장신구
     // 시트 얼굴은 머리 전체(표정 포함)라 머리카락보다 먼저 깔고, 머리카락이 그 위에 앉는다.
+    // 맨몸(속옷)은 옷을 입어도 늘 아래에 깔아 둔다 — 옷 스프라이트는 바지 끝(59행)까지만
+    // 덮으므로, 이게 없으면 '옷 + 맨발'에서 발이 사라진다(2026-12-05).
+    var base = (c.body === 'body-none') ? '' : partMarkup('body-none', g);
     var out = partMarkup(c.back, g) +
+      base +
       partMarkup(c.body, g) +
       partMarkup(c.shoes, g) +
       partMarkup(c.face, g) +
