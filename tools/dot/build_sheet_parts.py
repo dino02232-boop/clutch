@@ -185,6 +185,15 @@ def despeckle(arr):
     return a
 
 
+def fit_rows(arr, top=0):
+    """스프라이트를 위/아래로만 옮겨 머리 꼭대기를 top 행에 맞춘다(대머리 원본은
+    턱·볼 기준 자동 정렬이 어긋나 얼굴이 화면 밖으로 밀린다)."""
+    ys = np.where(arr[:, :, 3].any(axis=1))[0]
+    if len(ys) == 0:
+        return arr
+    return np.roll(arr, top - int(ys.min()), axis=0)
+
+
 def render(canvas, hair, face):
     out = canvas.copy()
     for layer in (hair, face):
@@ -210,7 +219,7 @@ def main():
 
     # 머리 기본형(대머리) — 편집본에서 후광을 빼고 피부색만 남긴다
     bcx, bcy, bcw = cheek(bald_base)
-    base_head = despeckle(render_head(bald_base, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal))
+    base_head = fit_rows(despeckle(render_head(bald_base, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal)), 0)
 
     hairs, faces = {}, {}
     s = CONFIG['tile_scale']
@@ -244,7 +253,8 @@ def main():
     # 전설 4번째 칸 = 사용자가 만든 빛나는 대머리(후광 포함)
     # 전설 4번째(빛나는 대머리) — 후광은 살리되 얼굴은 기본 머리의 얼굴을 쓴다.
     #   후광이 얼굴까지 덮으면 32px 에서 눈·입이 날아가 '얼굴 없는 대머리'가 된다.
-    shine = despeckle(render_head(bald, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal))
+    s2x, s2y, s2w = cheek(bald)
+    shine = fit_rows(despeckle(render_head(bald, s2x, s2y, CONFIG['face_w'] / s2w * (CONFIG['tile_scale'] / 0.5), pal)), 0)
     _x0, _y0, _x1, _y1 = CONFIG['face_patch']
     shine[_y0:_y1, _x0:_x1] = base_head[_y0:_y1, _x0:_x1]
     hairs[15] = shine
