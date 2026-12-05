@@ -240,7 +240,12 @@ def main():
         faces[i + 1] = patch
 
     # 전설 4번째 칸 = 사용자가 만든 빛나는 대머리(후광 포함)
-    hairs[15] = despeckle(render_head(bald, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal))
+    # 전설 4번째(빛나는 대머리) — 후광은 살리되 얼굴은 기본 머리의 얼굴을 쓴다.
+    #   후광이 얼굴까지 덮으면 32px 에서 눈·입이 날아가 '얼굴 없는 대머리'가 된다.
+    shine = despeckle(render_head(bald, bcx, bcy, CONFIG['face_w'] / bcw * (CONFIG['tile_scale'] / 0.5), pal))
+    _x0, _y0, _x1, _y1 = CONFIG['face_patch']
+    shine[_y0:_y1, _x0:_x1] = base_head[_y0:_y1, _x0:_x1]
+    hairs[15] = shine
 
     if preview:
         sheet = Image.new('RGBA', (W * 12 * 6, H * 12 * 4), (238, 238, 244, 255))
