@@ -250,6 +250,13 @@ def head_sprite(sub, mask, pal, bg, face_w=None):
     return render_aligned(sub, mask, pal, sc, (ax, ay), (16, CONFIG['cheek_row']), bg)
 
 
+def nude_body_mask(img):
+    h, w = img.shape[:2]
+    bg = np.median(np.concatenate([img[0:6, 0:6].reshape(-1, 3), img[0:6, -6:].reshape(-1, 3),
+                                   img[-6:, 0:6].reshape(-1, 3)]), axis=0)
+    return np.abs(img - bg).max(axis=2) >= 22
+
+
 def nude_body(img, pal, top, bottom, yneck=0):
     """기본 몸(속옷) 그림 — 베이지 바탕을 빼고 목~발바닥을 캔버스에 맞춘다."""
     h, w = img.shape[:2]
@@ -345,9 +352,11 @@ def main():
 
     # 기본 몸(속옷) — images 로 뽑은 남/여. 목(가장 좁은 행) 아래를 63행 발바닥에 맞춘다.
     bodies = {}
-    for g, path in (('m', CONFIG['nude_m']), ('f', CONFIG['nude_f'])):
-        img = load(path)
-        bodies[g] = despeckle(nude_body(img, pal, CONFIG['body_top'], CONFIG['body_bottom'],
+    nude_imgs = {g: load(p) for g, p in (('m', CONFIG['nude_m']), ('f', CONFIG['nude_f']))}
+    # 기본 몸은 자기 그림에서만 팔레트를 뽑는다 — 시트 팔레트를 섞으면 피부에 어두운 잡티가 낀다
+    pal_nude = build_palette([img[nude_body_mask(img)].reshape(-1, 3) for img in nude_imgs.values()], 28)
+    for g, img in nude_imgs.items():
+        bodies[g] = despeckle(nude_body(img, pal_nude, CONFIG['body_top'], CONFIG['body_bottom'],
                                         CONFIG['nude_neck'][g]))
 
     # 얼굴 = 머리(표정 칸 그대로). 머리카락은 그 위에 얹는다.
