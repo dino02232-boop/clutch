@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-05T18:21:42+09:00
+   생성 시각(기준): 2026-12-05T21:20:16+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-05T18:21:42+09:00",
+  "updated": "2026-12-05T21:20:16+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 31.0,
-              "display": "31.0점",
-              "played": 21
+              "value": 31.40909,
+              "display": "31.4점",
+              "played": 22
             },
             {
               "rank": 4,
@@ -6108,14 +6108,14 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "name": "Tyrese Maxey",
-              "id": "4431678",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
-              "team": "필라델피아 세븐티식서스",
-              "teamAbbr": "PHI",
-              "value": 25.136364,
-              "display": "25.1점",
-              "played": 22
+              "name": "Cooper Flagg",
+              "id": "5041939",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
+              "team": "댈러스 매버릭스",
+              "teamAbbr": "DAL",
+              "value": 25.238094,
+              "display": "25.2점",
+              "played": 21
             },
             {
               "rank": 10,
@@ -6152,22 +6152,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 13,
+              "name": "Tyrese Maxey",
+              "id": "4431678",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
+              "team": "필라델피아 세븐티식서스",
+              "teamAbbr": "PHI",
+              "value": 24.695652,
+              "display": "24.7점",
+              "played": 23
+            },
+            {
+              "rank": 14,
               "name": "Franz Wagner",
               "id": "4566434",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
               "team": "올랜도 매직",
               "teamAbbr": "ORL",
-              "value": 24.6,
-              "display": "24.6점",
-              "played": 20
-            },
-            {
-              "rank": 14,
-              "name": "Cooper Flagg",
-              "id": "5041939",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
-              "team": "댈러스 매버릭스",
-              "teamAbbr": "DAL",
               "value": 24.6,
               "display": "24.6점",
               "played": 20
