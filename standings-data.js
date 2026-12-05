@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T02:39:21+09:00
+   생성 시각(기준): 2026-12-06T03:40:00+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T02:39:21+09:00",
+  "updated": "2026-12-06T03:40:00+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -241,12 +241,12 @@ window.CLUTCH_STANDINGS = {
               "team": "코번트리 시티",
               "abbr": "COV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-              "played": 13,
+              "played": 14,
               "win": 5,
               "draw": 0,
-              "loss": 8,
+              "loss": 9,
               "points": 15,
-              "diff": -9,
+              "diff": -11,
               "pct": null,
               "gb": null,
               "zone": null
@@ -298,14 +298,14 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 18,
-              "team": "선덜랜드",
-              "abbr": "SUN",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-              "played": 13,
+              "team": "맨체스터 유나이티드",
+              "abbr": "MAN",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+              "played": 14,
               "win": 2,
-              "draw": 3,
-              "loss": 8,
-              "points": 9,
+              "draw": 5,
+              "loss": 7,
+              "points": 11,
               "diff": -12,
               "pct": null,
               "gb": null,
@@ -317,15 +317,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 19,
-              "team": "맨체스터 유나이티드",
-              "abbr": "MAN",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+              "team": "선덜랜드",
+              "abbr": "SUN",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
               "played": 13,
-              "win": 1,
-              "draw": 5,
-              "loss": 7,
-              "points": 8,
-              "diff": -14,
+              "win": 2,
+              "draw": 3,
+              "loss": 8,
+              "points": 9,
+              "diff": -12,
               "pct": null,
               "gb": null,
               "zone": {

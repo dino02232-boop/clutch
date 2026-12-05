@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T02:39:21+09:00",
+  updatedAt: "2026-12-06T03:40:00+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -19219,7 +19219,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 02:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 03:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19571,7 +19571,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 02:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 03:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -27587,7 +27587,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 02:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 03:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -27891,7 +27891,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 02:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 03:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -27980,6 +27980,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 맨체스터 유나이티드가 19위(승점 8, 득실 -14)로 하위권, 코번트리 시티가 14위(승점 15, 득실 -9)로 중위권입니다. 홈에서 맨체스터 유나이티드는 1승 2무 3패, 원정에서 코번트리 시티는 1승 5패이고, 최근 5경기는 맨체스터 유나이티드 2무 3패, 코번트리 시티 3승 2패입니다. 두 팀 평균 득점을 합치면 2.4골, 평균 실점은 4.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "3",
+                "0"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -28107,7 +28124,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 5명 · 불확실 1명"
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Jack Rudoni",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tatsuhiro Sakamoto",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carl Rushworth",
+                    "rating": 6.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Stephen Mfuni",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matt Grimes",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bobby Thomas",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gustavo Hamer",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Victor Torp",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yann Gboho",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Brandon Thomas-Asante",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ethan Pinnock",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jay Dasilva",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ephron Mason-Clark",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sidiki Cherif",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Milan van Ewijk",
+                    "rating": 5.6,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "MAN",
@@ -28233,7 +28342,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 4명 · 불확실 2명"
+                "injurySummary": "결장 4명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Bruno Fernandes",
+                    "rating": 9.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matheus Cunha",
+                    "rating": 8.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diogo Dalot",
+                    "rating": 8.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrey Santos",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Senne Lammens",
+                    "rating": 8.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mason Mount",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Harry Maguire",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youri Tielemans",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bryan Mbeumo",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matthijs de Ligt",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Luke Shaw",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Patrick Dorgu",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ayden Heaven",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Noussair Mazraoui",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Joshua Zirkzee",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -28247,7 +28448,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Bryan_Mbeumo_00-02-31.18.png/120px-Bryan_Mbeumo_00-02-31.18.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 4"
-                    ]
+                    ],
+                    "rating": 7.2
                   },
                   {
                     "name": "Matheus Cunha",
@@ -28255,7 +28457,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_%28cropped%29.jpg/120px-Matheus_Cunha_Brazil_V_Morocco_13_June_2026-178_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 8.8
                   }
                 ]
               },
@@ -28270,7 +28473,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 3",
                       "도움 3"
-                    ]
+                    ],
+                    "rating": 7.7
                   }
                 ]
               }
@@ -28299,6 +28503,60 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795551,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Bruno Fernandes",
+              "teamEn": "Manchester United",
+              "team": "맨체스터 유나이티드",
+              "side": "home",
+              "rating": 9.6
+            },
+            "carry": {
+              "name": "Bruno Fernandes",
+              "team": "맨체스터 유나이티드",
+              "side": "home",
+              "tag": "up",
+              "line": "Bruno Fernandes의 골과 도움 하나씩(평점 9.6)으로 3-1 승리에 힘을 보탰습니다.",
+              "facts": [
+                "평점 9.6",
+                "골 1",
+                "도움 2",
+                "유효슈팅 3",
+                "기회창출 8",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 9.6,
+              "min": 90,
+              "goals": 1,
+              "assists": 2,
+              "shots": 5,
+              "shotsOnTarget": 3,
+              "chancesCreated": 8,
+              "mvp": true
+            },
+            "low": {
+              "name": "Milan van Ewijk",
+              "team": "코번트리 시티",
+              "side": "away",
+              "tag": "down",
+              "line": "Milan van Ewijk의 평점 5.6이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.6",
+                "슈팅 1",
+                "62분"
+              ],
+              "pos": "DF",
+              "rating": 5.6,
+              "min": 62,
+              "goals": 0,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -28913,6 +29171,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "애스턴 빌라 3-3 크리스털 팰리스 : Mbaye는 마지막 헐떡임 이퀄라이저로 방문객의 마음을 아프게합니다.",
+              "description": "이브라힘 음바예는 토요일 빌라 파크에서 크리스탈 팰리스를 상대로 놀라운 역전승을 거두며 아스톤 빌라의 영웅이었습니다.",
+              "titleEn": "Aston Villa 3-3 Crystal Palace: Mbaye breaks visitors' hearts with last-gasp equaliser",
+              "descriptionEn": "Ibrahim Mbaye was Aston Villa's hero as he inspired a sensational comeback against Crystal Palace at Villa Park on Saturday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/rh5ah7ccvdk31a9zusd86lxmv-aston-villa-3-3-crystal-palace-mbaye-breaks-visitors-hearts-last-gasp-equaliser",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T17:38:03Z"
+            },
             "playerOfTheMatch": {
               "name": "Jean-Philippe Mateta",
               "teamEn": "Crystal Palace",
@@ -29559,6 +29828,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "본머스 0-2 헐 시티 : Gourna-Douath와 Belloumi 스냅 호스트의 무패 행진",
+              "description": "본머스의 프리미어리그 7경기 무패행진은 헐 시티의 임상적 활약에 이어 토요일 실망스럽게 끝났습니다.",
+              "titleEn": "Bournemouth 0-2 Hull City: Gourna-Douath and Belloumi snap hosts' unbeaten run",
+              "descriptionEn": "Bournemouth’s seven-game Premier League unbeaten run comes to a disappointing end on Saturday following Hull City's clinical display.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/10z99l42sskli1rmmu8bsu7uaq-bournemouth-0-2-hull-city-gourna-douath-belloumi-snap-hosts-unbeaten-run",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T17:50:02Z"
+            },
             "playerOfTheMatch": {
               "name": "Konstantinos Tzolakis",
               "teamEn": "Hull City",
@@ -30199,6 +30479,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "리즈 유나이티드 2-1 입스위치 타운: Elland Road의 고인이 된 영웅 Calvert-Lewin",
+              "description": "리즈 유나이티드는 도미닉 칼버트-르윈의 후반 헤딩골로 입스위치 타운을 상대로 2-1 승리를 거두며 프리미어리그 5위로 올라섰다.",
+              "titleEn": "Leeds United 2-1 Ipswich Town: Calvert-Lewin the late hero at Elland Road",
+              "descriptionEn": "Leeds United moved up to fifth in the Premier League after Dominic Calvert-Lewin's late header sealed a 2-1 victory over Ipswich Town.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/vet2oswafo001ugutvjeu8s8c-leeds-united-2-1-ipswich-town-calvert-lewin-late-hero-at-elland-road",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-05T17:39:46Z"
+            },
             "playerOfTheMatch": {
               "name": "Dominic Calvert-Lewin",
               "teamEn": "Leeds United",
