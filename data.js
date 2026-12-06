@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T00:37:09+09:00",
+  updatedAt: "2026-12-07T01:37:27+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23407,7 +23407,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 00:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 01:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23762,7 +23762,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 00:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 01:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -32970,6 +32970,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 라치오가 1위(승점 35, 득실 +20)로 상위권, 아탈란타가 10위(승점 18, 득실 -2)로 중위권입니다. 홈에서 라치오는 5승 1무, 원정에서 아탈란타는 2승 1무 3패이고, 최근 5경기는 라치오 4승 1무, 아탈란타 3승 2무입니다. 두 팀 평균 득점을 합치면 4.1골, 평균 실점은 2.7골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -33087,7 +33104,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Nikola Krstović",
+                    "rating": 8.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Franck Kessié",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Raoul Bellanova",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giorgio Scalvini",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marco Sportiello",
+                    "rating": 7.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Davide Zappacosta",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eljif Elmas",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Pašalić",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicola Zalewski",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Charles De Ketelaere",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thomas Kristensen",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonathan Rowe",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Éderson",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "LAZ",
@@ -33205,7 +33302,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Mattia Zaccagni",
+                    "rating": 8.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Christos Mandas",
+                    "rating": 8.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Romano Floriani",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oliver Provstgaard",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tijjani Noslin",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alfonso Pedraza",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gustav Isaksen",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Reda Belahyane",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Davide Frattesi",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Danilho Doekhi",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fisayo Dele-Bashiru",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrea Pinamonti",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Diogo Leite",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nicolò Rovella",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Matteo Cancellieri",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -33219,7 +33408,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F323113.png&w=120&h=120&scale=crop",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 7.6
                   },
                   {
                     "name": "Mattia Zaccagni",
@@ -33227,7 +33417,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Mattia_Zaccagni_2021.jpg/120px-Mattia_Zaccagni_2021.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 7"
-                    ]
+                    ],
+                    "rating": 8.4
                   }
                 ]
               },
@@ -33241,7 +33432,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Nikola_Krstovi%C4%87_%28cropped%29.jpg/120px-Nikola_Krstovi%C4%87_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 8"
-                    ]
+                    ],
+                    "rating": 8.5
                   },
                   {
                     "name": "Nicola Zalewski",
@@ -33249,7 +33441,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg/120px-FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 7"
-                    ]
+                    ],
+                    "rating": 6.9
                   }
                 ]
               }
@@ -33296,6 +33489,38 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749776,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Nikola Krstović",
+              "teamEn": "Atalanta",
+              "team": "아탈란타",
+              "side": "away",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Nikola Krstović",
+              "team": "아탈란타",
+              "side": "away",
+              "tag": "top",
+              "line": "Nikola Krstović의 평점 8.5가 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 2",
+                "기회창출 2",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 8.5,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 2,
+              "chancesCreated": 2
+            }
           }
         },
         {
@@ -33381,6 +33606,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 에버턴이 13위(승점 17, 득실 -3)로 중위권, 풀럼이 16위(승점 12, 득실 -3)로 하위권입니다. 홈에서 에버턴은 3승 2무 1패, 원정에서 풀럼은 1승 4무 2패이고, 최근 5경기는 에버턴 2승 1무 2패, 풀럼 4무 1패입니다. 두 팀 평균 득점을 합치면 2.1골, 평균 실점은 2.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -33498,7 +33740,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Kenny Tete",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Shea Charles",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kevin",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Rodrigo Muniz",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bernd Leno",
+                    "rating": 7.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Larsson",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sander Berge",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Iwobi",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Antonee Robinson",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "César Palacios",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Calvin Bassey",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Affengruber",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Timothy Castagne",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tom Cairney",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ryan Sessegnon",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joshua King",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "EVE",
@@ -33606,7 +33946,75 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Kiernan Dewsbury-Hall",
+                    "rating": 8.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jack Grealish",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Garner",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thierno Barry",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tyler Dibling",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hayden Hackney",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Merlin Röhl",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jarrad Branthwaite",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jordan Pickford",
+                    "rating": 6.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vitaliy Mykolenko",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michael Keane",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -33621,7 +34029,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 6",
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 7.3
                   }
                 ]
               },
@@ -33635,7 +34044,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Rodrigo_Muniz_with_a_fan_%28cropped%29.jpg/120px-Rodrigo_Muniz_with_a_fan_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 4"
-                    ]
+                    ],
+                    "rating": 7.4
                   },
                   {
                     "name": "Josh King",
@@ -33643,7 +34053,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Josh_King_01112025_%281%29.jpg/120px-Josh_King_01112025_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 1"
-                    ]
+                    ],
+                    "rating": 6.1
                   }
                 ]
               }
@@ -33690,6 +34101,49 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795549,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "에버턴 2-2 풀럼 : Tete의 늦은 헤딩으로 Moyes의 부하들이 좌절감을 느꼈습니다.",
+              "description": "풀럼은 일요일 에버턴과의 무승부를 위해 후반전을 벌였음에도 불구하고 초조하게 프리미어리그 강등권에 가까워졌습니다.",
+              "titleEn": "Everton 2-2 Fulham: Tete's late header frustrates Moyes' men",
+              "descriptionEn": "Fulham are nervously close to the Premier League's relegation zone, despite staging a late fightback to draw with Everton on Sunday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/2y71liacntb21fybjzasng18s-everton-2-2-fulham-tetes-late-header-frustrates-moyes-men",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-06T16:22:31Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Kiernan Dewsbury-Hall",
+              "teamEn": "Everton",
+              "team": "에버턴",
+              "side": "home",
+              "rating": 8.7
+            },
+            "carry": {
+              "name": "Kiernan Dewsbury-Hall",
+              "team": "에버턴",
+              "side": "home",
+              "tag": "top",
+              "line": "Kiernan Dewsbury-Hall의 평점 8.7이 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
+              "facts": [
+                "평점 8.7",
+                "골 1",
+                "유효슈팅 4",
+                "기회창출 3",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.7,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 4,
+              "shotsOnTarget": 4,
+              "chancesCreated": 3
+            }
           }
         },
         {
@@ -33775,6 +34229,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 뉴캐슬 유나이티드가 11위(승점 19, 득실 -1)로 중위권, 선덜랜드가 19위(승점 9, 득실 -12)로 하위권입니다. 홈에서 뉴캐슬 유나이티드는 2승 3무 2패, 원정에서 선덜랜드는 2무 5패이고, 최근 5경기는 뉴캐슬 유나이티드 2승 2무 1패, 선덜랜드 1승 2무 2패입니다. 두 팀 평균 득점을 합치면 2.1골, 평균 실점은 3.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -33912,7 +34383,81 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 7명 · 불확실 1명"
+                "injurySummary": "결장 7명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Robin Roefs",
+                    "rating": 8.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Trai Hume",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nordi Mukiele",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kevin Danso",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chris Rigg",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luke O'Nien",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Noah Sadiki",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Reinildo",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Wilson Isidor",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chemsdine Talbi",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jules Ahoka",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nilson Angulo",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "NEW",
@@ -34023,7 +34568,105 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 1명 · 불확실 2명"
+                "injurySummary": "결장 1명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Lewis Miley",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daniel Burn",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Malick Thiaw",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewis Hall",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anthony Elanga",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joseph Willock",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Harvey Barnes",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jacob Ramsey",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lukás Hornícek",
+                    "rating": 6.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joelinton",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jacob Murphy",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Matias Fernandez-Pardo",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "William Osula",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Valentino Livramento",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico González",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Amar Dedić",
+                    "rating": 4.6,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -34038,7 +34681,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 6",
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 6.7
                   }
                 ]
               },
@@ -34100,6 +34744,68 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795552,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "뉴캐슬 유나이티드 0-1 선더랜드: 혼란스러운 타인-웨어 더비에서 데딕 레드카드에 이어 결정적인 흄 페널티킥",
+              "description": "교체 투입된 아마르 데딕은 페널티킥을 허용했고 뉴캐슬 유나이티드가 선더랜드와의 경기를 잊을 수 있는 하루가 더 남았기 때문에 하프타임 전에 퇴장당했습니다.",
+              "titleEn": "​Newcastle United 0-1 Sunderland: Hume penalty decisive following Dedic red card in chaotic Tyne-Wear derby",
+              "descriptionEn": "Substitute Amar Dedic conceded a penalty and was sent off before half-time as Newcastle United had another day to forget against Sunderland.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/q6ad0fq5mgpz1f1zxoe3rw4mw-newcastle-united-0-1-sunderland-hume-penalty-decisive-following-dedic-red-card-chaotic-tyne-wear-derby",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-06T16:27:32Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Robin Roefs",
+              "teamEn": "Sunderland",
+              "team": "선덜랜드",
+              "side": "away",
+              "rating": 8.6
+            },
+            "carry": {
+              "name": "Robin Roefs",
+              "team": "선덜랜드",
+              "side": "away",
+              "tag": "up",
+              "line": "Robin Roefs의 선방 4개(평점 8.6)로 무실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 8.6",
+                "선방 4",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 8.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 4,
+              "conceded": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "William Osula",
+              "team": "뉴캐슬 유나이티드",
+              "side": "home",
+              "tag": "down",
+              "line": "William Osula의 평점 6.2가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 6.2",
+                "슈팅 1",
+                "80분"
+              ],
+              "pos": "FW",
+              "rating": 6.2,
+              "min": 80,
+              "goals": 0,
+              "assists": 0,
+              "shots": 1,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -34185,6 +34891,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 샬케 04가 16위(승점 7, 득실 -13)로 하위권, 도르트문트가 4위(승점 24, 득실 +9)로 상위권입니다. 홈에서 샬케 04는 3무 2패, 원정에서 도르트문트는 3승 2무이고, 최근 5경기는 샬케 04 1무 4패, 도르트문트 2승 1무 2패입니다. 두 팀 평균 득점을 합치면 2.1골, 평균 실점은 2.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -34313,7 +35036,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1주"
                   }
                 ],
-                "injurySummary": "결장 6명"
+                "injurySummary": "결장 6명",
+                "players": [
+                  {
+                    "name": "Gregor Kobel",
+                    "rating": 8.2,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joey Veerman",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joane Gadou",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico Schlotterbeck",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Maximilian Beier",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Serhou Guirassy",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Felix Nmecha",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Filippo Mane",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ramy Bensebaini",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carney Chukwuemeka",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Fábio Silva",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcel Sabitzer",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jobe Bellingham",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "S04",
@@ -34441,7 +35244,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 6명"
+                "injurySummary": "결장 6명",
+                "players": [
+                  {
+                    "name": "Vitalie Becker",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dejan Ljubičić",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hasan Kuruçay",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mertcan Ayhan",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robin Gosens",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kenan Karaman",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hwang Hee-Chan",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nikola Katić",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Soufian El-Faouzi",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Loris Karius",
+                    "rating": 6.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Edin Džeko",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Adrian Gantenbein",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Adil Aouchiche",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Moussa Sylla",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -34455,7 +35344,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93157_%28cropped%29.jpg/120px-2019-07-17_SG_Dynamo_Dresden_vs._Paris_Saint-Germain_by_Sandro_Halank%E2%80%93157_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 2"
-                    ]
+                    ],
+                    "rating": 6.0
                   },
                   {
                     "name": "Kenan Karaman",
@@ -34463,7 +35353,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Kenan_Karaman.jpg/120px-Kenan_Karaman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 1"
-                    ]
+                    ],
+                    "rating": 6.9
                   }
                 ]
               },
@@ -34477,7 +35368,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Felix_Nmecha_Ecuador_v_Germany_25_June_2026-150.jpg/120px-Felix_Nmecha_Ecuador_v_Germany_25_June_2026-150.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 7.4
                   },
                   {
                     "name": "Konstantinos Karetsas",
@@ -34532,6 +35424,57 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881249,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Gregor Kobel",
+              "teamEn": "Borussia Dortmund",
+              "team": "도르트문트",
+              "side": "away",
+              "rating": 8.2
+            },
+            "carry": {
+              "name": "Gregor Kobel",
+              "team": "도르트문트",
+              "side": "away",
+              "tag": "up",
+              "line": "Gregor Kobel의 선방 3개(평점 8.2)로 무실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 8.2",
+                "선방 3",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 8.2,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 3,
+              "conceded": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Loris Karius",
+              "team": "샬케 04",
+              "side": "home",
+              "tag": "down",
+              "line": "Loris Karius의 선방 1개·1실점(평점 6.3) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 6.3",
+                "선방 1",
+                "실점 1",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.3,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 1,
+              "conceded": 1
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-06 END */
