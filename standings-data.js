@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T14:31:32+09:00
+   생성 시각(기준): 2026-12-06T17:09:18+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T14:31:32+09:00",
+  "updated": "2026-12-06T17:09:18+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6711,6 +6711,22 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "team": "현대캐피탈",
+              "abbr": "HYC",
+              "logo": "https://cdn.kovo.co.kr/emblems/skywalkers.svg",
+              "played": 10,
+              "win": 7,
+              "draw": null,
+              "loss": 3,
+              "diff": null,
+              "points": 20,
+              "pct": null,
+              "gb": null,
+              "sets": "24-16",
+              "zone": null
+            },
+            {
+              "rank": 2,
               "team": "한국전력",
               "abbr": "KEP",
               "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
@@ -6726,7 +6742,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 2,
+              "rank": 3,
               "team": "삼성화재",
               "abbr": "SAM",
               "logo": "https://cdn.kovo.co.kr/emblems/bluefangs.svg",
@@ -6739,22 +6755,6 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "sets": "20-14",
-              "zone": null
-            },
-            {
-              "rank": 3,
-              "team": "현대캐피탈",
-              "abbr": "HYC",
-              "logo": "https://cdn.kovo.co.kr/emblems/skywalkers.svg",
-              "played": 9,
-              "win": 6,
-              "draw": null,
-              "loss": 3,
-              "diff": null,
-              "points": 17,
-              "pct": null,
-              "gb": null,
-              "sets": "21-16",
               "zone": null
             },
             {
@@ -6778,15 +6778,15 @@ window.CLUTCH_STANDINGS = {
               "team": "대한항공",
               "abbr": "KAL",
               "logo": "https://cdn.kovo.co.kr/emblems/jumbos.svg",
-              "played": 8,
+              "played": 9,
               "win": 4,
               "draw": null,
-              "loss": 4,
+              "loss": 5,
               "diff": null,
               "points": 12,
               "pct": null,
               "gb": null,
-              "sets": "16-16",
+              "sets": "16-19",
               "zone": null
             },
             {
