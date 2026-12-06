@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T07:37:31+09:00",
+  updatedAt: "2026-12-07T08:33:30+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -12247,7 +12247,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12602,7 +12602,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -28732,6 +28732,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "아틀레티코 마드리드 5-6 레알 베티스: Ezzalzouli의 마지막 헐떡임 승자가 LaLiga 스릴러를 확정했습니다.",
+              "description": "아틀레티코 마드리드와 레알 베티스는 일요일에 훌륭한 라리가 경기 중 하나를 선보였으며, 방문객들의 고인이 된 영웅은 압데 에잘줄리였습니다.",
+              "titleEn": "Atletico Madrid 5-6 Real Betis: Ezzalzouli's last-gasp winner settles LaLiga thriller",
+              "descriptionEn": "Atletico Madrid and Real Betis produced one of the great LaLiga matches on Sunday, with Abde Ezzalzouli the late hero for the visitors.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/yvwznu5dfu1k1w5q6lrv5kyc3-atletico-madrid-5-6-real-betis-ezzalzoulis-last-gasp-winner-settles-laliga-thriller",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-06T23:27:42Z"
+            },
             "playerOfTheMatch": {
               "name": "Abdessamad Ezzalzouli",
               "teamEn": "Real Betis",
@@ -28793,7 +28804,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-07T05:30:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Toyota Center (Houston)",
           "odds": {
             "provider": "DraftKings",
@@ -28859,68 +28870,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "8:19 - 2nd Quarter",
-            "awayScore": 27,
-            "homeScore": 39,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 110,
+            "homeScore": 121,
             "lines": {
               "away": [
                 "25",
-                "2"
+                "26",
+                "26",
+                "33"
               ],
               "home": [
                 "31",
-                "8"
+                "41",
+                "22",
+                "27"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Alperen Sengun",
                 "team": "HOU",
-                "min": "12",
-                "pts": 13,
-                "reb": "5",
-                "ast": "1"
-              },
-              {
-                "name": "Reed Sheppard",
-                "team": "HOU",
-                "min": "7",
-                "pts": 9,
-                "reb": "2",
-                "ast": "2"
-              },
-              {
-                "name": "Collin Gillespie",
-                "team": "PHX",
-                "min": "12",
-                "pts": 8,
-                "reb": "3",
-                "ast": "2"
-              },
-              {
-                "name": "Devin Booker",
-                "team": "PHX",
-                "min": "12",
-                "pts": 7,
-                "reb": "0",
-                "ast": "1"
-              },
-              {
-                "name": "Kevin Durant",
-                "team": "HOU",
-                "min": "12",
-                "pts": 6,
-                "reb": "1",
-                "ast": "0"
+                "min": "37",
+                "pts": 35,
+                "reb": "12",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
               },
               {
                 "name": "Dillon Brooks",
                 "team": "PHX",
-                "min": "8",
-                "pts": 5,
+                "min": "36",
+                "pts": 32,
+                "reb": "2",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3155526.png"
+              },
+              {
+                "name": "Devin Booker",
+                "team": "PHX",
+                "min": "35",
+                "pts": 31,
                 "reb": "0",
-                "ast": "0"
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+              },
+              {
+                "name": "Jabari Smith Jr.",
+                "team": "HOU",
+                "min": "36",
+                "pts": 20,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432639.png"
+              },
+              {
+                "name": "Reed Sheppard",
+                "team": "HOU",
+                "min": "24",
+                "pts": 18,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711272.png"
+              },
+              {
+                "name": "Kevin Durant",
+                "team": "HOU",
+                "min": "30",
+                "pts": 15,
+                "reb": "1",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png"
               }
             ]
           },

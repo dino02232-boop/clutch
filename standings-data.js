@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T07:37:31+09:00
+   생성 시각(기준): 2026-12-07T08:33:30+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T07:37:31+09:00",
+  "updated": "2026-12-07T08:33:30+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5803,14 +5803,14 @@ window.CLUTCH_STANDINGS = {
               "team": "휴스턴 로키츠",
               "abbr": "HOU",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
-              "played": 22,
-              "win": 17,
+              "played": 23,
+              "win": 18,
               "draw": null,
               "loss": 5,
               "points": null,
-              "diff": 202,
-              "pct": ".773",
-              "gb": "1",
+              "diff": 213,
+              "pct": ".783",
+              "gb": "0.5",
               "zone": null
             },
             {
@@ -5938,14 +5938,14 @@ window.CLUTCH_STANDINGS = {
               "team": "피닉스 선즈",
               "abbr": "PHX",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
-              "played": 21,
+              "played": 22,
               "win": 10,
               "draw": null,
-              "loss": 11,
+              "loss": 12,
               "points": null,
-              "diff": -27,
-              "pct": ".476",
-              "gb": "7.5",
+              "diff": -38,
+              "pct": ".455",
+              "gb": "8",
               "zone": null
             },
             {
