@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T21:14:03+09:00",
+  updatedAt: "2026-12-06T22:30:38+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14845,7 +14845,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 21:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 22:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15197,7 +15197,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 21:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 22:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -23407,7 +23407,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 21:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 22:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23762,7 +23762,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 21:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 22:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -31684,6 +31684,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 제노아가 11위(승점 16, 득실 -7)로 중위권, 토리노가 13위(승점 14, 득실 -4)로 중위권입니다. 홈에서 제노아는 3승 1무 3패, 원정에서 토리노는 2승 1무 3패이고, 최근 5경기는 제노아 2승 3패, 토리노 1무 4패입니다. 두 팀 평균 득점을 합치면 2.2골, 평균 실점은 3.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -31796,7 +31813,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 1명"
+                "injurySummary": "결장 2명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Cesare Casadei",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pietro Comuzzo",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pietro Pellegri",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Saúl Coco",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ardian Ismajli",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gaetano Oristanio",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Giovanni Simeone",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gvidas Gineitis",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rolando Mandragora",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nathan Patterson",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nikola Vlašić",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Niccolò Fortini",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rafik Belghali",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ché Adams",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Duván Zapata",
+                    "rating": 5.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lucas Perri",
+                    "rating": 5.4,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "GEN",
@@ -31908,7 +32023,87 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 1명"
+                "injurySummary": "결장 2명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Hamed Traorè",
+                    "rating": 8.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Mitaj",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Junior Messias",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kingsley Ehizibue",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Johan Vásquez",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Djibril Sow",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alessandro Marcandalli",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Morten Frendrup",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Milutin Osmajić",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mikael Egill Ellertsson",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Samuel Wiafe",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Vítinha",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Justin Bijlow",
+                    "rating": 5.9,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -31922,7 +32117,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/06cfkz1629539351.jpg",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 6.3
                   },
                   {
                     "name": "Lorenzo Colombo",
@@ -31944,7 +32140,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Che_Adams_Scotland_v_Bolivia_6_June_2026-37_%28cropped%29.jpg/120px-Che_Adams_Scotland_v_Bolivia_6_June_2026-37_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 5"
-                    ]
+                    ],
+                    "rating": 6.0
                   },
                   {
                     "name": "Gvidas Gineitis",
@@ -31952,7 +32149,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lens_-_Torino_FC_%2802-08-2023%29_9_%28cropped%29.jpg/120px-Lens_-_Torino_FC_%2802-08-2023%29_9_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 3"
-                    ]
+                    ],
+                    "rating": 6.6
                   }
                 ]
               }
@@ -31999,6 +32197,39 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749774,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Hamed Traorè",
+              "teamEn": "Genoa",
+              "team": "제노아",
+              "side": "home",
+              "rating": 8.7
+            },
+            "carry": {
+              "name": "Hamed Traorè",
+              "team": "제노아",
+              "side": "home",
+              "tag": "top",
+              "line": "Hamed Traorè의 평점 8.7이 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
+              "facts": [
+                "평점 8.7",
+                "골 1",
+                "도움 1",
+                "유효슈팅 1",
+                "기회창출 2",
+                "85분"
+              ],
+              "pos": "MF",
+              "rating": 8.7,
+              "min": 85,
+              "goals": 1,
+              "assists": 1,
+              "shots": 2,
+              "shotsOnTarget": 1,
+              "chancesCreated": 2
+            }
           }
         },
         {

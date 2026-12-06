@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T19:19:39+09:00
+   생성 시각(기준): 2026-12-06T22:30:38+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T19:19:39+09:00",
+  "updated": "2026-12-06T22:30:38+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -2609,11 +2609,11 @@ window.CLUTCH_STANDINGS = {
               "team": "제노아",
               "abbr": "GEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-              "played": 13,
+              "played": 14,
               "win": 5,
-              "draw": 1,
+              "draw": 2,
               "loss": 7,
-              "points": 16,
+              "points": 17,
               "diff": -7,
               "pct": null,
               "gb": null,
@@ -2639,11 +2639,11 @@ window.CLUTCH_STANDINGS = {
               "team": "토리노",
               "abbr": "TOR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
-              "played": 13,
+              "played": 14,
               "win": 4,
-              "draw": 2,
+              "draw": 3,
               "loss": 7,
-              "points": 14,
+              "points": 15,
               "diff": -4,
               "pct": null,
               "gb": null,
