@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T22:30:38+09:00
+   생성 시각(기준): 2026-12-06T23:39:29+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T22:30:38+09:00",
+  "updated": "2026-12-06T23:39:29+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6091,9 +6091,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
               "team": "보스턴 셀틱스",
               "teamAbbr": "BOS",
-              "value": 25.95,
-              "display": "25.9점",
-              "played": 20
+              "value": 26.0,
+              "display": "26.0점",
+              "played": 21
             },
             {
               "rank": 8,
@@ -6185,17 +6185,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 16,
-              "name": "Cade Cunningham",
-              "id": "4432166",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
-              "team": "디트로이트 피스턴스",
-              "teamAbbr": "DET",
-              "value": 24.2,
-              "display": "24.2점",
-              "played": 15
-            },
-            {
-              "rank": 17,
               "name": "Nikola Jokic",
               "id": "3112335",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
@@ -6206,18 +6195,18 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 18,
+              "rank": 17,
               "name": "Deni Avdija",
               "id": "4683021",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
               "team": "포틀랜드 트레일블레이저스",
               "teamAbbr": "POR",
-              "value": 23.9,
+              "value": 23.857143,
               "display": "23.9점",
-              "played": 20
+              "played": 21
             },
             {
-              "rank": 19,
+              "rank": 18,
               "name": "Austin Reaves",
               "id": "4066457",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
@@ -6228,7 +6217,7 @@ window.CLUTCH_STANDINGS = {
               "played": 16
             },
             {
-              "rank": 20,
+              "rank": 19,
               "name": "Pascal Siakam",
               "id": "3149673",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png",
@@ -6237,6 +6226,17 @@ window.CLUTCH_STANDINGS = {
               "value": 22.714285,
               "display": "22.7점",
               "played": 21
+            },
+            {
+              "rank": 20,
+              "name": "Zion Williamson",
+              "id": "4395628",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
+              "team": "뉴올리언스 펠리컨스",
+              "teamAbbr": "NO",
+              "value": 22.45,
+              "display": "22.4점",
+              "played": 20
             }
           ]
         },
@@ -6297,9 +6297,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
               "team": "포틀랜드 트레일블레이저스",
               "teamAbbr": "POR",
-              "value": 11.454545,
-              "display": "11.5리바운드",
-              "played": 22
+              "value": 11.217391,
+              "display": "11.2리바운드",
+              "played": 23
             },
             {
               "rank": 6,
@@ -6446,23 +6446,23 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 19,
+              "name": "Ausar Thompson",
+              "id": "4684742",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
+              "team": "디트로이트 피스턴스",
+              "teamAbbr": "DET",
+              "value": 8.190476,
+              "display": "8.2리바운드",
+              "played": 21
+            },
+            {
+              "rank": 20,
               "name": "Dyson Daniels",
               "id": "4869342",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
               "team": "애틀랜타 호크스",
               "teamAbbr": "ATL",
               "value": 8.045455,
-              "display": "8.0리바운드",
-              "played": 22
-            },
-            {
-              "rank": 20,
-              "name": "Cedric Coward",
-              "id": "4903027",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png",
-              "team": "멤피스 그리즐리스",
-              "teamAbbr": "MEM",
-              "value": 8.0,
               "display": "8.0리바운드",
               "played": 22
             }
@@ -6613,9 +6613,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
               "team": "보스턴 셀틱스",
               "teamAbbr": "BOS",
-              "value": 6.9,
+              "value": 6.857143,
               "display": "6.9어시스트",
-              "played": 20
+              "played": 21
             },
             {
               "rank": 14,
