@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T12:21:40+09:00
+   생성 시각(기준): 2026-12-06T14:31:32+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T12:21:40+09:00",
+  "updated": "2026-12-06T14:31:32+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5845,30 +5845,30 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
-              "team": "포틀랜드 트레일블레이저스",
-              "abbr": "POR",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-              "played": 22,
-              "win": 15,
+              "team": "멤피스 그리즐리스",
+              "abbr": "MEM",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+              "played": 24,
+              "win": 16,
               "draw": null,
-              "loss": 7,
+              "loss": 8,
               "points": null,
-              "diff": 140,
-              "pct": ".682",
+              "diff": 175,
+              "pct": ".667",
               "gb": "3",
               "zone": null
             },
             {
               "rank": 6,
-              "team": "멤피스 그리즐리스",
-              "abbr": "MEM",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+              "team": "포틀랜드 트레일블레이저스",
+              "abbr": "POR",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
               "played": 23,
               "win": 15,
               "draw": null,
               "loss": 8,
               "points": null,
-              "diff": 161,
+              "diff": 126,
               "pct": ".652",
               "gb": "3.5",
               "zone": null

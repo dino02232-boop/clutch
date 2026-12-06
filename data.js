@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T13:30:13+09:00",
+  updatedAt: "2026-12-06T14:31:33+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14845,7 +14845,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 13:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 14:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15197,7 +15197,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 13:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 14:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -22661,7 +22661,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-06T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Moda Center",
           "odds": {
             "provider": "Draft Kings",
@@ -22726,6 +22726,83 @@ window.CLUTCH_DATA = {
               "text": "**포틀랜드 트레일블레이저스**(홈) 15승 7패(홈 7승 3패, 최근 5경기 4승 1패), **멤피스 그리즐리스**(원정) 15승 8패(원정 10승 3패, 최근 5경기 2승 3패, 3연패). 직전 경기(12.03) **멤피스 그리즐리스**는 디트로이트 피스턴스에 89-97로 졌고, Ty Jerome 17점·4리바운드·4어시스트, Cedric Coward 12점·10리바운드·3어시스트를 기록했습니다. 직전 경기(12.04) **포틀랜드 트레일블레이저스**는 유타 재즈에 118-109로 이겼고, Deni Avdija 27점·8리바운드·10어시스트, Scoot Henderson 26점·3리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 102,
+            "homeScore": 88,
+            "lines": {
+              "away": [
+                "19",
+                "32",
+                "23",
+                "28"
+              ],
+              "home": [
+                "23",
+                "19",
+                "18",
+                "28"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Ja Morant",
+                "team": "POR",
+                "min": "33",
+                "pts": 26,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
+              },
+              {
+                "name": "Cam Spencer",
+                "team": "MEM",
+                "min": "32",
+                "pts": 24,
+                "reb": "5",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
+              },
+              {
+                "name": "Deni Avdija",
+                "team": "POR",
+                "min": "39",
+                "pts": 23,
+                "reb": "9",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+              },
+              {
+                "name": "Ty Jerome",
+                "team": "MEM",
+                "min": "27",
+                "pts": 15,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065733.png"
+              },
+              {
+                "name": "Scoot Henderson",
+                "team": "POR",
+                "min": "34",
+                "pts": 15,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683678.png"
+              },
+              {
+                "name": "Isaiah Stewart",
+                "team": "MEM",
+                "min": "21",
+                "pts": 13,
+                "reb": "7",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -23283,7 +23360,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 13:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 14:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23587,7 +23664,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 13:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 14:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
