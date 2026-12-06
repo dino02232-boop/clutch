@@ -1512,6 +1512,15 @@
    "espnId": "362150",
    "checked": "2026-11-20T23:26:26+09:00"
   },
+  "lassana coulibaly": {
+   "name": "Lassana Coulibaly",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Lens_-_Angers_%2829-11-2020%29_25.jpg/120px-Lens_-_Angers_%2829-11-2020%29_25.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Lassana Coulibaly",
+   "espnId": "223947",
+   "checked": "2026-12-07T06:17:34+09:00"
+  },
   "laurin curda": {
    "name": "Laurin Curda",
    "photo": "https://r2.thesportsdb.com/images/media/player/thumb/t020fi1773415009.jpg",
@@ -2358,6 +2367,15 @@
    "espnId": "267591",
    "checked": "2026-11-20T23:29:22+09:00"
   },
+  "romano schmid": {
+   "name": "Romano Schmid",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/UEFA_Euro_2023_Qualifiers_Austria_vs._Finland_%282022-06-03%29_30.jpg/120px-UEFA_Euro_2023_Qualifiers_Austria_vs._Finland_%282022-06-03%29_30.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Romano Schmid",
+   "espnId": "238296",
+   "checked": "2026-12-07T06:17:33+09:00"
+  },
   "ruben aguilar": {
    "name": "Ruben Aguilar",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Aguilar_rcl_asse_2425.png/120px-Aguilar_rcl_asse_2425.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2827,5 +2845,5 @@
    "checked": "2026-11-20T23:22:31+09:00"
   }
  },
- "updatedAt": "2026-12-07T04:43:44+09:00"
+ "updatedAt": "2026-12-07T06:18:11+09:00"
 }
