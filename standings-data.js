@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T07:37:23+09:00
+   생성 시각(기준): 2026-12-06T12:21:40+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T07:37:23+09:00",
+  "updated": "2026-12-06T12:21:40+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5585,16 +5585,16 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 3,
-              "team": "디트로이트 피스턴스",
-              "abbr": "DET",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
-              "played": 21,
-              "win": 14,
+              "team": "보스턴 셀틱스",
+              "abbr": "BOS",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+              "played": 23,
+              "win": 15,
               "draw": null,
-              "loss": 7,
+              "loss": 8,
               "points": null,
-              "diff": 124,
-              "pct": ".667",
+              "diff": 192,
+              "pct": ".652",
               "gb": "2.5",
               "zone": null
             },
@@ -5615,15 +5615,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
-              "team": "보스턴 셀틱스",
-              "abbr": "BOS",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+              "team": "디트로이트 피스턴스",
+              "abbr": "DET",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
               "played": 22,
               "win": 14,
               "draw": null,
               "loss": 8,
               "points": null,
-              "diff": 178,
+              "diff": 110,
               "pct": ".636",
               "gb": "3",
               "zone": null

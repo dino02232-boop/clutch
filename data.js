@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-06T11:04:22+09:00",
+  updatedAt: "2026-12-06T12:21:40+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14845,7 +14845,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 5승 4패·4위·승점 14, OK저축은행(원정) 2승 7패·6위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 11:04 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 12:21 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15197,7 +15197,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, 현대건설(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 11:04 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 12:21 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-05 END */,
@@ -22305,7 +22305,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-06T09:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Little Caesars Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -22370,6 +22370,83 @@ window.CLUTCH_DATA = {
               "text": "**디트로이트 피스턴스**(홈) 14승 7패(홈 6승 4패, 최근 5경기 4승 1패, 2연승), **보스턴 셀틱스**(원정) 14승 8패(원정 7승 6패, 최근 5경기 3승 2패, 2연승). 직전 경기(12.03) **보스턴 셀틱스**는 샬럿 호네츠에 105-99로 이겼고, Paul George 21점·1리바운드·5어시스트, Derrick White 18점·2리바운드·4어시스트를 기록했습니다. 직전 경기(12.03) **디트로이트 피스턴스**는 멤피스 그리즐리스에 97-89로 이겼고, Daniss Jenkins 24점·3리바운드·4어시스트, Isaiah Joe 15점·0리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 117,
+            "homeScore": 103,
+            "lines": {
+              "away": [
+                "25",
+                "26",
+                "38",
+                "28"
+              ],
+              "home": [
+                "28",
+                "31",
+                "23",
+                "21"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Jayson Tatum",
+                "team": "BOS",
+                "min": "37",
+                "pts": 27,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+              },
+              {
+                "name": "Payton Pritchard",
+                "team": "BOS",
+                "min": "33",
+                "pts": 23,
+                "reb": "1",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png"
+              },
+              {
+                "name": "Daniss Jenkins",
+                "team": "DET",
+                "min": "37",
+                "pts": 22,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
+              },
+              {
+                "name": "Isaiah Joe",
+                "team": "DET",
+                "min": "32",
+                "pts": 21,
+                "reb": "1",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png"
+              },
+              {
+                "name": "Ausar Thompson",
+                "team": "DET",
+                "min": "35",
+                "pts": 18,
+                "reb": "13",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+              },
+              {
+                "name": "Jordan Walsh",
+                "team": "BOS",
+                "min": "19",
+                "pts": 17,
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683689.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -23206,7 +23283,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 6승 3패·3위·승점 17, 대한항공(원정) 4승 4패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 11:04 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 12:21 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23510,7 +23587,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 2패·1위·승점 21, GS칼텍스(원정) 7승 1패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 11:04 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-06 12:21 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
