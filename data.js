@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T06:38:06+09:00",
+  updatedAt: "2026-12-07T07:37:31+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -12247,7 +12247,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12602,7 +12602,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 07:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -27645,6 +27645,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 AC 밀란이 4위(승점 30, 득실 +15)로 상위권, 파르마가 19위(승점 8, 득실 -15)로 하위권입니다. 홈에서 AC 밀란은 5승 1패, 원정에서 파르마는 1승 5패이고, 최근 5경기는 AC 밀란 4승 1패, 파르마 1승 1무 3패입니다. 두 팀 평균 득점을 합치면 3.0골, 평균 실점은 3.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -27753,7 +27770,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Emanuele Valeri",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mandela Keita",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abdoulaye Ndiaye",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mariano Troilo",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Carlos",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Enrico Del Prato",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hans Nicolussi Caviglia",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giovanni Daffara",
+                    "rating": 6.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vincent Sierro",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "El Bilal Touré",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Christian Ordóñez",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nesta Elphege",
+                    "rating": 5.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Simone Lontani",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giovanni Fabbian",
+                    "rating": 4.6,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "MIL",
@@ -27886,7 +27989,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 중순"
                   }
                 ],
-                "injurySummary": "결장 7명"
+                "injurySummary": "결장 7명",
+                "players": [
+                  {
+                    "name": "Ardon Jashari",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Luka Modrić",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sankhoun Diawara",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Koni De Winter",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrien Rabiot",
+                    "rating": 7.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Moreira",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fikayo Tomori",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mike Maignan",
+                    "rating": 7.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yunus Musah",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Omari Hutchinson",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Christian Pulisic",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alphadjo Cissè",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Davide Bartesaghi",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gonçalo Ramos",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -27931,6 +28120,68 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749770,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "AC 밀란 1-0 파르마: 자샤리의 후반 오버헤드킥으로 상위권 격차 좁혀",
+              "description": "AC 밀란은 일요일 아르돈 자샤리(Ardon Jashari)가 뒤늦게 승자를 내세워 낮은 수준의 파르마(파르마)를 물리치면서 세리에 A 5연승을 기록했습니다.",
+              "titleEn": "AC Milan 1-0 Parma: Jashari's late overhead kick closes gap at the top",
+              "descriptionEn": "AC Milan recorded their fifth consecutive Serie A victory as Ardon Jashari popped up with a late winner to see off lowly Parma on Sunday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/19pzknq1fo8xb1jq2g2qr0lcin-ac-milan-1-0-parma-jasharis-late-overhead-kick-closes-gap-at-top",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-06T21:54:10Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Emanuele Valeri",
+              "teamEn": "Parma",
+              "team": "파르마",
+              "side": "away",
+              "rating": 8.0
+            },
+            "carry": {
+              "name": "Luka Modrić",
+              "team": "AC 밀란",
+              "side": "home",
+              "tag": "up",
+              "line": "Luka Modrić의 평점 7.7이 팀에서 가장 높았습니다. 1-0 승리였습니다.",
+              "facts": [
+                "평점 7.7",
+                "슈팅 2",
+                "기회창출 2",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 7.7,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 0,
+              "chancesCreated": 2
+            },
+            "low": {
+              "name": "Giovanni Daffara",
+              "team": "파르마",
+              "side": "away",
+              "tag": "down",
+              "line": "Giovanni Daffara의 선방 2개·1실점(평점 6.3) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 6.3",
+                "선방 2",
+                "실점 1",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.3,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 2,
+              "conceded": 1
+            }
           }
         },
         {
@@ -28016,6 +28267,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 아틀레티코 마드리드가 3위(승점 34, 득실 +16)로 상위권, 레알 베티스가 4위(승점 27, 득실 +4)로 상위권입니다. 홈에서 아틀레티코 마드리드는 4승 1무 1패, 원정에서 레알 베티스는 3승 3무 1패이고, 최근 5경기는 아틀레티코 마드리드 3승 2패, 레알 베티스 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 3.5골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 6,
+            "homeScore": 5,
+            "lines": {
+              "away": [
+                "1",
+                "5"
+              ],
+              "home": [
+                "2",
+                "3"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -28119,7 +28387,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 2월 초"
                   }
                 ],
-                "injurySummary": "결장 1명"
+                "injurySummary": "결장 1명",
+                "players": [
+                  {
+                    "name": "Abdessamad Ezzalzouli",
+                    "rating": 9.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nelson Deossa",
+                    "rating": 8.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Fornals",
+                    "rating": 8.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Isco",
+                    "rating": 8.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Hernández",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Ceballos",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Antony",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Héctor Bellerín",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Roca",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Troy Parrott",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Fran García",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Ortiz",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marc Bartra",
+                    "rating": 5.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Natan",
+                    "rating": 5.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Álvaro Vallés",
+                    "rating": 5.3,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "ATM",
@@ -28232,7 +28592,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Jonathan David",
+                    "rating": 8.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giuliano Simeone",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Grimaldo",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kang-In Lee",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Julián Álvarez",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Álex Baena",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Pubill",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Koke",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Rodrigo Mendoza",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Johnny Cardoso",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Barrios",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Martínez",
+                    "rating": 5.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Llorente",
+                    "rating": 5.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dávid Hancko",
+                    "rating": 4.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jan Oblak",
+                    "rating": 4.3,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -28277,6 +28729,58 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868153,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Abdessamad Ezzalzouli",
+              "teamEn": "Real Betis",
+              "team": "레알 베티스",
+              "side": "away",
+              "rating": 9.1
+            },
+            "carry": {
+              "name": "Abdessamad Ezzalzouli",
+              "team": "레알 베티스",
+              "side": "away",
+              "tag": "up",
+              "line": "Abdessamad Ezzalzouli의 멀티골(평점 9.1)에 힘입어 6-5 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.1",
+                "골 2",
+                "유효슈팅 3",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 9.1,
+              "min": 90,
+              "goals": 2,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 3,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Jan Oblak",
+              "team": "아틀레티코 마드리드",
+              "side": "home",
+              "tag": "down",
+              "line": "Jan Oblak의 선방 3개·6실점(평점 4.3)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 4.3",
+                "선방 3",
+                "실점 6",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 4.3,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 3,
+              "conceded": 6
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-07 END */,

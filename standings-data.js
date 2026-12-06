@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T04:44:09+09:00
+   생성 시각(기준): 2026-12-07T07:37:31+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T04:44:09+09:00",
+  "updated": "2026-12-07T07:37:31+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -869,12 +869,12 @@ window.CLUTCH_STANDINGS = {
               "team": "아틀레티코 마드리드",
               "abbr": "ATM",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-              "played": 15,
+              "played": 16,
               "win": 11,
               "draw": 1,
-              "loss": 3,
+              "loss": 4,
               "points": 34,
-              "diff": 16,
+              "diff": 15,
               "pct": null,
               "gb": null,
               "zone": {
@@ -888,12 +888,12 @@ window.CLUTCH_STANDINGS = {
               "team": "레알 베티스",
               "abbr": "BET",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-              "played": 14,
-              "win": 8,
+              "played": 15,
+              "win": 9,
               "draw": 3,
               "loss": 3,
-              "points": 27,
-              "diff": 4,
+              "points": 30,
+              "diff": 5,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2488,12 +2488,12 @@ window.CLUTCH_STANDINGS = {
               "team": "AC 밀란",
               "abbr": "MIL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-              "played": 13,
-              "win": 9,
+              "played": 14,
+              "win": 10,
               "draw": 3,
               "loss": 1,
-              "points": 30,
-              "diff": 15,
+              "points": 33,
+              "diff": 16,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2733,12 +2733,12 @@ window.CLUTCH_STANDINGS = {
               "team": "파르마",
               "abbr": "PAR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
-              "played": 13,
+              "played": 14,
               "win": 2,
               "draw": 2,
-              "loss": 9,
+              "loss": 10,
               "points": 8,
-              "diff": -15,
+              "diff": -16,
               "pct": null,
               "gb": null,
               "zone": {
