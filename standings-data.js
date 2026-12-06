@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T03:36:37+09:00
+   생성 시각(기준): 2026-12-07T04:44:09+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T03:36:37+09:00",
+  "updated": "2026-12-07T04:44:09+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1070,6 +1070,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 15,
+              "team": "발렌시아",
+              "abbr": "VAL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+              "played": 15,
+              "win": 4,
+              "draw": 4,
+              "loss": 7,
+              "points": 16,
+              "diff": -8,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 16,
               "team": "셀타 비고",
               "abbr": "CEL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
@@ -1084,31 +1099,16 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 16,
-              "team": "발렌시아",
-              "abbr": "VAL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
-              "played": 14,
-              "win": 3,
-              "draw": 4,
-              "loss": 7,
-              "points": 13,
-              "diff": -11,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
               "rank": 17,
               "team": "헤타페",
               "abbr": "GET",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
-              "played": 14,
+              "played": 15,
               "win": 3,
               "draw": 4,
-              "loss": 7,
+              "loss": 8,
               "points": 13,
-              "diff": -13,
+              "diff": -16,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2542,15 +2542,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 7,
-              "team": "볼로냐",
-              "abbr": "BOL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+              "team": "유벤투스",
+              "abbr": "JUV",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
               "played": 14,
-              "win": 6,
-              "draw": 4,
+              "win": 7,
+              "draw": 3,
               "loss": 4,
-              "points": 22,
-              "diff": 3,
+              "points": 24,
+              "diff": 8,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2561,15 +2561,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
-              "team": "유벤투스",
-              "abbr": "JUV",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-              "played": 13,
+              "team": "볼로냐",
+              "abbr": "BOL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+              "played": 14,
               "win": 6,
-              "draw": 3,
+              "draw": 4,
               "loss": 4,
-              "points": 21,
-              "diff": 4,
+              "points": 22,
+              "diff": 3,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2696,21 +2696,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 17,
-              "team": "우디네세",
-              "abbr": "UDI",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
-              "played": 13,
-              "win": 2,
-              "draw": 3,
-              "loss": 8,
-              "points": 9,
-              "diff": -12,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 18,
               "team": "사수올로",
               "abbr": "SAS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
@@ -2720,6 +2705,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 8,
               "points": 9,
               "diff": -15,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 18,
+              "team": "우디네세",
+              "abbr": "UDI",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+              "played": 14,
+              "win": 2,
+              "draw": 3,
+              "loss": 9,
+              "points": 9,
+              "diff": -16,
               "pct": null,
               "gb": null,
               "zone": {
