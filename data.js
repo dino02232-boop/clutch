@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T01:37:27+09:00",
+  updatedAt: "2026-12-07T02:36:38+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23407,7 +23407,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 01:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 02:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23762,7 +23762,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 01:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 02:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -35427,6 +35427,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "Schalke 0-1 도르트문트 : Guirassy의 골로 Revierderby가 결정되었습니다.",
+              "description": "전반 19분 세르후 기라시(Serhou Guirassy)의 골은 보루시아 도르트문트가 라이벌 샬케를 물리치고 분데스리가 정상에 오르는 데 결정적인 역할을 했습니다.",
+              "titleEn": "Schalke 0-1 Borussia Dortmund: Guirassy's goal settles Revierderby",
+              "descriptionEn": "Serhou Guirassy's goal in the 19th minute proved decisive as Borussia Dortmund saw off rivals Schalke to move top of the Bundesliga.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/ntgx37ylx1um1xy8gegetlrzm-schalke-0-1-borussia-dortmund-guirassys-goal-settles-revierderby",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-06T17:01:58Z"
+            },
             "playerOfTheMatch": {
               "name": "Gregor Kobel",
               "teamEn": "Borussia Dortmund",
@@ -35569,6 +35580,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 아틀레틱 빌바오가 10위(승점 19, 득실 +4)로 중위권, 레알 마드리드가 2위(승점 36, 득실 +25)로 상위권입니다. 홈에서 아틀레틱 빌바오는 3승 2무 2패, 원정에서 레알 마드리드는 6승 2패이고, 최근 5경기는 아틀레틱 빌바오 3승 1무 1패, 레알 마드리드 4승 1패입니다. 두 팀 평균 득점을 합치면 4.0골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -35682,7 +35710,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Dean Huijsen",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yan Diomande",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jude Bellingham",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eduardo Camavinga",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Valverde",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thibaut Courtois",
+                    "rating": 7.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Cucurella",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vinícius Júnior",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Rüdiger",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arda Güler",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Denzel Dumfries",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kylian Mbappé",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Aurélien Tchouaméni",
+                    "rating": 5.0,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "ATH",
@@ -35805,7 +35913,93 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Aymeric Laporte",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Berenguer",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Unai Simón",
+                    "rating": 7.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico Williams",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aitor Paredes",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Rincón",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yuri Berchiche",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oihan Sancet",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robert Navarro",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Beñat Gerenabarrena",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Peio Canales",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Beñat Prados",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Iñaki Williams",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jesús Areso",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -35820,7 +36014,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 5",
                       "도움 4"
-                    ]
+                    ],
+                    "rating": 7.8
                   }
                 ]
               },
@@ -35834,7 +36029,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/120px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 14"
-                    ]
+                    ],
+                    "rating": 6.1
                   },
                   {
                     "name": "Arda Güler",
@@ -35842,7 +36038,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Arda_G%C3%BCler_2025_%28cropped%29.jpg/120px-Arda_G%C3%BCler_2025_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 6"
-                    ]
+                    ],
+                    "rating": 6.6
                   }
                 ]
               }
@@ -35889,6 +36086,49 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868152,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "아틀레틱 빌바오 1-1 레알 마드리드: Huijsen, 10인 방문객의 포인트 획득",
+              "description": "Aurelien Tchouameni의 레드 카드는 Dean Huijsen이 빌바오에서 무승부를 기록하기 전에 Real Madrid의 LaLiga 타이틀 추구를 탈선시키겠다고 위협했습니다.",
+              "titleEn": "Athletic Club 1-1 Real Madrid: Huijsen snatches point for 10-man visitors",
+              "descriptionEn": "Aurelien Tchouameni's red card threatened to derail Real Madrid's LaLiga title pursuit before Dean Huijsen snatched a draw in Bilbao.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/177o86nzq3mbh1atd9w30yx9va-athletic-club-1-1-real-madrid-huijsen-snatches-point-10-man-visitors",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-06T17:23:57Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Aymeric Laporte",
+              "teamEn": "Athletic Club",
+              "team": "아틀레틱 빌바오",
+              "side": "home",
+              "rating": 8.2
+            },
+            "carry": {
+              "name": "Aymeric Laporte",
+              "team": "아틀레틱 빌바오",
+              "side": "home",
+              "tag": "top",
+              "line": "Aymeric Laporte의 평점 8.2가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.2",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 2",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.2,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 1,
+              "chancesCreated": 2
+            }
           }
         },
         {

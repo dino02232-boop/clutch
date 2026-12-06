@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T01:37:27+09:00
+   생성 시각(기준): 2026-12-07T02:36:37+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T01:37:27+09:00",
+  "updated": "2026-12-07T02:36:37+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -850,11 +850,11 @@ window.CLUTCH_STANDINGS = {
               "team": "레알 마드리드",
               "abbr": "RMA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-              "played": 15,
+              "played": 16,
               "win": 12,
-              "draw": 0,
+              "draw": 1,
               "loss": 3,
-              "points": 36,
+              "points": 37,
               "diff": 25,
               "pct": null,
               "gb": null,
@@ -961,6 +961,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
+              "team": "아틀레틱 빌바오",
+              "abbr": "ATH",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+              "played": 14,
+              "win": 5,
+              "draw": 5,
+              "loss": 4,
+              "points": 20,
+              "diff": 4,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 9,
               "team": "알라베스",
               "abbr": "ALA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
@@ -975,7 +990,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 9,
+              "rank": 10,
               "team": "라싱 산탄데르",
               "abbr": "RAC",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
@@ -985,21 +1000,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 7,
               "points": 20,
               "diff": -11,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 10,
-              "team": "아틀레틱 빌바오",
-              "abbr": "ATH",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-              "played": 13,
-              "win": 5,
-              "draw": 4,
-              "loss": 4,
-              "points": 19,
-              "diff": 4,
               "pct": null,
               "gb": null,
               "zone": {
@@ -6185,17 +6185,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 16,
-              "name": "Cade Cunningham",
-              "id": "4432166",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
-              "team": "디트로이트 피스턴스",
-              "teamAbbr": "DET",
-              "value": 24.2,
-              "display": "24.2점",
-              "played": 15
-            },
-            {
-              "rank": 17,
               "name": "Nikola Jokic",
               "id": "3112335",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
@@ -6206,7 +6195,7 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 18,
+              "rank": 17,
               "name": "Deni Avdija",
               "id": "4683021",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
@@ -6217,7 +6206,7 @@ window.CLUTCH_STANDINGS = {
               "played": 21
             },
             {
-              "rank": 19,
+              "rank": 18,
               "name": "Austin Reaves",
               "id": "4066457",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
@@ -6228,7 +6217,7 @@ window.CLUTCH_STANDINGS = {
               "played": 16
             },
             {
-              "rank": 20,
+              "rank": 19,
               "name": "Pascal Siakam",
               "id": "3149673",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png",
@@ -6237,6 +6226,17 @@ window.CLUTCH_STANDINGS = {
               "value": 22.714285,
               "display": "22.7점",
               "played": 21
+            },
+            {
+              "rank": 20,
+              "name": "Zion Williamson",
+              "id": "4395628",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
+              "team": "뉴올리언스 펠리컨스",
+              "teamAbbr": "NO",
+              "value": 22.45,
+              "display": "22.4점",
+              "played": 20
             }
           ]
         },
@@ -6520,17 +6520,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
-              "name": "Cade Cunningham",
-              "id": "4432166",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
-              "team": "디트로이트 피스턴스",
-              "teamAbbr": "DET",
-              "value": 8.333333,
-              "display": "8.3어시스트",
-              "played": 15
-            },
-            {
-              "rank": 6,
               "name": "Luka Doncic",
               "id": "3945274",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
@@ -6541,7 +6530,7 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 7,
+              "rank": 6,
               "name": "Franz Wagner",
               "id": "4566434",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
@@ -6552,7 +6541,7 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 8,
+              "rank": 7,
               "name": "Andrew Nembhard",
               "id": "4395712",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png",
@@ -6563,7 +6552,7 @@ window.CLUTCH_STANDINGS = {
               "played": 18
             },
             {
-              "rank": 9,
+              "rank": 8,
               "name": "Alperen Sengun",
               "id": "4871144",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
@@ -6574,7 +6563,7 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 10,
+              "rank": 9,
               "name": "Immanuel Quickley",
               "id": "4395724",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
@@ -6585,7 +6574,7 @@ window.CLUTCH_STANDINGS = {
               "played": 18
             },
             {
-              "rank": 11,
+              "rank": 10,
               "name": "Darius Acuff Jr.",
               "id": "5142620",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
@@ -6596,7 +6585,7 @@ window.CLUTCH_STANDINGS = {
               "played": 21
             },
             {
-              "rank": 12,
+              "rank": 11,
               "name": "Cooper Flagg",
               "id": "5041939",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
@@ -6607,7 +6596,7 @@ window.CLUTCH_STANDINGS = {
               "played": 21
             },
             {
-              "rank": 13,
+              "rank": 12,
               "name": "Jayson Tatum",
               "id": "4065648",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
@@ -6618,7 +6607,7 @@ window.CLUTCH_STANDINGS = {
               "played": 21
             },
             {
-              "rank": 14,
+              "rank": 13,
               "name": "Darius Garland",
               "id": "4396907",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
@@ -6629,7 +6618,7 @@ window.CLUTCH_STANDINGS = {
               "played": 21
             },
             {
-              "rank": 15,
+              "rank": 14,
               "name": "LeBron James",
               "id": "1966",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
@@ -6640,7 +6629,7 @@ window.CLUTCH_STANDINGS = {
               "played": 18
             },
             {
-              "rank": 16,
+              "rank": 15,
               "name": "Jalen Johnson",
               "id": "4701230",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
@@ -6651,7 +6640,7 @@ window.CLUTCH_STANDINGS = {
               "played": 19
             },
             {
-              "rank": 17,
+              "rank": 16,
               "name": "Stephon Castle",
               "id": "4845367",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
@@ -6662,7 +6651,7 @@ window.CLUTCH_STANDINGS = {
               "played": 23
             },
             {
-              "rank": 18,
+              "rank": 17,
               "name": "James Harden",
               "id": "3992",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
@@ -6673,7 +6662,7 @@ window.CLUTCH_STANDINGS = {
               "played": 20
             },
             {
-              "rank": 19,
+              "rank": 18,
               "name": "Keyonte George",
               "id": "4433627",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
@@ -6684,7 +6673,7 @@ window.CLUTCH_STANDINGS = {
               "played": 22
             },
             {
-              "rank": 20,
+              "rank": 19,
               "name": "Jamal Shead",
               "id": "4432241",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
@@ -6692,6 +6681,17 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "TOR",
               "value": 6.285714,
               "display": "6.3어시스트",
+              "played": 21
+            },
+            {
+              "rank": 20,
+              "name": "Deni Avdija",
+              "id": "4683021",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
+              "team": "포틀랜드 트레일블레이저스",
+              "teamAbbr": "POR",
+              "value": 6.047619,
+              "display": "6.0어시스트",
               "played": 21
             }
           ]
