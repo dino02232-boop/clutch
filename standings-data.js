@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-06T18:18:51+09:00
+   생성 시각(기준): 2026-12-06T19:19:39+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-06T18:18:51+09:00",
+  "updated": "2026-12-06T19:19:39+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6828,34 +6828,34 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
-              "team": "도로공사",
-              "abbr": "DOW",
-              "logo": "https://cdn.kovo.co.kr/emblems/hipass.svg",
+              "team": "GS칼텍스",
+              "abbr": "GSC",
+              "logo": "https://cdn.kovo.co.kr/emblems/kixx.svg",
               "played": 9,
-              "win": 7,
+              "win": 8,
               "draw": null,
-              "loss": 2,
+              "loss": 1,
               "diff": null,
-              "points": 21,
+              "points": 23,
               "pct": null,
               "gb": null,
-              "sets": "21-10",
+              "sets": "25-8",
               "zone": null
             },
             {
               "rank": 2,
-              "team": "GS칼텍스",
-              "abbr": "GSC",
-              "logo": "https://cdn.kovo.co.kr/emblems/kixx.svg",
-              "played": 8,
+              "team": "도로공사",
+              "abbr": "DOW",
+              "logo": "https://cdn.kovo.co.kr/emblems/hipass.svg",
+              "played": 10,
               "win": 7,
               "draw": null,
-              "loss": 1,
+              "loss": 3,
               "diff": null,
-              "points": 20,
+              "points": 21,
               "pct": null,
               "gb": null,
-              "sets": "22-7",
+              "sets": "22-13",
               "zone": null
             },
             {
