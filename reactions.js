@@ -223,6 +223,40 @@ window.CLUTCH_REACTIONS = {
     handle: "D210S",
     url: "https://x.com/D210S/status/2129254003112378750",
     at: "2026-12-05T16:38:08Z"
+  },
+  /* 2026-12-06 보스턴 117 : 103 디트로이트 — 전반 8점 차 뒤집고 NBA 컵 첫 4강 */
+  "nba-bos-det-20261206|Jayson Tatum": {
+    text: "St. Louis native Jayson Tatum dropped 27 points as the Boston Celtics rallied from eight down at halftime to beat the Detroit Pistons 117 to 103. Next up for Boston in the NBA Cup semifinals? The Atlanta Hawks.",
+    ko: "세인트루이스 출신 제이슨 테이텀이 27점을 넣으며 보스턴 셀틱스가 전반 8점 차 열세를 뒤집어 디트로이트 피스톤스를 117-103으로 꺾었다. NBA 컵 준결승에서 보스턴의 상대는 애틀랜타 호크스다.",
+    author: "St. Louis American",
+    handle: "StLouisAmerican",
+    url: "https://x.com/StLouisAmerican/status/2129660790345015655",
+    at: "2026-12-06T19:34:34Z"
+  },
+  "nba-bos-det-20261206|Isaiah Joe": {
+    text: "Pro Hog & Pistons G Isaiah Joe @zai_joe1 started & had 21p (8-16 FGs, incl 5-9 from 3) 3s 1r in 32m in Detroit's 117-103 home loss Sat to the Boston Celtics in the NBA Cup in-szn tourney quarterfinals",
+    ko: "디트로이트 피스톤스의 아이제이아 조가 선발로 32분을 뛰며 야투 8-16, 3점슛 5-9로 21점을 기록했지만, 팀은 NBA 컵 8강에서 보스턴 셀틱스에 117-103으로 홈에서 졌다.",
+    author: "ARHoopScoop",
+    handle: "ARHoopScoop",
+    url: "https://x.com/ARHoopScoop/status/2129425137632190570",
+    at: "2026-12-06T03:58:10Z"
+  },
+  /* 2026-12-06 멤피스 102 : 88 포틀랜드 — 3연패 끊고 NBA 컵 4강, 스펜서 24점 */
+  "nba-mem-por-20261206|Cam Spencer": {
+    text: "Cam Spencer led Memphis with 24 points and 7 assists in Portland, and the Grizzlies' bench outscored the Blazers' 51-20. Memphis takes on the Spurs in the semifinals on Tuesday.",
+    ko: "캠 스펜서가 포틀랜드에서 24점 7어시스트로 멤피스를 이끌었고, 그리즐리스 벤치는 블레이저스 벤치를 51-20으로 압도했다. 멤피스는 화요일 준결승에서 스퍼스를 만난다.",
+    author: "sportful",
+    handle: "sportful",
+    url: "https://x.com/sportful/status/2129686065631854975",
+    at: "2026-12-06T21:15:00Z"
+  },
+  "nba-mem-por-20261206|Toumani Camara": {
+    text: "The rest of Portland combined for 24, and Toumani Camara, Sidy Cissoko and Robert Williams III shot 3 of 23.",
+    ko: "포틀랜드의 나머지 선수들은 합쳐서 24점에 그쳤고, 투마니 카마라·시디 시소코·로버트 윌리엄스 3세는 23개 시도 중 3개만 성공했다.",
+    author: "Cover3_mx",
+    handle: "Cover3_mx",
+    url: "https://x.com/Cover3_mx/status/2129595583044132870",
+    at: "2026-12-06T15:15:27Z"
   }
 
 };
