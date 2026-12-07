@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T12:29:32+09:00
+   생성 시각(기준): 2026-12-07T13:48:22+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T12:29:32+09:00",
+  "updated": "2026-12-07T13:48:22+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5878,14 +5878,14 @@ window.CLUTCH_STANDINGS = {
               "team": "덴버 너기츠",
               "abbr": "DEN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-              "played": 20,
-              "win": 11,
+              "played": 21,
+              "win": 12,
               "draw": null,
               "loss": 9,
               "points": null,
-              "diff": -21,
-              "pct": ".550",
-              "gb": "6",
+              "diff": -8,
+              "pct": ".571",
+              "gb": "5.5",
               "zone": null
             },
             {
@@ -5998,14 +5998,14 @@ window.CLUTCH_STANDINGS = {
               "team": "새크라멘토 킹스",
               "abbr": "SAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
-              "played": 21,
+              "played": 22,
               "win": 2,
               "draw": null,
-              "loss": 19,
+              "loss": 20,
               "points": null,
-              "diff": -273,
-              "pct": ".095",
-              "gb": "15.5",
+              "diff": -286,
+              "pct": ".091",
+              "gb": "16",
               "zone": null
             }
           ]
