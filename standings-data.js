@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T08:33:30+09:00
+   생성 시각(기준): 2026-12-07T09:44:11+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T08:33:30+09:00",
+  "updated": "2026-12-07T09:44:11+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5768,14 +5768,14 @@ window.CLUTCH_STANDINGS = {
               "team": "밀워키 벅스",
               "abbr": "MIL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
-              "played": 23,
+              "played": 24,
               "win": 5,
               "draw": null,
-              "loss": 18,
+              "loss": 19,
               "points": null,
-              "diff": -201,
-              "pct": ".217",
-              "gb": "12.5",
+              "diff": -228,
+              "pct": ".208",
+              "gb": "13",
               "zone": null
             }
           ]
@@ -5965,6 +5965,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 13,
+              "team": "유타 재즈",
+              "abbr": "UTAH",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+              "played": 24,
+              "win": 6,
+              "draw": null,
+              "loss": 18,
+              "points": null,
+              "diff": -127,
+              "pct": ".250",
+              "gb": "13",
+              "zone": null
+            },
+            {
+              "rank": 14,
               "team": "LA 클리퍼스",
               "abbr": "LAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
@@ -5976,21 +5991,6 @@ window.CLUTCH_STANDINGS = {
               "diff": -122,
               "pct": ".238",
               "gb": "12.5",
-              "zone": null
-            },
-            {
-              "rank": 14,
-              "team": "유타 재즈",
-              "abbr": "UTAH",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-              "played": 23,
-              "win": 5,
-              "draw": null,
-              "loss": 18,
-              "points": null,
-              "diff": -154,
-              "pct": ".217",
-              "gb": "13.5",
               "zone": null
             },
             {

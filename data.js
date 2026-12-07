@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T08:33:30+09:00",
+  updatedAt: "2026-12-07T09:44:11+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -12247,7 +12247,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 09:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12602,7 +12602,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 08:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 09:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -29152,7 +29152,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-07T07:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Delta Center",
           "odds": {
             "provider": "DraftKings",
@@ -29217,6 +29217,83 @@ window.CLUTCH_DATA = {
               "text": "**유타 재즈**(홈) 5승 18패(홈 2승 10패, 최근 5경기 2승 3패), **밀워키 벅스**(원정) 5승 18패(원정 1승 9패, 최근 5경기 3승 2패, 3연승). 직전 경기(12.03) **밀워키 벅스**는 뉴욕 닉스에 114-103로 이겼고, Kyle Kuzma 23점·8리바운드·4어시스트, Tyler Herro 19점·5리바운드·7어시스트를 기록했습니다. 직전 경기(12.04) **유타 재즈**는 포틀랜드 트레일블레이저스에 109-118로 졌고, Darryn Peterson 22점·2리바운드·3어시스트, Keyonte George 19점·3리바운드·3어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 109,
+            "homeScore": 136,
+            "lines": {
+              "away": [
+                "32",
+                "27",
+                "24",
+                "26"
+              ],
+              "home": [
+                "30",
+                "32",
+                "30",
+                "44"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Ace Bailey",
+                "team": "UTAH",
+                "min": "32",
+                "pts": 23,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png"
+              },
+              {
+                "name": "Keyonte George",
+                "team": "UTAH",
+                "min": "36",
+                "pts": 22,
+                "reb": "5",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+              },
+              {
+                "name": "Darryn Peterson",
+                "team": "UTAH",
+                "min": "30",
+                "pts": 21,
+                "reb": "1",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041955.png"
+              },
+              {
+                "name": "Tyler Herro",
+                "team": "MIL",
+                "min": "30",
+                "pts": 20,
+                "reb": "4",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png"
+              },
+              {
+                "name": "Jaime Jaquez Jr.",
+                "team": "MIL",
+                "min": "25",
+                "pts": 19,
+                "reb": "8",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432848.png"
+              },
+              {
+                "name": "Brice Sensabaugh",
+                "team": "UTAH",
+                "min": "34",
+                "pts": 19,
+                "reb": "4",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105839.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
