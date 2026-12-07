@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-08T06:31:40+09:00",
+  updatedAt: "2026-12-08T07:52:21+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -29275,7 +29275,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 7패·7위·승점 5, 한국전력(원정) 6승 3패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 06:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 07:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -29579,7 +29579,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 5패·4위·승점 12, IBK기업은행(원정) 5승 4패·3위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 06:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 07:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -30294,6 +30294,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 피오렌티나가 17위(승점 9, 득실 -12)로 하위권, 칼리아리가 12위(승점 16, 득실 -8)로 중위권입니다. 홈에서 피오렌티나는 3무 3패, 원정에서 칼리아리는 3승 4패이고, 최근 5경기는 피오렌티나 1승 2무 2패, 칼리아리 1승 4패입니다. 두 팀 평균 득점을 합치면 2.1골, 평균 실점은 3.6골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "2",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -30412,7 +30429,87 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Elia Caprile",
+                    "rating": 8.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Daniel Maldini",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Michel Ndary Adopo",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adam Obert",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alessandro Romano",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicola Grandu",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jacopo Fazzini",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alessandro Deiola",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Riyad Idrissi",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Zé Pedro",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Harry Winks",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Paul Mendy",
+                    "rating": 5.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Rodríguez",
+                    "rating": 5.2,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "FIO",
@@ -30529,7 +30626,93 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Mateo Pellegrino",
+                    "rating": 9.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Christ Inao Oulaï",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pote",
+                    "rating": 8.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Álex Jiménez",
+                    "rating": 8.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Cher Ndour",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marco Brescianini",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Franco Mastantuono",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luca Ranieri",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Radu Drăgușin",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "João Mário",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Valde",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "David de Gea",
+                    "rating": 6.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arthur Atta",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alieu Njie",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -30574,6 +30757,56 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749772,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Mateo Pellegrino",
+              "teamEn": "Fiorentina",
+              "team": "피오렌티나",
+              "side": "home",
+              "rating": 9.4
+            },
+            "carry": {
+              "name": "Mateo Pellegrino",
+              "team": "피오렌티나",
+              "side": "home",
+              "tag": "up",
+              "line": "Mateo Pellegrino의 멀티골(평점 9.4)에 힘입어 3-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.4",
+                "골 2",
+                "유효슈팅 4",
+                "기회창출 5",
+                "88분"
+              ],
+              "pos": "FW",
+              "rating": 9.4,
+              "min": 88,
+              "goals": 2,
+              "assists": 0,
+              "shots": 8,
+              "shotsOnTarget": 4,
+              "chancesCreated": 5,
+              "mvp": true
+            },
+            "low": {
+              "name": "Juan Rodríguez",
+              "team": "칼리아리",
+              "side": "away",
+              "tag": "down",
+              "line": "Juan Rodríguez의 평점 5.2가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.2",
+                "45분"
+              ],
+              "pos": "DF",
+              "rating": 5.2,
+              "min": 45,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -30659,6 +30892,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 세비야가 5위(승점 22, 득실 0)로 상위권, 말라가가 20위(승점 5, 득실 -16)로 하위권입니다. 홈에서 세비야는 3승 2무 2패, 원정에서 말라가는 2무 5패이고, 최근 5경기는 세비야 2승 2무 1패, 말라가 1승 4패입니다. 두 팀 평균 득점을 합치면 2.5골, 평균 실점은 3.6골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 6,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "2",
+                "4"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -30784,7 +31034,105 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 3명"
+                "injurySummary": "결장 3명 · 불확실 3명",
+                "players": [
+                  {
+                    "name": "Adrián Niño",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Izan Merino",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Lorenzo",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Chupe",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Larrubia",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "José Salinas",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Juan Cruz",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pablo Martínez",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ramón Enríquez",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Juan Berrocal",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jens-Lys Cajuste",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Puga",
+                    "rating": 5.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Recio",
+                    "rating": 5.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Joaquín Muñoz",
+                    "rating": 5.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Murillo",
+                    "rating": 4.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alfonso Herrero",
+                    "rating": 4.4,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "SEV",
@@ -30902,7 +31250,99 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Rubén Vargas",
+                    "rating": 9.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gabriel Suazo",
+                    "rating": 8.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chidera Ejuke",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Giorgi Kochorashvili",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucien Agoumé",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Iglesias",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssouf Fofana",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Stassin",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Félix Correia",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrés López",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kike Salas",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Peque Fernández",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Isaac Romero",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Odysseas Vlachodimos",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robbie Ure",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -30947,6 +31387,59 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868159,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Rubén Vargas",
+              "teamEn": "Sevilla",
+              "team": "세비야",
+              "side": "home",
+              "rating": 9.0
+            },
+            "carry": {
+              "name": "Rubén Vargas",
+              "team": "세비야",
+              "side": "home",
+              "tag": "up",
+              "line": "Rubén Vargas의 멀티골(평점 9.0)에 힘입어 6-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.0",
+                "골 2",
+                "유효슈팅 2",
+                "기회창출 1",
+                "74분"
+              ],
+              "pos": "FW",
+              "rating": 9.0,
+              "min": 74,
+              "goals": 2,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 2,
+              "chancesCreated": 1,
+              "mvp": true
+            },
+            "low": {
+              "name": "Alfonso Herrero",
+              "team": "말라가",
+              "side": "away",
+              "tag": "down",
+              "line": "Alfonso Herrero의 선방 3개·6실점(평점 4.4)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 4.4",
+                "선방 3",
+                "실점 6",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 4.4,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 3,
+              "conceded": 6
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-08 END */,

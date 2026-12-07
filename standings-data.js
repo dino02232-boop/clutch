@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-08T05:29:01+09:00
+   생성 시각(기준): 2026-12-08T07:52:21+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-08T05:29:01+09:00",
+  "updated": "2026-12-08T07:52:21+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -907,12 +907,12 @@ window.CLUTCH_STANDINGS = {
               "team": "세비야",
               "abbr": "SEV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
-              "played": 14,
-              "win": 6,
+              "played": 15,
+              "win": 7,
               "draw": 4,
               "loss": 4,
-              "points": 22,
-              "diff": 0,
+              "points": 25,
+              "diff": 5,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1156,12 +1156,12 @@ window.CLUTCH_STANDINGS = {
               "team": "말라가",
               "abbr": "MCF",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-              "played": 14,
+              "played": 15,
               "win": 0,
               "draw": 5,
-              "loss": 9,
+              "loss": 10,
               "points": 5,
-              "diff": -16,
+              "diff": -21,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2624,12 +2624,12 @@ window.CLUTCH_STANDINGS = {
               "team": "칼리아리",
               "abbr": "CAG",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
-              "played": 13,
+              "played": 14,
               "win": 5,
               "draw": 1,
-              "loss": 7,
+              "loss": 8,
               "points": 16,
-              "diff": -8,
+              "diff": -10,
               "pct": null,
               "gb": null,
               "zone": null
@@ -2681,6 +2681,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 16,
+              "team": "피오렌티나",
+              "abbr": "FIO",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
+              "played": 14,
+              "win": 3,
+              "draw": 3,
+              "loss": 8,
+              "points": 12,
+              "diff": -10,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 17,
               "team": "베네치아",
               "abbr": "VEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
@@ -2690,21 +2705,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 10,
               "points": 10,
               "diff": -16,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 17,
-              "team": "피오렌티나",
-              "abbr": "FIO",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-              "played": 13,
-              "win": 2,
-              "draw": 3,
-              "loss": 8,
-              "points": 9,
-              "diff": -12,
               "pct": null,
               "gb": null,
               "zone": null
