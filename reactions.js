@@ -257,6 +257,74 @@ window.CLUTCH_REACTIONS = {
     handle: "Cover3_mx",
     url: "https://x.com/Cover3_mx/status/2129595583044132870",
     at: "2026-12-06T15:15:27Z"
+  },
+  /* 2026-12-07 뉴욕 112 : 115 워싱턴 — 데이비스 37점, 닉스 5연패 */
+  "nba-was-nyk-20261207|Anthony Davis": {
+    text: "🚨 Wizards Stun Knicks 115-112 at Madison Square Garden — Anthony Davis put up 37 points and 16 rebounds as Washington pulled off the upset in New York. AJ Dybantsa added 22 and Trae Young had 15 points and 12 assists.",
+    ko: "위저즈가 매디슨 스퀘어 가든에서 닉스를 115-112로 꺾는 이변을 일으켰다. 앤서니 데이비스가 37점·16리바운드로 뉴욕 원정 승리를 이끌었고, AJ 다이반차가 22점, 트레이 영이 15점·12어시스트를 보탰다.",
+    author: "sportful",
+    handle: "sportful",
+    url: "https://x.com/sportful/status/2129998121279082783",
+    at: "2026-12-07T17:55:00Z"
+  },
+  "nba-was-nyk-20261207|Karl-Anthony Towns": {
+    text: "BREAKING: Karl-Anthony Towns just made NBA history! The Knicks star recorded his 21st straight double-double to start the season — passing Nikola Jokic. 20 PTS, 13 REB vs the Wizards — a feat not seen in 50 years.",
+    ko: "속보: 칼-앤서니 타운스가 NBA 역사를 썼다. 닉스의 스타는 시즌 개막 뒤 21경기 연속 더블더블을 기록하며 니콜라 요키치를 넘어섰다. 위저즈전 20점·13리바운드, 50년 만에 나온 기록이다.",
+    author: "Reshad_Rafi",
+    handle: "Reshad_Rafi",
+    url: "https://x.com/Reshad_Rafi/status/2130031740936729046",
+    at: "2026-12-07T20:08:35Z"
+  },
+  /* 2026-12-07 미네소타 105 : 104 LA 클리퍼스 — 쿠밍가 결승 덩크, 8경기 7승 */
+  "nba-lac-min-20261207|Jonathan Kuminga": {
+    text: "¡VOLCADA A 6.4s Y 7 TRIUNFOS EN 8 JUEGOS! Jonathan Kuminga firmó 21 pts (mate ganador a 6.4s tras asistencia de Gobert), Terrence Shannon Jr. sumó 18, Bones Hyland 17 y los Timberwolves vencieron 105-104 a los Clippers.",
+    ko: "6.4초 남기고 덩크, 그리고 8경기에서 7승! 조너선 쿠밍가는 21점(고베르의 어시스트를 받아 6.4초에 터진 결승 덩크)을 올렸고, 테런스 섀넌 주니어가 18점, 본스 하일랜드가 17점을 더해 팀버울브스가 클리퍼스를 105-104로 이겼다.",
+    author: "tmasnews",
+    handle: "tmasnews",
+    url: "https://x.com/tmasnews/status/2129942570595668430",
+    at: "2026-12-07T14:14:15Z"
+  },
+  "nba-lac-min-20261207|Brook Lopez": {
+    text: "Brook Lopez is the most wanted big man in the league right now and he just scored one point. One. Point. 0-for-5 against Minnesota.",
+    ko: "브루크 로페즈는 지금 리그에서 가장 인기 있는 빅맨인데, 정작 이번 경기에서는 1점만 넣었다. 단 1점. 미네소타전 야투 0-5.",
+    author: "msbhje",
+    handle: "msbhje",
+    url: "https://x.com/msbhje/status/2130038387042025642",
+    at: "2026-12-07T20:35:00Z"
+  },
+  /* 2026-12-07 오클라호마시티 113 : 117 LA 레이커스 — 4쿼터 33-27 뒤집기 */
+  "nba-lal-okc-20261207|Luka Doncic": {
+    text: "Per Lakers: Luka Dončić recorded his 77th regular-season game with at least 25 points, five rebounds and five assists as a Laker, passing Shaquille O’Neal for seventh in franchise history.",
+    ko: "레이커스 구단 발표에 따르면 루카 돈치치는 레이커스 소속으로 25점·5리바운드·5어시스트 이상을 기록한 정규시즌 77번째 경기를 치르며 샤킬 오닐을 제치고 구단 역대 7위로 올라섰다.",
+    author: "RyanWardLA",
+    handle: "RyanWardLA",
+    url: "https://x.com/RyanWardLA/status/2130067826761424911",
+    at: "2026-12-07T22:31:59Z"
+  },
+  "nba-lal-okc-20261207|Aday Mara": {
+    text: "Recital sin premio de Aday Mara ante los Lakers. El pívot aragonés firmó su quinto doble-doble de la temporada (14 puntos y 14 rebotes), pero los Thunder cayeron por 113-117.",
+    ko: "아디 마라, 레이커스전에서 값진 활약에도 웃지 못했다. 아라곤 출신의 이 센터는 시즌 다섯 번째 더블더블(14점·14리바운드)을 기록했지만, 썬더는 113-117로 졌다.",
+    author: "SPORT",
+    handle: "sport",
+    url: "https://x.com/sport/status/2129893694094651743",
+    at: "2026-12-07T11:00:02Z"
+  },
+  /* 2026-12-07 덴버 115 : 102 새크라멘토 — 요키치 트리플더블, 3연패 탈출 */
+  "nba-sac-den-20261207|Nikola Jokic": {
+    text: "When Nikola Jokic gets on the floor for a loose ball, the Nuggets pay attention. It'll take a lot more than a win over Sacramento to turn their season around, but his diving play on Sunday seemed symbolic.",
+    ko: "니콜라 요키치가 헐렁한 볼을 잡으려 몸을 날리면 너기츠가 집중한다. 새크라멘토전 승리만으로 시즌을 뒤집기엔 역부족이겠지만, 일요일에 보여준 그 몸을 던지는 플레이는 상징적이었다.",
+    author: "Bennett Durando",
+    handle: "BennettDurando",
+    url: "https://x.com/BennettDurando/status/2130022683085619245",
+    at: "2026-12-07T19:32:36Z"
+  },
+  "nba-sac-den-20261207|Domantas Sabonis": {
+    text: "Ça tombe bien, je voulais justement chercher la stat après le dernier match : Domantas Sabonis, pivot, a 3 fois moins de contres que son meneur rookie d'1m88 à la défense douteuse.",
+    ko: "마침 지난 경기 뒤에 그 기록을 찾아보려던 참이었다. 센터 도만타스 사보니스는 수비가 의심스러운 1m88 루키 포인트가드보다 블록슛이 3배 적다.",
+    author: "SactoKingsFR",
+    handle: "SactoKingsFR",
+    url: "https://x.com/SactoKingsFR/status/2129981926496981474",
+    at: "2026-12-07T16:50:39Z"
   }
 
 };
