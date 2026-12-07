@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-08T03:57:12+09:00",
+  updatedAt: "2026-12-08T05:29:01+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -31727,7 +31727,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 7패·7위·승점 5, 한국전력(원정) 6승 3패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 03:56 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 05:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -32031,7 +32031,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 5패·4위·승점 12, IBK기업은행(원정) 5승 4패·3위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 03:56 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 05:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -32120,6 +32120,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 베네치아가 20위(승점 7, 득실 -17)로 하위권, 사수올로가 17위(승점 9, 득실 -15)로 하위권입니다. 홈에서 베네치아는 2승 1무 4패, 원정에서 사수올로는 1무 5패이고, 최근 5경기는 베네치아 1승 1무 3패, 사수올로 1무 4패입니다. 두 팀 평균 득점을 합치면 1.8골, 평균 실점은 4.3골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "2"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -32243,7 +32260,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 3월 초"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Arijanet Murić",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jay Idzes",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Domenico Berardi",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nemanja Matić",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ibrahim Sulemana",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Armand Laurienté",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Darryl Bakola",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ignace Van Der Brempt",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Kristian Thorstvedt",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Duje Ćaleta-Car",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sebastian Walukiewicz",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Josh Doig",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kieron Bowie",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "VEN",
@@ -32356,7 +32453,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 약 1~2주"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Andrea Adorante",
+                    "rating": 9.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Antoine Hainaut",
+                    "rating": 9.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "John Yeboah",
+                    "rating": 8.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Redouane Halhal",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Jesus",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ridgeciano Haps",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Toma Bašić",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gianluca Busio",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Toni Fernández",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Matteo Dagasso",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Simon Sohm",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kike Pérez",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matías Moreno",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Akor Adams",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Filip Stanković",
+                    "rating": 6.2,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -32371,7 +32560,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 2",
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 9.0
                   }
                 ]
               },
@@ -32393,7 +32583,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Nemanja_Mati%C4%87_2018_%28cropped%29.jpg/120px-Nemanja_Mati%C4%87_2018_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 2"
-                    ]
+                    ],
+                    "rating": 6.7
                   }
                 ]
               }
@@ -32422,6 +32613,55 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749779,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Andrea Adorante",
+              "teamEn": "Venezia",
+              "team": "베네치아",
+              "side": "home",
+              "rating": 9.0
+            },
+            "carry": {
+              "name": "Andrea Adorante",
+              "team": "베네치아",
+              "side": "home",
+              "tag": "up",
+              "line": "Andrea Adorante의 멀티골(평점 9.0)에 힘입어 2-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.0",
+                "골 2",
+                "유효슈팅 3",
+                "45분"
+              ],
+              "pos": "FW",
+              "rating": 9.0,
+              "min": 45,
+              "goals": 2,
+              "assists": 0,
+              "shots": 4,
+              "shotsOnTarget": 3,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Josh Doig",
+              "team": "사수올로",
+              "side": "away",
+              "tag": "down",
+              "line": "Josh Doig의 평점 5.9가 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 5.9",
+                "82분"
+              ],
+              "pos": "DF",
+              "rating": 5.9,
+              "min": 82,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
