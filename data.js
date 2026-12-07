@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T11:11:30+09:00",
+  updatedAt: "2026-12-07T12:29:32+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -12247,7 +12247,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 11:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 12:29 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12602,7 +12602,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 11:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 12:29 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -30310,7 +30310,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-07T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Target Center",
           "odds": {
             "provider": "DraftKings",
@@ -30375,6 +30375,83 @@ window.CLUTCH_DATA = {
               "text": "**미네소타 팀버울브스**(홈) 17승 6패(홈 9승 4패, 최근 5경기 4승 1패, 3연승), **LA 클리퍼스**(원정) 5승 16패(원정 1승 10패, 최근 5경기 1승 4패). 직전 경기(12.03) **LA 클리퍼스**는 미네소타 팀버울브스에 122-124로 졌고, Keaton Wagler 29점·3리바운드·4어시스트, Derrick Jones Jr. 27점·7리바운드·0어시스트를 기록했습니다. 직전 경기(12.03) **미네소타 팀버울브스**는 LA 클리퍼스에 124-122로 이겼고, Bones Hyland 32점·2리바운드·3어시스트, Joan Beringer 21점·12리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 104,
+            "homeScore": 105,
+            "lines": {
+              "away": [
+                "21",
+                "23",
+                "33",
+                "27"
+              ],
+              "home": [
+                "25",
+                "25",
+                "30",
+                "25"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Brandon Ingram",
+                "team": "LAC",
+                "min": "37",
+                "pts": 35,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
+              },
+              {
+                "name": "Jonathan Kuminga",
+                "team": "MIN",
+                "min": "38",
+                "pts": 21,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433247.png"
+              },
+              {
+                "name": "Terrence Shannon Jr.",
+                "team": "MIN",
+                "min": "36",
+                "pts": 18,
+                "reb": "2",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png"
+              },
+              {
+                "name": "Trey Lyles",
+                "team": "MIN",
+                "min": "36",
+                "pts": 17,
+                "reb": "10",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136196.png"
+              },
+              {
+                "name": "Bones Hyland",
+                "team": "MIN",
+                "min": "28",
+                "pts": 17,
+                "reb": "5",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png"
+              },
+              {
+                "name": "Darius Garland",
+                "team": "LAC",
+                "min": "32",
+                "pts": 16,
+                "reb": "2",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -30621,7 +30698,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-07T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Paycom Center",
           "odds": {
             "provider": "DraftKings",
@@ -30686,6 +30763,83 @@ window.CLUTCH_DATA = {
               "text": "**오클라호마시티 썬더**(홈) 11승 11패(홈 6승 3패, 최근 5경기 1승 4패), **LA 레이커스**(원정) 17승 5패(원정 9승 3패, 최근 5경기 3승 2패). 직전 경기(12.03) **LA 레이커스**는 뉴올리언스 펠리컨스에 129-123로 이겼고, Luka Doncic 45점·12리바운드·11어시스트, Ziaire Williams 20점·4리바운드·1어시스트를 기록했습니다. 직전 경기(12.03) **오클라호마시티 썬더**는 브루클린 네츠에 111-119로 졌고, Shai Gilgeous-Alexander 33점·7리바운드·8어시스트, Alex Caruso 19점·4리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 117,
+            "homeScore": 113,
+            "lines": {
+              "away": [
+                "34",
+                "27",
+                "23",
+                "33"
+              ],
+              "home": [
+                "38",
+                "20",
+                "28",
+                "27"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Luka Doncic",
+                "team": "LAL",
+                "min": "37",
+                "pts": 27,
+                "reb": "10",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
+              },
+              {
+                "name": "Austin Reaves",
+                "team": "LAL",
+                "min": "39",
+                "pts": 26,
+                "reb": "5",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+              },
+              {
+                "name": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "min": "38",
+                "pts": 23,
+                "reb": "5",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+              },
+              {
+                "name": "Jared McCain",
+                "team": "OKC",
+                "min": "33",
+                "pts": 21,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
+              },
+              {
+                "name": "Ziaire Williams",
+                "team": "LAL",
+                "min": "26",
+                "pts": 17,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433137.png"
+              },
+              {
+                "name": "Ajay Mitchell",
+                "team": "OKC",
+                "min": "36",
+                "pts": 17,
+                "reb": "2",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4900671.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

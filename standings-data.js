@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T11:11:30+09:00
+   생성 시각(기준): 2026-12-07T12:29:32+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T11:11:30+09:00",
+  "updated": "2026-12-07T12:29:32+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5818,14 +5818,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 레이커스",
               "abbr": "LAL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
-              "played": 22,
-              "win": 17,
+              "played": 23,
+              "win": 18,
               "draw": null,
               "loss": 5,
               "points": null,
-              "diff": 126,
-              "pct": ".773",
-              "gb": "1",
+              "diff": 130,
+              "pct": ".783",
+              "gb": "0.5",
               "zone": null
             },
             {
@@ -5833,14 +5833,14 @@ window.CLUTCH_STANDINGS = {
               "team": "미네소타 팀버울브스",
               "abbr": "MIN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-              "played": 23,
-              "win": 17,
+              "played": 24,
+              "win": 18,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 222,
-              "pct": ".739",
-              "gb": "1.5",
+              "diff": 223,
+              "pct": ".750",
+              "gb": "1",
               "zone": null
             },
             {
@@ -5923,14 +5923,14 @@ window.CLUTCH_STANDINGS = {
               "team": "오클라호마시티 썬더",
               "abbr": "OKC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-              "played": 22,
+              "played": 23,
               "win": 11,
               "draw": null,
-              "loss": 11,
+              "loss": 12,
               "points": null,
-              "diff": 42,
-              "pct": ".500",
-              "gb": "7",
+              "diff": 38,
+              "pct": ".478",
+              "gb": "7.5",
               "zone": null
             },
             {
@@ -5983,14 +5983,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 클리퍼스",
               "abbr": "LAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
-              "played": 21,
+              "played": 22,
               "win": 5,
               "draw": null,
-              "loss": 16,
+              "loss": 17,
               "points": null,
-              "diff": -122,
-              "pct": ".238",
-              "gb": "12.5",
+              "diff": -123,
+              "pct": ".227",
+              "gb": "13",
               "zone": null
             },
             {
