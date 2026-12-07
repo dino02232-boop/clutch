@@ -1,5 +1,14 @@
 {
  "players": {
+  "abde ezzalzouli": {
+   "name": "Abde Ezzalzouli",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Abdessamad_Ezzalzouli_Morocco_v_Norway_7_June_2026-38.jpg/120px-Abdessamad_Ezzalzouli_Morocco_v_Norway_7_June_2026-38.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Abde Ezzalzouli",
+   "espnId": "300912",
+   "checked": "2026-12-08T06:29:38+09:00"
+  },
   "adam daghim": {
    "name": "Adam Daghim",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/FC_Salzburg_vs._Atletico_Madrid_%282025-01-29_UEFA_Championsleague%29_43_%28cropped%29.jpg/120px-FC_Salzburg_vs._Atletico_Madrid_%282025-01-29_UEFA_Championsleague%29_43_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -782,6 +791,15 @@
    "title": "Ferran Jutglà",
    "espnId": "279904",
    "checked": "2026-11-20T23:26:16+09:00"
+  },
+  "fisnik asllani": {
+   "name": "Fisnik Asllani",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Fisnik_Asllani_%28cropped%29.jpg/120px-Fisnik_Asllani_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Fisnik Asllani",
+   "espnId": "331057",
+   "checked": "2026-12-08T06:29:47+09:00"
   },
   "florian thauvin": {
    "name": "Florian Thauvin",
@@ -1845,6 +1863,15 @@
    "espnId": "358496",
    "checked": "2026-11-20T23:23:05+09:00"
   },
+  "maximilian beier": {
+   "name": "Maximilian Beier",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Maximilian_Beier_Ecuador_v_Germany_25_June_2026-152.jpg/120px-Maximilian_Beier_Ecuador_v_Germany_25_June_2026-152.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Maximilian Beier",
+   "espnId": "290639",
+   "checked": "2026-12-08T06:29:44+09:00"
+  },
   "mexx meerdink": {
    "name": "Mexx Meerdink",
    "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F332465.png&w=120&h=120&scale=crop",
@@ -2133,6 +2160,15 @@
    "espnId": "138448",
    "checked": "2026-11-24T06:16:55+09:00"
   },
+  "pablo fornals": {
+   "name": "Pablo Fornals",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Hertha_BSC_vs._West_Ham_United_20190731_%28162%29.jpg/120px-Hertha_BSC_vs._West_Ham_United_20190731_%28162%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Pablo Fornals",
+   "espnId": "227714",
+   "checked": "2026-12-08T06:29:38+09:00"
+  },
   "pablo martínez": {
    "name": "Pablo Martínez",
    "photo": null,
@@ -2186,6 +2222,15 @@
    "title": "Paulo Dybala",
    "espnId": "164839",
    "checked": "2026-11-20T23:25:15+09:00"
+  },
+  "pepelu": {
+   "name": "Pepelu",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wma8op1631542879.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": "Pepelu",
+   "espnId": "231603",
+   "checked": "2026-12-08T06:29:42+09:00"
   },
   "pepê": {
    "name": "Pepê",
@@ -2258,6 +2303,15 @@
    "title": null,
    "espnId": "357719",
    "checked": "2026-11-26T09:22:41+09:00"
+  },
+  "raúl moro": {
+   "name": "Raúl Moro",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ra%C3%BAl_Moro_en_la_tienda_Movistar.jpg/120px-Ra%C3%BAl_Moro_en_la_tienda_Movistar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Raúl Moro",
+   "espnId": "303906",
+   "checked": "2026-12-08T06:29:43+09:00"
   },
   "reinaldo": {
    "name": "Reinaldo",
@@ -2402,6 +2456,15 @@
    "title": "Said El Mala",
    "espnId": "380795",
    "checked": "2026-11-20T23:23:27+09:00"
+  },
+  "sander berge": {
+   "name": "Sander Berge",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sander_Berge_France_v_Norway_26_June_26-025.jpg/120px-Sander_Berge_France_v_Norway_26_June_26-025.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Sander Berge",
+   "espnId": "218998",
+   "checked": "2026-12-08T06:29:33+09:00"
   },
   "sandro lima": {
    "name": "Sandro Lima",
@@ -2664,6 +2727,15 @@
    "espnId": "382244",
    "checked": "2026-11-26T09:25:33+09:00"
   },
+  "trai hume": {
+   "name": "Trai Hume",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Trai_Hume.05092026_%283%29.jpg/120px-Trai_Hume.05092026_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Trai Hume",
+   "espnId": "290207",
+   "checked": "2026-12-08T06:29:35+09:00"
+  },
   "tymur tutierov": {
    "name": "Tymur Tutierov",
    "photo": null,
@@ -2845,5 +2917,5 @@
    "checked": "2026-11-20T23:22:31+09:00"
   }
  },
- "updatedAt": "2026-12-08T05:28:36+09:00"
+ "updatedAt": "2026-12-08T06:30:26+09:00"
 }
