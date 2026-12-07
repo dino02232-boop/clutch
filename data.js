@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-07T09:44:11+09:00",
+  updatedAt: "2026-12-07T11:11:30+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -12247,7 +12247,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 7승 3패·1위·승점 20, 대한항공(원정) 4승 5패·5위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 09:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 11:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12602,7 +12602,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 3패·2위·승점 21, GS칼텍스(원정) 8승 1패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 09:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-07 11:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-06 END */,
@@ -29524,7 +29524,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-07T08:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Rocket Arena",
           "odds": {
             "provider": "DraftKings",
@@ -29589,6 +29589,83 @@ window.CLUTCH_DATA = {
               "text": "**클리블랜드 캐벌리어스**(홈) 10승 12패(홈 7승 5패, 최근 5경기 1승 4패), **올랜도 매직**(원정) 10승 10패(원정 9승 4패, 최근 5경기 3승 2패, 3연승). 직전 경기(12.03) **올랜도 매직**은 댈러스 매버릭스에 104-96로 이겼고, Franz Wagner 26점·12리바운드·6어시스트, Tristan da Silva 23점·8리바운드·1어시스트를 기록했습니다. 직전 경기(12.04) **클리블랜드 캐벌리어스**는 시카고 불스에 116-104로 이겼고, Jarrett Allen 22점·12리바운드·1어시스트, Donovan Mitchell 22점·6리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 118,
+            "homeScore": 105,
+            "lines": {
+              "away": [
+                "18",
+                "29",
+                "31",
+                "40"
+              ],
+              "home": [
+                "21",
+                "22",
+                "29",
+                "33"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Franz Wagner",
+                "team": "ORL",
+                "min": "37",
+                "pts": 37,
+                "reb": "7",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png"
+              },
+              {
+                "name": "Donovan Mitchell",
+                "team": "CLE",
+                "min": "37",
+                "pts": 31,
+                "reb": "5",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
+              },
+              {
+                "name": "Desmond Bane",
+                "team": "ORL",
+                "min": "35",
+                "pts": 20,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
+              },
+              {
+                "name": "Peyton Watson",
+                "team": "CLE",
+                "min": "31",
+                "pts": 18,
+                "reb": "4",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576087.png"
+              },
+              {
+                "name": "Tristan da Silva",
+                "team": "ORL",
+                "min": "30",
+                "pts": 14,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702382.png"
+              },
+              {
+                "name": "Jarrett Allen",
+                "team": "CLE",
+                "min": "32",
+                "pts": 14,
+                "reb": "9",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -29841,7 +29918,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-07T08:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Madison Square Garden",
           "odds": {
             "provider": "DraftKings",
@@ -29906,6 +29983,83 @@ window.CLUTCH_DATA = {
               "text": "**뉴욕 닉스**(홈) 12승 10패(홈 7승 5패, 최근 5경기 1승 4패, 4연패), **워싱턴 위저즈**(원정) 7승 15패(원정 4승 8패, 최근 5경기 1승 4패, 4연패). 직전 경기(12.04) **워싱턴 위저즈**는 마이애미 히트에 121-125로 졌고, Kyshawn George 28점·6리바운드·7어시스트, AJ Dybantsa 25점·14리바운드·3어시스트를 기록했습니다. 직전 경기(12.03) **뉴욕 닉스**는 밀워키 벅스에 103-114로 졌고, OG Anunoby 20점·12리바운드·7어시스트, Josh Hart 17점·5리바운드·3어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 115,
+            "homeScore": 112,
+            "lines": {
+              "away": [
+                "29",
+                "26",
+                "32",
+                "28"
+              ],
+              "home": [
+                "25",
+                "31",
+                "27",
+                "29"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Anthony Davis",
+                "team": "WSH",
+                "min": "40",
+                "pts": 37,
+                "reb": "16",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+              },
+              {
+                "name": "Jalen Brunson",
+                "team": "NY",
+                "min": "38",
+                "pts": 37,
+                "reb": "3",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
+              },
+              {
+                "name": "AJ Dybantsa",
+                "team": "WSH",
+                "min": "35",
+                "pts": 22,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
+              },
+              {
+                "name": "Karl-Anthony Towns",
+                "team": "NY",
+                "min": "33",
+                "pts": 20,
+                "reb": "13",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
+              },
+              {
+                "name": "Kyshawn George",
+                "team": "WSH",
+                "min": "38",
+                "pts": 19,
+                "reb": "3",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png"
+              },
+              {
+                "name": "Trae Young",
+                "team": "WSH",
+                "min": "35",
+                "pts": 15,
+                "reb": "2",
+                "ast": "12",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

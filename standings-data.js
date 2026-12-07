@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-07T09:44:11+09:00
+   생성 시각(기준): 2026-12-07T11:11:30+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-07T09:44:11+09:00",
+  "updated": "2026-12-07T11:11:30+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5630,32 +5630,32 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
-              "team": "뉴욕 닉스",
-              "abbr": "NY",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
-              "played": 22,
-              "win": 12,
+              "team": "올랜도 매직",
+              "abbr": "ORL",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+              "played": 21,
+              "win": 11,
               "draw": null,
               "loss": 10,
               "points": null,
-              "diff": 72,
-              "pct": ".545",
-              "gb": "5",
+              "diff": -31,
+              "pct": ".524",
+              "gb": "5.5",
               "zone": null
             },
             {
               "rank": 7,
-              "team": "올랜도 매직",
-              "abbr": "ORL",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
-              "played": 20,
-              "win": 10,
+              "team": "뉴욕 닉스",
+              "abbr": "NY",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+              "played": 23,
+              "win": 12,
               "draw": null,
-              "loss": 10,
+              "loss": 11,
               "points": null,
-              "diff": -44,
-              "pct": ".500",
-              "gb": "6",
+              "diff": 69,
+              "pct": ".522",
+              "gb": "5.5",
               "zone": null
             },
             {
@@ -5663,14 +5663,14 @@ window.CLUTCH_STANDINGS = {
               "team": "클리블랜드 캐벌리어스",
               "abbr": "CLE",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
-              "played": 22,
+              "played": 23,
               "win": 10,
               "draw": null,
-              "loss": 12,
+              "loss": 13,
               "points": null,
-              "diff": -3,
-              "pct": ".455",
-              "gb": "7",
+              "diff": -16,
+              "pct": ".435",
+              "gb": "7.5",
               "zone": null
             },
             {
@@ -5723,14 +5723,14 @@ window.CLUTCH_STANDINGS = {
               "team": "워싱턴 위저즈",
               "abbr": "WSH",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
-              "played": 22,
-              "win": 7,
+              "played": 23,
+              "win": 8,
               "draw": null,
               "loss": 15,
               "points": null,
-              "diff": -147,
-              "pct": ".318",
-              "gb": "10",
+              "diff": -144,
+              "pct": ".348",
+              "gb": "9.5",
               "zone": null
             },
             {
