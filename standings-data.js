@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-08T22:00:34+09:00
+   생성 시각(기준): 2026-12-08T23:20:05+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-08T22:00:34+09:00",
+  "updated": "2026-12-08T23:20:05+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6053,17 +6053,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 4,
-              "name": "Scottie Barnes",
-              "id": "4433134",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
-              "team": "토론토 랩터스",
-              "teamAbbr": "TOR",
-              "value": 29.125,
-              "display": "29.1점",
-              "played": 16
-            },
-            {
-              "rank": 5,
               "name": "Giannis Antetokounmpo",
               "id": "3032977",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
@@ -6072,6 +6061,17 @@ window.CLUTCH_STANDINGS = {
               "value": 28.45,
               "display": "28.4점",
               "played": 20
+            },
+            {
+              "rank": 5,
+              "name": "Scottie Barnes",
+              "id": "4433134",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
+              "team": "토론토 랩터스",
+              "teamAbbr": "TOR",
+              "value": 27.466667,
+              "display": "27.5점",
+              "played": 15
             },
             {
               "rank": 6,
@@ -6218,25 +6218,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 19,
-              "name": "Zion Williamson",
-              "id": "4395628",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
-              "team": "뉴올리언스 펠리컨스",
-              "teamAbbr": "NO",
-              "value": 22.761906,
-              "display": "22.8점",
-              "played": 21
-            },
-            {
-              "rank": 20,
               "name": "Pascal Siakam",
               "id": "3149673",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 22.681818,
+              "value": 22.714285,
               "display": "22.7점",
-              "played": 22
+              "played": 21
+            },
+            {
+              "rank": 20,
+              "name": "Alperen Sengun",
+              "id": "4871144",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
+              "team": "휴스턴 로키츠",
+              "teamAbbr": "HOU",
+              "value": 22.666666,
+              "display": "22.7점",
+              "played": 21
             }
           ]
         },
