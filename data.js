@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-09T07:48:32+09:00",
+  updatedAt: "2026-12-09T08:50:07+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20753,7 +20753,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 8패·7위·승점 6, 한국전력(원정) 7승 3패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 07:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 08:49 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -21108,7 +21108,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 6패·5위·승점 12, IBK기업은행(원정) 6승 4패·3위·승점 19."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 07:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 08:49 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -25380,7 +25380,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 7패·6위·승점 10, 삼성화재(원정) 6승 3패·3위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 07:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 08:49 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -25684,7 +25684,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, SOOP(원정) 1승 8패·7위·승점 4."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 07:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 08:49 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-09 END */,
@@ -28608,6 +28608,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "바르셀로나 2-1 맨체스터 시티: 라피냐가 챔피언스 리그 순위 1위를 차지했습니다.",
+              "description": "라피냐는 바르셀로나가 맨체스터 시티를 꺾으면서 다시 한 번 뛰어난 활약을 펼쳤고, 2027년 발롱도르 선두 주자가 결승골을 넣었습니다.",
+              "titleEn": "Barcelona 2-1 Manchester City: Raphinha takes hosts top of Champions League standings",
+              "descriptionEn": "Raphinha was outstanding once again as Barcelona overcame Manchester City, with the 2027 Ballon d'Or frontrunner scoring the winning goal.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/n1jvime606901qev55oq2erg8-barcelona-2-1-manchester-city-raphinha-takes-hosts-top-champions-league-standings",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-08T23:05:47Z"
+            },
             "playerOfTheMatch": {
               "name": "Fermín López",
               "teamEn": "Barcelona",
@@ -30348,6 +30359,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "가스페리니는 로마가 스포르팅과의 무승부 이후 실수할 여지가 적다고 말했습니다.",
+              "description": "챔피언스 리그 녹아웃 단계에 진출하려는 로마의 희망은 홈 경기장에서 스포르팅 CP와 무승부를 기록한 후 타격을 입었습니다.",
+              "titleEn": "Roma have less room for error after draw with Sporting, says Gasperini",
+              "descriptionEn": "Roma's hopes of reaching the knockout stages of the Champions League were dealt a blow after they drew with Sporting CP on home soil.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/zn9wi00sj3g71j053kxybvp18-roma-have-less-room-error-after-draw-sporting-says-gasperini",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-08T23:07:54Z"
+            },
             "playerOfTheMatch": {
               "name": "Mile Svilar",
               "teamEn": "Roma",
