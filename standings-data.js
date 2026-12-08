@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-08T23:20:05+09:00
+   생성 시각(기준): 2026-12-09T00:30:51+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-08T23:20:05+09:00",
+  "updated": "2026-12-09T00:30:51+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6053,6 +6053,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 4,
+              "name": "Scottie Barnes",
+              "id": "4433134",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
+              "team": "토론토 랩터스",
+              "teamAbbr": "TOR",
+              "value": 29.125,
+              "display": "29.1점",
+              "played": 16
+            },
+            {
+              "rank": 5,
               "name": "Giannis Antetokounmpo",
               "id": "3032977",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
@@ -6061,17 +6072,6 @@ window.CLUTCH_STANDINGS = {
               "value": 28.45,
               "display": "28.4점",
               "played": 20
-            },
-            {
-              "rank": 5,
-              "name": "Scottie Barnes",
-              "id": "4433134",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
-              "team": "토론토 랩터스",
-              "teamAbbr": "TOR",
-              "value": 27.466667,
-              "display": "27.5점",
-              "played": 15
             },
             {
               "rank": 6,
@@ -6218,25 +6218,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 19,
+              "name": "Zion Williamson",
+              "id": "4395628",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
+              "team": "뉴올리언스 펠리컨스",
+              "teamAbbr": "NO",
+              "value": 22.761906,
+              "display": "22.8점",
+              "played": 21
+            },
+            {
+              "rank": 20,
               "name": "Pascal Siakam",
               "id": "3149673",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 22.714285,
+              "value": 22.681818,
               "display": "22.7점",
-              "played": 21
-            },
-            {
-              "rank": 20,
-              "name": "Alperen Sengun",
-              "id": "4871144",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
-              "team": "휴스턴 로키츠",
-              "teamAbbr": "HOU",
-              "value": 22.666666,
-              "display": "22.7점",
-              "played": 21
+              "played": 22
             }
           ]
         },
@@ -6352,9 +6352,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png",
               "team": "샬럿 호네츠",
               "teamAbbr": "CHA",
-              "value": 10.470589,
+              "value": 10.5,
               "display": "10.5리바운드",
-              "played": 17
+              "played": 18
             },
             {
               "rank": 11,
@@ -6374,9 +6374,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 9.705882,
-              "display": "9.7리바운드",
-              "played": 17
+              "value": 9.833333,
+              "display": "9.8리바운드",
+              "played": 18
             },
             {
               "rank": 13,
@@ -6440,12 +6440,23 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 8.619047,
-              "display": "8.6리바운드",
-              "played": 21
+              "value": 8.272727,
+              "display": "8.3리바운드",
+              "played": 22
             },
             {
               "rank": 19,
+              "name": "Naz Reid",
+              "id": "4396971",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png",
+              "team": "샬럿 호네츠",
+              "teamAbbr": "CHA",
+              "value": 8.190476,
+              "display": "8.2리바운드",
+              "played": 21
+            },
+            {
+              "rank": 20,
               "name": "Ausar Thompson",
               "id": "4684742",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
@@ -6454,17 +6465,6 @@ window.CLUTCH_STANDINGS = {
               "value": 8.190476,
               "display": "8.2리바운드",
               "played": 21
-            },
-            {
-              "rank": 20,
-              "name": "Dyson Daniels",
-              "id": "4869342",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
-              "team": "애틀랜타 호크스",
-              "teamAbbr": "ATL",
-              "value": 8.045455,
-              "display": "8.0리바운드",
-              "played": 22
             }
           ]
         },
@@ -6514,9 +6514,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278053.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 8.904762,
+              "value": 8.863636,
               "display": "8.9어시스트",
-              "played": 21
+              "played": 22
             },
             {
               "rank": 5,
@@ -6547,12 +6547,23 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 7.5,
-              "display": "7.5어시스트",
-              "played": 18
+              "value": 7.4210525,
+              "display": "7.4어시스트",
+              "played": 19
             },
             {
               "rank": 8,
+              "name": "Immanuel Quickley",
+              "id": "4395724",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
+              "team": "토론토 랩터스",
+              "teamAbbr": "TOR",
+              "value": 7.2105265,
+              "display": "7.2어시스트",
+              "played": 19
+            },
+            {
+              "rank": 9,
               "name": "Alperen Sengun",
               "id": "4871144",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
@@ -6561,17 +6572,6 @@ window.CLUTCH_STANDINGS = {
               "value": 7.1904764,
               "display": "7.2어시스트",
               "played": 21
-            },
-            {
-              "rank": 9,
-              "name": "Immanuel Quickley",
-              "id": "4395724",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
-              "team": "토론토 랩터스",
-              "teamAbbr": "TOR",
-              "value": 7.0555553,
-              "display": "7.1어시스트",
-              "played": 18
             },
             {
               "rank": 10,
@@ -6652,6 +6652,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 17,
+              "name": "Jamal Shead",
+              "id": "4432241",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
+              "team": "토론토 랩터스",
+              "teamAbbr": "TOR",
+              "value": 6.3636365,
+              "display": "6.4어시스트",
+              "played": 22
+            },
+            {
+              "rank": 18,
               "name": "Keyonte George",
               "id": "4433627",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
@@ -6662,24 +6673,13 @@ window.CLUTCH_STANDINGS = {
               "played": 23
             },
             {
-              "rank": 18,
+              "rank": 19,
               "name": "James Harden",
               "id": "3992",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png",
               "team": "클리블랜드 캐벌리어스",
               "teamAbbr": "CLE",
               "value": 6.3333335,
-              "display": "6.3어시스트",
-              "played": 21
-            },
-            {
-              "rank": 19,
-              "name": "Jamal Shead",
-              "id": "4432241",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
-              "team": "토론토 랩터스",
-              "teamAbbr": "TOR",
-              "value": 6.285714,
               "display": "6.3어시스트",
               "played": 21
             },
