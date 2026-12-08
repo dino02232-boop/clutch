@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-09T04:57:43+09:00",
+  updatedAt: "2026-12-09T05:48:37+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -29331,7 +29331,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 8패·7위·승점 6, 한국전력(원정) 7승 3패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 04:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 05:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -29686,7 +29686,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 6패·5위·승점 12, IBK기업은행(원정) 6승 4패·3위·승점 19."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 04:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 05:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -33949,7 +33949,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 7패·6위·승점 10, 삼성화재(원정) 6승 3패·3위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 04:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 05:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -34253,7 +34253,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, SOOP(원정) 1승 8패·7위·승점 4."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 04:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 05:48 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-09 END */,
@@ -35456,6 +35456,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "비야레알 4-2 Sabah : Mikautadze는 플레이 오프 기회를 높이기 위해 스릴 넘치는 승리를 확보했습니다.",
+              "description": "비야레알은 사바와의 경기에서 2골차 리드를 내줬지만 강력한 마무리를 위해 힘을 모아 챔피언스리그에서 큰 승리를 거두었습니다.",
+              "titleEn": "Villarreal 4-2 Sabah: Mikautadze secures thrilling win to boost play-off chances",
+              "descriptionEn": "Villarreal threw away a two-goal lead against Sabah, but rallied for a strong finish to secure a huge Champions League win.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/jphvznif1kuf1g3lp1jcl1c1i-villarreal-4-2-sabah-mikautadze-secures-thrilling-win-boost-play-off-chances",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-08T20:00:00Z"
+            },
             "playerOfTheMatch": {
               "name": "Ayoze Pérez",
               "teamEn": "Villarreal",
