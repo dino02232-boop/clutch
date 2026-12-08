@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-08T12:29:33+09:00
+   생성 시각(기준): 2026-12-08T13:37:20+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-08T12:29:33+09:00",
+  "updated": "2026-12-08T13:37:20+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5908,14 +5908,14 @@ window.CLUTCH_STANDINGS = {
               "team": "골든스테이트 워리어스",
               "abbr": "GS",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
-              "played": 21,
-              "win": 11,
+              "played": 22,
+              "win": 12,
               "draw": null,
               "loss": 10,
               "points": null,
-              "diff": -19,
-              "pct": ".524",
-              "gb": "6.5",
+              "diff": -18,
+              "pct": ".545",
+              "gb": "6",
               "zone": null
             },
             {
@@ -5953,14 +5953,14 @@ window.CLUTCH_STANDINGS = {
               "team": "뉴올리언스 펠리컨스",
               "abbr": "NO",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-              "played": 23,
+              "played": 24,
               "win": 7,
               "draw": null,
-              "loss": 16,
+              "loss": 17,
               "points": null,
-              "diff": -152,
-              "pct": ".304",
-              "gb": "11.5",
+              "diff": -153,
+              "pct": ".292",
+              "gb": "12",
               "zone": null
             },
             {

@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-08T12:29:33+09:00",
+  updatedAt: "2026-12-08T13:37:21+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -29275,7 +29275,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 7패·7위·승점 5, 한국전력(원정) 6승 3패·2위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 12:29 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 13:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -29579,7 +29579,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 5패·4위·승점 12, IBK기업은행(원정) 5승 4패·3위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 12:29 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-08 13:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -32552,7 +32552,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-08T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Smoothie King Center",
           "odds": {
             "provider": "DraftKings",
@@ -32617,6 +32617,83 @@ window.CLUTCH_DATA = {
               "text": "**뉴올리언스 펠리컨스**(홈) 7승 16패(홈 4승 9패, 최근 5경기 2승 3패), **골든스테이트 워리어스**(원정) 11승 10패(원정 2승 8패, 최근 5경기 3승 2패). 직전 경기(12.02) **골든스테이트 워리어스**는 골든스테이트 워리어스에 114-110로 이겼고, Ace Bailey 26점·6리바운드·0어시스트, Darryn Peterson 19점·5리바운드·4어시스트를 기록했습니다. 직전 경기(12.03) **뉴올리언스 펠리컨스**는 뉴올리언스 펠리컨스에 129-123로 이겼고, Luka Doncic 45점·12리바운드·11어시스트, Ziaire Williams 20점·4리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 120,
+            "homeScore": 119,
+            "lines": {
+              "away": [
+                "23",
+                "33",
+                "35",
+                "29"
+              ],
+              "home": [
+                "20",
+                "34",
+                "33",
+                "32"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Stephen Curry",
+                "team": "GS",
+                "min": "31",
+                "pts": 47,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
+              },
+              {
+                "name": "Zion Williamson",
+                "team": "NO",
+                "min": "32",
+                "pts": 29,
+                "reb": "9",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+              },
+              {
+                "name": "Jalen Green",
+                "team": "NO",
+                "min": "28",
+                "pts": 19,
+                "reb": "2",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png"
+              },
+              {
+                "name": "Charles Bassey",
+                "team": "GS",
+                "min": "18",
+                "pts": 14,
+                "reb": "11",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397886.png"
+              },
+              {
+                "name": "Jeremiah Fears",
+                "team": "NO",
+                "min": "25",
+                "pts": 14,
+                "reb": "4",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
+              },
+              {
+                "name": "Gui Santos",
+                "team": "GS",
+                "min": "22",
+                "pts": 13,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
