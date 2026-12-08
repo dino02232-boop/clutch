@@ -325,6 +325,58 @@ window.CLUTCH_REACTIONS = {
     handle: "SactoKingsFR",
     url: "https://x.com/SactoKingsFR/status/2129981926496981474",
     at: "2026-12-07T16:50:39Z"
+  },
+  /* 2026-12-08 마이애미 110 : 138 인디애나 — 할리버튼 21분 33점, 3쿼터 39-24 */
+  "nba-mia-ind-20261208|Tyrese Haliburton": {
+    text: "33 POINTS. 21 MINUTES. VINTAGE HALIBURTON. 🔥 The scoring, the showmanship, the energy and the joy. Tyrese Haliburton is BACK, and Kevin Bowen and James Boyd discuss why this was the most encouraging night of the Pacers' season.",
+    ko: "33점, 21분, 예전 그 할리버튼. 득점도 쇼맨십도 에너지도 기쁨도 그대로다. 타이리스 할리버튼이 돌아왔고, 케빈 바우언과 제임스 보이드가 왜 이 밤이 페이서스 시즌에서 가장 고무적인 밤이었는지 이야기한다.",
+    author: "107.5 The Fan",
+    handle: "1075thefan",
+    url: "https://x.com/1075thefan/status/2130403826481918218",
+    at: "2026-12-08T20:47:07Z"
+  },
+  "nba-mia-ind-20261208|Davion Mitchell": {
+    text: "Larsson earns 2 FTs to start the 3rd. IND leading 74-72. In the next 3:36, IND will earn a 18-1 run. By stats of this run: - Davion had the ball on his hands 65% of the time - Heat poss: 2 Larsson drives (0/2) 3 Mitchell drives (0/2, 1 TOV) 1 Bam post-up (0/1) Low IQ ball.",
+    ko: "3쿼터 시작과 함께 라슨이 자유투 2개를 얻어 인디애나가 74-72로 앞섰다. 이어진 3분 36초 동안 인디애나가 18-1 런을 만들었는데, 그 구간에 데이비언이 65%의 시간 볼을 잡고 있었고 히트의 공격은 라슨 돌파 2회(0/2), 미첼 돌파 3회(0/2, 턴오버 1), 뱀 포스트업 1회(0/1)였다. 농구 IQ가 낮은 플레이.",
+    author: "Matheus",
+    handle: "Matheus64798806",
+    url: "https://x.com/Matheus64798806/status/2130385348383433050",
+    at: "2026-12-08T19:33:42Z"
+  },
+  /* 2026-12-08 샬럿 111 : 117 토론토 — 스코티 반스 54점, 구단 한 경기 최다 타이 */
+  "nba-cha-tor-20261208|Scottie Barnes": {
+    text: "Scottie Barnes had the NBA's 8th 50-point game last night, and the NBA's highest-scoring game with 54 points against the Hornets. Asked Barnes' former Toronto Raptors teammate Sandro Mamukelashvili about Barnes' output, and Mamu was not surprised at all.",
+    ko: "스코티 반스가 어젯밤 리그 8번째 50점 경기를 했고, 샬럿전 54점은 이번 시즌 리그 최다 득점 경기였다. 반스의 토론토 시절 동료였던 산드로 마무켈라슈빌리에게 반스의 활약을 물었더니 마무는 전혀 놀라지 않았다.",
+    author: "Law Murray",
+    handle: "LawMurrayTheNU",
+    url: "https://x.com/LawMurrayTheNU/status/2130428476557820079",
+    at: "2026-12-08T22:25:04Z"
+  },
+  "nba-cha-tor-20261208|Brandon Miller": {
+    text: "The Charlotte Hornets had the ball with 19 seconds remaining down 1 possession. The ball was in Brandon Miller's hands. Charles Lee drew up a good set to create space for Miller to work. The shot that Miller took is below his ability. Brandon Miller is too good for that shot.",
+    ko: "샬럿 호네츠가 19초를 남기고 1점 차로 뒤진 채 마지막 공격을 잡았고, 볼은 브랜든 밀러의 손에 있었다. 찰스 리 감독은 밀러가 움직일 공간을 만드는 좋은 작전을 짰지만, 밀러가 던진 슛은 자신의 기량에 못 미쳤다. 브랜든 밀러는 그런 슛을 던질 선수가 아니다.",
+    author: "Coach Cherry",
+    handle: "CoachCherry93",
+    url: "https://x.com/CoachCherry93/status/2130438142717038992",
+    at: "2026-12-08T23:03:29Z"
+  },
+  /* 2026-12-08 브루클린 118 : 91 시카고 — 랜들 24점, 3쿼터 25-4 런 */
+  "nba-bkn-chi-20261208|Julius Randle": {
+    text: "Julius Randle was amazing for the Brooklyn Nets in their 118-91 win over the Chicago Bulls last night. Randle scored 24 PTS with 8 REB, 4 AST & 3 STL.",
+    ko: "줄리어스 랜들은 브루클린 네츠가 시카고 불스를 118-91로 꺾은 경기에서 눈부셨다. 랜들은 24점 8리바운드 4어시스트 3스틸을 기록했다.",
+    author: "Coalition Hoops",
+    handle: "CoalitionHoops",
+    url: "https://x.com/CoalitionHoops/status/2130356953226395865",
+    at: "2026-12-08T17:40:52Z"
+  },
+  /* 2026-12-08 골든스테이트 120 : 119 뉴올리언스 — 커리 복귀전 47점 */
+  "nba-gsw-nop-20261208|Stephen Curry": {
+    text: "After Stephen Curry's emphatic return Monday in New Orleans, Steve Kerr said he believes the 38-year-old is more skilled than at than any point in his career.",
+    ko: "스티븐 커리가 월요일 뉴올리언스에서 강렬하게 복귀한 뒤, 스티브 커 감독은 38세인 그가 커리어 어느 때보다 기술적으로 뛰어나다고 믿는다고 말했다.",
+    author: "Sporting Green",
+    handle: "SportingGreenSF",
+    url: "https://x.com/SportingGreenSF/status/2130437314992070746",
+    at: "2026-12-08T23:00:12Z"
   }
 
 };
