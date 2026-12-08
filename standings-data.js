@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-09T04:57:43+09:00
+   생성 시각(기준): 2026-12-09T07:48:32+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-09T04:57:43+09:00",
+  "updated": "2026-12-09T07:48:32+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -3241,6 +3241,25 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "team": "바르셀로나",
+              "abbr": "BAR",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+              "played": 6,
+              "win": 5,
+              "draw": 0,
+              "loss": 1,
+              "points": 15,
+              "diff": 12,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "16강 진출",
+                "color": "#81D6AC",
+                "src": "Qualifies for round of 16"
+              }
+            },
+            {
+              "rank": 2,
               "team": "레알 마드리드",
               "abbr": "RMA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
@@ -3259,15 +3278,15 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 2,
+              "rank": 3,
               "team": "파리 생제르맹",
               "abbr": "PSG",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
-              "played": 5,
+              "played": 6,
               "win": 4,
-              "draw": 1,
+              "draw": 2,
               "loss": 0,
-              "points": 13,
+              "points": 14,
               "diff": 15,
               "pct": null,
               "gb": null,
@@ -3278,7 +3297,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 3,
+              "rank": 4,
               "team": "코모",
               "abbr": "COMO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
@@ -3288,25 +3307,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 1,
               "points": 12,
               "diff": 14,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "16강 진출",
-                "color": "#81D6AC",
-                "src": "Qualifies for round of 16"
-              }
-            },
-            {
-              "rank": 4,
-              "team": "바르셀로나",
-              "abbr": "BAR",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
-              "played": 5,
-              "win": 4,
-              "draw": 0,
-              "loss": 1,
-              "points": 12,
-              "diff": 11,
               "pct": null,
               "gb": null,
               "zone": {
@@ -3374,15 +3374,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
-              "team": "맨체스터 시티",
-              "abbr": "MNC",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-              "played": 5,
+              "team": "스포르팅 CP",
+              "abbr": "SCP",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
+              "played": 6,
               "win": 3,
-              "draw": 1,
+              "draw": 2,
               "loss": 1,
-              "points": 10,
-              "diff": 5,
+              "points": 11,
+              "diff": 4,
               "pct": null,
               "gb": null,
               "zone": {
@@ -3393,13 +3393,32 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "team": "스포르팅 CP",
-              "abbr": "SCP",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
-              "played": 5,
+              "team": "애스턴 빌라",
+              "abbr": "AVL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+              "played": 6,
               "win": 3,
               "draw": 1,
-              "loss": 1,
+              "loss": 2,
+              "points": 10,
+              "diff": 5,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "녹아웃 PO 시드",
+                "color": "#B5E7CE",
+                "src": "Knockout phase playoffs - seeded"
+              }
+            },
+            {
+              "rank": 10,
+              "team": "맨체스터 시티",
+              "abbr": "MNC",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+              "played": 6,
+              "win": 3,
+              "draw": 1,
+              "loss": 2,
               "points": 10,
               "diff": 4,
               "pct": null,
@@ -3411,7 +3430,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 10,
+              "rank": 11,
               "team": "도르트문트",
               "abbr": "DOR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
@@ -3430,16 +3449,16 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 11,
-              "team": "애스턴 빌라",
-              "abbr": "AVL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-              "played": 5,
+              "rank": 12,
+              "team": "갈라타사라이",
+              "abbr": "GAL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
+              "played": 6,
               "win": 3,
-              "draw": 0,
+              "draw": 1,
               "loss": 2,
-              "points": 9,
-              "diff": 5,
+              "points": 10,
+              "diff": 0,
               "pct": null,
               "gb": null,
               "zone": {
@@ -3449,7 +3468,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 12,
+              "rank": 13,
               "team": "인터 밀란",
               "abbr": "INT",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
@@ -3468,33 +3487,14 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 13,
+              "rank": 14,
               "team": "클럽 브뤼헤",
               "abbr": "BRU",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
-              "played": 5,
+              "played": 6,
               "win": 3,
               "draw": 0,
-              "loss": 2,
-              "points": 9,
-              "diff": 1,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "녹아웃 PO 시드",
-                "color": "#B5E7CE",
-                "src": "Knockout phase playoffs - seeded"
-              }
-            },
-            {
-              "rank": 14,
-              "team": "갈라타사라이",
-              "abbr": "GAL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/432.png",
-              "played": 5,
-              "win": 3,
-              "draw": 0,
-              "loss": 2,
+              "loss": 3,
               "points": 9,
               "diff": 0,
               "pct": null,
@@ -3529,12 +3529,12 @@ window.CLUTCH_STANDINGS = {
               "team": "바이에른 뮌헨",
               "abbr": "MUN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
-              "played": 5,
+              "played": 6,
               "win": 2,
               "draw": 2,
-              "loss": 1,
+              "loss": 2,
               "points": 8,
-              "diff": 6,
+              "diff": 4,
               "pct": null,
               "gb": null,
               "zone": {
@@ -3545,6 +3545,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 17,
+              "team": "맨체스터 유나이티드",
+              "abbr": "MAN",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+              "played": 6,
+              "win": 2,
+              "draw": 2,
+              "loss": 2,
+              "points": 8,
+              "diff": 0,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "녹아웃 PO 비시드",
+                "color": "#B2BFD0",
+                "src": "Knockout phase playoffs - unseeded"
+              }
+            },
+            {
+              "rank": 18,
               "team": "페네르바체",
               "abbr": "FEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
@@ -3563,7 +3582,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 18,
+              "rank": 19,
               "team": "슈투트가르트",
               "abbr": "VFB",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
@@ -3582,7 +3601,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 19,
+              "rank": 20,
               "team": "아틀레티코 마드리드",
               "abbr": "ATM",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
@@ -3592,25 +3611,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 2,
               "points": 7,
               "diff": 1,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "녹아웃 PO 비시드",
-                "color": "#B2BFD0",
-                "src": "Knockout phase playoffs - unseeded"
-              }
-            },
-            {
-              "rank": 20,
-              "team": "맨체스터 유나이티드",
-              "abbr": "MAN",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-              "played": 5,
-              "win": 2,
-              "draw": 1,
-              "loss": 2,
-              "points": 7,
-              "diff": 0,
               "pct": null,
               "gb": null,
               "zone": {
@@ -3640,6 +3640,44 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 22,
+              "team": "나폴리",
+              "abbr": "NAP",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+              "played": 6,
+              "win": 2,
+              "draw": 1,
+              "loss": 3,
+              "points": 7,
+              "diff": -4,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "녹아웃 PO 비시드",
+                "color": "#B2BFD0",
+                "src": "Knockout phase playoffs - unseeded"
+              }
+            },
+            {
+              "rank": 23,
+              "team": "RB 라이프치히",
+              "abbr": "RBL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+              "played": 6,
+              "win": 2,
+              "draw": 1,
+              "loss": 3,
+              "points": 7,
+              "diff": -4,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "녹아웃 PO 비시드",
+                "color": "#B2BFD0",
+                "src": "Knockout phase playoffs - unseeded"
+              }
+            },
+            {
+              "rank": 24,
               "team": "보되/글림트",
               "abbr": "BODO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2980.png",
@@ -3658,7 +3696,26 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 23,
+              "rank": 25,
+              "team": "AS 로마",
+              "abbr": "ROMA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
+              "played": 6,
+              "win": 1,
+              "draw": 3,
+              "loss": 2,
+              "points": 6,
+              "diff": 2,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "탈락",
+                "color": "#FF7F84",
+                "src": "Eliminated"
+              }
+            },
+            {
+              "rank": 26,
               "team": "LASK 린츠",
               "abbr": "LAS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4411.png",
@@ -3671,13 +3728,13 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "zone": {
-                "label": "녹아웃 PO 비시드",
-                "color": "#B2BFD0",
-                "src": "Knockout phase playoffs - unseeded"
+                "label": "탈락",
+                "color": "#FF7F84",
+                "src": "Eliminated"
               }
             },
             {
-              "rank": 24,
+              "rank": 27,
               "team": "FC 포르투",
               "abbr": "FCP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/437.png",
@@ -3690,51 +3747,13 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "zone": {
-                "label": "녹아웃 PO 비시드",
-                "color": "#B2BFD0",
-                "src": "Knockout phase playoffs - unseeded"
-              }
-            },
-            {
-              "rank": 25,
-              "team": "RB 라이프치히",
-              "abbr": "RBL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
-              "played": 5,
-              "win": 2,
-              "draw": 0,
-              "loss": 3,
-              "points": 6,
-              "diff": -4,
-              "pct": null,
-              "gb": null,
-              "zone": {
                 "label": "탈락",
                 "color": "#FF7F84",
                 "src": "Eliminated"
               }
             },
             {
-              "rank": 26,
-              "team": "AS 로마",
-              "abbr": "ROMA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-              "played": 5,
-              "win": 1,
-              "draw": 2,
-              "loss": 2,
-              "points": 5,
-              "diff": 2,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "탈락",
-                "color": "#FF7F84",
-                "src": "Eliminated"
-              }
-            },
-            {
-              "rank": 27,
+              "rank": 28,
               "team": "샤흐타르 도네츠크",
               "abbr": "SHK",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/493.png",
@@ -3753,16 +3772,16 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 28,
-              "team": "나폴리",
-              "abbr": "NAP",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-              "played": 5,
+              "rank": 29,
+              "team": "슬라비아 프라하",
+              "abbr": "SLP",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
+              "played": 6,
               "win": 1,
               "draw": 1,
-              "loss": 3,
+              "loss": 4,
               "points": 4,
-              "diff": -5,
+              "diff": -3,
               "pct": null,
               "gb": null,
               "zone": {
@@ -3772,7 +3791,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 29,
+              "rank": 30,
               "team": "릴",
               "abbr": "LILL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
@@ -3791,7 +3810,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 30,
+              "rank": 31,
               "team": "PSV 에인트호번",
               "abbr": "PSV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/148.png",
@@ -3810,15 +3829,15 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 31,
+              "rank": 32,
               "team": "AEK 아테네",
               "abbr": "AEK",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-              "played": 5,
+              "played": 6,
               "win": 1,
-              "draw": 0,
+              "draw": 1,
               "loss": 4,
-              "points": 3,
+              "points": 4,
               "diff": -7,
               "pct": null,
               "gb": null,
@@ -3829,7 +3848,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 32,
+              "rank": 33,
               "team": "페예노르트",
               "abbr": "FEY",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/142.png",
@@ -3848,7 +3867,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 33,
+              "rank": 34,
               "team": "사바흐",
               "abbr": "SAB",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21922.png",
@@ -3867,7 +3886,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 34,
+              "rank": 35,
               "team": "랑스",
               "abbr": "RCL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/175.png",
@@ -3877,25 +3896,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 4,
               "points": 3,
               "diff": -14,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "탈락",
-                "color": "#FF7F84",
-                "src": "Eliminated"
-              }
-            },
-            {
-              "rank": 35,
-              "team": "슬라비아 프라하",
-              "abbr": "SLP",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/494.png",
-              "played": 5,
-              "win": 0,
-              "draw": 1,
-              "loss": 4,
-              "points": 1,
-              "diff": -5,
               "pct": null,
               "gb": null,
               "zone": {
