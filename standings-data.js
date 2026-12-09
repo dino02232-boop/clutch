@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-09T18:32:19+09:00
+   생성 시각(기준): 2026-12-09T22:16:59+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-09T18:32:19+09:00",
+  "updated": "2026-12-09T22:16:59+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6746,15 +6746,15 @@ window.CLUTCH_STANDINGS = {
               "team": "삼성화재",
               "abbr": "SAM",
               "logo": "https://cdn.kovo.co.kr/emblems/bluefangs.svg",
-              "played": 9,
+              "played": 10,
               "win": 6,
               "draw": null,
-              "loss": 3,
+              "loss": 4,
               "diff": null,
-              "points": 17,
+              "points": 18,
               "pct": null,
               "gb": null,
-              "sets": "20-14",
+              "sets": "22-17",
               "zone": null
             },
             {
@@ -6794,15 +6794,15 @@ window.CLUTCH_STANDINGS = {
               "team": "OK저축은행",
               "abbr": "OK",
               "logo": "https://cdn.kovo.co.kr/emblems/okman.svg",
-              "played": 9,
-              "win": 2,
+              "played": 10,
+              "win": 3,
               "draw": null,
               "loss": 7,
               "diff": null,
-              "points": 10,
+              "points": 12,
               "pct": null,
               "gb": null,
-              "sets": "17-23",
+              "sets": "20-25",
               "zone": null
             },
             {
@@ -6911,15 +6911,15 @@ window.CLUTCH_STANDINGS = {
               "team": "정관장",
               "abbr": "JKG",
               "logo": "https://cdn.kovo.co.kr/emblems/redsparks.svg",
-              "played": 9,
+              "played": 10,
               "win": 3,
               "draw": null,
-              "loss": 6,
+              "loss": 7,
               "diff": null,
               "points": 8,
               "pct": null,
               "gb": null,
-              "sets": "11-22",
+              "sets": "12-25",
               "zone": null
             },
             {
@@ -6927,15 +6927,15 @@ window.CLUTCH_STANDINGS = {
               "team": "SOOP",
               "abbr": "SOOP",
               "logo": "https://cdn.kovo.co.kr/emblems/soopers.svg",
-              "played": 9,
-              "win": 1,
+              "played": 10,
+              "win": 2,
               "draw": null,
               "loss": 8,
               "diff": null,
-              "points": 4,
+              "points": 7,
               "pct": null,
               "gb": null,
-              "sets": "9-24",
+              "sets": "12-25",
               "zone": null
             }
           ]
