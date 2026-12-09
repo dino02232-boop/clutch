@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-09T22:16:59+09:00
+   생성 시각(기준): 2026-12-10T00:13:58+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-09T22:16:59+09:00",
+  "updated": "2026-12-10T00:13:58+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 31.40909,
-              "display": "31.4점",
-              "played": 22
+              "value": 31.565218,
+              "display": "31.6점",
+              "played": 23
             },
             {
               "rank": 4,
@@ -6075,6 +6075,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "name": "Jayson Tatum",
+              "id": "4065648",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
+              "team": "보스턴 셀틱스",
+              "teamAbbr": "BOS",
+              "value": 26.318182,
+              "display": "26.3점",
+              "played": 22
+            },
+            {
+              "rank": 7,
               "name": "Jamal Murray",
               "id": "3936299",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png",
@@ -6083,17 +6094,6 @@ window.CLUTCH_STANDINGS = {
               "value": 26.05,
               "display": "26.1점",
               "played": 20
-            },
-            {
-              "rank": 7,
-              "name": "Jayson Tatum",
-              "id": "4065648",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
-              "team": "보스턴 셀틱스",
-              "teamAbbr": "BOS",
-              "value": 26.0,
-              "display": "26.0점",
-              "played": 21
             },
             {
               "rank": 8,
@@ -6286,9 +6286,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 12.181818,
-              "display": "12.2리바운드",
-              "played": 22
+              "value": 12.26087,
+              "display": "12.3리바운드",
+              "played": 23
             },
             {
               "rank": 5,
@@ -6385,9 +6385,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
               "team": "애틀랜타 호크스",
               "teamAbbr": "ATL",
-              "value": 9.368421,
-              "display": "9.4리바운드",
-              "played": 19
+              "value": 9.25,
+              "display": "9.2리바운드",
+              "played": 20
             },
             {
               "rank": 14,
@@ -6597,23 +6597,23 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 12,
-              "name": "Jayson Tatum",
-              "id": "4065648",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
-              "team": "보스턴 셀틱스",
-              "teamAbbr": "BOS",
-              "value": 6.857143,
-              "display": "6.9어시스트",
-              "played": 21
-            },
-            {
-              "rank": 13,
               "name": "Darius Garland",
               "id": "4396907",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
               "team": "LA 클리퍼스",
               "teamAbbr": "LAC",
               "value": 6.7272725,
+              "display": "6.7어시스트",
+              "played": 22
+            },
+            {
+              "rank": 13,
+              "name": "Jayson Tatum",
+              "id": "4065648",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
+              "team": "보스턴 셀틱스",
+              "teamAbbr": "BOS",
+              "value": 6.681818,
               "display": "6.7어시스트",
               "played": 22
             },
@@ -6630,25 +6630,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 15,
-              "name": "Jalen Johnson",
-              "id": "4701230",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
-              "team": "애틀랜타 호크스",
-              "teamAbbr": "ATL",
-              "value": 6.5263157,
-              "display": "6.5어시스트",
-              "played": 19
-            },
-            {
-              "rank": 16,
               "name": "Stephon Castle",
               "id": "4845367",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 6.521739,
-              "display": "6.5어시스트",
-              "played": 23
+              "value": 6.4166665,
+              "display": "6.4어시스트",
+              "played": 24
+            },
+            {
+              "rank": 16,
+              "name": "Jalen Johnson",
+              "id": "4701230",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
+              "team": "애틀랜타 호크스",
+              "teamAbbr": "ATL",
+              "value": 6.4,
+              "display": "6.4어시스트",
+              "played": 20
             },
             {
               "rank": 17,
