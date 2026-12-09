@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-09T07:48:32+09:00
+   생성 시각(기준): 2026-12-09T12:52:22+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-09T07:48:32+09:00",
+  "updated": "2026-12-09T12:52:22+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5573,14 +5573,14 @@ window.CLUTCH_STANDINGS = {
               "team": "보스턴 셀틱스",
               "abbr": "BOS",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
-              "played": 23,
-              "win": 15,
+              "played": 24,
+              "win": 16,
               "draw": null,
               "loss": 8,
               "points": null,
-              "diff": 192,
-              "pct": ".652",
-              "gb": "2.5",
+              "diff": 206,
+              "pct": ".667",
+              "gb": "2",
               "zone": null
             },
             {
@@ -5618,14 +5618,14 @@ window.CLUTCH_STANDINGS = {
               "team": "애틀랜타 호크스",
               "abbr": "ATL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-              "played": 22,
+              "played": 23,
               "win": 14,
               "draw": null,
-              "loss": 8,
+              "loss": 9,
               "points": null,
-              "diff": 74,
-              "pct": ".636",
-              "gb": "3",
+              "diff": 60,
+              "pct": ".609",
+              "gb": "3.5",
               "zone": null
             },
             {

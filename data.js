@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-09T11:19:26+09:00",
+  updatedAt: "2026-12-09T12:52:22+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -20753,7 +20753,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 8패·7위·승점 6, 한국전력(원정) 7승 3패·2위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 11:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 12:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -21108,7 +21108,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 6패·5위·승점 12, IBK기업은행(원정) 6승 4패·3위·승점 19."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 11:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 12:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-08 END */,
@@ -24479,7 +24479,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-09T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "State Farm Arena",
           "odds": {
             "provider": "DraftKings",
@@ -24544,6 +24544,83 @@ window.CLUTCH_DATA = {
               "text": "**애틀랜타 호크스**(홈) 14승 8패(홈 6승 4패, 최근 5경기 3승 2패), **보스턴 셀틱스**(원정) 15승 8패(원정 8승 6패, 최근 5경기 3승 2패, 3연승). 직전 경기(12.06) **보스턴 셀틱스**는 디트로이트 피스턴스에 117-103로 이겼고, Jayson Tatum 27점·6리바운드·6어시스트, Payton Pritchard 23점·1리바운드·5어시스트를 기록했습니다. 직전 경기(12.05) **애틀랜타 호크스**는 필라델피아 세븐티식서스에 107-98로 이겼고, Jalen Johnson 23점·9리바운드·6어시스트, Nickeil Alexander-Walker 21점·3리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 111,
+            "homeScore": 97,
+            "lines": {
+              "away": [
+                "32",
+                "30",
+                "27",
+                "22"
+              ],
+              "home": [
+                "23",
+                "22",
+                "38",
+                "14"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Jayson Tatum",
+                "team": "BOS",
+                "min": "37",
+                "pts": 33,
+                "reb": "10",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+              },
+              {
+                "name": "Payton Pritchard",
+                "team": "BOS",
+                "min": "33",
+                "pts": 20,
+                "reb": "2",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png"
+              },
+              {
+                "name": "Nickeil Alexander-Walker",
+                "team": "ATL",
+                "min": "36",
+                "pts": 20,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png"
+              },
+              {
+                "name": "Onyeka Okongwu",
+                "team": "ATL",
+                "min": "37",
+                "pts": 19,
+                "reb": "14",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
+              },
+              {
+                "name": "Derrick White",
+                "team": "BOS",
+                "min": "32",
+                "pts": 16,
+                "reb": "1",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png"
+              },
+              {
+                "name": "Aaron Wiggins",
+                "team": "ATL",
+                "min": "34",
+                "pts": 16,
+                "reb": "0",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397183.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -25380,7 +25457,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 2승 7패·6위·승점 10, 삼성화재(원정) 6승 3패·3위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 11:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 12:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -25684,7 +25761,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 6패·6위·승점 8, SOOP(원정) 1승 8패·7위·승점 4."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 11:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-09 12:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-09 END */,
