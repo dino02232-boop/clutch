@@ -448,22 +448,36 @@ class HomeWiring(unittest.TestCase):
         self.js = read('home.js')
         self.betting = read('betting.js')
 
-    def test_index_is_the_lot(self):
-        self.assertIn('<title>VERSUS — 마이타운', self.html)
-        for f in ('home.css?v=', 'home-items.js?v=', 'home-art.js?v=', 'home.js?v=', 'betting.js?v='):
+    def test_index_is_the_game_home(self):
+        """2026-12-10 — 첫 화면을 예전의 경기·배당 홈으로 되돌렸다(마이타운·캐릭터 없음)."""
+        self.assertIn('<title>VERSUS — 오늘의 매치업', self.html)
+        for f in ('data.js?v=', 'app.js?v=', 'betting.js?v=', 'id="dates"', 'id="tabs"'):
             self.assertIn(f, self.html, f)
-        # 경기 화면은 games.html 로 옮겨졌다(경기 목록·베팅·정산 로직 그대로)
+        # 캐릭터·마이타운·광장은 첫 화면에서 빠졌다
+        for bad in ('home.css?v=', 'home.js?v=', 'home-art.js?v=', 'home-items.js?v=',
+                    'char-sprites.js?v=', 'charmodal.js?v=', 'plaza.html', '마이타운'):
+            self.assertNotIn(bad, self.html, bad)
+        self.assertIn('window.VERSUS_NO_CHAR', self.html)   # 배당 슬립 알약도 캐릭터를 안 그린다
+        # 경기·배당 화면(games.html)도 같은 구조로 남는다
         self.assertIn('id="dates"', self.games)
         self.assertIn('data.js?v=', self.games)
-        self.assertIn('id="betDock"', self.games) if 'betDock' in self.games else self.assertIn('betting.js?v=', self.games)
+        self.assertIn('app.js?v=', self.games)
 
-    def test_day_strip_links_to_games(self):
-        self.assertIn("games.html?day=", self.html)
-        self.assertIn('?day=', read('app.js'))
+    def test_weekday_strip_shows_games(self):
+        """월~일 요일 칸을 누르면 그 날 경기가 바로 뜨고, 첫 화면은 오늘 '전체' 경기 목록이다."""
+        js = read('app.js')
+        self.assertIn('WEEKDAY_LABELS = ["월", "화", "수", "목", "금", "토", "일"]', js)
+        self.assertIn('class="day-cell', js)
+        self.assertIn('var isHome = state.sport === null && !isFavorites && !isAll;', js)
+        # 주소에 해시가 없으면 첫 화면부터 전체(오늘) 경기 목록으로 들어간다
+        self.assertIn('if (!(location.hash || "").replace(/^#/, "")) {', js)
+        self.assertIn('state.allSports = true;', js)
 
     def test_nav_link(self):
-        self.assertIn('<a href="index.html" data-home-link>🏟 마이타운</a>', self.betting)
-        self.assertIn("document.querySelector('.home-top')", self.betting)
+        self.assertIn('data-home-link>🏠 홈</a>', self.betting)
+        self.assertNotIn('🏟 마이타운', self.betting)          # 옛 홈처럼 마이타운 진입 없음
+        self.assertIn('VERSUS_NO_CHAR', self.betting)         # 홈에서는 상점 메뉴도 숨긴다
+        self.assertIn('data-shop-link', self.betting)         # 다른 화면에서는 그대로 남는다
 
     def test_build_payload_matches_rules(self):
         m = re.search(r'tx\.set\(ref, \{(.*?)\n        \}\);', self.js, re.S)
@@ -681,7 +695,9 @@ class PlazaAndCheer(unittest.TestCase):
         self.assertIn('규칙을 게시한 뒤', self.cheer_js)
 
     def test_home_links_to_plaza(self):
-        self.assertIn('href="plaza.html"', read('index.html'))
+        """광장 페이지는 그대로 있고, 홈에서는 빠진다(캐릭터 안 보이게)."""
+        self.assertTrue(os.path.exists(os.path.join(ROOT, 'plaza.html')))
+        self.assertNotIn('plaza.html', read('index.html'))
 
     def bodys(self):
         m = re.search(r'function cheerThrottleOk\(uid\) \{(.*?)\n    \}', self.rules, re.S)

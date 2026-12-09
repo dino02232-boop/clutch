@@ -818,15 +818,15 @@
       today = t;
       rolloverPending = true;
       // 새로고침이 막히더라도 어제 탭에 머물지 않게 먼저 화면을 오늘로 맞춘다.
-      // 처음 여는 화면과 같게 홈(오늘)으로 돌리고, 어제 보던 필터·펼친 경기는 접는다.
+      // 처음 여는 화면과 같게 오늘 날짜의 전체 경기 목록으로 돌리고, 어제 보던 필터·펼친 경기는 접는다.
       state.day = defaultDay();
       state.sport = null;
       state.favorites = false;
-      state.allSports = false;
+      state.allSports = true;
       state.league = null;
       state.openId = null;
-      // 주소에 어제 경기(#…)가 남아 있으면 새 페이지가 그 경기 날짜로 돌아가므로 지운다.
-      if (location.hash) writeHash("", true);
+      // 주소에 어제 경기(#…)가 남아 있으면 새 페이지가 그 경기 날짜로 돌아가므로 '전체(오늘)'로 바꾼다.
+      writeHash("all", true);
       render();
     }
     if (!rolloverPending) return false;
@@ -6218,7 +6218,16 @@
       }
       return;
     }
-    if (!r.sport) return;
+    if (!r.sport) {
+      /* 첫 화면(주소에 해시 없음) — 예전 홈처럼 오늘 경기를 요일 바 위에 바로 띄운다.
+         종목은 탭으로 고르고, 요일(월~일) 칸을 누르면 그 날 경기로 바뀐다.
+         VERSUS 로고를 누르면 종목별 카드 화면(예전 '종목 선택')으로 돌아간다. */
+      if (!(location.hash || "").replace(/^#/, "")) {
+        state.allSports = true;
+        writeHash("all", true);
+      }
+      return;
+    }
     state.sport = r.sport;
     if (r.openId) {
       var e = gameEntry(r.openId);

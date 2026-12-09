@@ -176,7 +176,7 @@
       document.body.appendChild(n);
     }
     if (!document.getElementById('betNav')) {
-      var nav=document.createElement('nav'); nav.id='betNav'; nav.className='bet-nav'; nav.innerHTML='<button type="button" id="betBalance" class="bet-pill" hidden aria-haspopup="dialog"></button><button id="betLogin">로그인</button><button id="betSupport" hidden>10,000P 지원</button><span class="nav-menu"><a href="index.html" data-home-link>🏟 마이타운</a><a href="ranking.html">🏆 랭킹</a><a href="board.html" data-board-link>💬 자유게시판<i data-board-badge class="cnt-badge" hidden></i></a><a href="shop.html" data-shop-link>🛍 상점</a><a href="map.html" data-map-link>🗺️ 정복</a></span>';
+      var nav=document.createElement('nav'); nav.id='betNav'; nav.className='bet-nav'; nav.innerHTML='<button type="button" id="betBalance" class="bet-pill" hidden aria-haspopup="dialog"></button><button id="betLogin">로그인</button><button id="betSupport" hidden>10,000P 지원</button><span class="nav-menu"><a href="index.html" data-home-link>🏠 홈</a><a href="ranking.html">🏆 랭킹</a><a href="board.html" data-board-link>💬 자유게시판<i data-board-badge class="cnt-badge" hidden></i></a>'+(window.VERSUS_NO_CHAR?'':'<a href="shop.html" data-shop-link>🛍 상점</a>')+'<a href="map.html" data-map-link>🗺️ 정복</a></span>';
       // 지금 보고 있는 페이지의 메뉴만 활성 표시(색만 바뀌고 폭은 그대로).
       (function () {
         var page = (location.pathname.split('/').pop() || 'index.html');
@@ -243,13 +243,14 @@
     // 포인트 숫자(1,000,000P)는 끝까지 보인다.
     if(el('betBalance')){var pill=el('betBalance');pill.hidden=!me;
       // [내 도트 캐릭터] [티어] 닉네임 · 포인트 — 알약을 누르면 내 캐릭터가 크게 뜬다.
-      var ava=window.VERSUS_CHAR?window.VERSUS_CHAR.html(myChar,26,'avt-xs bet-pill-ava',{crop:'bust'}):'';
+      // 홈처럼 캐릭터를 숨기는 화면(window.VERSUS_NO_CHAR)에서는 글이 붙은 알약만 그린다.
+      var ava=(window.VERSUS_CHAR&&!window.VERSUS_NO_CHAR)?window.VERSUS_CHAR.html(myChar,26,'avt-xs bet-pill-ava',{crop:'bust'}):'';
       pill.innerHTML=me?(ava+(window.clutchTierBadge?window.clutchTierBadge(balance,{label:false,cls:'pill'}):'')+'<span class="bet-pill-txt"><span class="bet-pill-name">'+esc(window.clutchNickname||me.displayName||'회원')+'</span><span class="bet-pill-pt">'+fmt(balance)+'P</span></span>'):'';}
     if(el('betSupport'))el('betSupport').hidden=!(me&&balance<100);
     if(el('betSupport'))el('betSupport').textContent=fmt(ITEM.SUPPORT_POINTS)+'P 지원';
     var authstate=el('betAuthState'); if(authstate)authstate.textContent=me?((window.clutchNickname||me.displayName||'회원'))+' · '+fmt(balance)+'P':'로그인하면 100,000P 지급';
     var loginBtn=el('betLogin'); if(loginBtn)loginBtn.hidden=!!me;
-    var bal=el('betBalance'); if(bal){bal.title=me?'내 캐릭터 보기':'로그인';}
+    var bal=el('betBalance'); if(bal){bal.title=!me?'로그인':(window.VERSUS_NO_CHAR?'내 포인트':'내 캐릭터 보기');}
     if(el('betDockTitle'))el('betDockTitle').textContent='🧾 Bet'+(slip.length?' ('+slip.length+')':'');
   }
   function paint() {
