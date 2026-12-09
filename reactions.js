@@ -377,6 +377,40 @@ window.CLUTCH_REACTIONS = {
     handle: "SportingGreenSF",
     url: "https://x.com/SportingGreenSF/status/2130437314992070746",
     at: "2026-12-08T23:00:12Z"
+  },
+  /* 2026-12-09 보스턴 111 : 97 애틀랜타 — 테이텀 33점·3점 7개, 보스턴 첫 NBA 컵 결승 진출 */
+  "nba-bos-atl-20261209|Jayson Tatum": {
+    text: "Jayson Tatum puts up 33 points and 10 rebounds as Boston beats Atlanta 111-97 in the NBA Cup semifinals. 🎥 via @NBA",
+    ko: "제이슨 테이텀은 33점 10리바운드를 올리며 보스턴이 NBA 컵 4강에서 애틀랜타를 111-97로 꺾는 데 앞장섰다. 🎥 영상 출처 @NBA",
+    author: "FYLsportsnews",
+    handle: "FYLsportsnews",
+    url: "https://x.com/FYLsportsnews/status/2130762000410067397",
+    at: "2026-12-09T20:30:23Z"
+  },
+  "nba-bos-atl-20261209|Jalen Johnson": {
+    text: "No pudo ser, no nos pudimos clasificar para la final de la Copa NBA . Mal partido de los nuestros de inicio a fin. Mal Jalen Johnson, mal Nick Alexander-Walker y en donde no aparecieron nuestros mejores defensores como Dyson Daniels y Lu Dort que está lesionado. Toca levantarse",
+    ko: "안 됐다. 우리는 NBA 컵 결승에 오르지 못했다. 시작부터 끝까지 우리 팀의 나쁜 경기였다. 제일런 존슨도 나빴고 닉 알렉산더-워커도 나빴다. 다이슨 대니얼스 같은 우리 최고 수비수들이 나서지 못했고, 루 도트는 부상 중이다. 이제 다시 일어나야 한다.",
+    author: "Atlanta_HawksEs",
+    handle: "Atlanta_HawksEs",
+    url: "https://x.com/Atlanta_HawksEs/status/2130743664787984589",
+    at: "2026-12-09T19:17:31Z"
+  },
+  /* 2026-12-09 샌안토니오 109 : 91 멤피스 — 웸반야마 35점 14리바운드, 1쿼터 20점 */
+  "nba-sas-mem-20261209|Victor Wembanyama": {
+    text: "The NBA Cup final is set: Celtics vs. Spurs, Friday in Indianapolis. Victor Wembanyama had 35 points, 14 rebounds and 3 blocks as San Antonio beat Memphis 109-91 to reach its second straight Cup final, per AP.",
+    ko: "NBA 컵 결승은 보스턴 셀틱스 대 샌안토니오 스퍼스, 금요일 인디애나폴리스에서 열린다. AP 통신에 따르면 빅터 웸반야마는 35점 14리바운드 3블록을 기록하며 샌안토니오가 멤피스를 109-91로 꺾고 2년 연속 컵 결승에 오르는 데 이끌었다.",
+    author: "UndertimeSports",
+    handle: "UndertimeSports",
+    url: "https://x.com/UndertimeSports/status/2130676305582600549",
+    at: "2026-12-09T14:49:51Z"
+  },
+  "nba-sas-mem-20261209|Jaylen Wells": {
+    text: "🐻 Jaylen Wells | Year 3\n\n7 PTS | 4 REB | 1 AST\n3/13 FG | 1/8 3PT | 26 MIN\n\nA tough shooting night for Wells. The volume from deep was there, but Memphis struggled to generate much offensive momentum against San Antonio.",
+    ko: "🐻 제일런 웰스 | 3년차\n\n7점 | 4리바운드 | 1어시스트\n야투 3/13 | 3점 1/8 | 26분\n\n웰스에게 힘든 슛의 밤이었다. 3점슛 시도는 충분히 있었지만, 멤피스는 샌안토니오를 상대로 공격 흐름을 좀처럼 만들지 못했다.",
+    author: "FirstFourNBA",
+    handle: "FirstFourNBA",
+    url: "https://x.com/FirstFourNBA/status/2130708734351405258",
+    at: "2026-12-09T16:58:43Z"
   }
 
 };
