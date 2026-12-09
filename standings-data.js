@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-10T05:05:16+09:00
+   생성 시각(기준): 2026-12-10T06:34:05+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-10T05:05:16+09:00",
+  "updated": "2026-12-10T06:34:05+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -923,6 +923,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "team": "아틀레틱 빌바오",
+              "abbr": "ATH",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+              "played": 15,
+              "win": 6,
+              "draw": 5,
+              "loss": 4,
+              "points": 23,
+              "diff": 9,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "유로파리그",
+                "color": "#c6d1e0",
+                "src": "Europa League"
+              }
+            },
+            {
+              "rank": 7,
               "team": "레알 소시에다드",
               "abbr": "RSO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
@@ -935,13 +954,13 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "zone": {
-                "label": "유로파리그",
-                "color": "#c6d1e0",
-                "src": "Europa League"
+                "label": "컨퍼런스리그 예선",
+                "color": "#B2BFD0",
+                "src": "Conference League qualifying"
               }
             },
             {
-              "rank": 7,
+              "rank": 8,
               "team": "비야레알",
               "abbr": "VIL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
@@ -950,25 +969,6 @@ window.CLUTCH_STANDINGS = {
               "draw": 3,
               "loss": 6,
               "points": 21,
-              "diff": 4,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "컨퍼런스리그 예선",
-                "color": "#B2BFD0",
-                "src": "Conference League qualifying"
-              }
-            },
-            {
-              "rank": 8,
-              "team": "아틀레틱 빌바오",
-              "abbr": "ATH",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-              "played": 14,
-              "win": 5,
-              "draw": 5,
-              "loss": 4,
-              "points": 20,
               "diff": 4,
               "pct": null,
               "gb": null,
@@ -1043,12 +1043,12 @@ window.CLUTCH_STANDINGS = {
               "team": "라요 바예카노",
               "abbr": "RAY",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-              "played": 14,
+              "played": 15,
               "win": 5,
               "draw": 3,
-              "loss": 6,
+              "loss": 7,
               "points": 18,
-              "diff": -5,
+              "diff": -10,
               "pct": null,
               "gb": null,
               "zone": null

@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-10T05:05:16+09:00",
+  updatedAt: "2026-12-10T06:34:05+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -25590,7 +25590,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 3승 7패·6위·승점 12, 삼성화재(원정) 6승 4패·3위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 05:05 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 06:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -25948,7 +25948,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 7패·6위·승점 8, SOOP(원정) 2승 8패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 05:05 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 06:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-09 END */,
@@ -31579,7 +31579,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 4승 5패·5위·승점 12, 우리카드(원정) 5승 4패·4위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 05:05 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 06:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -31883,7 +31883,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 8승 1패·1위·승점 23, 현대건설(원정) 4승 5패·4위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 05:05 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-10 06:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-10 END */,
@@ -33225,6 +33225,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 라요 바예카노가 13위(승점 18, 득실 -5)로 중위권, 아틀레틱 빌바오가 8위(승점 20, 득실 +4)로 중위권입니다. 홈에서 라요 바예카노는 4승 1무 2패, 원정에서 아틀레틱 빌바오는 2승 2무 2패이고, 최근 5경기는 라요 바예카노 2승 3패, 아틀레틱 빌바오 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 2.7골, 평균 실점은 2.7골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 5,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "2",
+                "3"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -33342,7 +33359,117 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Alex Berenguer",
+                    "rating": 8.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Unai Simón",
+                    "rating": 8.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Beñat Gerenabarrena",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oihan Sancet",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Iñigo Ruiz de Galarreta",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aymeric Laporte",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Iñaki Williams",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Rego",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jesús Areso",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aitor Paredes",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robert Navarro",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Johaneko Louis-Jean",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Beñat Prados",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mikel Jauregizar",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Peio Canales",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yuri Berchiche",
+                    "rating": 6.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico Williams",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Yeray Álvarez",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "RAY",
@@ -33450,7 +33577,105 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Isi Palazón",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Andrei Rațiu",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sergio Camello",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gnangoro Bouare",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Giorgi Tsitaishvili",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Álvaro García",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jorge de Frutos",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedro Díaz",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Unai López",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fran Pérez",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Iván Balliu",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mujaid Sadick",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pathé Ciss",
+                    "rating": 5.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrià Pedrosa",
+                    "rating": 5.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Emil Audero",
+                    "rating": 4.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Florian Lejeune",
+                    "rating": 4.3,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -33464,7 +33689,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/l97zh31679052300.jpg",
                     "stats": [
                       "득점 7"
-                    ]
+                    ],
+                    "rating": 6.9
                   },
                   {
                     "name": "Unai López",
@@ -33472,7 +33698,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Unai_Lopez_en_2026.jpg?width=120",
                     "stats": [
                       "도움 3"
-                    ]
+                    ],
+                    "rating": 6.3
                   }
                 ]
               },
@@ -33487,7 +33714,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 5",
                       "도움 5"
-                    ]
+                    ],
+                    "rating": 8.7
                   }
                 ]
               }
@@ -33534,6 +33762,60 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868088,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Alex Berenguer",
+              "teamEn": "Athletic Club",
+              "team": "아틀레틱 빌바오",
+              "side": "away",
+              "rating": 8.7
+            },
+            "carry": {
+              "name": "Alex Berenguer",
+              "team": "아틀레틱 빌바오",
+              "side": "away",
+              "tag": "up",
+              "line": "Alex Berenguer의 골과 도움 하나씩(평점 8.7)으로 5-0 승리에 힘을 보탰습니다.",
+              "facts": [
+                "평점 8.7",
+                "골 1",
+                "도움 1",
+                "유효슈팅 1",
+                "기회창출 3",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 8.7,
+              "min": 90,
+              "goals": 1,
+              "assists": 1,
+              "shots": 2,
+              "shotsOnTarget": 1,
+              "chancesCreated": 3,
+              "mvp": true
+            },
+            "low": {
+              "name": "Emil Audero",
+              "team": "라요 바예카노",
+              "side": "home",
+              "tag": "down",
+              "line": "Emil Audero의 선방 1개·5실점(평점 4.6)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 4.6",
+                "선방 1",
+                "실점 5",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 4.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 1,
+              "conceded": 5
+            }
           }
         },
         {
