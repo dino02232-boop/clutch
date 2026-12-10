@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-11T04:58:30+09:00",
+  updatedAt: "2026-12-11T06:06:39+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -18415,7 +18415,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 5승 5패·4위·승점 15, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 04:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 06:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -18765,7 +18765,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 8승 2패·1위·승점 23, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 04:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 06:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-10 END */,
@@ -25123,7 +25123,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 8패·7위·승점 6, 현대캐피탈(원정) 7승 3패·1위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 04:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 06:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -25425,7 +25425,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 6패·5위·승점 12, 도로공사(원정) 7승 3패·2위·승점 21."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 04:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 06:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-11 END */,
@@ -29094,41 +29094,41 @@ window.CLUTCH_DATA = {
               "rating": 8.7
             },
             "carry": {
-              "name": "Noé Lebreton",
+              "name": "Jamiro Monteiro",
               "team": "NEC 네이메헌",
               "side": "away",
               "tag": "up",
-              "line": "Noé Lebreton의 골(평점 8.4)에 힘입어 3-2 승리를 챙겼습니다.",
+              "line": "Jamiro Monteiro의 평점 8.4가 팀에서 가장 높았습니다. 3-2 승리였습니다.",
               "facts": [
                 "평점 8.4",
-                "골 1",
-                "유효슈팅 2",
-                "기회창출 3",
+                "도움 1",
+                "슈팅 1",
+                "기회창출 2",
                 "90분"
               ],
               "pos": "MF",
               "rating": 8.4,
               "min": 90,
-              "goals": 1,
-              "assists": 0,
-              "shots": 2,
-              "shotsOnTarget": 2,
-              "chancesCreated": 3
+              "goals": 0,
+              "assists": 1,
+              "shots": 1,
+              "shotsOnTarget": 0,
+              "chancesCreated": 2
             },
             "low": {
               "name": "Arman Nersesyan",
               "team": "아라라트 아르메니아",
               "side": "home",
               "tag": "down",
-              "line": "Arman Nersesyan의 선방 4개·3실점(평점 6.2)으로 골문이 흔들렸습니다.",
+              "line": "Arman Nersesyan의 선방 4개·3실점(평점 6.1)으로 골문이 흔들렸습니다.",
               "facts": [
-                "평점 6.2",
+                "평점 6.1",
                 "선방 4",
                 "실점 3",
                 "90분"
               ],
               "pos": "GK",
-              "rating": 6.2,
+              "rating": 6.1,
               "min": 90,
               "goals": 0,
               "assists": 0,
@@ -30994,25 +30994,21 @@ window.CLUTCH_DATA = {
               "mvp": true
             },
             "low": {
-              "name": "Ludwig Augustinsson",
+              "name": "Lukás Ambros",
               "team": "안더레흐트",
               "side": "home",
               "tag": "down",
-              "line": "Ludwig Augustinsson의 평점 5.4가 팀에서 가장 낮았습니다.",
+              "line": "Lukás Ambros의 평점 5.3이 팀에서 가장 낮았습니다.",
               "facts": [
-                "평점 5.4",
-                "슈팅 1",
-                "기회창출 2",
-                "62분"
+                "평점 5.3",
+                "72분"
               ],
-              "pos": "DF",
-              "rating": 5.4,
-              "min": 62,
+              "pos": "MF",
+              "rating": 5.3,
+              "min": 72,
               "goals": 0,
               "assists": 0,
-              "shots": 1,
-              "shotsOnTarget": 0,
-              "chancesCreated": 2
+              "chancesCreated": 0
             }
           }
         },
