@@ -411,6 +411,58 @@ window.CLUTCH_REACTIONS = {
     handle: "FirstFourNBA",
     url: "https://x.com/FirstFourNBA/status/2130708734351405258",
     at: "2026-12-09T16:58:43Z"
+  },
+  /* 2026-12-11 유타 120 : 119 레이커스 — 조지 결승 3점, 18점 차 뒤집은 유타 */
+  "nba-utah-lal-20261211|Keyonte George": {
+    text: "Lauri Markkanen and Jusuf Nurkic had plenty to say about Keyonte George's clutch game-winner to stun the Lakers. The Jazz pulled off a wild comeback in LA, and George had the final say.",
+    ko: "라우리 마르카넨과 유수프 누르키치가 레이커스를 놀라게 한 케이온테 조지의 극적인 결승슛에 할 말이 많았다. 유타는 LA에서 대역전극을 펼쳤고, 마지막 한 방은 조지의 몫이었다.",
+    author: "JazzOnSI",
+    handle: "JazzOnSI",
+    url: "https://x.com/JazzOnSI/status/2131415406141485148",
+    at: "2026-12-11T15:46:47Z"
+  },
+  /* 2026-12-11 골든스테이트 142 : 117 덴버 — 포지엠스키 야투 9-9, 워리어스 시즌 최다 142점 */
+  "nba-den-gsw-20261211|Brandin Podziemski": {
+    text: "Brandin Podziemski went a perfect 9-for-9 from the field last night. 23 points, 7 rebounds, 7 assists in a 142-117 win over Denver.",
+    ko: "브랜딘 포지엠스키는 어젯밤 야투 9개를 모두 넣었다. 덴버를 142-117로 꺾은 경기에서 23점 7리바운드 7어시스트.",
+    author: "HoopsBlazers",
+    handle: "HoopsBlazers",
+    url: "https://x.com/HoopsBlazers/status/2131434670193566117",
+    at: "2026-12-11T17:03:20Z"
+  },
+  "nba-den-gsw-20261211|Nikola Jokic": {
+    text: "Nikola Jokić paced Denver (12–10) with 18 points and 7 assists.",
+    ko: "니콜라 요키치는 18점 7어시스트로 덴버(12승 10패)를 이끌었다.",
+    author: "POWCASTSPORTS",
+    handle: "POWCASTSPORTS",
+    url: "https://x.com/POWCASTSPORTS/status/2131298714039750842",
+    at: "2026-12-11T08:03:05Z"
+  },
+  /* 2026-12-11 새크라멘토 109 : 106 미네소타 — 어커프 29점, 4쿼터 36-25 역전 */
+  "nba-min-sac-20261211|Darius Acuff Jr.": {
+    text: "Yes, Darius Acuff Jr. missed 18 shots and STILL became the biggest reason Sacramento won that game. 18 FOURTH-QUARTER POINTS while The Kings were down 14.",
+    ko: "그렇다, 다리우스 어커프 주니어는 18개를 놓치고도 새크라멘토가 그 경기를 이긴 가장 큰 이유가 됐다. 킹스가 14점 뒤져 있던 상황에서 4쿼터에만 18점.",
+    author: "realbucketscout",
+    handle: "realbucketscout",
+    url: "https://x.com/realbucketscout/status/2131524200313532416",
+    at: "2026-12-11T22:59:05Z"
+  },
+  "nba-min-sac-20261211|Ayo Dosunmu": {
+    text: "Bones Hyland and Ayo Dosunmu scored 21 points apiece to lead the Timberwolves",
+    ko: "본스 하일랜드와 아요 도순무가 나란히 21점씩 넣으며 팀버울브스를 이끌었다.",
+    author: "Sports_PB",
+    handle: "Sports_PB",
+    url: "https://x.com/Sports_PB/status/2131273121147556119",
+    at: "2026-12-11T06:21:23Z"
+  },
+  /* 2026-12-11 휴스턴 127 : 113 LA 클리퍼스 — 듀랜트 33점·센군 트리플더블, 휴스턴 7연승 */
+  "nba-hou-lac-20261211|Kevin Durant": {
+    text: "Kevin Durant had a game-high 33 points (72.9% TS), 8 assists, and only 1 turnover as Houston (19-5) cruised to its seventh straight victory.",
+    ko: "케빈 듀랜트가 경기 최다 33점(TS 72.9%)에 8어시스트, 턴오버는 1개뿐이었고 휴스턴(19승 5패)은 7연승을 달렸다.",
+    author: "TheRocketsWire",
+    handle: "TheRocketsWire",
+    url: "https://x.com/TheRocketsWire/status/2131509406386856336",
+    at: "2026-12-11T22:00:18Z"
   }
 
 };
