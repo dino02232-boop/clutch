@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-12T06:35:01+09:00",
+  updatedAt: "2026-12-12T06:56:32+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14013,7 +14013,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 9패·7위·승점 6, 현대캐피탈(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 05:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:56 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -14369,7 +14369,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 5승 6패·5위·승점 14, 도로공사(원정) 7승 4패·2위·승점 22."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 05:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:56 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-11 END */,
@@ -30663,7 +30663,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 3패·2위·승점 20, 삼성화재(원정) 6승 4패·3위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:56 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30965,7 +30965,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 6승 4패·3위·승점 19, SOOP(원정) 2승 8패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:56 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-12 END */,
@@ -31050,6 +31050,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 함부르크가 11위(승점 16, 득실 -15)로 중위권, 샬케 04가 16위(승점 10, 득실 -12)로 하위권입니다. 홈에서 함부르크는 3승 1무 2패, 원정에서 샬케 04는 2승 1무 4패이고, 최근 5경기는 함부르크 2승 2무 1패, 샬케 04 1무 4패입니다. 두 팀 평균 득점을 합치면 1.7골, 평균 실점은 3.8골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 3,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "3",
+                "0"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -31398,19 +31415,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "name": "Albert Grønbæk",
-                    "rating": 7.6,
-                    "pos": "MF",
-                    "starter": true
-                  },
-                  {
-                    "name": "Zakaria El Ouahdi",
-                    "rating": 7.1,
-                    "pos": "MF",
-                    "starter": true
-                  },
-                  {
-                    "name": "Martin Adeline",
-                    "rating": 7.0,
+                    "rating": 7.7,
                     "pos": "MF",
                     "starter": true
                   },
@@ -31418,6 +31423,18 @@ window.CLUTCH_DATA = {
                     "name": "Sebastiaan Bornauw",
                     "rating": 7.0,
                     "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Zakaria El Ouahdi",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Martin Adeline",
+                    "rating": 6.9,
+                    "pos": "MF",
                     "starter": true
                   },
                   {
@@ -31513,6 +31530,56 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881254,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Nikola Katić",
+              "teamEn": "Schalke 04",
+              "team": "샬케 04",
+              "side": "away",
+              "rating": 8.3
+            },
+            "carry": {
+              "name": "Robin Gosens",
+              "team": "샬케 04",
+              "side": "away",
+              "tag": "up",
+              "line": "Robin Gosens의 평점 8.3이 팀에서 가장 높았습니다. 3-1 승리였습니다.",
+              "facts": [
+                "평점 8.3",
+                "도움 1",
+                "기회창출 1",
+                "81분"
+              ],
+              "pos": "MF",
+              "rating": 8.3,
+              "min": 81,
+              "goals": 0,
+              "assists": 1,
+              "chancesCreated": 1
+            },
+            "low": {
+              "name": "Daniel Heuer Fernandes",
+              "team": "함부르크",
+              "side": "home",
+              "tag": "down",
+              "line": "Daniel Heuer Fernandes의 선방 0개·3실점(평점 4.7)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 4.7",
+                "선방 0",
+                "실점 3",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 4.7,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 1,
+              "saves": 0,
+              "conceded": 3
+            }
           }
         },
         {
@@ -31598,6 +31665,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 우디네세가 19위(승점 9, 득실 -16)로 하위권, 프로시노네가 6위(승점 24, 득실 +8)로 상위권입니다. 홈에서 우디네세는 1승 1무 5패, 원정에서 프로시노네는 1승 2무 3패이고, 최근 5경기는 우디네세 1승 1무 3패, 프로시노네 2승 1무 2패입니다. 두 팀 평균 득점을 합치면 3.3골, 평균 실점은 3.8골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 3,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "2",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -31701,7 +31785,92 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 1명"
+                "injurySummary": "결장 1명",
+                "players": [
+                  {
+                    "name": "Farès Ghedjemis",
+                    "rating": 8.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giacomo Calò",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ilario Monterisi",
+                    "rating": 8.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Romano Schmid",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Anthony Oyono",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alessio Zerbin",
+                    "rating": 7.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giorgio Cittadini",
+                    "rating": 7.3,
+                    "starter": true
+                  },
+                  {
+                    "name": "Omar Fayed",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Patrizio Masini",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gabriele Bracaglia",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Seydou Fini",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Tomás Bobček",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lorenzo Palmisani",
+                    "rating": 5.9,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Raimondo",
+                    "rating": 5.8,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "UDI",
@@ -31824,7 +31993,81 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Mërgim Vojvoda",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicolò Zaniolo",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hassane Kamara",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Abankwah",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jesper Karlström",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Maduka Okoye",
+                    "rating": 6.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vakoun Issouf Bayo",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jurgen Ekkelenkamp",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lazar Jovanović",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "David Alaba",
+                    "rating": 5.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sandi Lovrić",
+                    "rating": 5.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oumar Solet",
+                    "rating": 4.9,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -31869,6 +32112,60 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749789,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Farès Ghedjemis",
+              "teamEn": "Frosinone",
+              "team": "프로시노네",
+              "side": "away",
+              "rating": 8.7
+            },
+            "carry": {
+              "name": "Farès Ghedjemis",
+              "team": "프로시노네",
+              "side": "away",
+              "tag": "up",
+              "line": "Farès Ghedjemis의 골과 도움 하나씩(평점 8.7)으로 3-2 승리에 힘을 보탰습니다.",
+              "facts": [
+                "평점 8.7",
+                "골 1",
+                "도움 1",
+                "유효슈팅 4",
+                "기회창출 2",
+                "89분"
+              ],
+              "pos": "FW",
+              "rating": 8.7,
+              "min": 89,
+              "goals": 1,
+              "assists": 1,
+              "shots": 6,
+              "shotsOnTarget": 4,
+              "chancesCreated": 2,
+              "mvp": true
+            },
+            "low": {
+              "name": "Oumar Solet",
+              "team": "우디네세",
+              "side": "home",
+              "tag": "down",
+              "line": "Oumar Solet의 슈팅 3개(유효 0)가 골로 이어지지 못했습니다(평점 4.9).",
+              "facts": [
+                "평점 4.9",
+                "슈팅 3",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 4.9,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -31954,6 +32251,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 엘체가 19위(승점 11, 득실 -9)로 하위권, 세비야가 5위(승점 25, 득실 +5)로 상위권입니다. 홈에서 엘체는 1무 6패, 원정에서 세비야는 3승 2무 2패이고, 최근 5경기는 엘체 1무 4패, 세비야 3승 2무입니다. 두 팀 평균 득점을 합치면 3.0골, 평균 실점은 3.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -32072,7 +32386,93 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Lucien Agoumé",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kike Salas",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gabriel Suazo",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Odysseas Vlachodimos",
+                    "rating": 7.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrés López",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Iglesias",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Stassin",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rubén Vargas",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giorgi Kochorashvili",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Chidera Ejuke",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Félix Correia",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssouf Fofana",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Isaac Romero",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jon Guridi",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "ELC",
@@ -32188,7 +32588,105 @@ window.CLUTCH_DATA = {
                     "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 2명"
+                "injurySummary": "결장 2명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Matías Dituro",
+                    "rating": 7.7,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tete Morente",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Buba Sangaré",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Aguado",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Germán Valera",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Redondo",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Gonzalo Villar",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roy Revivo",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Víctor Chust",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedro Bigas",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Josan",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Martim Neto",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Morcillo",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Grady Diangana",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Abiel Osorio",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Fer Niño",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -32233,6 +32731,37 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868164,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Lucien Agoumé",
+              "teamEn": "Sevilla",
+              "team": "세비야",
+              "side": "away",
+              "rating": 7.7
+            },
+            "carry": {
+              "name": "Tete Morente",
+              "team": "엘체",
+              "side": "home",
+              "tag": "top",
+              "line": "Tete Morente의 평점 7.7이 양 팀 통틀어 가장 높았습니다. 경기는 0-0 무승부였습니다.",
+              "facts": [
+                "평점 7.7",
+                "유효슈팅 1",
+                "기회창출 1",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 7.7,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 1,
+              "chancesCreated": 1
+            }
           }
         },
         {
