@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-11T14:07:45+09:00",
+  updatedAt: "2026-12-11T16:06:29+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -11333,7 +11333,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 5승 5패·4위·승점 15, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 14:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 16:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -11683,7 +11683,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 8승 2패·1위·승점 23, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 14:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 16:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-10 END */,
@@ -18040,7 +18040,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 8패·7위·승점 6, 현대캐피탈(원정) 7승 3패·1위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 14:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 16:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -18342,7 +18342,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 4승 6패·5위·승점 12, 도로공사(원정) 7승 3패·2위·승점 21."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 14:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-11 16:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-11 END */,
@@ -32561,7 +32561,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-11T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Chase Center",
           "odds": {
             "provider": "Draft Kings",
@@ -32626,6 +32626,83 @@ window.CLUTCH_DATA = {
               "text": "**골든스테이트 워리어스**(홈) 12승 10패(홈 9승 2패, 최근 5경기 3승 2패), **덴버 너기츠**(원정) 12승 9패(원정 6승 5패, 최근 5경기 2승 3패). 직전 경기(12.07) **덴버 너기츠**는 새크라멘토 킹스에 115-102로 이겼고, Nikola Jokic 30점·13리바운드·10어시스트, DeMar DeRozan 19점·5리바운드·2어시스트를 기록했습니다. 직전 경기(12.08) **골든스테이트 워리어스**는 뉴올리언스 펠리컨스에 120-119로 이겼고, Stephen Curry 47점·2리바운드·3어시스트, Charles Bassey 14점·11리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 117,
+            "homeScore": 142,
+            "lines": {
+              "away": [
+                "26",
+                "29",
+                "31",
+                "31"
+              ],
+              "home": [
+                "35",
+                "26",
+                "38",
+                "43"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Yaxel Lendeborg",
+                "team": "GS",
+                "min": "33",
+                "pts": 25,
+                "reb": "9",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+              },
+              {
+                "name": "Stephen Curry",
+                "team": "GS",
+                "min": "27",
+                "pts": 23,
+                "reb": "1",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
+              },
+              {
+                "name": "Brandin Podziemski",
+                "team": "GS",
+                "min": "33",
+                "pts": 23,
+                "reb": "7",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
+              },
+              {
+                "name": "Nikola Jokic",
+                "team": "DEN",
+                "min": "32",
+                "pts": 18,
+                "reb": "4",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+              },
+              {
+                "name": "Jamal Murray",
+                "team": "DEN",
+                "min": "37",
+                "pts": 17,
+                "reb": "2",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
+              },
+              {
+                "name": "Julian Strawther",
+                "team": "DEN",
+                "min": "23",
+                "pts": 17,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432181.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -32853,7 +32930,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-11T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "crypto.com Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -32918,6 +32995,83 @@ window.CLUTCH_DATA = {
               "text": "**LA 레이커스**(홈) 18승 5패(홈 8승 2패, 최근 5경기 3승 2패, 2연승), **유타 재즈**(원정) 6승 18패(원정 3승 8패, 최근 5경기 3승 2패). 직전 경기(12.06) **유타 재즈**는 밀워키 벅스에 136-109로 이겼고, Ace Bailey 23점·5리바운드·2어시스트, Keyonte George 22점·5리바운드·7어시스트를 기록했습니다. 직전 경기(12.07) **LA 레이커스**는 오클라호마시티 썬더에 117-113로 이겼고, Luka Doncic 27점·10리바운드·8어시스트, Austin Reaves 26점·5리바운드·6어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 120,
+            "homeScore": 119,
+            "lines": {
+              "away": [
+                "35",
+                "29",
+                "23",
+                "33"
+              ],
+              "home": [
+                "39",
+                "23",
+                "39",
+                "18"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Austin Reaves",
+                "team": "LAL",
+                "min": "35",
+                "pts": 34,
+                "reb": "3",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+              },
+              {
+                "name": "Keyonte George",
+                "team": "UTAH",
+                "min": "36",
+                "pts": 26,
+                "reb": "4",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+              },
+              {
+                "name": "Lauri Markkanen",
+                "team": "UTAH",
+                "min": "29",
+                "pts": 24,
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
+              },
+              {
+                "name": "Quentin Grimes",
+                "team": "LAL",
+                "min": "39",
+                "pts": 24,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
+              },
+              {
+                "name": "Jaxson Hayes",
+                "team": "UTAH",
+                "min": "26",
+                "pts": 19,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png"
+              },
+              {
+                "name": "Collin Sexton",
+                "team": "LAL",
+                "min": "20",
+                "pts": 16,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277811.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -33148,7 +33302,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-11T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Golden 1 Center",
           "odds": {
             "provider": "Draft Kings",
@@ -33213,6 +33367,83 @@ window.CLUTCH_DATA = {
               "text": "**새크라멘토 킹스**(홈) 2승 20패(홈 1승 12패, 최근 5경기 0승 5패, 5연패), **미네소타 팀버울브스**(원정) 18승 6패(원정 8승 2패, 최근 5경기 4승 1패, 4연승). 직전 경기(12.07) **미네소타 팀버울브스**는 LA 클리퍼스에 105-104로 이겼고, Jonathan Kuminga 21점·5리바운드·3어시스트, Terrence Shannon Jr. 18점·2리바운드·5어시스트를 기록했습니다. 직전 경기(12.07) **새크라멘토 킹스**는 덴버 너기츠에 102-115로 졌고, De'Andre Hunter 26점·10리바운드·4어시스트, Darius Acuff Jr. 22점·3리바운드·5어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 106,
+            "homeScore": 109,
+            "lines": {
+              "away": [
+                "22",
+                "30",
+                "29",
+                "25"
+              ],
+              "home": [
+                "24",
+                "26",
+                "23",
+                "36"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Darius Acuff Jr.",
+                "team": "SAC",
+                "min": "41",
+                "pts": 29,
+                "reb": "8",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
+              },
+              {
+                "name": "De'Andre Hunter",
+                "team": "SAC",
+                "min": "37",
+                "pts": 25,
+                "reb": "4",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065732.png"
+              },
+              {
+                "name": "Ayo Dosunmu",
+                "team": "MIN",
+                "min": "35",
+                "pts": 21,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+              },
+              {
+                "name": "Bones Hyland",
+                "team": "MIN",
+                "min": "25",
+                "pts": 21,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png"
+              },
+              {
+                "name": "Keegan Murray",
+                "team": "SAC",
+                "min": "38",
+                "pts": 15,
+                "reb": "9",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4594327.png"
+              },
+              {
+                "name": "Terrence Shannon Jr.",
+                "team": "MIN",
+                "min": "24",
+                "pts": 13,
+                "reb": "0",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432847.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -33453,7 +33684,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-11T12:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Intuit Dome",
           "odds": {
             "provider": "Draft Kings",
@@ -33518,6 +33749,83 @@ window.CLUTCH_DATA = {
               "text": "**LA 클리퍼스**(홈) 5승 17패(홈 4승 6패, 최근 5경기 1승 4패, 2연패), **휴스턴 로키츠**(원정) 18승 5패(원정 5승 4패, 최근 5경기 5승 0패, 5연승). 직전 경기(12.06) **휴스턴 로키츠**는 피닉스 선즈에 121-110로 이겼고, Alperen Sengun 35점·12리바운드·8어시스트, Jabari Smith Jr. 20점·6리바운드·3어시스트를 기록했습니다. 직전 경기(12.07) **LA 클리퍼스**는 미네소타 팀버울브스에 104-105로 졌고, Brandon Ingram 35점·4리바운드·4어시스트, Darius Garland 16점·1리바운드·7어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 127,
+            "homeScore": 113,
+            "lines": {
+              "away": [
+                "40",
+                "30",
+                "23",
+                "34"
+              ],
+              "home": [
+                "28",
+                "27",
+                "27",
+                "31"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Kevin Durant",
+                "team": "HOU",
+                "min": "34",
+                "pts": 33,
+                "reb": "3",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png"
+              },
+              {
+                "name": "Darius Garland",
+                "team": "LAC",
+                "min": "34",
+                "pts": 22,
+                "reb": "1",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+              },
+              {
+                "name": "Alperen Sengun",
+                "team": "HOU",
+                "min": "33",
+                "pts": 21,
+                "reb": "10",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+              },
+              {
+                "name": "Brandon Ingram",
+                "team": "LAC",
+                "min": "35",
+                "pts": 18,
+                "reb": "4",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
+              },
+              {
+                "name": "Jabari Smith Jr.",
+                "team": "HOU",
+                "min": "30",
+                "pts": 17,
+                "reb": "5",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432639.png"
+              },
+              {
+                "name": "Rui Hachimura",
+                "team": "LAC",
+                "min": "30",
+                "pts": 16,
+                "reb": "11",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
