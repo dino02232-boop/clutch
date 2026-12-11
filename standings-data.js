@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-11T16:06:29+09:00
+   생성 시각(기준): 2026-12-11T18:22:45+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-11T16:06:29+09:00",
+  "updated": "2026-12-11T18:22:45+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5097,12 +5097,34 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/122954.png",
               "team": "NEC 네이메헌",
               "teamAbbr": "NEC",
-              "value": 5.0,
-              "display": "5골",
-              "played": 5
+              "value": 6.0,
+              "display": "6골",
+              "played": 6
             },
             {
               "rank": 2,
+              "name": "Camilo Durán",
+              "id": "367591",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/367591.png",
+              "team": "셀틱",
+              "teamAbbr": "CEL",
+              "value": 5.0,
+              "display": "5골",
+              "played": 6
+            },
+            {
+              "rank": 3,
+              "name": "Randal Kolo Muani",
+              "id": "252971",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/252971.png",
+              "team": "유벤투스",
+              "teamAbbr": "JUV",
+              "value": 5.0,
+              "display": "5골",
+              "played": 6
+            },
+            {
+              "rank": 4,
               "name": "Alphadjo Cissè",
               "id": "359754",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/359754.png",
@@ -5110,21 +5132,21 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "MIL",
               "value": 4.0,
               "display": "4골",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 3,
-              "name": "Camilo Durán",
-              "id": "367591",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/367591.png",
-              "team": "셀틱",
-              "teamAbbr": "CEL",
+              "rank": 5,
+              "name": "Taxiarchis Fountas",
+              "id": "183154",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/183154.png",
+              "team": "OFI 크레테",
+              "teamAbbr": "OFI",
               "value": 4.0,
               "display": "4골",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 4,
+              "rank": 6,
               "name": "Oumar Diakité",
               "id": "329483",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/329483.png",
@@ -5132,10 +5154,43 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "STG",
               "value": 4.0,
               "display": "4골",
+              "played": 6
+            },
+            {
+              "rank": 7,
+              "name": "Fisnik Asllani",
+              "id": "331057",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/331057.png",
+              "team": "호펜하임",
+              "teamAbbr": "TSG",
+              "value": 4.0,
+              "display": "4골",
+              "played": 6
+            },
+            {
+              "rank": 8,
+              "name": "Dion Drena Beljo",
+              "id": "306647",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/306647.png",
+              "team": "디나모 자그레브",
+              "teamAbbr": "DZG",
+              "value": 4.0,
+              "display": "4골",
               "played": 5
             },
             {
-              "rank": 5,
+              "rank": 9,
+              "name": "Christophe Kabongo",
+              "id": "370742",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/370742.png",
+              "team": "빅토리아 플젠",
+              "teamAbbr": "PLZ",
+              "value": 4.0,
+              "display": "4골",
+              "played": 5
+            },
+            {
+              "rank": 10,
               "name": "Rayan",
               "id": "357719",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/357719.png",
@@ -5146,18 +5201,7 @@ window.CLUTCH_STANDINGS = {
               "played": 5
             },
             {
-              "rank": 6,
-              "name": "Dion Drena Beljo",
-              "id": "306647",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/306647.png",
-              "team": "디나모 자그레브",
-              "teamAbbr": "DZG",
-              "value": 4.0,
-              "display": "4골",
-              "played": 4
-            },
-            {
-              "rank": 7,
+              "rank": 11,
               "name": "Kristoffer Zachariassen",
               "id": "253991",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/253991.png",
@@ -5165,10 +5209,21 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "FER",
               "value": 3.0,
               "display": "3골",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 8,
+              "rank": 12,
+              "name": "Guilherme Smith",
+              "id": "330077",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/330077.png",
+              "team": "위니옹 생질루아즈",
+              "teamAbbr": "USG",
+              "value": 3.0,
+              "display": "3골",
+              "played": 6
+            },
+            {
+              "rank": 13,
               "name": "Tjaronn Chery",
               "id": "116893",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/116893.png",
@@ -5176,10 +5231,65 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "NEC",
               "value": 3.0,
               "display": "3골",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 9,
+              "rank": 14,
+              "name": "Sergio Gómez",
+              "id": "265993",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265993.png",
+              "team": "레알 소시에다드",
+              "teamAbbr": "RSO",
+              "value": 3.0,
+              "display": "3골",
+              "played": 6
+            },
+            {
+              "rank": 15,
+              "name": "Clement Bischoff",
+              "id": "372851",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/372851.png",
+              "team": "NEC 네이메헌",
+              "teamAbbr": "NEC",
+              "value": 3.0,
+              "display": "3골",
+              "played": 6
+            },
+            {
+              "rank": 16,
+              "name": "Corentin Tolisso",
+              "id": "192060",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/192060.png",
+              "team": "리옹",
+              "teamAbbr": "LYON",
+              "value": 3.0,
+              "display": "3골",
+              "played": 6
+            },
+            {
+              "rank": 17,
+              "name": "Junior Olaitan",
+              "id": "319985",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/319985.png",
+              "team": "베식타시",
+              "teamAbbr": "BES",
+              "value": 3.0,
+              "display": "3골",
+              "played": 6
+            },
+            {
+              "rank": 18,
+              "name": "Orri Óskarsson",
+              "id": "341367",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/341367.png",
+              "team": "레알 소시에다드",
+              "teamAbbr": "RSO",
+              "value": 3.0,
+              "display": "3골",
+              "played": 6
+            },
+            {
+              "rank": 19,
               "name": "Yéremy Pino",
               "id": "297370",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/297370.png",
@@ -5190,29 +5300,7 @@ window.CLUTCH_STANDINGS = {
               "played": 5
             },
             {
-              "rank": 10,
-              "name": "Clement Bischoff",
-              "id": "372851",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/372851.png",
-              "team": "NEC 네이메헌",
-              "teamAbbr": "NEC",
-              "value": 3.0,
-              "display": "3골",
-              "played": 5
-            },
-            {
-              "rank": 11,
-              "name": "Sergio Gómez",
-              "id": "265993",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265993.png",
-              "team": "레알 소시에다드",
-              "teamAbbr": "RSO",
-              "value": 3.0,
-              "display": "3골",
-              "played": 5
-            },
-            {
-              "rank": 12,
+              "rank": 20,
               "name": "Nick Woltemade",
               "id": "298349",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/298349.png",
@@ -5220,94 +5308,6 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "JUV",
               "value": 3.0,
               "display": "3골",
-              "played": 5
-            },
-            {
-              "rank": 13,
-              "name": "Junior Olaitan",
-              "id": "319985",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/319985.png",
-              "team": "베식타시",
-              "teamAbbr": "BES",
-              "value": 3.0,
-              "display": "3골",
-              "played": 5
-            },
-            {
-              "rank": 14,
-              "name": "Taxiarchis Fountas",
-              "id": "183154",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/183154.png",
-              "team": "OFI 크레테",
-              "teamAbbr": "OFI",
-              "value": 3.0,
-              "display": "3골",
-              "played": 5
-            },
-            {
-              "rank": 15,
-              "name": "Randal Kolo Muani",
-              "id": "252971",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/252971.png",
-              "team": "유벤투스",
-              "teamAbbr": "JUV",
-              "value": 3.0,
-              "display": "3골",
-              "played": 5
-            },
-            {
-              "rank": 16,
-              "name": "Christophe Kabongo",
-              "id": "370742",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/370742.png",
-              "team": "빅토리아 플젠",
-              "teamAbbr": "PLZ",
-              "value": 3.0,
-              "display": "3골",
-              "played": 4
-            },
-            {
-              "rank": 17,
-              "name": "Mexx Meerdink",
-              "id": "332465",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/332465.png",
-              "team": "AZ 알크마르",
-              "teamAbbr": "AZ",
-              "value": 3.0,
-              "display": "3골",
-              "played": 4
-            },
-            {
-              "rank": 18,
-              "name": "Svit Seslar",
-              "id": "306199",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/306199.png",
-              "team": "첼례",
-              "teamAbbr": "NKC",
-              "value": 2.0,
-              "display": "2골",
-              "played": 5
-            },
-            {
-              "rank": 19,
-              "name": "Peer Koopmeiners",
-              "id": "269610",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/269610.png",
-              "team": "AZ 알크마르",
-              "teamAbbr": "AZ",
-              "value": 2.0,
-              "display": "2골",
-              "played": 5
-            },
-            {
-              "rank": 20,
-              "name": "Bruno Wilson",
-              "id": "250920",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/250920.png",
-              "team": "아라라트 아르메니아",
-              "teamAbbr": "ARA",
-              "value": 2.0,
-              "display": "2골",
               "played": 5
             }
           ]
@@ -5320,6 +5320,39 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "name": "Mikel Oyarzabal",
+              "id": "229018",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/229018.png",
+              "team": "레알 소시에다드",
+              "teamAbbr": "RSO",
+              "value": 4.0,
+              "display": "4도움",
+              "played": 6
+            },
+            {
+              "rank": 2,
+              "name": "Omari Hutchinson",
+              "id": "322771",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/322771.png",
+              "team": "AC 밀란",
+              "teamAbbr": "MIL",
+              "value": 4.0,
+              "display": "4도움",
+              "played": 6
+            },
+            {
+              "rank": 3,
+              "name": "Nicolaos Athanasiou",
+              "id": "312967",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/312967.png",
+              "team": "OFI 크레테",
+              "teamAbbr": "OFI",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 6
+            },
+            {
+              "rank": 4,
               "name": "Louis Patris",
               "id": "306031",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/306031.png",
@@ -5327,10 +5360,10 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "USG",
               "value": 3.0,
               "display": "3도움",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 2,
+              "rank": 5,
               "name": "Javier Vazquez",
               "id": "266780",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/266780.png",
@@ -5338,10 +5371,10 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "TOR",
               "value": 3.0,
               "display": "3도움",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 3,
+              "rank": 6,
               "name": "Kristoffer Zachariassen",
               "id": "253991",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/253991.png",
@@ -5349,32 +5382,10 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "FER",
               "value": 3.0,
               "display": "3도움",
-              "played": 5
+              "played": 6
             },
             {
-              "rank": 4,
-              "name": "Mikel Oyarzabal",
-              "id": "229018",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/229018.png",
-              "team": "레알 소시에다드",
-              "teamAbbr": "RSO",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 5
-            },
-            {
-              "rank": 5,
-              "name": "Omari Hutchinson",
-              "id": "322771",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/322771.png",
-              "team": "AC 밀란",
-              "teamAbbr": "MIL",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 5
-            },
-            {
-              "rank": 6,
+              "rank": 7,
               "name": "Tim Lemperle",
               "id": "303792",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/303792.png",
@@ -5382,18 +5393,7 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "TSG",
               "value": 3.0,
               "display": "3도움",
-              "played": 5
-            },
-            {
-              "rank": 7,
-              "name": "Andrej Kramaric",
-              "id": "139520",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/139520.png",
-              "team": "호펜하임",
-              "teamAbbr": "TSG",
-              "value": 3.0,
-              "display": "3도움",
-              "played": 5
+              "played": 6
             },
             {
               "rank": 8,
@@ -5404,54 +5404,98 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "BES",
               "value": 3.0,
               "display": "3도움",
-              "played": 5
+              "played": 6
             },
             {
               "rank": 9,
-              "name": "Nicolaos Athanasiou",
-              "id": "312967",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/312967.png",
-              "team": "OFI 크레테",
-              "teamAbbr": "OFI",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 5
+              "name": "Randal Kolo Muani",
+              "id": "252971",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/252971.png",
+              "team": "유벤투스",
+              "teamAbbr": "JUV",
+              "value": 3.0,
+              "display": "3도움",
+              "played": 6
             },
             {
               "rank": 10,
-              "name": "Keito Nakamura",
-              "id": "265953",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265953.png",
-              "team": "리옹",
-              "teamAbbr": "LYON",
-              "value": 2.0,
-              "display": "2도움",
+              "name": "Andrej Kramaric",
+              "id": "139520",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/139520.png",
+              "team": "호펜하임",
+              "teamAbbr": "TSG",
+              "value": 3.0,
+              "display": "3도움",
               "played": 5
             },
             {
               "rank": 11,
-              "name": "Nick Woltemade",
-              "id": "298349",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/298349.png",
-              "team": "유벤투스",
-              "teamAbbr": "JUV",
-              "value": 2.0,
-              "display": "2도움",
+              "name": "Gianluca Prestianni",
+              "id": "339191",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/339191.png",
+              "team": "벤피카",
+              "teamAbbr": "SLB",
+              "value": 3.0,
+              "display": "3도움",
               "played": 5
             },
             {
               "rank": 12,
-              "name": "Ro-Zangelo Daal",
-              "id": "338775",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/338775.png",
-              "team": "AZ 알크마르",
-              "teamAbbr": "AZ",
+              "name": "Svit Seslar",
+              "id": "306199",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/306199.png",
+              "team": "첼례",
+              "teamAbbr": "NKC",
               "value": 2.0,
               "display": "2도움",
-              "played": 5
+              "played": 6
             },
             {
               "rank": 13,
+              "name": "Kieran Tierney",
+              "id": "214794",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/214794.png",
+              "team": "셀틱",
+              "teamAbbr": "CEL",
+              "value": 2.0,
+              "display": "2도움",
+              "played": 6
+            },
+            {
+              "rank": 14,
+              "name": "Zahi Ahmed",
+              "id": "365734",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/365734.png",
+              "team": "하포엘 베르셰바",
+              "teamAbbr": "HBE",
+              "value": 2.0,
+              "display": "2도움",
+              "played": 6
+            },
+            {
+              "rank": 15,
+              "name": "Aleix García",
+              "id": "219294",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/219294.png",
+              "team": "바이어 레버쿠젠",
+              "teamAbbr": "B04",
+              "value": 2.0,
+              "display": "2도움",
+              "played": 6
+            },
+            {
+              "rank": 16,
+              "name": "Tjaronn Chery",
+              "id": "116893",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/116893.png",
+              "team": "NEC 네이메헌",
+              "teamAbbr": "NEC",
+              "value": 2.0,
+              "display": "2도움",
+              "played": 6
+            },
+            {
+              "rank": 17,
               "name": "Patrik Hrosovský",
               "id": "169214",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/169214.png",
@@ -5459,84 +5503,40 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "PLZ",
               "value": 2.0,
               "display": "2도움",
-              "played": 5
-            },
-            {
-              "rank": 14,
-              "name": "Jonatan Brunes",
-              "id": "312933",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/312933.png",
-              "team": "스파르타 프라하",
-              "teamAbbr": "SPP",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 5
-            },
-            {
-              "rank": 15,
-              "name": "Randal Kolo Muani",
-              "id": "252971",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/252971.png",
-              "team": "유벤투스",
-              "teamAbbr": "JUV",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 5
-            },
-            {
-              "rank": 16,
-              "name": "Damir Redzic",
-              "id": "308980",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/308980.png",
-              "team": "잘츠부르크",
-              "teamAbbr": "SLZ",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 5
-            },
-            {
-              "rank": 17,
-              "name": "Adam Wharton",
-              "id": "333419",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/333419.png",
-              "team": "크리스털 팰리스",
-              "teamAbbr": "CRY",
-              "value": 2.0,
-              "display": "2도움",
-              "played": 4
+              "played": 6
             },
             {
               "rank": 18,
-              "name": "Andrea Cambiaso",
-              "id": "308029",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/308029.png",
-              "team": "유벤투스",
-              "teamAbbr": "JUV",
+              "name": "Relebohile Mofokeng",
+              "id": "361211",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/361211.png",
+              "team": "위니옹 생질루아즈",
+              "teamAbbr": "USG",
               "value": 2.0,
               "display": "2도움",
-              "played": 4
+              "played": 6
             },
             {
               "rank": 19,
-              "name": "Remo Freuler",
-              "id": "152600",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/152600.png",
-              "team": "올림피아코스",
-              "teamAbbr": "OLY",
+              "name": "Keito Nakamura",
+              "id": "265953",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265953.png",
+              "team": "리옹",
+              "teamAbbr": "LYON",
               "value": 2.0,
               "display": "2도움",
-              "played": 4
+              "played": 6
             },
             {
               "rank": 20,
-              "name": "Bamidele Isa Yusuf",
-              "id": "322421",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/322421.png",
-              "team": "페렌츠바로시",
-              "teamAbbr": "FER",
+              "name": "Ro-Zangelo Daal",
+              "id": "338775",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/338775.png",
+              "team": "AZ 알크마르",
+              "teamAbbr": "AZ",
               "value": 2.0,
               "display": "2도움",
-              "played": 4
+              "played": 6
             }
           ]
         }
