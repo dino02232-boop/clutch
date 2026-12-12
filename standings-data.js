@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-12T06:56:32+09:00
+   생성 시각(기준): 2026-12-12T17:11:04+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-12T06:56:32+09:00",
+  "updated": "2026-12-12T17:11:04+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6730,15 +6730,15 @@ window.CLUTCH_STANDINGS = {
               "team": "한국전력",
               "abbr": "KEP",
               "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
-              "played": 10,
+              "played": 11,
               "win": 7,
               "draw": null,
-              "loss": 3,
+              "loss": 4,
               "diff": null,
-              "points": 20,
+              "points": 21,
               "pct": null,
               "gb": null,
-              "sets": "24-16",
+              "sets": "26-19",
               "zone": null
             },
             {
@@ -6746,15 +6746,15 @@ window.CLUTCH_STANDINGS = {
               "team": "삼성화재",
               "abbr": "SAM",
               "logo": "https://cdn.kovo.co.kr/emblems/bluefangs.svg",
-              "played": 10,
-              "win": 6,
+              "played": 11,
+              "win": 7,
               "draw": null,
               "loss": 4,
               "diff": null,
-              "points": 18,
+              "points": 20,
               "pct": null,
               "gb": null,
-              "sets": "22-17",
+              "sets": "25-19",
               "zone": null
             },
             {
