@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-13T05:14:40+09:00
+   생성 시각(기준): 2026-12-13T07:53:35+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-13T05:14:40+09:00",
+  "updated": "2026-12-13T07:53:35+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -888,11 +888,11 @@ window.CLUTCH_STANDINGS = {
               "team": "레알 베티스",
               "abbr": "BET",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-              "played": 15,
+              "played": 16,
               "win": 9,
-              "draw": 3,
+              "draw": 4,
               "loss": 3,
-              "points": 30,
+              "points": 31,
               "diff": 5,
               "pct": null,
               "gb": null,
@@ -994,11 +994,11 @@ window.CLUTCH_STANDINGS = {
               "team": "라싱 산탄데르",
               "abbr": "RAC",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
-              "played": 15,
+              "played": 16,
               "win": 6,
-              "draw": 2,
+              "draw": 3,
               "loss": 7,
-              "points": 20,
+              "points": 21,
               "diff": -11,
               "pct": null,
               "gb": null,
@@ -2507,12 +2507,12 @@ window.CLUTCH_STANDINGS = {
               "team": "코모",
               "abbr": "COMO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
-              "played": 14,
-              "win": 9,
+              "played": 15,
+              "win": 10,
               "draw": 2,
               "loss": 3,
-              "points": 29,
-              "diff": 11,
+              "points": 32,
+              "diff": 12,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2564,12 +2564,12 @@ window.CLUTCH_STANDINGS = {
               "team": "볼로냐",
               "abbr": "BOL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-              "played": 14,
+              "played": 15,
               "win": 6,
               "draw": 4,
-              "loss": 4,
+              "loss": 5,
               "points": 22,
-              "diff": 3,
+              "diff": 2,
               "pct": null,
               "gb": null,
               "zone": null

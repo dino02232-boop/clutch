@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-13T06:39:53+09:00",
+  updatedAt: "2026-12-13T07:53:36+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23994,7 +23994,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 4패·2위·승점 21, 삼성화재(원정) 7승 4패·3위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 07:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24346,7 +24346,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 7승 4패·2위·승점 22, SOOP(원정) 2승 9패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 06:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 07:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-12 END */,
@@ -30400,7 +30400,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 5승 5패·4위·승점 15, OK저축은행(원정) 3승 7패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 06:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 07:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30704,7 +30704,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 7패·6위·승점 8, GS칼텍스(원정) 8승 2패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 06:39 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 07:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -36090,6 +36090,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 코모가 5위(승점 29, 득실 +11)로 상위권, 볼로냐가 8위(승점 22, 득실 +3)로 중위권입니다. 홈에서 코모는 5승 1무, 원정에서 볼로냐는 4승 1무 2패이고, 최근 5경기는 코모 2승 1무 2패, 볼로냐 3승 2무입니다. 두 팀 평균 득점을 합치면 2.9골, 평균 실점은 2.0골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "2"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -36253,27 +36270,21 @@ window.CLUTCH_DATA = {
                     "starter": true
                   },
                   {
-                    "name": "Marco Libra",
-                    "rating": 6.3,
-                    "pos": "MF",
-                    "starter": false
-                  },
-                  {
                     "name": "Matteo Darmian",
                     "rating": 6.2,
                     "pos": "DF",
                     "starter": true
                   },
                   {
-                    "name": "Eivind Helland",
-                    "rating": 6.1,
-                    "pos": "DF",
+                    "name": "Nikola Moro",
+                    "rating": 6.2,
+                    "pos": "MF",
                     "starter": false
                   },
                   {
-                    "name": "Nikola Moro",
+                    "name": "Eivind Helland",
                     "rating": 6.1,
-                    "pos": "MF",
+                    "pos": "DF",
                     "starter": false
                   },
                   {
@@ -36499,12 +36510,6 @@ window.CLUTCH_DATA = {
                     "starter": false
                   },
                   {
-                    "name": "Ivan Smolčić",
-                    "rating": 6.2,
-                    "pos": "DF",
-                    "starter": false
-                  },
-                  {
                     "name": "Jayden Addai",
                     "rating": 6.2,
                     "pos": "FW",
@@ -36561,6 +36566,69 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749782,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "코모 2-1 볼로냐: 발레, 후반전 복귀 완료",
+              "description": "Como는 볼로냐와의 경기 이후 Alex Valle와 Jacobo Ramon이 빠른 골을 넣으며 상황을 반전시켰습니다.",
+              "titleEn": "Como 2-1 Bologna: Valle completes second-half comeback",
+              "descriptionEn": "Como turned things around after the break against Bologna, with Alex Valle and Jacobo Ramon netting quickfire goals.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1b2o90kk4gfih1vd56vd3w1avx-como-2-1-bologna-valle-completes-second-half-comeback",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-12T21:54:40Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Jacobo Ramón",
+              "teamEn": "Como",
+              "team": "코모",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Jacobo Ramón",
+              "team": "코모",
+              "side": "home",
+              "tag": "up",
+              "line": "Jacobo Ramón의 골(평점 8.5)에 힘입어 2-1 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 1",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.5,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 1,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Łukasz Skorupski",
+              "team": "볼로냐",
+              "side": "away",
+              "tag": "down",
+              "line": "Łukasz Skorupski의 선방 2개·2실점(평점 6.0) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 6.0",
+                "선방 2",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.0,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 2,
+              "conceded": 2
+            }
           }
         },
         {
@@ -36646,6 +36714,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 레알 베티스가 4위(승점 30, 득실 +5)로 상위권, 라싱 산탄데르가 10위(승점 20, 득실 -11)로 중위권입니다. 홈에서 레알 베티스는 5승 2패, 원정에서 라싱 산탄데르는 2승 5패이고, 최근 5경기는 레알 베티스 3승 1무 1패, 라싱 산탄데르 3승 2패입니다. 두 팀 평균 득점을 합치면 3.4골, 평균 실점은 3.8골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "1",
+                "0"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -36769,7 +36854,81 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Iñigo Vicente",
+                    "rating": 8.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yassir Zabiri",
+                    "rating": 8.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iker Luque",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedro Felipe",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Julen Agirrezabala",
+                    "rating": 7.5,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "André Almeida",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aarón Martín",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jorge Salinas",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sergio Canales",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Facundo González",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Prati",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iván Martín",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "BET",
@@ -36897,7 +37056,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 6명"
+                "injurySummary": "결장 6명",
+                "players": [
+                  {
+                    "name": "Isco",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fran García",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Bartra",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nelson Deossa",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aitor Ruibal",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Diego Llorente",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodrigo Riquelme",
+                    "rating": 7.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Abdessamad Ezzalzouli",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Álvaro Vallés",
+                    "rating": 7.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Ortiz",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Juan Hernández",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Roca",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Héctor Bellerín",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Troy Parrott",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Álvaro Fidalgo",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -36942,6 +37193,38 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868162,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Isco",
+              "teamEn": "Real Betis",
+              "team": "레알 베티스",
+              "side": "home",
+              "rating": 8.6
+            },
+            "carry": {
+              "name": "Isco",
+              "team": "레알 베티스",
+              "side": "home",
+              "tag": "top",
+              "line": "Isco의 평점 8.6이 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.6",
+                "골 1",
+                "유효슈팅 2",
+                "기회창출 4",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.6,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 4,
+              "shotsOnTarget": 2,
+              "chancesCreated": 4
+            }
           }
         },
         {
