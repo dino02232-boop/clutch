@@ -747,6 +747,15 @@
    "espnId": "214596",
    "checked": "2026-11-20T23:33:04+09:00"
   },
+  "farès ghedjemis": {
+   "name": "Farès Ghedjemis",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/r1ozup1780251969.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": "Farès Ghedjemis",
+   "espnId": "356536",
+   "checked": "2026-12-13T06:38:55+09:00"
+  },
   "federico bernardeschi": {
    "name": "Federico Bernardeschi",
    "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F180956.png&w=120&h=120&scale=crop",
@@ -2935,5 +2944,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-13T05:14:14+09:00"
+ "updatedAt": "2026-12-13T06:39:26+09:00"
 }
