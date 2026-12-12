@@ -463,6 +463,24 @@ window.CLUTCH_REACTIONS = {
     handle: "TheRocketsWire",
     url: "https://x.com/TheRocketsWire/status/2131509406386856336",
     at: "2026-12-11T22:00:18Z"
+  },
+
+  /* 2026-12-12 보스턴 94 : 84 샌안토니오 — NBA 컵 결승, 보스턴 첫 우승 */
+  "nba-sas-bos-20261212|Paul George": {
+    text: "Paul George in the NBA Cup Final: 22 PTS (15 in the 4Q) 6 REB 5 AST 4 3PM Vintage PG. Love to see it. (via @realapp)",
+    ko: "폴 조지, NBA 컵 결승에서 22점(4쿼터 15점) 6리바운드 5어시스트 3점슛 4개. 빈티지 PG, 보기 좋다. (via @realapp)",
+    author: "Legion Hoops",
+    handle: "LegionHoops",
+    url: "https://x.com/LegionHoops/status/2131597051570057522",
+    at: "2026-12-12T03:48:34Z"
+  },
+  "nba-sas-bos-20261212|Dylan Harper": {
+    text: "Dylan Harper played through a painful ankle in the 94-84 Cup final loss. \"Obviously it hurt, but I decided to play. I kind of knew what the pain was going to be,\" he said.",
+    ko: "딜런 하퍼는 94-84로 진 NBA 컵 결승에서 발목 통증을 참고 뛰었다. \"당연히 아팠지만 뛰기로 했다. 어느 정도 아플지는 알고 있었다\"고 말했다.",
+    author: "nbapresserwire",
+    handle: "nbapresserwire",
+    url: "https://x.com/nbapresserwire/status/2131735982806634530",
+    at: "2026-12-12T13:00:38Z"
   }
 
 };
