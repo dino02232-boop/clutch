@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-12T12:01:00+09:00",
+  updatedAt: "2026-12-12T13:56:10+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14013,7 +14013,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 2승 9패·7위·승점 6, 현대캐피탈(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 12:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 13:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -14369,7 +14369,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천삼산월드체육관에서 열립니다.",
               "**순위표** — 흥국생명(홈) 5승 6패·5위·승점 14, 도로공사(원정) 7승 4패·2위·승점 22."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 12:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 13:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-11 END */,
@@ -30090,7 +30090,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-12T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Hinkle Fieldhouse",
           "odds": {
             "provider": "DraftKings",
@@ -30143,6 +30143,83 @@ window.CLUTCH_DATA = {
               "text": "**보스턴 셀틱스**(홈) (최근 5경기 4승 1패, 4연승), **샌안토니오 스퍼스**(원정) (최근 5경기 4승 1패, 3연승). 직전 경기(12.09) **샌안토니오 스퍼스**는 멤피스 그리즐리스에 109-91로 이겼고, Victor Wembanyama 35점·14리바운드·1어시스트, Stephon Castle 20점·4리바운드·4어시스트를 기록했습니다. 직전 경기(12.09) **보스턴 셀틱스**는 애틀랜타 호크스에 111-97로 이겼고, Jayson Tatum 33점·10리바운드·3어시스트, Payton Pritchard 20점·2리바운드·5어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 84,
+            "homeScore": 94,
+            "lines": {
+              "away": [
+                "21",
+                "19",
+                "19",
+                "25"
+              ],
+              "home": [
+                "28",
+                "25",
+                "18",
+                "23"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Victor Wembanyama",
+                "team": "SA",
+                "min": "39",
+                "pts": 30,
+                "reb": "14",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+              },
+              {
+                "name": "Paul George",
+                "team": "BOS",
+                "min": "37",
+                "pts": 22,
+                "reb": "6",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png"
+              },
+              {
+                "name": "Derrick White",
+                "team": "BOS",
+                "min": "36",
+                "pts": 19,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png"
+              },
+              {
+                "name": "Stephon Castle",
+                "team": "SA",
+                "min": "36",
+                "pts": 15,
+                "reb": "5",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
+              },
+              {
+                "name": "Jayson Tatum",
+                "team": "BOS",
+                "min": "41",
+                "pts": 14,
+                "reb": "18",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+              },
+              {
+                "name": "Baylor Scheierman",
+                "team": "BOS",
+                "min": "28",
+                "pts": 14,
+                "reb": "10",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593841.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -30663,7 +30740,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 3패·2위·승점 20, 삼성화재(원정) 6승 4패·3위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 12:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 13:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30965,7 +31042,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 6승 4패·3위·승점 19, SOOP(원정) 2승 8패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 12:00 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 13:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-12 END */,
