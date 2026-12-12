@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-12T23:25:44+09:00",
+  updatedAt: "2026-12-13T00:34:17+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30793,7 +30793,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 4패·2위·승점 21, 삼성화재(원정) 7승 4패·3위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 23:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 00:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -31145,7 +31145,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 7승 4패·2위·승점 22, SOOP(원정) 2승 9패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 23:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 00:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-12 END */,
@@ -33023,6 +33023,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 레반테가 18위(승점 12, 득실 -8)로 하위권, 알라베스가 9위(승점 20, 득실 +1)로 중위권입니다. 홈에서 레반테는 2승 2무 3패, 원정에서 알라베스는 1승 3무 3패이고, 최근 5경기는 레반테 1승 1무 3패, 알라베스 4승 1무입니다. 두 팀 평균 득점을 합치면 2.8골, 평균 실점은 3.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 3,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "0",
+                "3"
+              ],
+              "home": [
+                "2",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -33146,7 +33163,99 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Toni Martínez",
+                    "rating": 9.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Pérez",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carles Aleñá",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jonny Otto",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Abderrahman Rebbach",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Denis Suárez",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Blanco",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miguel Rodríguez",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nicolás Valentini",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mariano Díaz",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youssef Enríquez",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nahuel Tenaglia",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ville Koski",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ander Guevara",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Sivera",
+                    "rating": 4.7,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "LEV",
@@ -33259,7 +33368,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Petar Ratkov",
+                    "rating": 9.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrián De La Fuente",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nacho Pérez",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iván Romero",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jon Olasagasti",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aïssa Mandi",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Santos",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thiago Fernández",
+                    "rating": 6.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Etta Eyong",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Roger Brugué",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dani Requena",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Sotelo",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Enzo Bardeli",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mathew Ryan",
+                    "rating": 5.7,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -33273,7 +33468,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/pefufm1762459765.jpg",
                     "stats": [
                       "득점 5"
-                    ]
+                    ],
+                    "rating": 6.8
                   },
                   {
                     "name": "Jon Ander Olasagasti",
@@ -33303,7 +33499,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Mariano_D%C3%ADaz%2C_Real_Madrid%2C_2022.jpg/120px-Mariano_D%C3%ADaz%2C_Real_Madrid%2C_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 5"
-                    ]
+                    ],
+                    "rating": 6.1
                   }
                 ]
               }
@@ -33350,6 +33547,37 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868166,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Toni Martínez",
+              "teamEn": "Deportivo Alavés",
+              "team": "알라베스",
+              "side": "away",
+              "rating": 9.7
+            },
+            "carry": {
+              "name": "Toni Martínez",
+              "team": "알라베스",
+              "side": "away",
+              "tag": "top",
+              "line": "Toni Martínez의 평점 9.7이 양 팀 통틀어 가장 높았습니다. 경기는 3-3 무승부였습니다.",
+              "facts": [
+                "평점 9.7",
+                "골 3",
+                "유효슈팅 3",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 9.7,
+              "min": 90,
+              "goals": 3,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 3,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -35714,7 +35942,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 5승 5패·4위·승점 15, OK저축은행(원정) 3승 7패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 00:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -36018,7 +36246,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 7패·6위·승점 8, GS칼텍스(원정) 8승 2패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-12 06:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 00:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,

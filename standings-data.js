@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-12T18:50:30+09:00
+   생성 시각(기준): 2026-12-13T00:34:17+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-12T18:50:30+09:00",
+  "updated": "2026-12-13T00:34:17+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -979,11 +979,11 @@ window.CLUTCH_STANDINGS = {
               "team": "알라베스",
               "abbr": "ALA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
-              "played": 15,
+              "played": 16,
               "win": 5,
-              "draw": 5,
+              "draw": 6,
               "loss": 5,
-              "points": 20,
+              "points": 21,
               "diff": 1,
               "pct": null,
               "gb": null,
@@ -1100,6 +1100,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 17,
+              "team": "레반테",
+              "abbr": "LEV",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+              "played": 16,
+              "win": 2,
+              "draw": 7,
+              "loss": 7,
+              "points": 13,
+              "diff": -8,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 18,
               "team": "헤타페",
               "abbr": "GET",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
@@ -1109,21 +1124,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 8,
               "points": 13,
               "diff": -16,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 18,
-              "team": "레반테",
-              "abbr": "LEV",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-              "played": 15,
-              "win": 2,
-              "draw": 6,
-              "loss": 7,
-              "points": 12,
-              "diff": -8,
               "pct": null,
               "gb": null,
               "zone": {
