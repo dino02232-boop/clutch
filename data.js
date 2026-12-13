@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T01:00:03+09:00",
+  updatedAt: "2026-12-14T02:03:10+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30447,7 +30447,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 00:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 02:02 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30801,7 +30801,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 00:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 02:02 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -39246,6 +39246,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "아스날 4-1 본머스: 챔피언, 무승부 행진 중단하고 6점 앞서",
+              "description": "아스날이 일요일 프리미어리그에서 본머스를 4-1로 이기면서 마틴 외데가르드가 두 골을 넣었고 타일러 아담스가 두 골을 넣었습니다.",
+              "titleEn": "Arsenal 4-1 Bournemouth: Champions halt winless streak to go six points clear",
+              "descriptionEn": "Martin Odegaard scored twice and Tyler Adams conceded two penalties, as Arsenal beat Bournemouth 4-1 in the Premier League on Sunday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/10pd5iitpjdko1fp1dcvzot5p4-arsenal-4-1-bournemouth-champions-halt-winless-streak-go-six-points-clear",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T16:23:13Z"
+            },
             "playerOfTheMatch": {
               "name": "Martin Ødegaard",
               "teamEn": "Arsenal",
@@ -40548,6 +40559,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "선더랜드 2-2 노팅엄 포레스트 : O'Nien이 중요한 포인트를 구하기 위해 공격합니다.",
+              "description": "Sunderland와 Nottingham Forest는 모두 Luke O'Nien의 프리미어 리그 첫 골로 Black Cats에게 2-2 무승부를 기록하면서 선두를 놓쳤습니다.",
+              "titleEn": "Sunderland 2-2 Nottingham Forest: O'Nien strikes to salvage vital point",
+              "descriptionEn": "Sunderland and Nottingham Forest both let leads slip as Luke O'Nien's first Premier League goal earned the Black Cats a point in a 2-2 draw.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/fbckuog97jdt1bbcdl5yfv704-sunderland-2-2-nottingham-forest-onien-strikes-salvage-vital-point",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T16:54:58Z"
+            },
             "playerOfTheMatch": {
               "name": "Dan Ndoye",
               "teamEn": "Nottingham Forest",
@@ -41190,6 +41212,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "인터 3-3 토리노: 세리에 A 챔피언이 타이틀 경쟁에서 더 뒤처지면서 마르티네스가 승점을 회수했습니다.",
+              "description": "토리노는 15경기 만에 세리에 A에서 인테르를 상대로 첫 승리를 거두기까지 몇 분밖에 남지 않았지만 라우타로 마르티네스가 산 시로에서 늦게 골을 넣었습니다.",
+              "titleEn": "Inter 3-3 Torino: Martinez salvages point as Serie A champions fall further behind in title race",
+              "descriptionEn": "Torino were minutes away from sealing their first Serie A win over Inter in 15 games, but Lautaro Martinez struck late at San Siro.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/tr88grwgxsg01592pbe5v4mjf-inter-3-3-torino-martinez-salvages-point-serie-champions-fall-further-behind-title-race",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T16:58:41Z"
+            },
             "playerOfTheMatch": {
               "name": "Lautaro Martínez",
               "teamEn": "Inter",
@@ -41305,6 +41338,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 마인츠가 12위(승점 16, 득실 0)로 중위권, 프라이부르크가 4위(승점 24, 득실 +11)로 상위권입니다. 홈에서 마인츠는 1승 1무 4패, 원정에서 프라이부르크는 3승 1무 1패이고, 최근 5경기는 마인츠 2승 3패, 프라이부르크 3승 2무입니다. 두 팀 평균 득점을 합치면 4.0골, 평균 실점은 3.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 4,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "2",
+                "2"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -41413,7 +41463,81 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Igor Matanović",
+                    "rating": 9.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jan-Niklas Beste",
+                    "rating": 8.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yuito Suzuki",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mio Backhaus",
+                    "rating": 8.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lukas Kübler",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Philipp Lienhart",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Höler",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Maximilian Eggestein",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Philipp Treu",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yannik Engelhardt",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matthias Ginter",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Keisuke Goto",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "M05",
@@ -41531,7 +41655,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Ransford Königsdörffer",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Stefan Posch",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eric Martel",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kaishu Sano",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Phillip Tietz",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nadiem Amiri",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sheraldo Becker",
+                    "rating": 6.5,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Paul Nebel",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Anthony Caci",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Danny da Costa",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Phillipp Mwene",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Robin Zentner",
+                    "rating": 6.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Silvan Widmer",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fabio Gruber",
+                    "rating": 5.6,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -41545,7 +41755,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/PhillipTietz.jpg/120px-PhillipTietz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 8"
-                    ]
+                    ],
+                    "rating": 6.7
                   },
                   {
                     "name": "Sheraldo Becker",
@@ -41553,7 +41764,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Sheraldo_Becker_%282018%29.jpg/120px-Sheraldo_Becker_%282018%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 4"
-                    ]
+                    ],
+                    "rating": 6.5
                   }
                 ]
               },
@@ -41567,7 +41779,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Igor_Matanovic_Croatia_v_Portugal_2_July_2026-016.jpg/120px-Igor_Matanovic_Croatia_v_Portugal_2_July_2026-016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 9.0
                   },
                   {
                     "name": "Derry Scherhant",
@@ -41622,6 +41835,58 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881256,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Igor Matanović",
+              "teamEn": "Freiburg",
+              "team": "프라이부르크",
+              "side": "away",
+              "rating": 9.0
+            },
+            "carry": {
+              "name": "Igor Matanović",
+              "team": "프라이부르크",
+              "side": "away",
+              "tag": "up",
+              "line": "Igor Matanović의 멀티골(평점 9.0)에 힘입어 4-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 9.0",
+                "골 2",
+                "유효슈팅 3",
+                "72분"
+              ],
+              "pos": "FW",
+              "rating": 9.0,
+              "min": 72,
+              "goals": 2,
+              "assists": 0,
+              "shots": 5,
+              "shotsOnTarget": 3,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Robin Zentner",
+              "team": "마인츠",
+              "side": "home",
+              "tag": "down",
+              "line": "Robin Zentner의 선방 5개·4실점(평점 6.0)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 6.0",
+                "선방 5",
+                "실점 4",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.0,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 5,
+              "conceded": 4
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-13 END */,
