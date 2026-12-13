@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T02:03:10+09:00",
+  updatedAt: "2026-12-14T03:20:13+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30447,7 +30447,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 02:02 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 03:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30801,7 +30801,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 02:02 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 03:19 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -45045,6 +45045,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 데포르티보가 12위(승점 18, 득실 -4)로 중위권, 아틀레틱 빌바오가 7위(승점 23, 득실 +9)로 중위권입니다. 홈에서 데포르티보는 2승 3무 2패, 원정에서 아틀레틱 빌바오는 3승 2무 2패이고, 최근 5경기는 데포르티보 2승 1무 2패, 아틀레틱 빌바오 3승 1무 1패입니다. 두 팀 평균 득점을 합치면 3.0골, 평균 실점은 2.6골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -45166,7 +45183,99 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 2명"
+                "injurySummary": "결장 3명 · 불확실 2명",
+                "players": [
+                  {
+                    "name": "Yuri Berchiche",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iñigo Ruiz de Galarreta",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nico Williams",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alex Berenguer",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aymeric Laporte",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oihan Sancet",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aitor Paredes",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Rego",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Beñat Prados",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Peio Canales",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jesús Areso",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robert Navarro",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Iñaki Williams",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Maroan Sannadi",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Unai Simón",
+                    "rating": 5.5,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "DEP",
@@ -45274,7 +45383,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Bil Nsongo",
+                    "rating": 8.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Adrià Altimira",
+                    "rating": 8.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leo Román",
+                    "rating": 8.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miguel Loureiro",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "David Mella",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "José Giménez",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Casadó",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Soriano",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lorenzo Amatucci",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giacomo Quagliata",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yeremay Hernández",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Luismi Cruz",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pierre-Emerick Aubameyang",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Villares",
+                    "rating": 5.3,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -45288,7 +45483,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg/120px-1_Pierre-Emerick_Aubameyang_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 7"
-                    ]
+                    ],
+                    "rating": 6.1
                   },
                   {
                     "name": "Mario Soriano Carreno",
@@ -45310,7 +45506,8 @@ window.CLUTCH_DATA = {
                     "stats": [
                       "득점 6",
                       "도움 6"
-                    ]
+                    ],
+                    "rating": 7.4
                   }
                 ]
               }
@@ -45357,6 +45554,37 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868163,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Yuri Berchiche",
+              "teamEn": "Athletic Club",
+              "team": "아틀레틱 빌바오",
+              "side": "away",
+              "rating": 8.2
+            },
+            "carry": {
+              "name": "Yuri Berchiche",
+              "team": "아틀레틱 빌바오",
+              "side": "away",
+              "tag": "top",
+              "line": "Yuri Berchiche의 평점 8.2가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.2",
+                "슈팅 3",
+                "기회창출 3",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.2,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "shots": 3,
+              "shotsOnTarget": 0,
+              "chancesCreated": 3
+            }
           }
         },
         {
