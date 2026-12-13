@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-13T23:59:16+09:00
+   생성 시각(기준): 2026-12-14T01:00:03+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-13T23:59:16+09:00",
+  "updated": "2026-12-14T01:00:03+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -26,12 +26,12 @@ window.CLUTCH_STANDINGS = {
               "team": "아스널",
               "abbr": "ARS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-              "played": 14,
-              "win": 9,
+              "played": 15,
+              "win": 10,
               "draw": 4,
               "loss": 1,
-              "points": 31,
-              "diff": 10,
+              "points": 34,
+              "diff": 13,
               "pct": null,
               "gb": null,
               "zone": {
@@ -61,6 +61,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 3,
+              "team": "브라이턴",
+              "abbr": "BHA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+              "played": 15,
+              "win": 8,
+              "draw": 3,
+              "loss": 4,
+              "points": 27,
+              "diff": 17,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "챔피언스리그",
+                "color": "#81D6AC",
+                "src": "Champions League"
+              }
+            },
+            {
+              "rank": 4,
               "team": "리버풀",
               "abbr": "LIV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
@@ -79,7 +98,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 4,
+              "rank": 5,
               "team": "브렌트퍼드",
               "abbr": "BRE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
@@ -89,25 +108,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 2,
               "points": 25,
               "diff": 15,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "챔피언스리그",
-                "color": "#81D6AC",
-                "src": "Champions League"
-              }
-            },
-            {
-              "rank": 5,
-              "team": "브라이턴",
-              "abbr": "BHA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-              "played": 14,
-              "win": 7,
-              "draw": 3,
-              "loss": 4,
-              "points": 24,
-              "diff": 16,
               "pct": null,
               "gb": null,
               "zone": {
@@ -148,21 +148,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
-              "team": "본머스",
-              "abbr": "BOU",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-              "played": 14,
-              "win": 6,
-              "draw": 4,
-              "loss": 4,
-              "points": 22,
-              "diff": 3,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 9,
               "team": "뉴캐슬 유나이티드",
               "abbr": "NEW",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -172,6 +157,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 5,
               "points": 22,
               "diff": 1,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 9,
+              "team": "본머스",
+              "abbr": "BOU",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+              "played": 15,
+              "win": 6,
+              "draw": 4,
+              "loss": 5,
+              "points": 22,
+              "diff": 0,
               "pct": null,
               "gb": null,
               "zone": null
@@ -226,18 +226,33 @@ window.CLUTCH_STANDINGS = {
               "team": "에버턴",
               "abbr": "EVE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-              "played": 14,
+              "played": 15,
               "win": 4,
               "draw": 6,
-              "loss": 4,
+              "loss": 5,
               "points": 18,
-              "diff": -3,
+              "diff": -4,
               "pct": null,
               "gb": null,
               "zone": null
             },
             {
               "rank": 14,
+              "team": "노팅엄 포리스트",
+              "abbr": "NFO",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+              "played": 15,
+              "win": 3,
+              "draw": 6,
+              "loss": 6,
+              "points": 15,
+              "diff": -5,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 15,
               "team": "코번트리 시티",
               "abbr": "COV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
@@ -247,21 +262,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 9,
               "points": 15,
               "diff": -11,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 15,
-              "team": "노팅엄 포리스트",
-              "abbr": "NFO",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-              "played": 14,
-              "win": 3,
-              "draw": 5,
-              "loss": 6,
-              "points": 14,
-              "diff": -5,
               "pct": null,
               "gb": null,
               "zone": null
@@ -286,11 +286,11 @@ window.CLUTCH_STANDINGS = {
               "team": "선덜랜드",
               "abbr": "SUN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-              "played": 14,
+              "played": 15,
               "win": 3,
-              "draw": 3,
+              "draw": 4,
               "loss": 8,
-              "points": 12,
+              "points": 13,
               "diff": -11,
               "pct": null,
               "gb": null,
@@ -2450,11 +2450,11 @@ window.CLUTCH_STANDINGS = {
               "team": "인터 밀란",
               "abbr": "INT",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
-              "played": 14,
+              "played": 15,
               "win": 10,
-              "draw": 3,
+              "draw": 4,
               "loss": 1,
-              "points": 33,
+              "points": 34,
               "diff": 19,
               "pct": null,
               "gb": null,
@@ -2639,11 +2639,11 @@ window.CLUTCH_STANDINGS = {
               "team": "토리노",
               "abbr": "TOR",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
-              "played": 14,
+              "played": 15,
               "win": 4,
-              "draw": 3,
+              "draw": 4,
               "loss": 7,
-              "points": 15,
+              "points": 16,
               "diff": -4,
               "pct": null,
               "gb": null,
