@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-13T07:53:35+09:00
+   생성 시각(기준): 2026-12-13T10:18:37+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-13T07:53:35+09:00",
+  "updated": "2026-12-13T10:18:37+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5768,14 +5768,14 @@ window.CLUTCH_STANDINGS = {
               "team": "밀워키 벅스",
               "abbr": "MIL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
-              "played": 25,
+              "played": 26,
               "win": 5,
               "draw": null,
-              "loss": 20,
+              "loss": 21,
               "points": null,
-              "diff": -239,
-              "pct": ".200",
-              "gb": "13",
+              "diff": -272,
+              "pct": ".192",
+              "gb": "13.5",
               "zone": null
             }
           ]
@@ -5848,14 +5848,14 @@ window.CLUTCH_STANDINGS = {
               "team": "멤피스 그리즐리스",
               "abbr": "MEM",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-              "played": 25,
-              "win": 16,
+              "played": 26,
+              "win": 17,
               "draw": null,
               "loss": 9,
               "points": null,
-              "diff": 157,
-              "pct": ".640",
-              "gb": "4",
+              "diff": 190,
+              "pct": ".654",
+              "gb": "3.5",
               "zone": null
             },
             {

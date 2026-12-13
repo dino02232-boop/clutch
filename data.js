@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-13T08:53:59+09:00",
+  updatedAt: "2026-12-13T10:18:37+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23994,7 +23994,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 4패·2위·승점 21, 삼성화재(원정) 7승 4패·3위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 10:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24346,7 +24346,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 7승 4패·2위·승점 22, SOOP(원정) 2승 9패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 10:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-12 END */,
@@ -30400,7 +30400,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 5승 5패·4위·승점 15, OK저축은행(원정) 3승 7패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 10:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30704,7 +30704,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 3승 7패·6위·승점 8, GS칼텍스(원정) 8승 2패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 10:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -40084,7 +40084,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-13T07:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "FedExForum",
           "odds": {
             "provider": "Draft Kings",
@@ -40149,6 +40149,83 @@ window.CLUTCH_DATA = {
               "text": "**멤피스 그리즐리스**(홈) 16승 9패(홈 5승 6패, 최근 5경기 1승 4패), **밀워키 벅스**(원정) 5승 20패(원정 1승 10패, 최근 5경기 3승 2패, 2연패). 직전 경기(12.11) **밀워키 벅스**는 토론토 랩터스에 119-130로 졌고, Tyler Herro 25점·5리바운드·7어시스트, Jaime Jaquez Jr. 20점·7리바운드·5어시스트를 기록했습니다. 직전 경기(12.09) **멤피스 그리즐리스**는 샌안토니오 스퍼스에 91-109로 졌고, Cedric Coward 17점·8리바운드·4어시스트, Cam Spencer 15점·6리바운드·6어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 103,
+            "homeScore": 136,
+            "lines": {
+              "away": [
+                "21",
+                "22",
+                "37",
+                "23"
+              ],
+              "home": [
+                "28",
+                "39",
+                "31",
+                "38"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Cedric Coward",
+                "team": "MEM",
+                "min": "30",
+                "pts": 25,
+                "reb": "11",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
+              },
+              {
+                "name": "Cam Spencer",
+                "team": "MEM",
+                "min": "29",
+                "pts": 25,
+                "reb": "3",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
+              },
+              {
+                "name": "Jaime Jaquez Jr.",
+                "team": "MIL",
+                "min": "31",
+                "pts": 22,
+                "reb": "0",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432848.png"
+              },
+              {
+                "name": "Zach Edey",
+                "team": "MEM",
+                "min": "23",
+                "pts": 19,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png"
+              },
+              {
+                "name": "Tyler Herro",
+                "team": "MIL",
+                "min": "32",
+                "pts": 17,
+                "reb": "1",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png"
+              },
+              {
+                "name": "Javon Small",
+                "team": "MEM",
+                "min": "19",
+                "pts": 17,
+                "reb": "5",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4781746.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
