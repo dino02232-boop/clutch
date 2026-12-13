@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T06:31:50+09:00",
+  updatedAt: "2026-12-14T06:53:07+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23689,7 +23689,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 05:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 06:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24043,7 +24043,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 05:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 06:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -42089,6 +42089,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "베르더 브레멘 0-3 바이엘 레버쿠젠: 마르티네스의 부하들이 5연승으로 2위를 차지했습니다.",
+              "description": "바이엘 레버쿠젠은 베르더 브레멘을 상대로 인상적인 승리를 거둔 후 분데스리가 선두 보루시아 도르트문트에 승점 2점밖에 뒤지지 않습니다.",
+              "titleEn": "Werder Bremen 0-3 Bayer Leverkusen: Martinez's men go second with fifth straight win",
+              "descriptionEn": "Bayer Leverkusen are now just two points behind Bundesliga leaders Borussia Dortmund after an impressive victory over Werder Bremen.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/v4fwqnqsl8021csk7y9ofqrz2-werder-bremen-0-3-bayer-leverkusen-martinezs-men-go-second-fifth-straight-win",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T20:44:57Z"
+            },
             "playerOfTheMatch": {
               "name": "Aleix García",
               "teamEn": "Bayer Leverkusen",
@@ -42220,6 +42231,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 크리스털 팰리스가 20위(승점 11, 득실 -16)로 하위권, 맨체스터 유나이티드가 19위(승점 11, 득실 -13)로 하위권입니다. 홈에서 크리스털 팰리스는 2승 5패, 원정에서 맨체스터 유나이티드는 3무 5패이고, 최근 5경기는 크리스털 팰리스 1승 2무 2패, 맨체스터 유나이티드 1승 2무 2패입니다. 두 팀 평균 득점을 합치면 2.6골, 평균 실점은 4.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -42671,6 +42699,66 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795558,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "크리스탈 팰리스 2-1 맨체스터 유나이티드: 강등 6점슛 더블에서 마테타",
+              "description": "맨체스터 유나이티드는 크리스탈 팰리스에 2-1로 패한 뒤 프리미어리그 최하위 아스널과 다음 주 경기를 치룰 수 있다.",
+              "titleEn": "Crystal Palace 2-1 Manchester United: Mateta at the double in relegation six-pointer",
+              "descriptionEn": "Manchester United could head into next week's clash with Arsenal at the bottom of the Premier League after a 2-1 defeat to Crystal Palace.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/198w0uspc5ijf1ciggmk3kqexr-crystal-palace-2-1-manchester-united-mateta-at-double-relegation-six-pointer",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T21:23:49Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Jean-Philippe Mateta",
+              "teamEn": "Crystal Palace",
+              "team": "크리스털 팰리스",
+              "side": "home",
+              "rating": 8.9
+            },
+            "carry": {
+              "name": "Jean-Philippe Mateta",
+              "team": "크리스털 팰리스",
+              "side": "home",
+              "tag": "up",
+              "line": "Jean-Philippe Mateta의 멀티골(평점 8.9)에 힘입어 2-1 승리를 거뒀습니다.",
+              "facts": [
+                "평점 8.9",
+                "골 2",
+                "유효슈팅 3",
+                "90분"
+              ],
+              "pos": "FW",
+              "rating": 8.9,
+              "min": 90,
+              "goals": 2,
+              "assists": 0,
+              "shots": 6,
+              "shotsOnTarget": 3,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Ayden Heaven",
+              "team": "맨체스터 유나이티드",
+              "side": "away",
+              "tag": "down",
+              "line": "Ayden Heaven의 평점 4.8이 팀에서 가장 낮았습니다.",
+              "facts": [
+                "평점 4.8",
+                "63분"
+              ],
+              "pos": "DF",
+              "rating": 4.8,
+              "min": 63,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0
+            }
           }
         },
         {
@@ -42756,6 +42844,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 나폴리가 9위(승점 19, 득실 +4)로 중위권, AC 밀란이 3위(승점 33, 득실 +16)로 상위권입니다. 홈에서 나폴리는 3승 2무 2패, 원정에서 AC 밀란은 4승 3무이고, 최근 5경기는 나폴리 2승 2무 1패, AC 밀란 5연승입니다. 두 팀 평균 득점을 합치면 3.5골, 평균 실점은 2.1골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "0",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -42889,7 +42994,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 중순"
                   }
                 ],
-                "injurySummary": "결장 7명"
+                "injurySummary": "결장 7명",
+                "players": [
+                  {
+                    "name": "Mario Gila",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Christian Pulisic",
+                    "rating": 7.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mike Maignan",
+                    "rating": 7.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Koni De Winter",
+                    "rating": 7.5,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Moreira",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Strahinja Pavlović",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Fikayo Tomori",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yunus Musah",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Omari Hutchinson",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luka Modrić",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gonçalo Ramos",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alphadjo Cissè",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Davide Bartesaghi",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ardon Jashari",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sankhoun Diawara",
+                    "rating": 5.9,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "NAP",
@@ -43006,7 +43203,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Scott McTominay",
+                    "rating": 8.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vanja Milinković-Savić",
+                    "rating": 8.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Billy Gilmour",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rasmus Højlund",
+                    "rating": 7.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mathías Olivera",
+                    "rating": 7.3,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kevin De Bruyne",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amir Rrahmani",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giovanni Di Lorenzo",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Benoît Badiashile",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Noa Lang",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Politano",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Stanislav Lobotka",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Alisson Santos",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Giovane Nascimento",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Frank Anguissa",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sam Beukema",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -43051,6 +43346,38 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749787,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Scott McTominay",
+              "teamEn": "Napoli",
+              "team": "나폴리",
+              "side": "home",
+              "rating": 8.6
+            },
+            "carry": {
+              "name": "Scott McTominay",
+              "team": "나폴리",
+              "side": "home",
+              "tag": "top",
+              "line": "Scott McTominay의 평점 8.6이 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.6",
+                "골 1",
+                "유효슈팅 4",
+                "기회창출 1",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.6,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 5,
+              "shotsOnTarget": 4,
+              "chancesCreated": 1
+            }
           }
         },
         {

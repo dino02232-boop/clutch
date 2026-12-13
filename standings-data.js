@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T05:44:30+09:00
+   생성 시각(기준): 2026-12-14T06:53:07+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T05:44:30+09:00",
+  "updated": "2026-12-14T06:53:07+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -320,12 +320,12 @@ window.CLUTCH_STANDINGS = {
               "team": "맨체스터 유나이티드",
               "abbr": "MAN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-              "played": 14,
+              "played": 15,
               "win": 2,
               "draw": 5,
-              "loss": 7,
+              "loss": 8,
               "points": 11,
-              "diff": -12,
+              "diff": -13,
               "pct": null,
               "gb": null,
               "zone": {
@@ -339,12 +339,12 @@ window.CLUTCH_STANDINGS = {
               "team": "크리스털 팰리스",
               "abbr": "CRY",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-              "played": 14,
-              "win": 2,
+              "played": 15,
+              "win": 3,
               "draw": 2,
               "loss": 10,
-              "points": 8,
-              "diff": -17,
+              "points": 11,
+              "diff": -16,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2469,11 +2469,11 @@ window.CLUTCH_STANDINGS = {
               "team": "AC 밀란",
               "abbr": "MIL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-              "played": 14,
+              "played": 15,
               "win": 10,
-              "draw": 3,
+              "draw": 4,
               "loss": 1,
-              "points": 33,
+              "points": 34,
               "diff": 16,
               "pct": null,
               "gb": null,
@@ -2579,11 +2579,11 @@ window.CLUTCH_STANDINGS = {
               "team": "나폴리",
               "abbr": "NAP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
-              "played": 14,
+              "played": 15,
               "win": 5,
-              "draw": 4,
+              "draw": 5,
               "loss": 5,
-              "points": 19,
+              "points": 20,
               "diff": 4,
               "pct": null,
               "gb": null,
