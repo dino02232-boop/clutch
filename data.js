@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T06:53:07+09:00",
+  updatedAt: "2026-12-14T07:55:28+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23689,7 +23689,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 06:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 07:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24043,7 +24043,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 06:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 07:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -43349,6 +43349,17 @@ window.CLUTCH_DATA = {
           },
           "status": "final",
           "postgame": {
+            "review": {
+              "title": "나폴리 1-1 AC 밀란: 맥토미나이의 동점골로 방문객의 승리 득점",
+              "description": "AC밀란은 나폴리와의 1-1 무승부로 대회 5연승을 거두며 세리에A 2위 진출 기회를 놓쳤다.",
+              "titleEn": "Napoli 1-1 AC Milan: McTominay equaliser snaps visitors' winning run",
+              "descriptionEn": "AC Milan missed the chance to move second in Serie A as their five-game winning run in the competition was ended by a 1-1 draw with Napoli.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1dkcve44doz9v1gc9r8xp4prpm-napoli-1-1-ac-milan-mctominay-equaliser-snaps-visitors-winning-run",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T22:01:40Z"
+            },
             "playerOfTheMatch": {
               "name": "Scott McTominay",
               "teamEn": "Napoli",
@@ -43463,6 +43474,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 레알 마드리드가 2위(승점 37, 득실 +25)로 상위권, 오사수나가 12위(승점 19, 득실 -8)로 중위권입니다. 홈에서 레알 마드리드는 6승 1패, 원정에서 오사수나는 1승 1무 5패이고, 최근 5경기는 레알 마드리드 3승 1무 1패, 오사수나 3승 2무입니다. 두 팀 평균 득점을 합치면 3.5골, 평균 실점은 2.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 5,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "1",
+                "4"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -43581,7 +43609,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Flavien Boyomo",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Iñigo Arguibide",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Raúl García",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Raúl Moro",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Valentin Rosier",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jon Moncayola",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rockson Yeboah",
+                    "rating": 6.1,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ante Budimir",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aimar Oroz",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Torró",
+                    "rating": 5.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Diego Rico",
+                    "rating": 5.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Romain Del Castillo",
+                    "rating": 5.7,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Sergio Herrera",
+                    "rating": 5.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Catena",
+                    "rating": 5.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jorge Herrando",
+                    "rating": 5.0,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "RMA",
@@ -43694,7 +43814,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Arda Güler",
+                    "rating": 9.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jude Bellingham",
+                    "rating": 8.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kylian Mbappé",
+                    "rating": 8.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vinícius Júnior",
+                    "rating": 8.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bernardo Silva",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Valverde",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eduardo Camavinga",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Álvaro Carreras",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dean Huijsen",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonio Rüdiger",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Carlos Espí",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Thibaut Courtois",
+                    "rating": 6.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thiago Pitarch",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Brahim Díaz",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Endrick",
+                    "rating": 5.9,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -43739,6 +43951,71 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868168,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "레알 마드리드 5-0 오사수나: 무리뉴, 라리가의 세기의 승리를 스타일로 불러올 것",
+              "description": "레알 마드리드는 오사수나를 상대로 별 5개짜리 경기를 펼치며 라리가 선두 바르셀로나와의 격차를 승점 8점으로 다시 좁혔습니다.",
+              "titleEn": "Real Madrid 5-0 Osasuna: Mourinho brings up century of LaLiga victories in style",
+              "descriptionEn": "Real Madrid put on a five-star performance against Osasuna to close the gap to LaLiga leaders Barcelona back to eight points.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/1r0j8t593fl0t1h8q95hvnab0n-real-madrid-5-0-osasuna-mourinho-brings-up-century-laliga-victories-style",
+              "lang": "ko",
+              "auto": true,
+              "updatedAt": "2026-12-13T22:04:17Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Arda Güler",
+              "teamEn": "Real Madrid",
+              "team": "레알 마드리드",
+              "side": "home",
+              "rating": 9.3
+            },
+            "carry": {
+              "name": "Arda Güler",
+              "team": "레알 마드리드",
+              "side": "home",
+              "tag": "up",
+              "line": "Arda Güler의 골과 도움 하나씩(평점 9.3)으로 5-0 승리에 힘을 보탰습니다.",
+              "facts": [
+                "평점 9.3",
+                "골 1",
+                "도움 1",
+                "유효슈팅 3",
+                "기회창출 7",
+                "79분"
+              ],
+              "pos": "MF",
+              "rating": 9.3,
+              "min": 79,
+              "goals": 1,
+              "assists": 1,
+              "shots": 8,
+              "shotsOnTarget": 3,
+              "chancesCreated": 7,
+              "mvp": true
+            },
+            "low": {
+              "name": "Sergio Herrera",
+              "team": "오사수나",
+              "side": "away",
+              "tag": "down",
+              "line": "Sergio Herrera의 선방 5개·5실점(평점 5.6)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 5.6",
+                "선방 5",
+                "실점 5",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 5,
+              "conceded": 5
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-14 END */,
@@ -43751,7 +44028,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-14T05:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Barclays Center",
           "odds": {
             "provider": "DraftKings",
@@ -43817,70 +44094,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "10:04 - 3rd Quarter",
-            "awayScore": 55,
-            "homeScore": 58,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 115,
+            "homeScore": 105,
             "lines": {
               "away": [
                 "23",
                 "24",
-                "8"
+                "44",
+                "24"
               ],
               "home": [
                 "29",
                 "26",
-                "3"
+                "22",
+                "28"
               ]
             },
+            "winner": "away",
             "top": [
-              {
-                "name": "Julius Randle",
-                "team": "BKN",
-                "min": "18",
-                "pts": 15,
-                "reb": "3",
-                "ast": "4"
-              },
               {
                 "name": "Jayson Tatum",
                 "team": "BOS",
-                "min": "20",
-                "pts": 12,
-                "reb": "5",
-                "ast": "7"
+                "min": "38",
+                "pts": 36,
+                "reb": "6",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+              },
+              {
+                "name": "Julius Randle",
+                "team": "BKN",
+                "min": "32",
+                "pts": 26,
+                "reb": "8",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
               },
               {
                 "name": "Derrick White",
                 "team": "BOS",
-                "min": "19",
-                "pts": 11,
+                "min": "36",
+                "pts": 22,
                 "reb": "0",
-                "ast": "1"
-              },
-              {
-                "name": "Day'Ron Sharpe",
-                "team": "BKN",
-                "min": "15",
-                "pts": 11,
-                "reb": "6",
-                "ast": "1"
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png"
               },
               {
                 "name": "Mikel Brown Jr.",
                 "team": "BKN",
-                "min": "15",
-                "pts": 10,
-                "reb": "2",
-                "ast": "2"
+                "min": "30",
+                "pts": 18,
+                "reb": "5",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101761.png"
               },
               {
-                "name": "Egor Demin",
+                "name": "Sam Hauser",
+                "team": "BOS",
+                "min": "30",
+                "pts": 16,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065804.png"
+              },
+              {
+                "name": "Day'Ron Sharpe",
                 "team": "BKN",
-                "min": "10",
-                "pts": 10,
-                "reb": "0",
-                "ast": "3"
+                "min": "27",
+                "pts": 13,
+                "reb": "9",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
               }
             ]
           },

@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T06:53:07+09:00
+   생성 시각(기준): 2026-12-14T07:55:28+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T06:53:07+09:00",
+  "updated": "2026-12-14T07:55:28+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -850,12 +850,12 @@ window.CLUTCH_STANDINGS = {
               "team": "레알 마드리드",
               "abbr": "RMA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-              "played": 16,
-              "win": 12,
+              "played": 17,
+              "win": 13,
               "draw": 1,
               "loss": 3,
-              "points": 37,
-              "diff": 25,
+              "points": 40,
+              "diff": 30,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1028,12 +1028,12 @@ window.CLUTCH_STANDINGS = {
               "team": "오사수나",
               "abbr": "OSA",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
-              "played": 15,
+              "played": 16,
               "win": 5,
               "draw": 4,
-              "loss": 6,
+              "loss": 7,
               "points": 19,
-              "diff": -8,
+              "diff": -13,
               "pct": null,
               "gb": null,
               "zone": null
@@ -5570,6 +5570,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
+              "team": "보스턴 셀틱스",
+              "abbr": "BOS",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+              "played": 25,
+              "win": 17,
+              "draw": null,
+              "loss": 8,
+              "points": null,
+              "diff": 216,
+              "pct": ".680",
+              "gb": "0.5",
+              "zone": null
+            },
+            {
+              "rank": 3,
               "team": "마이애미 히트",
               "abbr": "MIA",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
@@ -5579,21 +5594,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 8,
               "points": null,
               "diff": 58,
-              "pct": ".667",
-              "gb": "1",
-              "zone": null
-            },
-            {
-              "rank": 3,
-              "team": "보스턴 셀틱스",
-              "abbr": "BOS",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
-              "played": 24,
-              "win": 16,
-              "draw": null,
-              "loss": 8,
-              "points": null,
-              "diff": 206,
               "pct": ".667",
               "gb": "1",
               "zone": null
@@ -5738,14 +5738,14 @@ window.CLUTCH_STANDINGS = {
               "team": "브루클린 네츠",
               "abbr": "BKN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
-              "played": 23,
+              "played": 24,
               "win": 8,
               "draw": null,
-              "loss": 15,
+              "loss": 16,
               "points": null,
-              "diff": -128,
-              "pct": ".348",
-              "gb": "8.5",
+              "diff": -138,
+              "pct": ".333",
+              "gb": "9",
               "zone": null
             },
             {
