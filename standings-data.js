@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T07:55:28+09:00
+   생성 시각(기준): 2026-12-14T08:51:00+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T07:55:28+09:00",
+  "updated": "2026-12-14T08:51:00+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5663,14 +5663,14 @@ window.CLUTCH_STANDINGS = {
               "team": "토론토 랩터스",
               "abbr": "TOR",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
-              "played": 23,
+              "played": 24,
               "win": 10,
               "draw": null,
-              "loss": 13,
+              "loss": 14,
               "points": null,
-              "diff": 36,
-              "pct": ".435",
-              "gb": "6.5",
+              "diff": 30,
+              "pct": ".417",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5923,14 +5923,14 @@ window.CLUTCH_STANDINGS = {
               "team": "오클라호마시티 썬더",
               "abbr": "OKC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-              "played": 24,
-              "win": 12,
+              "played": 25,
+              "win": 13,
               "draw": null,
               "loss": 12,
               "points": null,
-              "diff": 57,
-              "pct": ".500",
-              "gb": "7.5",
+              "diff": 63,
+              "pct": ".520",
+              "gb": "7",
               "zone": null
             },
             {

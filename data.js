@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T07:55:28+09:00",
+  updatedAt: "2026-12-14T08:51:00+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23689,7 +23689,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 07:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 08:50 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24043,7 +24043,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 07:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 08:50 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -44409,7 +44409,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-14T05:30:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Paycom Center",
           "odds": {
             "provider": "DraftKings",
@@ -44475,68 +44475,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "4:00 - 2nd Quarter",
-            "awayScore": 45,
-            "homeScore": 51,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 110,
+            "homeScore": 116,
             "lines": {
               "away": [
                 "26",
-                "19"
+                "28",
+                "34",
+                "22"
               ],
               "home": [
                 "27",
-                "24"
+                "32",
+                "26",
+                "31"
               ]
             },
+            "winner": "home",
             "top": [
-              {
-                "name": "Ja'Kobe Walter",
-                "team": "TOR",
-                "min": "15",
-                "pts": 14,
-                "reb": "3",
-                "ast": "1"
-              },
               {
                 "name": "Shai Gilgeous-Alexander",
                 "team": "OKC",
-                "min": "12",
-                "pts": 13,
-                "reb": "0",
-                "ast": "2"
+                "min": "36",
+                "pts": 32,
+                "reb": "1",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
               },
               {
                 "name": "Scottie Barnes",
                 "team": "TOR",
-                "min": "13",
-                "pts": 10,
-                "reb": "2",
-                "ast": "1"
+                "min": "35",
+                "pts": 24,
+                "reb": "14",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png"
+              },
+              {
+                "name": "Ja'Kobe Walter",
+                "team": "TOR",
+                "min": "36",
+                "pts": 21,
+                "reb": "6",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684272.png"
               },
               {
                 "name": "Aday Mara",
                 "team": "OKC",
-                "min": "15",
-                "pts": 8,
-                "reb": "3",
-                "ast": "3"
+                "min": "33",
+                "pts": 17,
+                "reb": "12",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
               },
               {
                 "name": "Jared McCain",
                 "team": "OKC",
-                "min": "15",
-                "pts": 8,
-                "reb": "1",
-                "ast": "2"
+                "min": "30",
+                "pts": 17,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
               },
               {
-                "name": "Ajay Mitchell",
-                "team": "OKC",
-                "min": "15",
-                "pts": 7,
+                "name": "RJ Barrett",
+                "team": "TOR",
+                "min": "29",
+                "pts": 16,
                 "reb": "2",
-                "ast": "0"
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
               }
             ]
           },
