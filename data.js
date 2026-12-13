@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T04:44:12+09:00",
+  updatedAt: "2026-12-14T05:44:30+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30447,7 +30447,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 04:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 05:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30801,7 +30801,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 04:43 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 05:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -48327,6 +48327,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 베르더 브레멘이 7위(승점 19, 득실 +5)로 중위권, 바이어 레버쿠젠이 3위(승점 25, 득실 +10)로 상위권입니다. 홈에서 베르더 브레멘은 4승 2무, 원정에서 바이어 레버쿠젠은 3승 1무 2패이고, 최근 5경기는 베르더 브레멘 2승 1무 2패, 바이어 레버쿠젠 4승 1패입니다. 두 팀 평균 득점을 합치면 4.5골, 평균 실점은 3.3골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 3,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "1",
+                "2"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -48440,7 +48457,81 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Aleix García",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ibrahim Maza",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Afonso Moreira",
+                    "rating": 8.2,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Edmond Tapsoba",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Equi Fernández",
+                    "rating": 8.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Loïc Badé",
+                    "rating": 8.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Christian Kofane",
+                    "rating": 7.9,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mark Flekken",
+                    "rating": 7.8,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Moussa Diaby",
+                    "rating": 7.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Miguel Gutiérrez",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jarell Quansah",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nathan Tella",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "SVW",
@@ -48583,7 +48674,87 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 9명"
+                "injurySummary": "결장 9명",
+                "players": [
+                  {
+                    "name": "Chuki",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Niclas Füllkrug",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ludovit Reis",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Senne Lynen",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Arthur",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eren Dinkçi",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Youri Regeer",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Cedric Itten",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Marco Grüll",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Amos Pieper",
+                    "rating": 5.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Karl Hein",
+                    "rating": 5.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marco Friedl",
+                    "rating": 5.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mick Schmetgens",
+                    "rating": 5.4,
+                    "pos": "DF",
+                    "starter": true
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -48597,7 +48768,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/NiclasF%C3%BCllkrug_%28cropped%29.jpg/120px-NiclasF%C3%BCllkrug_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 11"
-                    ]
+                    ],
+                    "rating": 6.8
                   },
                   {
                     "name": "Marco Grüll",
@@ -48605,7 +48777,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Austria_national_under-21_football_team_-_Teamcamp_October_2019_%2831%29.jpg/120px-Austria_national_under-21_football_team_-_Teamcamp_October_2019_%2831%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 6"
-                    ]
+                    ],
+                    "rating": 6.0
                   }
                 ]
               },
@@ -48627,7 +48800,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/n8z1tk1684604627.jpg",
                     "stats": [
                       "도움 4"
-                    ]
+                    ],
+                    "rating": 7.4
                   }
                 ]
               }
@@ -48674,6 +48848,59 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5881259,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Aleix García",
+              "teamEn": "Bayer Leverkusen",
+              "team": "바이어 레버쿠젠",
+              "side": "away",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Aleix García",
+              "team": "바이어 레버쿠젠",
+              "side": "away",
+              "tag": "up",
+              "line": "Aleix García의 평점 8.5가 팀에서 가장 높았습니다. 3-0 승리였습니다.",
+              "facts": [
+                "평점 8.5",
+                "도움 1",
+                "슈팅 1",
+                "기회창출 2",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.5,
+              "min": 90,
+              "goals": 0,
+              "assists": 1,
+              "shots": 1,
+              "shotsOnTarget": 0,
+              "chancesCreated": 2,
+              "mvp": true
+            },
+            "low": {
+              "name": "Karl Hein",
+              "team": "베르더 브레멘",
+              "side": "home",
+              "tag": "down",
+              "line": "Karl Hein의 선방 2개·3실점(평점 5.6)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 5.6",
+                "선방 2",
+                "실점 3",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 2,
+              "conceded": 3
+            }
           }
         },
         {

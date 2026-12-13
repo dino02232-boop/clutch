@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T04:44:11+09:00
+   생성 시각(기준): 2026-12-14T05:44:30+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T04:44:11+09:00",
+  "updated": "2026-12-14T05:44:30+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1664,6 +1664,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
+              "team": "바이어 레버쿠젠",
+              "abbr": "B04",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+              "played": 13,
+              "win": 9,
+              "draw": 1,
+              "loss": 3,
+              "points": 28,
+              "diff": 13,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "챔피언스리그",
+                "color": "#81D6AC",
+                "src": "Champions League"
+              }
+            },
+            {
+              "rank": 3,
               "team": "프라이부르크",
               "abbr": "SCF",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
@@ -1682,7 +1701,7 @@ window.CLUTCH_STANDINGS = {
               }
             },
             {
-              "rank": 3,
+              "rank": 4,
               "team": "바이에른 뮌헨",
               "abbr": "MUN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
@@ -1692,25 +1711,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 1,
               "points": 26,
               "diff": 19,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "챔피언스리그",
-                "color": "#81D6AC",
-                "src": "Champions League"
-              }
-            },
-            {
-              "rank": 4,
-              "team": "바이어 레버쿠젠",
-              "abbr": "B04",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
-              "played": 12,
-              "win": 8,
-              "draw": 1,
-              "loss": 3,
-              "points": 25,
-              "diff": 10,
               "pct": null,
               "gb": null,
               "zone": {
@@ -1762,12 +1762,12 @@ window.CLUTCH_STANDINGS = {
               "team": "베르더 브레멘",
               "abbr": "SVW",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
-              "played": 12,
+              "played": 13,
               "win": 5,
               "draw": 4,
-              "loss": 3,
+              "loss": 4,
               "points": 19,
-              "diff": 5,
+              "diff": 2,
               "pct": null,
               "gb": null,
               "zone": {
