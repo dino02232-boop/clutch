@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-13T14:35:38+09:00
+   생성 시각(기준): 2026-12-13T16:43:10+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-13T14:35:38+09:00",
+  "updated": "2026-12-13T16:43:10+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6762,15 +6762,15 @@ window.CLUTCH_STANDINGS = {
               "team": "대한항공",
               "abbr": "KAL",
               "logo": "https://cdn.kovo.co.kr/emblems/jumbos.svg",
-              "played": 10,
-              "win": 5,
+              "played": 11,
+              "win": 6,
               "draw": null,
               "loss": 5,
               "diff": null,
-              "points": 15,
+              "points": 18,
               "pct": null,
               "gb": null,
-              "sets": "19-19",
+              "sets": "22-19",
               "zone": null
             },
             {
@@ -6794,15 +6794,15 @@ window.CLUTCH_STANDINGS = {
               "team": "OK저축은행",
               "abbr": "OK",
               "logo": "https://cdn.kovo.co.kr/emblems/okman.svg",
-              "played": 10,
+              "played": 11,
               "win": 3,
               "draw": null,
-              "loss": 7,
+              "loss": 8,
               "diff": null,
               "points": 12,
               "pct": null,
               "gb": null,
-              "sets": "20-25",
+              "sets": "20-28",
               "zone": null
             },
             {
