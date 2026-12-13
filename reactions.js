@@ -481,6 +481,78 @@ window.CLUTCH_REACTIONS = {
     handle: "nbapresserwire",
     url: "https://x.com/nbapresserwire/status/2131735982806634530",
     at: "2026-12-12T13:00:38Z"
+  },
+
+  /* 2026-12-13 피닉스 119 : 131 미네소타 — 하일랜드 28점·3점 7개, 1Q 43-20 */
+  "nba-min-phx-20261213|Bones Hyland": {
+    text: "We need to give major kudos to the Minnesota Timberwolves who improved to 19-7 in their 131-119 win over the Phoenix Suns last night. Bones Hyland was amazing scoring 28 PTS with 5 REB & 6 AST on 10/18 FG shooting & 7/14, 3 PT shooting.",
+    ko: "미네소타 팀버울브스가 어젯밤 피닉스 선즈를 131-119로 꺾고 19승 7패가 된 데는 큰 박수를 보내야 한다. 본스 하일랜드는 야투 10-18, 3점 7-14로 28점 5리바운드 6어시스트를 올리며 대단한 활약을 했다.",
+    author: "CoalitionHoops",
+    handle: "CoalitionHoops",
+    url: "https://x.com/CoalitionHoops/status/2132219424941699428",
+    at: "2026-12-13T21:01:40Z"
+  },
+  "nba-min-phx-20261213|Devin Booker": {
+    text: "Devin Booker had 22, and Phoenix still got run off its own floor. Minnesota, without Anthony Edwards, beat the Suns 131-119 on Saturday after jumping out 43-20 in the first quarter.",
+    ko: "데빈 부커가 22점을 넣었는데도 피닉스는 홈에서 밀렸다. 앤서니 에드워즈 없이 나선 미네소타는 1쿼터를 43-20으로 앞선 뒤 토요일 선즈를 131-119로 꺾었다.",
+    author: "hacken2006",
+    handle: "hacken2006",
+    url: "https://x.com/hacken2006/status/2131999316101279767",
+    at: "2026-12-13T06:27:02Z"
+  },
+
+  /* 2026-12-13 유타 123 : 137 덴버 — 머리 31점, 덴버 한 번도 뒤지지 않은 경기 */
+  "nba-den-utah-20261213|Jamal Murray": {
+    text: "The Nuggets cruised to a win over the Jazz on Saturday, led by Jamal Murray's 31 points and a well-rounded team performance.",
+    ko: "덴버 너기츠는 토요일 유타 재즈를 상대로 여유 있게 이겼다. 자말 머리의 31점과 팀 전체의 고른 활약이 이끌었다.",
+    author: "denverpost",
+    handle: "denverpost",
+    url: "https://x.com/denverpost/status/2132236223284445227",
+    at: "2026-12-13T22:08:25Z"
+  },
+  "nba-den-utah-20261213|Darryn Peterson": {
+    text: "Darryn Peterson: 11 points (2PT 3/7, 3PT 1/7, FT 2/2) / Denver Nuggets @ Utah Jazz, Dec 12, 2026",
+    ko: "대린 피터슨: 11점 (2점슛 3/7, 3점슛 1/7, 자유투 2/2) / 덴버 너기츠 @ 유타 재즈, 2026년 12월 12일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2132099689847915002",
+    at: "2026-12-13T13:05:53Z"
+  },
+
+  /* 2026-12-13 포틀랜드 114 : 121 애틀랜타 — 16점 차 뒤집은 애틀랜타, 플레밍스 17어시스트 */
+  "nba-atl-por-20261213|Nickeil Alexander-Walker": {
+    text: "PORTLAND, Oregon — Nickeil Alexander-Walker scored 24 points, Kingston Flemings had 16 points and 17 assists and the Atlanta Hawks overcame a 16-point deficit to beat the Portland Trail Blazers 121-114 on Saturday night.",
+    ko: "포틀랜드(오리건) — 니케이일 알렉산더-워커가 24점을 넣고 킹스턴 플레밍스가 16점 17어시스트를 올린 애틀랜타 호크스가 16점 차 열세를 뒤집어 토요일 밤 포틀랜드 트레일블레이저스를 121-114로 꺾었다.",
+    author: "TheManilaTimes",
+    handle: "TheManilaTimes",
+    url: "https://x.com/TheManilaTimes/status/2132021653106274516",
+    at: "2026-12-13T07:55:47Z"
+  },
+  "nba-atl-por-20261213|Sidy Cissoko": {
+    text: "Jayson Kent started over Sidy Cissoko in the loss to Atlanta, and Trail Blazers coach Micah Nori explained why: \"His energy and the impact that he brings gets lost a little bit in that starting group. So it was just nothing that Sidy was doing wrong at all.\"",
+    ko: "애틀랜타에 진 경기에서 제이슨 켄트가 시디 시소코 대신 선발로 나섰고, 포틀랜드 감독 마이카 노리가 그 이유를 설명했다. \"그가 가져오는 에너지와 영향력이 선발 라인업에서는 조금 묻힌다. 시디가 잘못한 건 전혀 없었다.\"",
+    author: "nbapresserwire",
+    handle: "nbapresserwire",
+    url: "https://x.com/nbapresserwire/status/2131998097232535765",
+    at: "2026-12-13T06:22:11Z"
+  },
+
+  /* 2026-12-14 브루클린 105 : 115 보스턴 — 테이텀 36점, 3Q 44-22 역전 */
+  "nba-bos-bkn-20261214|Jayson Tatum": {
+    text: "\"Rough start individually... Better late than never.\" Jayson Tatum shares his thoughts after dropping 36 points in the Celtics' victory over the Nets 🔥 (via @NBCSCeltics)",
+    ko: "\"개인적으로는 시작이 힘들었다. 늦게라도 되니 다행이다.\" 제이슨 테이텀이 네츠를 꺾은 셀틱스의 승리에서 36점을 넣은 뒤 남긴 말. (via @NBCSCeltics)",
+    author: "ClutchPoints",
+    handle: "ClutchPoints",
+    url: "https://x.com/ClutchPoints/status/2132249660987425024",
+    at: "2026-12-13T23:01:49Z"
+  },
+  "nba-bos-bkn-20261214|Trey Murphy III": {
+    text: "A new chapter begins as Trey Murphy III makes his Nets debut 👀 12 points 4 rebounds 3 assists 3-of-9 FG 2-of-7 3PT",
+    ko: "트레이 머피 3세가 네츠 데뷔전을 치렀다. 12점 4리바운드 3어시스트, 야투 3-9, 3점 2-7.",
+    author: "ClutchPoints",
+    handle: "ClutchPoints",
+    url: "https://x.com/ClutchPoints/status/2132246629311041794",
+    at: "2026-12-13T22:49:46Z"
   }
 
 };
