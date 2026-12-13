@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-13T22:57:58+09:00",
+  updatedAt: "2026-12-13T23:59:16+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23994,7 +23994,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 4패·2위·승점 21, 삼성화재(원정) 7승 4패·3위·승점 20."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 22:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 23:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24346,7 +24346,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 7승 4패·2위·승점 22, SOOP(원정) 2승 9패·7위·승점 7."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 22:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 23:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-12 END */,
@@ -30447,7 +30447,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 22:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 23:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30801,7 +30801,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 22:57 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-13 23:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -38079,6 +38079,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 아틀레티코 마드리드가 3위(승점 34, 득실 +15)로 상위권, 발렌시아가 15위(승점 16, 득실 -8)로 하위권입니다. 홈에서 아틀레티코 마드리드는 4승 1무 2패, 원정에서 발렌시아는 4승 1무 2패이고, 최근 5경기는 아틀레티코 마드리드 2승 1무 2패, 발렌시아 4승 1무입니다. 두 팀 평균 득점을 합치면 3.1골, 평균 실점은 2.6골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "2",
+                "0"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -38206,7 +38223,99 @@ window.CLUTCH_DATA = {
                     "line": "훈련 복귀"
                   }
                 ],
-                "injurySummary": "결장 5명 · 불확실 1명"
+                "injurySummary": "결장 5명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Arnaut Danjuma",
+                    "rating": 7.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Guido Rodríguez",
+                    "rating": 7.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Luis Rioja",
+                    "rating": 7.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Arnau Martínez",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "César Tárrega",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Umar Sadiq",
+                    "rating": 6.8,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "José Gayà",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javier Guerra",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pepelu",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Filip Ugrinic",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Maffeo",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Aaron Mayol",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Stole Dimitrievski",
+                    "rating": 6.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "José Copete",
+                    "rating": 5.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hugo Duro",
+                    "rating": 4.9,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "ATM",
@@ -38324,7 +38433,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Alejandro Grimaldo",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Barrios",
+                    "rating": 7.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kang-In Lee",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Koke",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Robin Le Normand",
+                    "rating": 7.2,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dávid Hancko",
+                    "rating": 6.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Cristian Romero",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Llorente",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giuliano Simeone",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonathan David",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marc Pubill",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Johnny Cardoso",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Morten Hjulmand",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Arnau Ortiz",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Jan Oblak",
+                    "rating": 6.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodrigo Mendoza",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -38360,14 +38567,16 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wma8op1631542879.jpg",
                     "stats": [
                       "득점 2"
-                    ]
+                    ],
+                    "rating": 6.5
                   },
                   {
                     "name": "Javier Guerra",
                     "id": "16340",
                     "stats": [
                       "도움 5"
-                    ]
+                    ],
+                    "rating": 6.5
                   }
                 ]
               }
@@ -38414,6 +38623,38 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868161,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Alejandro Grimaldo",
+              "teamEn": "Atlético Madrid",
+              "team": "아틀레티코 마드리드",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Alejandro Grimaldo",
+              "team": "아틀레티코 마드리드",
+              "side": "home",
+              "tag": "top",
+              "line": "Alejandro Grimaldo의 평점 8.5가 양 팀 통틀어 가장 높았습니다. 경기는 2-2 무승부였습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 5",
+                "90분"
+              ],
+              "pos": "MF",
+              "rating": 8.5,
+              "min": 90,
+              "goals": 1,
+              "assists": 0,
+              "shots": 2,
+              "shotsOnTarget": 1,
+              "chancesCreated": 5
+            }
           }
         },
         {
