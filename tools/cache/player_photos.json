@@ -1098,6 +1098,15 @@
    "espnId": "286967",
    "checked": "2026-11-20T23:23:49+09:00"
   },
+  "jacob murphy": {
+   "name": "Jacob Murphy",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Jacob_Murphy_07112026_%282%29.jpg/120px-Jacob_Murphy_07112026_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Jacob Murphy",
+   "espnId": "172836",
+   "checked": "2026-12-14T06:30:46+09:00"
+  },
   "jaden montnor": {
    "name": "Jaden Montnor",
    "photo": null,
@@ -2944,5 +2953,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-14T05:44:04+09:00"
+ "updatedAt": "2026-12-14T06:31:22+09:00"
 }
