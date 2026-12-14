@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-15T02:25:20+09:00
+   생성 시각(기준): 2026-12-15T05:09:06+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-15T02:25:20+09:00",
+  "updated": "2026-12-15T05:09:06+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -2576,6 +2576,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
+              "team": "아탈란타",
+              "abbr": "ATA",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+              "played": 15,
+              "win": 6,
+              "draw": 4,
+              "loss": 5,
+              "points": 22,
+              "diff": 1,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 10,
               "team": "나폴리",
               "abbr": "NAP",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
@@ -2590,31 +2605,16 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 10,
-              "team": "아탈란타",
-              "abbr": "ATA",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
-              "played": 14,
-              "win": 5,
-              "draw": 4,
-              "loss": 5,
-              "points": 19,
-              "diff": -2,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
               "rank": 11,
               "team": "제노아",
               "abbr": "GEN",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-              "played": 14,
+              "played": 15,
               "win": 5,
               "draw": 2,
-              "loss": 7,
+              "loss": 8,
               "points": 17,
-              "diff": -7,
+              "diff": -10,
               "pct": null,
               "gb": null,
               "zone": null

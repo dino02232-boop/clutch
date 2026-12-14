@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-15T03:52:59+09:00",
+  updatedAt: "2026-12-15T05:09:06+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -46613,7 +46613,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 3패·1위·승점 23, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 03:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 05:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -46919,7 +46919,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 03:52 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 05:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -47008,6 +47008,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 아탈란타가 10위(승점 19, 득실 -2)로 중위권, 제노아가 11위(승점 17, 득실 -7)로 중위권입니다. 홈에서 아탈란타는 3승 2무 2패, 원정에서 제노아는 2승 4패이고, 최근 5경기는 아탈란타 3승 2무, 제노아 1승 1무 3패입니다. 두 팀 평균 득점을 합치면 2.9골, 평균 실점은 3.5골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 3,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "1",
+                "2"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -47116,7 +47133,93 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 2명"
+                "injurySummary": "결장 2명",
+                "players": [
+                  {
+                    "name": "Morten Frendrup",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Hamed Traorè",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alessandro Marcandalli",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Djibril Sow",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lorenzo Venturino",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Stephan El Shaarawy",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Junior Messias",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Justin Bijlow",
+                    "rating": 6.0,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Mitaj",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mikael Egill Ellertsson",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Milutin Osmajić",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Tommaso Baldanzi",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Johan Vásquez",
+                    "rating": 5.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kingsley Ehizibue",
+                    "rating": 4.9,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "ATA",
@@ -47233,7 +47336,99 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2026년 12월 말"
                   }
                 ],
-                "injurySummary": "결장 3명 · 불확실 1명"
+                "injurySummary": "결장 3명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Nikola Krstović",
+                    "rating": 8.5,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eljif Elmas",
+                    "rating": 8.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nicola Zalewski",
+                    "rating": 8.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mario Pašalić",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Giorgio Scalvini",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marco Sportiello",
+                    "rating": 7.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Thomas Kristensen",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Raoul Bellanova",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jonathan Rowe",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Davide Zappacosta",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Franck Kessié",
+                    "rating": 6.9,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Charles De Ketelaere",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sead Kolašinac",
+                    "rating": 6.5,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lazar Samardžić",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Éderson",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "keyPlayers": [
@@ -47247,7 +47442,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Nikola_Krstovi%C4%87_%28cropped%29.jpg/120px-Nikola_Krstovi%C4%87_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "득점 9"
-                    ]
+                    ],
+                    "rating": 8.5
                   },
                   {
                     "name": "Nicola Zalewski",
@@ -47255,7 +47451,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg/120px-FC_Salzburg_gegen_AS_Roma_%28UEFA_Euroleague_play-off%2C_2023-02-16%29_14_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
                     "stats": [
                       "도움 7"
-                    ]
+                    ],
+                    "rating": 8.2
                   }
                 ]
               },
@@ -47269,7 +47466,8 @@ window.CLUTCH_DATA = {
                     "photo": "https://r2.thesportsdb.com/images/media/player/thumb/06cfkz1629539351.jpg",
                     "stats": [
                       "득점 6"
-                    ]
+                    ],
+                    "rating": 6.0
                   },
                   {
                     "name": "Lorenzo Colombo",
@@ -47324,6 +47522,59 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749780,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Nikola Krstović",
+              "teamEn": "Atalanta",
+              "team": "아탈란타",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Nikola Krstović",
+              "team": "아탈란타",
+              "side": "home",
+              "tag": "up",
+              "line": "Nikola Krstović의 골(평점 8.5)에 힘입어 3-0 승리를 챙겼습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 3",
+                "기회창출 1",
+                "87분"
+              ],
+              "pos": "FW",
+              "rating": 8.5,
+              "min": 87,
+              "goals": 1,
+              "assists": 0,
+              "shots": 6,
+              "shotsOnTarget": 3,
+              "chancesCreated": 1,
+              "mvp": true
+            },
+            "low": {
+              "name": "Justin Bijlow",
+              "team": "제노아",
+              "side": "away",
+              "tag": "down",
+              "line": "Justin Bijlow의 선방 4개·3실점(평점 6.0)으로 골문이 흔들렸습니다.",
+              "facts": [
+                "평점 6.0",
+                "선방 4",
+                "실점 3",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 6.0,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 4,
+              "conceded": 3
+            }
           }
         },
         {
