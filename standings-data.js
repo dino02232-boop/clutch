@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T18:56:39+09:00
+   생성 시각(기준): 2026-12-15T02:25:20+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T18:56:39+09:00",
+  "updated": "2026-12-15T02:25:20+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6036,9 +6036,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 31.565218,
-              "display": "31.6점",
-              "played": 23
+              "value": 32.166668,
+              "display": "32.2점",
+              "played": 24
             },
             {
               "rank": 3,
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
               "team": "오클라호마시티 썬더",
               "teamAbbr": "OKC",
-              "value": 31.304348,
+              "value": 31.333334,
               "display": "31.3점",
-              "played": 23
+              "played": 24
             },
             {
               "rank": 4,
@@ -6058,9 +6058,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
               "team": "토론토 랩터스",
               "teamAbbr": "TOR",
-              "value": 29.0,
-              "display": "29.0점",
-              "played": 17
+              "value": 28.722221,
+              "display": "28.7점",
+              "played": 18
             },
             {
               "rank": 5,
@@ -6080,9 +6080,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
               "team": "보스턴 셀틱스",
               "teamAbbr": "BOS",
-              "value": 26.318182,
-              "display": "26.3점",
-              "played": 22
+              "value": 26.73913,
+              "display": "26.7점",
+              "played": 23
             },
             {
               "rank": 7,
@@ -6119,6 +6119,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 10,
+              "name": "Darius Acuff Jr.",
+              "id": "5142620",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
+              "team": "새크라멘토 킹스",
+              "teamAbbr": "SAC",
+              "value": 25.541666,
+              "display": "25.5점",
+              "played": 24
+            },
+            {
+              "rank": 11,
               "name": "Cooper Flagg",
               "id": "5041939",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
@@ -6127,17 +6138,6 @@ window.CLUTCH_STANDINGS = {
               "value": 25.227272,
               "display": "25.2점",
               "played": 22
-            },
-            {
-              "rank": 11,
-              "name": "Darius Acuff Jr.",
-              "id": "5142620",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
-              "team": "새크라멘토 킹스",
-              "teamAbbr": "SAC",
-              "value": 25.086956,
-              "display": "25.1점",
-              "played": 23
             },
             {
               "rank": 12,
@@ -6223,20 +6223,20 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
               "team": "뉴올리언스 펠리컨스",
               "teamAbbr": "NO",
-              "value": 23.136364,
+              "value": 23.130434,
               "display": "23.1점",
-              "played": 22
+              "played": 23
             },
             {
               "rank": 20,
-              "name": "Alperen Sengun",
-              "id": "4871144",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
-              "team": "휴스턴 로키츠",
-              "teamAbbr": "HOU",
-              "value": 22.59091,
+              "name": "Julius Randle",
+              "id": "3064514",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png",
+              "team": "브루클린 네츠",
+              "teamAbbr": "BKN",
+              "value": 22.583334,
               "display": "22.6점",
-              "played": 22
+              "played": 24
             }
           ]
         },
@@ -6264,9 +6264,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png",
               "team": "새크라멘토 킹스",
               "teamAbbr": "SAC",
-              "value": 13.136364,
-              "display": "13.1리바운드",
-              "played": 22
+              "value": 12.869565,
+              "display": "12.9리바운드",
+              "played": 23
             },
             {
               "rank": 3,
@@ -6286,9 +6286,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 12.26087,
-              "display": "12.3리바운드",
-              "played": 23
+              "value": 12.375,
+              "display": "12.4리바운드",
+              "played": 24
             },
             {
               "rank": 5,
@@ -6358,6 +6358,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 11,
+              "name": "Ivica Zubac",
+              "id": "4017837",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png",
+              "team": "인디애나 페이서스",
+              "teamAbbr": "IND",
+              "value": 10.3,
+              "display": "10.3리바운드",
+              "played": 20
+            },
+            {
+              "rank": 12,
               "name": "Rudy Gobert",
               "id": "3032976",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png",
@@ -6366,17 +6377,6 @@ window.CLUTCH_STANDINGS = {
               "value": 10.166667,
               "display": "10.2리바운드",
               "played": 24
-            },
-            {
-              "rank": 12,
-              "name": "Ivica Zubac",
-              "id": "4017837",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png",
-              "team": "인디애나 페이서스",
-              "teamAbbr": "IND",
-              "value": 10.0,
-              "display": "10.0리바운드",
-              "played": 19
             },
             {
               "rank": 13,
@@ -6396,9 +6396,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
               "team": "휴스턴 로키츠",
               "teamAbbr": "HOU",
-              "value": 9.090909,
-              "display": "9.1리바운드",
-              "played": 22
+              "value": 9.043478,
+              "display": "9.0리바운드",
+              "played": 23
             },
             {
               "rank": 15,
@@ -6451,9 +6451,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
               "team": "디트로이트 피스턴스",
               "teamAbbr": "DET",
-              "value": 8.318182,
+              "value": 8.304348,
               "display": "8.3리바운드",
-              "played": 22
+              "played": 23
             },
             {
               "rank": 20,
@@ -6476,6 +6476,17 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "name": "Josh Giddey",
+              "id": "4871145",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
+              "team": "시카고 불스",
+              "teamAbbr": "CHI",
+              "value": 9.0,
+              "display": "9.0어시스트",
+              "played": 22
+            },
+            {
+              "rank": 2,
               "name": "Nikola Jokic",
               "id": "3112335",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
@@ -6484,17 +6495,6 @@ window.CLUTCH_STANDINGS = {
               "value": 8.913043,
               "display": "8.9어시스트",
               "played": 23
-            },
-            {
-              "rank": 2,
-              "name": "Josh Giddey",
-              "id": "4871145",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
-              "team": "시카고 불스",
-              "teamAbbr": "CHI",
-              "value": 8.904762,
-              "display": "8.9어시스트",
-              "played": 21
             },
             {
               "rank": 3,
@@ -6547,9 +6547,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
               "team": "토론토 랩터스",
               "teamAbbr": "TOR",
-              "value": 7.4,
-              "display": "7.4어시스트",
-              "played": 20
+              "value": 7.571429,
+              "display": "7.6어시스트",
+              "played": 21
             },
             {
               "rank": 8,
@@ -6558,9 +6558,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
               "team": "휴스턴 로키츠",
               "teamAbbr": "HOU",
-              "value": 7.3636365,
-              "display": "7.4어시스트",
-              "played": 22
+              "value": 7.521739,
+              "display": "7.5어시스트",
+              "played": 23
             },
             {
               "rank": 9,
@@ -6569,9 +6569,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 7.25,
-              "display": "7.2어시스트",
-              "played": 20
+              "value": 7.3809524,
+              "display": "7.4어시스트",
+              "played": 21
             },
             {
               "rank": 10,
@@ -6586,36 +6586,36 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 11,
-              "name": "Darius Acuff Jr.",
-              "id": "5142620",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
-              "team": "새크라멘토 킹스",
-              "teamAbbr": "SAC",
-              "value": 6.9130435,
-              "display": "6.9어시스트",
-              "played": 23
-            },
-            {
-              "rank": 12,
-              "name": "Darius Garland",
-              "id": "4396907",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
-              "team": "LA 클리퍼스",
-              "teamAbbr": "LAC",
-              "value": 6.7391305,
-              "display": "6.7어시스트",
-              "played": 23
-            },
-            {
-              "rank": 13,
               "name": "Jayson Tatum",
               "id": "4065648",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
               "team": "보스턴 셀틱스",
               "teamAbbr": "BOS",
-              "value": 6.681818,
-              "display": "6.7어시스트",
-              "played": 22
+              "value": 6.869565,
+              "display": "6.9어시스트",
+              "played": 23
+            },
+            {
+              "rank": 12,
+              "name": "Darius Acuff Jr.",
+              "id": "5142620",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
+              "team": "새크라멘토 킹스",
+              "teamAbbr": "SAC",
+              "value": 6.8333335,
+              "display": "6.8어시스트",
+              "played": 24
+            },
+            {
+              "rank": 13,
+              "name": "Darius Garland",
+              "id": "4396907",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png",
+              "team": "LA 클리퍼스",
+              "teamAbbr": "LAC",
+              "value": 6.75,
+              "display": "6.8어시스트",
+              "played": 24
             },
             {
               "rank": 14,
@@ -6646,9 +6646,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 6.4166665,
+              "value": 6.4,
               "display": "6.4어시스트",
-              "played": 24
+              "played": 25
             },
             {
               "rank": 17,
@@ -6663,17 +6663,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 18,
-              "name": "Jamal Shead",
-              "id": "4432241",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
-              "team": "토론토 랩터스",
-              "teamAbbr": "TOR",
-              "value": 6.2608695,
-              "display": "6.3어시스트",
-              "played": 23
-            },
-            {
-              "rank": 19,
               "name": "Jalen Johnson",
               "id": "4701230",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
@@ -6684,7 +6673,7 @@ window.CLUTCH_STANDINGS = {
               "played": 21
             },
             {
-              "rank": 20,
+              "rank": 19,
               "name": "Deni Avdija",
               "id": "4683021",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
@@ -6693,6 +6682,17 @@ window.CLUTCH_STANDINGS = {
               "value": 6.173913,
               "display": "6.2어시스트",
               "played": 23
+            },
+            {
+              "rank": 20,
+              "name": "Jamal Shead",
+              "id": "4432241",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png",
+              "team": "토론토 랩터스",
+              "teamAbbr": "TOR",
+              "value": 6.125,
+              "display": "6.1어시스트",
+              "played": 24
             }
           ]
         }
