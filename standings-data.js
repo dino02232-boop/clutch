@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-15T05:09:06+09:00
+   생성 시각(기준): 2026-12-15T08:06:55+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-15T05:09:06+09:00",
+  "updated": "2026-12-15T08:06:55+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -118,6 +118,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "team": "헐 시티",
+              "abbr": "HUL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+              "played": 15,
+              "win": 6,
+              "draw": 6,
+              "loss": 3,
+              "points": 24,
+              "diff": 7,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 7,
               "team": "리즈 유나이티드",
               "abbr": "LEE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
@@ -132,7 +147,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 7,
+              "rank": 8,
               "team": "첼시",
               "abbr": "CHE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
@@ -147,7 +162,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 8,
+              "rank": 9,
               "team": "애스턴 빌라",
               "abbr": "AVL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
@@ -162,7 +177,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 9,
+              "rank": 10,
               "team": "뉴캐슬 유나이티드",
               "abbr": "NEW",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -177,7 +192,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 10,
+              "rank": 11,
               "team": "본머스",
               "abbr": "BOU",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
@@ -192,31 +207,16 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 11,
-              "team": "헐 시티",
-              "abbr": "HUL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-              "played": 14,
-              "win": 5,
-              "draw": 6,
-              "loss": 3,
-              "points": 21,
-              "diff": 5,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
               "rank": 12,
               "team": "토트넘 홋스퍼",
               "abbr": "TOT",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-              "played": 14,
+              "played": 15,
               "win": 5,
               "draw": 5,
-              "loss": 4,
+              "loss": 5,
               "points": 20,
-              "diff": 3,
+              "diff": 1,
               "pct": null,
               "gb": null,
               "zone": null
@@ -1040,6 +1040,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 13,
+              "team": "에스파뇰",
+              "abbr": "ESP",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+              "played": 16,
+              "win": 4,
+              "draw": 6,
+              "loss": 6,
+              "points": 18,
+              "diff": 0,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 14,
               "team": "라요 바예카노",
               "abbr": "RAY",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
@@ -1049,21 +1064,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 8,
               "points": 18,
               "diff": -12,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 14,
-              "team": "에스파뇰",
-              "abbr": "ESP",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
-              "played": 15,
-              "win": 4,
-              "draw": 5,
-              "loss": 6,
-              "points": 17,
-              "diff": 0,
               "pct": null,
               "gb": null,
               "zone": null
@@ -1088,11 +1088,11 @@ window.CLUTCH_STANDINGS = {
               "team": "셀타 비고",
               "abbr": "CEL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
-              "played": 15,
+              "played": 16,
               "win": 2,
-              "draw": 7,
+              "draw": 8,
               "loss": 6,
-              "points": 13,
+              "points": 14,
               "diff": -5,
               "pct": null,
               "gb": null,
@@ -2545,12 +2545,12 @@ window.CLUTCH_STANDINGS = {
               "team": "유벤투스",
               "abbr": "JUV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
-              "played": 14,
+              "played": 15,
               "win": 7,
               "draw": 3,
-              "loss": 4,
+              "loss": 5,
               "points": 24,
-              "diff": 8,
+              "diff": 7,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2654,12 +2654,12 @@ window.CLUTCH_STANDINGS = {
               "team": "몬차",
               "abbr": "MON",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-              "played": 14,
-              "win": 4,
+              "played": 15,
+              "win": 5,
               "draw": 1,
               "loss": 9,
-              "points": 13,
-              "diff": -7,
+              "points": 16,
+              "diff": -6,
               "pct": null,
               "gb": null,
               "zone": null

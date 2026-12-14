@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-15T06:34:12+09:00",
+  updatedAt: "2026-12-15T08:06:56+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30193,7 +30193,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 3패·1위·승점 23, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 06:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 08:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30499,7 +30499,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 06:33 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 08:06 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -31239,6 +31239,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 유벤투스가 7위(승점 24, 득실 +8)로 중위권, 몬차가 14위(승점 13, 득실 -7)로 중위권입니다. 홈에서 유벤투스는 5승 1무 1패, 원정에서 몬차는 1무 6패이고, 최근 5경기는 유벤투스 4승 1패, 몬차 2승 3패입니다. 두 팀 평균 득점을 합치면 3.2골, 평균 실점은 3.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "2"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -31351,7 +31368,87 @@ window.CLUTCH_DATA = {
                     "status": "DOUBTFUL"
                   }
                 ],
-                "injurySummary": "결장 2명 · 불확실 1명"
+                "injurySummary": "결장 2명 · 불확실 1명",
+                "players": [
+                  {
+                    "name": "Jan Ziólkowski",
+                    "rating": 8.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Idrissa Touré",
+                    "rating": 8.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrea Carboni",
+                    "rating": 7.9,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Leonardo Colombo",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matteo Pessina",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Demba Thiam",
+                    "rating": 7.1,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Eddy Kouadio",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gustavo Varela",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dany Mota",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Patrick Cutrone",
+                    "rating": 6.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ricardo Mangas",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jay Robinson",
+                    "rating": 6.1,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Exequiel Zeballos",
+                    "rating": 6.0,
+                    "pos": "FW",
+                    "starter": false
+                  }
+                ]
               },
               {
                 "abbr": "JUV",
@@ -31474,7 +31571,93 @@ window.CLUTCH_DATA = {
                     "line": "징계 출장정지 · 복귀 예상 2026년 12월 중순"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Weston McKennie",
+                    "rating": 7.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Gleison Bremer",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nick Woltemade",
+                    "rating": 7.3,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrea Cambiaso",
+                    "rating": 7.2,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Kerim Alajbegović",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Teun Koopmeiners",
+                    "rating": 7.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pierre Kalulu",
+                    "rating": 6.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Zeki Çelik",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jhon Lucumí",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jérémie Boga",
+                    "rating": 6.3,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Nicolás González",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Francisco Conceição",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Guglielmo Vicario",
+                    "rating": 5.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Federico Gatti",
+                    "rating": 5.5,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -31519,6 +31702,65 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5749784,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Juventus 1-2 Monza: Toure stunner sparks late comeback",
+              "description": "Juventus squandered a chance to move into the top six in Serie A as they slumped to a shock 2-1 home defeat to Monza on Monday.",
+              "titleEn": "Juventus 1-2 Monza: Toure stunner sparks late comeback",
+              "descriptionEn": "Juventus squandered a chance to move into the top six in Serie A as they slumped to a shock 2-1 home defeat to Monza on Monday.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/5raphcy8w6ebz7yyl47s90tj-juventus-1-2-monza-toure-stunner-sparks-late-comeback",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-14T21:49:07Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Jan Ziólkowski",
+              "teamEn": "Monza",
+              "team": "몬차",
+              "side": "away",
+              "rating": 8.2
+            },
+            "carry": {
+              "name": "Jan Ziólkowski",
+              "team": "몬차",
+              "side": "away",
+              "tag": "up",
+              "line": "Jan Ziólkowski의 평점 8.2가 팀에서 가장 높았습니다. 2-1 승리였습니다.",
+              "facts": [
+                "평점 8.2",
+                "90분"
+              ],
+              "pos": "DF",
+              "rating": 8.2,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "chancesCreated": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Guglielmo Vicario",
+              "team": "유벤투스",
+              "side": "home",
+              "tag": "down",
+              "line": "Guglielmo Vicario의 선방 1개·2실점(평점 5.6) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 5.6",
+                "선방 1",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 1,
+              "conceded": 2
+            }
           }
         },
         {
@@ -31604,6 +31846,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 에스파뇰이 14위(승점 17, 득실 0)로 중위권, 셀타 비고가 16위(승점 13, 득실 -5)로 하위권입니다. 홈에서 에스파뇰은 1승 3무 3패, 원정에서 셀타 비고는 4무 3패이고, 최근 5경기는 에스파뇰 2승 3무, 셀타 비고 1무 4패입니다. 두 팀 평균 득점을 합치면 2.0골, 평균 실점은 2.3골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -31717,7 +31976,93 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 초"
                   }
                 ],
-                "injurySummary": "결장 3명"
+                "injurySummary": "결장 3명",
+                "players": [
+                  {
+                    "name": "Ilaix Moriba",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ionuț Radu",
+                    "rating": 7.3,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Williot Swedberg",
+                    "rating": 7.2,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Hugo Álvarez",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Alonso",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pablo Durán",
+                    "rating": 7.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Yoel Lago",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sergio Carreira",
+                    "rating": 6.8,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Hugo Burcio",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Rueda",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Galán",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Javi Rodríguez",
+                    "rating": 6.2,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ferrán Jutglà",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Aleix Febas",
+                    "rating": 5.4,
+                    "pos": "MF",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "ESP",
@@ -31835,7 +32180,87 @@ window.CLUTCH_DATA = {
                     "line": "시즌 아웃"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Javi Hernández",
+                    "rating": 8.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roberto Fernández",
+                    "rating": 8.0,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Clemens Riedel",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Vanja Drkušić",
+                    "rating": 7.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Bryan Zaragoza",
+                    "rating": 7.1,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Quilindschy Hartman",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Roger Hinojo",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Alejandro Santiago",
+                    "rating": 6.6,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Fernández",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Edu Expósito",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ángel Fortuño",
+                    "rating": 6.4,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jofre Carreras",
+                    "rating": 6.3,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Pol Lozano",
+                    "rating": 5.9,
+                    "pos": "MF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -31880,6 +32305,38 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5868165,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "playerOfTheMatch": {
+              "name": "Javi Hernández",
+              "teamEn": "Espanyol",
+              "team": "에스파뇰",
+              "side": "home",
+              "rating": 8.5
+            },
+            "carry": {
+              "name": "Javi Hernández",
+              "team": "에스파뇰",
+              "side": "home",
+              "tag": "top",
+              "line": "Javi Hernández의 평점 8.5가 양 팀 통틀어 가장 높았습니다. 경기는 1-1 무승부였습니다.",
+              "facts": [
+                "평점 8.5",
+                "골 1",
+                "유효슈팅 1",
+                "기회창출 7",
+                "83분"
+              ],
+              "pos": "MF",
+              "rating": 8.5,
+              "min": 83,
+              "goals": 1,
+              "assists": 0,
+              "shots": 4,
+              "shotsOnTarget": 1,
+              "chancesCreated": 7
+            }
           }
         },
         {
@@ -31965,6 +32422,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 헐 시티가 11위(승점 21, 득실 +5)로 중위권, 토트넘 홋스퍼가 12위(승점 20, 득실 +3)로 중위권입니다. 홈에서 헐 시티는 2승 5무, 원정에서 토트넘 홋스퍼는 2승 2무 2패이고, 최근 5경기는 헐 시티 3승 1무 1패, 토트넘 홋스퍼 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 2.5골, 평균 실점은 1.9골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 0,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "0",
+                "0"
+              ],
+              "home": [
+                "2",
+                "0"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -32083,7 +32557,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 1월 중순"
                   }
                 ],
-                "injurySummary": "결장 4명"
+                "injurySummary": "결장 4명",
+                "players": [
+                  {
+                    "name": "Micky van de Ven",
+                    "rating": 7.8,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Pedro Porro",
+                    "rating": 7.4,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Rodrigo Bentancur",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Andrew Robertson",
+                    "rating": 7.1,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Destiny Udogie",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Dominic Solanke",
+                    "rating": 6.7,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "James Maddison",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Mathys Tel",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Tosin Adarabioyo",
+                    "rating": 6.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Archie Gray",
+                    "rating": 6.5,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Marcos Senesi",
+                    "rating": 6.4,
+                    "pos": "DF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mohammed Kudus",
+                    "rating": 6.4,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Dejan Kulusevski",
+                    "rating": 6.2,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Omar Marmoush",
+                    "rating": 6.1,
+                    "pos": "FW",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lucá Williams-Barnett",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Antonín Kinský",
+                    "rating": 5.8,
+                    "pos": "GK",
+                    "starter": true
+                  }
+                ]
               },
               {
                 "abbr": "HUL",
@@ -32206,7 +32778,105 @@ window.CLUTCH_DATA = {
                     "line": "복귀 예상 2027년 2월 말"
                   }
                 ],
-                "injurySummary": "결장 5명"
+                "injurySummary": "결장 5명",
+                "players": [
+                  {
+                    "name": "Konstantinos Tzolakis",
+                    "rating": 8.6,
+                    "pos": "GK",
+                    "starter": true
+                  },
+                  {
+                    "name": "John Egan",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Nobel Mendy",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Oli McBurnie",
+                    "rating": 7.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Semi Ajayi",
+                    "rating": 7.6,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Regan Slater",
+                    "rating": 7.4,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lucas Gourna-Douath",
+                    "rating": 7.3,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Lewie Coyle",
+                    "rating": 7.0,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Matt Crooks",
+                    "rating": 6.7,
+                    "pos": "MF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Ryan Giles",
+                    "rating": 6.7,
+                    "pos": "DF",
+                    "starter": true
+                  },
+                  {
+                    "name": "Sorba Thomas",
+                    "rating": 6.6,
+                    "pos": "FW",
+                    "starter": true
+                  },
+                  {
+                    "name": "Jens Hjertø-Dahl",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Mohamed Belloumi",
+                    "rating": 6.4,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Brooke Norton-Cuffy",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Ilyas Ansah",
+                    "rating": 6.0,
+                    "pos": "MF",
+                    "starter": false
+                  },
+                  {
+                    "name": "Lucas Herrington",
+                    "rating": 6.0,
+                    "pos": "DF",
+                    "starter": false
+                  }
+                ]
               }
             ],
             "checkpoints": [
@@ -32251,6 +32921,68 @@ window.CLUTCH_DATA = {
             },
             "fotmobId": 5795560,
             "fotmobSwapped": false
+          },
+          "status": "final",
+          "postgame": {
+            "review": {
+              "title": "Hull City 2-0 Tottenham: Jakirovic's men go sixth as dream season continues",
+              "description": "Having been widely tipped to struggle after their promotion, Hull City are sixth in the Premier League following a great win over Tottenham.",
+              "titleEn": "Hull City 2-0 Tottenham: Jakirovic's men go sixth as dream season continues",
+              "descriptionEn": "Having been widely tipped to struggle after their promotion, Hull City are sixth in the Premier League following a great win over Tottenham.",
+              "source": "FotMob · Opta",
+              "url": "https://www.fotmob.com/news/3f6xe6v2doqg19rzftmva3bjh-hull-city-2-0-tottenham-jakirovics-men-go-sixth-dream-season-continues",
+              "lang": "en",
+              "auto": false,
+              "updatedAt": "2026-12-14T22:13:25Z"
+            },
+            "playerOfTheMatch": {
+              "name": "Konstantinos Tzolakis",
+              "teamEn": "Hull City",
+              "team": "헐 시티",
+              "side": "home",
+              "rating": 8.6
+            },
+            "carry": {
+              "name": "Konstantinos Tzolakis",
+              "team": "헐 시티",
+              "side": "home",
+              "tag": "up",
+              "line": "Konstantinos Tzolakis의 선방 5개(평점 8.6)로 무실점 승리를 지켰습니다.",
+              "facts": [
+                "평점 8.6",
+                "선방 5",
+                "실점 0",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 8.6,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 5,
+              "conceded": 0,
+              "mvp": true
+            },
+            "low": {
+              "name": "Antonín Kinský",
+              "team": "토트넘 홋스퍼",
+              "side": "away",
+              "tag": "down",
+              "line": "Antonín Kinský의 선방 5개·2실점(평점 5.8) — 팀에서 가장 낮은 평점이었습니다.",
+              "facts": [
+                "평점 5.8",
+                "선방 5",
+                "실점 2",
+                "90분"
+              ],
+              "pos": "GK",
+              "rating": 5.8,
+              "min": 90,
+              "goals": 0,
+              "assists": 0,
+              "saves": 5,
+              "conceded": 2
+            }
           }
         }
         /* SOCCER-AUTO 2026-12-15 END */,
