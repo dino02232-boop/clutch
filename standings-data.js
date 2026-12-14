@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T12:07:50+09:00
+   생성 시각(기준): 2026-12-14T14:17:40+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T12:07:50+09:00",
+  "updated": "2026-12-14T14:17:40+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5953,14 +5953,14 @@ window.CLUTCH_STANDINGS = {
               "team": "뉴올리언스 펠리컨스",
               "abbr": "NO",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-              "played": 25,
-              "win": 7,
+              "played": 26,
+              "win": 8,
               "draw": null,
               "loss": 18,
               "points": null,
-              "diff": -158,
-              "pct": ".280",
-              "gb": "13.5",
+              "diff": -146,
+              "pct": ".308",
+              "gb": "13",
               "zone": null
             },
             {
@@ -5998,14 +5998,14 @@ window.CLUTCH_STANDINGS = {
               "team": "새크라멘토 킹스",
               "abbr": "SAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
-              "played": 23,
+              "played": 24,
               "win": 3,
               "draw": null,
-              "loss": 20,
+              "loss": 21,
               "points": null,
-              "diff": -283,
-              "pct": ".130",
-              "gb": "16.5",
+              "diff": -295,
+              "pct": ".125",
+              "gb": "17",
               "zone": null
             }
           ]

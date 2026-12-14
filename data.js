@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T12:07:51+09:00",
+  updatedAt: "2026-12-14T14:17:40+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23689,7 +23689,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 12:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 14:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24043,7 +24043,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 12:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 14:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -45947,7 +45947,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-14T11:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Golden 1 Center",
           "odds": {
             "provider": "DraftKings",
@@ -46012,6 +46012,83 @@ window.CLUTCH_DATA = {
               "text": "**새크라멘토 킹스**(홈) 3승 20패(홈 2승 12패, 최근 5경기 1승 4패), **뉴올리언스 펠리컨스**(원정) 7승 18패(원정 3승 8패, 최근 5경기 1승 4패, 3연패). 직전 경기(12.11) **뉴올리언스 펠리컨스**는 브루클린 네츠에 116-121로 졌고, Zion Williamson 31점·5리바운드·6어시스트, Trey Murphy III 22점·5리바운드·2어시스트를 기록했습니다. 직전 경기(12.11) **새크라멘토 킹스**는 미네소타 팀버울브스에 109-106로 이겼고, Darius Acuff Jr. 29점·8리바운드·7어시스트, De'Andre Hunter 25점·4리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 122,
+            "homeScore": 110,
+            "lines": {
+              "away": [
+                "27",
+                "41",
+                "24",
+                "30"
+              ],
+              "home": [
+                "27",
+                "27",
+                "24",
+                "32"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Darius Acuff Jr.",
+                "team": "SAC",
+                "min": "38",
+                "pts": 36,
+                "reb": "5",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
+              },
+              {
+                "name": "Michael Porter Jr.",
+                "team": "NO",
+                "min": "34",
+                "pts": 28,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278104.png"
+              },
+              {
+                "name": "Zion Williamson",
+                "team": "NO",
+                "min": "35",
+                "pts": 23,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+              },
+              {
+                "name": "Zach LaVine",
+                "team": "SAC",
+                "min": "32",
+                "pts": 20,
+                "reb": "8",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064440.png"
+              },
+              {
+                "name": "Maxime Raynaud",
+                "team": "SAC",
+                "min": "24",
+                "pts": 16,
+                "reb": "6",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4898371.png"
+              },
+              {
+                "name": "Derik Queen",
+                "team": "NO",
+                "min": "28",
+                "pts": 14,
+                "reb": "10",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
