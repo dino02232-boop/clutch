@@ -306,6 +306,15 @@
    "espnId": "245918",
    "checked": "2026-11-20T23:32:09+09:00"
   },
+  "arnaut danjuma": {
+   "name": "Arnaut Danjuma",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Arnaut_danjuma_groeneveld-1589618839.jpg/120px-Arnaut_danjuma_groeneveld-1589618839.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Arnaut Danjuma",
+   "espnId": "231618",
+   "checked": "2026-12-15T06:33:12+09:00"
+  },
   "artur serobyan": {
    "name": "Artur Serobyan",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Artur_Serobyan%2C_Balazs_Toth_YantsImages_-_Asatur_Yesayants_602_%28cropped%29.jpg/120px-Artur_Serobyan%2C_Balazs_Toth_YantsImages_-_Asatur_Yesayants_602_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -1215,6 +1224,15 @@
    "espnId": "241032",
    "checked": "2026-11-26T09:25:20+09:00"
   },
+  "jean-philippe mateta": {
+   "name": "Jean-Philippe Mateta",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Jean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_%28cropped%29.jpg/120px-Jean-Philippe_Mateta_France_v_Senegal_16_June_2026-408_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Jean-Philippe Mateta",
+   "espnId": "241187",
+   "checked": "2026-12-15T06:33:09+09:00"
+  },
   "jhon durán": {
    "name": "Jhon Durán",
    "photo": "https://a.espncdn.com/combiner/i?img=%2Fi%2Fheadshots%2Fsoccer%2Fplayers%2Ffull%2F285629.png&w=120&h=120&scale=crop",
@@ -2115,6 +2133,15 @@
    "espnId": "204441",
    "checked": "2026-11-20T23:34:05+09:00"
   },
+  "nikola katic": {
+   "name": "Nikola Katic",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/SM-Rangers18_%2816%29.jpg/120px-SM-Rangers18_%2816%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Nikola Katić",
+   "espnId": "220538",
+   "checked": "2026-12-15T06:33:22+09:00"
+  },
   "nikola krstovic": {
    "name": "Nikola Krstovic",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Nikola_Krstovi%C4%87_%28cropped%29.jpg/120px-Nikola_Krstovi%C4%87_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -2826,6 +2853,15 @@
    "espnId": "255219",
    "checked": "2026-11-26T09:25:25+09:00"
   },
+  "wael mohya": {
+   "name": "Wael Mohya",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/ijydh51773670729.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": "Wael Mohya",
+   "espnId": "408539",
+   "checked": "2026-12-15T06:33:25+09:00"
+  },
   "wesley": {
    "name": "Wesley",
    "photo": null,
@@ -2843,6 +2879,15 @@
    "title": "Williot Swedberg",
    "espnId": "322652",
    "checked": "2026-12-01T06:17:25+09:00"
+  },
+  "wilson isidor": {
+   "name": "Wilson Isidor",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Wilson_Isidor_2022.jpg/120px-Wilson_Isidor_2022.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Wilson Isidor",
+   "espnId": "265915",
+   "checked": "2026-12-15T06:33:08+09:00"
   },
   "yan couto": {
    "name": "Yan Couto",
@@ -2953,5 +2998,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-15T05:08:47+09:00"
+ "updatedAt": "2026-12-15T06:33:54+09:00"
 }
