@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T10:08:35+09:00",
+  updatedAt: "2026-12-14T12:07:51+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23689,7 +23689,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 10:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 12:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24043,7 +24043,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 10:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 12:07 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -45198,7 +45198,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-14T08:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "United Center",
           "odds": {
             "provider": "DraftKings",
@@ -45263,6 +45263,83 @@ window.CLUTCH_DATA = {
               "text": "**시카고 불스**(홈) 9승 14패(홈 4승 8패, 최근 5경기 3승 2패), **휴스턴 로키츠**(원정) 19승 5패(원정 6승 4패, 최근 5경기 5승 0패, 5연승). 직전 경기(12.11) **휴스턴 로키츠**는 LA 클리퍼스에 127-113로 이겼고, Kevin Durant 33점·3리바운드·8어시스트, Alperen Sengun 21점·10리바운드·11어시스트를 기록했습니다. 직전 경기(12.11) **시카고 불스**는 올랜도 매직에 106-101로 이겼고, Josh Giddey 18점·8리바운드·4어시스트, Tre Jones 17점·3리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 107,
+            "homeScore": 115,
+            "lines": {
+              "away": [
+                "29",
+                "24",
+                "36",
+                "18"
+              ],
+              "home": [
+                "25",
+                "30",
+                "35",
+                "25"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Amen Thompson",
+                "team": "HOU",
+                "min": "38",
+                "pts": 31,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684740.png"
+              },
+              {
+                "name": "Kevin Durant",
+                "team": "HOU",
+                "min": "38",
+                "pts": 26,
+                "reb": "3",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png"
+              },
+              {
+                "name": "Jordan Hawkins",
+                "team": "CHI",
+                "min": "28",
+                "pts": 19,
+                "reb": "1",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683750.png"
+              },
+              {
+                "name": "Alperen Sengun",
+                "team": "HOU",
+                "min": "33",
+                "pts": 18,
+                "reb": "8",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+              },
+              {
+                "name": "Isaac Okoro",
+                "team": "CHI",
+                "min": "28",
+                "pts": 18,
+                "reb": "7",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432822.png"
+              },
+              {
+                "name": "Matas Buzelis",
+                "team": "CHI",
+                "min": "37",
+                "pts": 18,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4711294.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -45476,7 +45553,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-14T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Frost Bank Center",
           "odds": {
             "provider": "DraftKings",
@@ -45541,6 +45618,85 @@ window.CLUTCH_DATA = {
               "text": "**샌안토니오 스퍼스**(홈) 20승 5패(홈 10승 3패, 최근 5경기 3승 2패), **LA 클리퍼스**(원정) 5승 18패(원정 1승 11패, 최근 5경기 1승 4패, 3연패). 직전 경기(12.11) **LA 클리퍼스**는 휴스턴 로키츠에 113-127로 졌고, Darius Garland 22점·1리바운드·7어시스트, Brandon Ingram 18점·4리바운드·8어시스트를 기록했습니다. 직전 경기(12.12) **샌안토니오 스퍼스**는 보스턴 셀틱스에 84-94로 졌고, Victor Wembanyama 30점·14리바운드·1어시스트, Stephon Castle 15점·5리바운드·5어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final/OT",
+            "awayScore": 106,
+            "homeScore": 111,
+            "lines": {
+              "away": [
+                "36",
+                "26",
+                "15",
+                "20",
+                "9"
+              ],
+              "home": [
+                "15",
+                "29",
+                "26",
+                "27",
+                "14"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Victor Wembanyama",
+                "team": "SA",
+                "min": "39",
+                "pts": 46,
+                "reb": "15",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+              },
+              {
+                "name": "Darius Garland",
+                "team": "LAC",
+                "min": "38",
+                "pts": 28,
+                "reb": "4",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+              },
+              {
+                "name": "Brandon Ingram",
+                "team": "LAC",
+                "min": "41",
+                "pts": 22,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
+              },
+              {
+                "name": "Stephon Castle",
+                "team": "SA",
+                "min": "40",
+                "pts": 17,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
+              },
+              {
+                "name": "Ja'Kobi Gillespie",
+                "team": "SA",
+                "min": "24",
+                "pts": 17,
+                "reb": "1",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107968.png"
+              },
+              {
+                "name": "Derrick Jones Jr.",
+                "team": "LAC",
+                "min": "32",
+                "pts": 16,
+                "reb": "3",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936099.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
