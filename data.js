@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-14T08:51:00+09:00",
+  updatedAt: "2026-12-14T10:08:35+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23689,7 +23689,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 6승 5패·4위·승점 18, OK저축은행(원정) 3승 8패·6위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 08:50 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 10:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -24043,7 +24043,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, GS칼텍스(원정) 8승 3패·1위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 08:50 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-14 10:08 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-13 END */,
@@ -44800,7 +44800,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-14T07:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Gainbridge Fieldhouse",
           "odds": {
             "provider": "DraftKings",
@@ -44865,6 +44865,83 @@ window.CLUTCH_DATA = {
               "text": "**인디애나 페이서스**(홈) 9승 15패(홈 4승 6패, 최근 5경기 3승 2패), **디트로이트 피스턴스**(원정) 15승 8패(원정 9승 3패, 최근 5경기 3승 2패). 직전 경기(12.11) **디트로이트 피스턴스**는 필라델피아 세븐티식서스에 110-93로 이겼고, Daniss Jenkins 20점·1리바운드·6어시스트, John Collins 18점·4리바운드·1어시스트를 기록했습니다. 직전 경기(12.11) **인디애나 페이서스**는 워싱턴 위저즈에 105-106로 졌고, Pascal Siakam 20점·6리바운드·3어시스트, Ivica Zubac 14점·13리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 108,
+            "homeScore": 122,
+            "lines": {
+              "away": [
+                "24",
+                "29",
+                "28",
+                "27"
+              ],
+              "home": [
+                "23",
+                "41",
+                "29",
+                "29"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Aaron Nesmith",
+                "team": "IND",
+                "min": "34",
+                "pts": 32,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png"
+              },
+              {
+                "name": "Ivica Zubac",
+                "team": "IND",
+                "min": "36",
+                "pts": 28,
+                "reb": "16",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
+              },
+              {
+                "name": "Daniss Jenkins",
+                "team": "DET",
+                "min": "33",
+                "pts": 23,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
+              },
+              {
+                "name": "John Collins",
+                "team": "DET",
+                "min": "33",
+                "pts": 19,
+                "reb": "9",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908845.png"
+              },
+              {
+                "name": "Pascal Siakam",
+                "team": "IND",
+                "min": "30",
+                "pts": 19,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+              },
+              {
+                "name": "Duncan Robinson",
+                "team": "DET",
+                "min": "32",
+                "pts": 18,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

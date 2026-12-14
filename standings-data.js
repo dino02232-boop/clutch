@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-14T08:51:00+09:00
+   생성 시각(기준): 2026-12-14T10:08:35+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-14T08:51:00+09:00",
+  "updated": "2026-12-14T10:08:35+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5600,21 +5600,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 4,
-              "team": "디트로이트 피스턴스",
-              "abbr": "DET",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
-              "played": 23,
-              "win": 15,
-              "draw": null,
-              "loss": 8,
-              "points": null,
-              "diff": 127,
-              "pct": ".652",
-              "gb": "1.5",
-              "zone": null
-            },
-            {
-              "rank": 5,
               "team": "애틀랜타 호크스",
               "abbr": "ATL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
@@ -5624,6 +5609,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 9,
               "points": null,
               "diff": 67,
+              "pct": ".625",
+              "gb": "2",
+              "zone": null
+            },
+            {
+              "rank": 5,
+              "team": "디트로이트 피스턴스",
+              "abbr": "DET",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+              "played": 24,
+              "win": 15,
+              "draw": null,
+              "loss": 9,
+              "points": null,
+              "diff": 113,
               "pct": ".625",
               "gb": "2",
               "zone": null
@@ -5690,6 +5690,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 10,
+              "team": "인디애나 페이서스",
+              "abbr": "IND",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+              "played": 25,
+              "win": 10,
+              "draw": null,
+              "loss": 15,
+              "points": null,
+              "diff": -19,
+              "pct": ".400",
+              "gb": "7.5",
+              "zone": null
+            },
+            {
+              "rank": 11,
               "team": "시카고 불스",
               "abbr": "CHI",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
@@ -5701,21 +5716,6 @@ window.CLUTCH_STANDINGS = {
               "diff": -138,
               "pct": ".391",
               "gb": "7.5",
-              "zone": null
-            },
-            {
-              "rank": 11,
-              "team": "인디애나 페이서스",
-              "abbr": "IND",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
-              "played": 24,
-              "win": 9,
-              "draw": null,
-              "loss": 15,
-              "points": null,
-              "diff": -33,
-              "pct": ".375",
-              "gb": "8",
               "zone": null
             },
             {
