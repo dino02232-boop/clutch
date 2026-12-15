@@ -364,6 +364,19 @@ def _apply_ratings(game, home_side, away_side, player_stats=None):
     return filled
 
 
+# FotMob 이 인간 확인으로 막혔을 때 경고는 프로세스당 한 번만 찍는다(결과 갱신은 경기마다 부른다).
+_BLOCKED_WARNED = False
+
+
+def _warn_blocked(what="선수 평점"):
+    global _BLOCKED_WARNED
+    if _BLOCKED_WARNED:
+        return
+    _BLOCKED_WARNED = True
+    print("  ! FotMob가 자동 요청을 막고 있습니다(Cloudflare Turnstile 인간 확인) "
+          "— %s를 받지 못했습니다" % what)
+
+
 def add_ratings(game, refresh=False):
     """이미 끝난 경기의 평점을 details.fotmobId 로 받아 붙인다(결과 갱신 워크플로용)."""
     details = game.get("details") or {}
@@ -373,7 +386,7 @@ def add_ratings(game, refresh=False):
     try:
         det = _details(match_id, refresh)
     except Blocked:
-        print("  ! FotMob가 자동 요청을 막고 있습니다(인간 확인) — 선수 평점을 받지 못했습니다")
+        _warn_blocked()
         return 0
     lineup = ((det.get("content") or {}).get("lineup")) or {}
     home_side, away_side = lineup.get("homeTeam"), lineup.get("awayTeam")

@@ -272,5 +272,23 @@ class ApplyTest(unittest.TestCase):
         self.assertIn("인간 확인", away["injuryNote"])
 
 
+    def test_add_ratings_warns_once_on_block(self):
+        """결과 갱신은 경기마다 add_ratings 를 부르므로 차단 경고는 한 번만 찍는다."""
+        import contextlib
+        import io
+        g = game_with_injuries()
+        g["details"]["fotmobId"] = 5749788
+        buf = io.StringIO()
+        fi._BLOCKED_WARNED = False
+        try:
+            with mock.patch.object(fi, "_details", side_effect=fc.Blocked("x")), \
+                    contextlib.redirect_stdout(buf):
+                self.assertEqual(fi.add_ratings(g), 0)
+                self.assertEqual(fi.add_ratings(g), 0)
+        finally:
+            fi._BLOCKED_WARNED = False
+        self.assertEqual(buf.getvalue().count("인간 확인"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
