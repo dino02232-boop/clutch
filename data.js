@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-15T13:25:50+09:00",
+  updatedAt: "2026-12-15T15:11:10+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30193,7 +30193,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 3패·1위·승점 23, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 13:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 15:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30499,7 +30499,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 13:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 15:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -36058,7 +36058,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T11:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Mortgage Matchup Center",
           "odds": {
             "provider": "DraftKings",
@@ -36123,6 +36123,83 @@ window.CLUTCH_DATA = {
               "text": "**피닉스 선즈**(홈) 10승 14패(홈 6승 8패, 최근 5경기 1승 4패, 3연패), **애틀랜타 호크스**(원정) 15승 9패(원정 9승 4패, 최근 5경기 2승 3패). 직전 경기(12.13) **애틀랜타 호크스**는 포틀랜드 트레일블레이저스에 121-114로 이겼고, Nickeil Alexander-Walker 24점·3리바운드·2어시스트, Onyeka Okongwu 22점·5리바운드·3어시스트를 기록했습니다. 직전 경기(12.13) **피닉스 선즈**는 미네소타 팀버울브스에 119-131로 졌고, Dillon Brooks 28점·4리바운드·1어시스트, Miles Bridges 26점·6리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 106,
+            "homeScore": 124,
+            "lines": {
+              "away": [
+                "31",
+                "27",
+                "23",
+                "25"
+              ],
+              "home": [
+                "29",
+                "35",
+                "37",
+                "23"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Devin Booker",
+                "team": "PHX",
+                "min": "33",
+                "pts": 33,
+                "reb": "1",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+              },
+              {
+                "name": "Collin Gillespie",
+                "team": "PHX",
+                "min": "32",
+                "pts": 25,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278585.png"
+              },
+              {
+                "name": "Miles Bridges",
+                "team": "PHX",
+                "min": "33",
+                "pts": 19,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066383.png"
+              },
+              {
+                "name": "Onyeka Okongwu",
+                "team": "ATL",
+                "min": "28",
+                "pts": 18,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
+              },
+              {
+                "name": "Kingston Flemings",
+                "team": "ATL",
+                "min": "34",
+                "pts": 18,
+                "reb": "2",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png"
+              },
+              {
+                "name": "Aaron Wiggins",
+                "team": "ATL",
+                "min": "28",
+                "pts": 18,
+                "reb": "1",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397183.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -36372,7 +36449,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T11:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Delta Center",
           "odds": {
             "provider": "DraftKings",
@@ -36437,6 +36514,83 @@ window.CLUTCH_DATA = {
               "text": "**유타 재즈**(홈) 7승 19패(홈 3승 11패, 최근 5경기 3승 2패), **미네소타 팀버울브스**(원정) 19승 7패(원정 9승 3패, 최근 5경기 4승 1패). 직전 경기(12.13) **미네소타 팀버울브스**는 피닉스 선즈에 131-119로 이겼고, Bones Hyland 28점·5리바운드·6어시스트, Jonathan Kuminga 25점·6리바운드·2어시스트를 기록했습니다. 직전 경기(12.13) **유타 재즈**는 덴버 너기츠에 123-137로 졌고, Brice Sensabaugh 35점·9리바운드·0어시스트, Jusuf Nurkic 15점·11리바운드·6어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 119,
+            "homeScore": 115,
+            "lines": {
+              "away": [
+                "35",
+                "26",
+                "27",
+                "31"
+              ],
+              "home": [
+                "23",
+                "19",
+                "37",
+                "36"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "LaMelo Ball",
+                "team": "MIN",
+                "min": "30",
+                "pts": 29,
+                "reb": "4",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
+              },
+              {
+                "name": "Keyonte George",
+                "team": "UTAH",
+                "min": "38",
+                "pts": 25,
+                "reb": "2",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+              },
+              {
+                "name": "Jaden McDaniels",
+                "team": "MIN",
+                "min": "39",
+                "pts": 21,
+                "reb": "13",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
+              },
+              {
+                "name": "Bones Hyland",
+                "team": "MIN",
+                "min": "25",
+                "pts": 20,
+                "reb": "8",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592492.png"
+              },
+              {
+                "name": "Lauri Markkanen",
+                "team": "UTAH",
+                "min": "35",
+                "pts": 19,
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
+              },
+              {
+                "name": "Ayo Dosunmu",
+                "team": "MIN",
+                "min": "36",
+                "pts": 18,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -36675,7 +36829,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "crypto.com Arena",
           "odds": {
             "provider": "DraftKings",
@@ -36740,6 +36894,83 @@ window.CLUTCH_DATA = {
               "text": "**LA 레이커스**(홈) 18승 6패(홈 8승 3패, 최근 5경기 3승 2패), **뉴올리언스 펠리컨스**(원정) 8승 18패(원정 4승 8패, 최근 5경기 2승 3패). 직전 경기(12.14) **뉴올리언스 펠리컨스**는 새크라멘토 킹스에 122-110로 이겼고, Michael Porter Jr. 28점·7리바운드·1어시스트, Zion Williamson 23점·3리바운드·3어시스트를 기록했습니다. 직전 경기(12.11) **LA 레이커스**는 유타 재즈에 119-120로 졌고, Austin Reaves 34점·3리바운드·7어시스트, Quentin Grimes 24점·2리바운드·3어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 103,
+            "homeScore": 111,
+            "lines": {
+              "away": [
+                "30",
+                "25",
+                "26",
+                "22"
+              ],
+              "home": [
+                "28",
+                "29",
+                "22",
+                "32"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Austin Reaves",
+                "team": "LAL",
+                "min": "36",
+                "pts": 31,
+                "reb": "3",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+              },
+              {
+                "name": "Zion Williamson",
+                "team": "NO",
+                "min": "34",
+                "pts": 24,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+              },
+              {
+                "name": "Jalen Green",
+                "team": "NO",
+                "min": "30",
+                "pts": 21,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png"
+              },
+              {
+                "name": "Quentin Grimes",
+                "team": "LAL",
+                "min": "40",
+                "pts": 19,
+                "reb": "8",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
+              },
+              {
+                "name": "Jake LaRavia",
+                "team": "LAL",
+                "min": "29",
+                "pts": 15,
+                "reb": "8",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4592691.png"
+              },
+              {
+                "name": "Jeremiah Fears",
+                "team": "NO",
+                "min": "30",
+                "pts": 14,
+                "reb": "1",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-15T13:25:50+09:00
+   생성 시각(기준): 2026-12-15T15:11:10+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-15T13:25:50+09:00",
+  "updated": "2026-12-15T15:11:10+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5603,14 +5603,14 @@ window.CLUTCH_STANDINGS = {
               "team": "애틀랜타 호크스",
               "abbr": "ATL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-              "played": 24,
+              "played": 25,
               "win": 15,
               "draw": null,
-              "loss": 9,
+              "loss": 10,
               "points": null,
-              "diff": 67,
-              "pct": ".625",
-              "gb": "2",
+              "diff": 49,
+              "pct": ".600",
+              "gb": "2.5",
               "zone": null
             },
             {
@@ -5803,14 +5803,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 레이커스",
               "abbr": "LAL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
-              "played": 24,
-              "win": 18,
+              "played": 25,
+              "win": 19,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 129,
-              "pct": ".750",
-              "gb": "2",
+              "diff": 137,
+              "pct": ".760",
+              "gb": "1.5",
               "zone": null
             },
             {
@@ -5818,14 +5818,14 @@ window.CLUTCH_STANDINGS = {
               "team": "미네소타 팀버울브스",
               "abbr": "MIN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-              "played": 26,
-              "win": 19,
+              "played": 27,
+              "win": 20,
               "draw": null,
               "loss": 7,
               "points": null,
-              "diff": 232,
-              "pct": ".731",
-              "gb": "2",
+              "diff": 236,
+              "pct": ".741",
+              "gb": "1.5",
               "zone": null
             },
             {
@@ -5938,14 +5938,14 @@ window.CLUTCH_STANDINGS = {
               "team": "피닉스 선즈",
               "abbr": "PHX",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
-              "played": 24,
-              "win": 10,
+              "played": 25,
+              "win": 11,
               "draw": null,
               "loss": 14,
               "points": null,
-              "diff": -69,
-              "pct": ".417",
-              "gb": "10",
+              "diff": -51,
+              "pct": ".440",
+              "gb": "9.5",
               "zone": null
             },
             {
@@ -5953,14 +5953,14 @@ window.CLUTCH_STANDINGS = {
               "team": "뉴올리언스 펠리컨스",
               "abbr": "NO",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-              "played": 26,
+              "played": 27,
               "win": 8,
               "draw": null,
-              "loss": 18,
+              "loss": 19,
               "points": null,
-              "diff": -146,
-              "pct": ".308",
-              "gb": "13",
+              "diff": -154,
+              "pct": ".296",
+              "gb": "13.5",
               "zone": null
             },
             {
@@ -5968,14 +5968,14 @@ window.CLUTCH_STANDINGS = {
               "team": "유타 재즈",
               "abbr": "UTAH",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-              "played": 26,
+              "played": 27,
               "win": 7,
               "draw": null,
-              "loss": 19,
+              "loss": 20,
               "points": null,
-              "diff": -140,
-              "pct": ".269",
-              "gb": "14",
+              "diff": -144,
+              "pct": ".259",
+              "gb": "14.5",
               "zone": null
             },
             {
