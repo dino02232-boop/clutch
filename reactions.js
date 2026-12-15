@@ -553,6 +553,78 @@ window.CLUTCH_REACTIONS = {
     handle: "ClutchPoints",
     url: "https://x.com/ClutchPoints/status/2132246629311041794",
     at: "2026-12-13T22:49:46Z"
+  },
+
+  /* 2026-12-15 LA 레이커스 111 : 103 뉴올리언스 — 3Q까지 끌려가다 4Q 32-22 역전, 리브스 31점 10어시스트 */
+  "nba-nop-lal-20261215|Austin Reaves": {
+    text: "Austin Reaves had 31 points and 10 assists and Jake LaRavia scored 11 in the fourth as the @Lakers beat the Pelicans 111-103 to move to 19-6.",
+    ko: "오스틴 리브스가 31점 10어시스트, 제이크 라라비아가 4쿼터에 11점을 넣으며 레이커스가 펠리컨스를 111-103으로 꺾고 19승 6패가 됐다.",
+    author: "TheFranchiseLV",
+    handle: "TheFranchiseLV",
+    url: "https://x.com/TheFranchiseLV/status/2132871706263875795",
+    at: "2026-12-15T16:13:36Z"
+  },
+  "nba-nop-lal-20261215|Derik Queen": {
+    text: "Derik Queen: 14 points (2PT 7/12, 3PT 0/2, FT 0/0) / New Orleans Pelicans @ Los Angeles Lakers, Dec 14, 2026",
+    ko: "데릭 퀸: 14점 (2점슛 7/12, 3점슛 0/2, 자유투 0/0) / 뉴올리언스 펠리컨스 @ LA 레이커스, 2026년 12월 14일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2132863501266034786",
+    at: "2026-12-15T15:41:00Z"
+  },
+
+  /* 2026-12-15 피닉스 124 : 106 애틀랜타 — 2Q 21-3으로 뒤집은 피닉스, 길레스피 25점(3점 7-11) */
+  "nba-atl-phx-20261215|Collin Gillespie": {
+    text: "\"His aggressiveness. He's just a winner. A team person, always team first.\" Jordan Ott on Collin Gillespie, who scored 25 points, but went down with an ankle injury in 4th quarter of Suns 124-106 win over Hawks.",
+    ko: "\"공격성이다. 그는 그냥 승부사다. 팀 퍼스트인 팀 플레이어다.\" 조던 오트 감독이, 25점을 넣고 4쿼터에 발목 부상으로 물러난 콜린 길레스피를 두고 한 말. 선즈는 호크스를 124-106으로 꺾었다.",
+    author: "DuaneRankin",
+    handle: "DuaneRankin",
+    url: "https://x.com/DuaneRankin/status/2132723679343906971",
+    at: "2026-12-15T06:25:23Z"
+  },
+  "nba-atl-phx-20261215|Nickeil Alexander-Walker": {
+    text: "Nickeil Alexander-Walker: 15 points (2PT 2/4, 3PT 3/9, FT 2/2) / Atlanta Hawks @ Phoenix Suns, Dec 14, 2026",
+    ko: "니케이일 알렉산더-워커: 15점 (2점슛 2/4, 3점슛 3/9, 자유투 2/2) / 애틀랜타 호크스 @ 피닉스 선즈, 2026년 12월 14일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2132844862814982436",
+    at: "2026-12-15T14:26:56Z"
+  },
+
+  /* 2026-12-15 미네소타 119 : 115 유타 — 7경기 결장 마치고 돌아온 라멜로 볼 29점, 유타 21점 차 추격 */
+  "nba-min-utah-20261215|LaMelo Ball": {
+    text: "Seven games out, seven threes in his return. LaMelo Ball shot 7-of-12 from deep and finished with 29 points and seven assists as Minnesota held off Utah 119–115.",
+    ko: "7경기 결장 후 복귀전에서 3점슛 7개. 라멜로 볼이 3점슛 7-12에 29점 7어시스트를 기록하며 미네소타가 유타를 119-115로 따돌렸다.",
+    author: "boxingandbball",
+    handle: "boxingandbball",
+    url: "https://x.com/boxingandbball/status/2132943782723432588",
+    at: "2026-12-15T21:00:00Z"
+  },
+  "nba-min-utah-20261215|Lauri Markkanen": {
+    text: "Rudy Gobert a joué un mauvais tour à son ancien club ! Auteur de 9 points, 11 rebonds et 4 contres, le Français a repoussé une tentative d'égalisation de Lauri Markkanen dans la dernière minute à Utah (115-119).",
+    ko: "루디 고베르가 옛 소속팀에 나쁜 장난을 쳤다. 9점 11리바운드 4블록을 기록한 그는 유타에서 열린 경기(115-119) 마지막 1분에 라우리 마르카넨의 동점 시도를 막아냈다.",
+    author: "Be_BasketFr",
+    handle: "Be_BasketFr",
+    url: "https://x.com/Be_BasketFr/status/2132729015215472675",
+    at: "2026-12-15T06:46:36Z"
+  },
+
+  /* 2026-12-15 뉴욕 113 : 107 휴스턴 — 브리지스 시즌 최다 30점, 듀랜트 야투 9-29 */
+  "nba-nyk-hou-20261215|Mikal Bridges": {
+    text: "Mikal Bridges scores season-best 30 points as the Knicks beat the Rockets 113-107",
+    ko: "마이컬 브리지스가 시즌 최다 30점을 넣으며 뉴욕 닉스가 휴스턴 로키츠를 113-107로 꺾었다.",
+    author: "DariusRadzius",
+    handle: "DariusRadzius",
+    url: "https://x.com/DariusRadzius/status/2132942973440843874",
+    at: "2026-12-15T20:56:47Z"
+  },
+  "nba-nyk-hou-20261215|Kevin Durant": {
+    text: "\"Apologize to the fans and my teammates for shooting this bad.\" Kevin Durant on shooting 9-of-29 from the field in the Rockets' home loss last night to the Knicks 🗣 (via @BinkleyHoops)",
+    ko: "\"이렇게 못 던진 것에 대해 팬들과 동료들에게 미안하다.\" 어젯밤 홈에서 닉스에 진 경기에서 야투 9-29에 그친 케빈 듀랜트의 말. (via @BinkleyHoops)",
+    author: "ClutchPoints",
+    handle: "ClutchPoints",
+    url: "https://x.com/ClutchPoints/status/2132877118778556504",
+    at: "2026-12-15T16:35:06Z"
   }
 
 };
