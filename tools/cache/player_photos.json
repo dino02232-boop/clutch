@@ -1179,6 +1179,15 @@
    "espnId": "170604",
    "checked": "2026-11-20T23:23:00+09:00"
   },
+  "javi guerra": {
+   "name": "Javi Guerra",
+   "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Javi_Guerra_20140816.jpg?width=120",
+   "src": "wikidata",
+   "conf": "club",
+   "title": "Javi Guerra (footballer, born 1982)",
+   "espnId": "16340",
+   "checked": "2026-12-16T06:41:33+09:00"
+  },
   "javi hernandez": {
    "name": "Javi Hernandez",
    "photo": null,
@@ -2277,6 +2286,15 @@
    "espnId": "164839",
    "checked": "2026-11-20T23:25:15+09:00"
   },
+  "pedro neto": {
+   "name": "Pedro Neto",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Pedro_Neto_Croatia_v_Portugal_2_July_2026-113.jpg/120px-Pedro_Neto_Croatia_v_Portugal_2_July_2026-113.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Pedro Neto",
+   "espnId": "256115",
+   "checked": "2026-12-16T06:41:30+09:00"
+  },
   "pepelu": {
    "name": "Pepelu",
    "photo": "https://r2.thesportsdb.com/images/media/player/thumb/wma8op1631542879.jpg",
@@ -2998,5 +3016,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-15T08:06:36+09:00"
+ "updatedAt": "2026-12-16T06:42:09+09:00"
 }
