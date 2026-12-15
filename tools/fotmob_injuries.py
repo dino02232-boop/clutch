@@ -20,7 +20,9 @@ ESPN 축구 응답에는 결장 명단이 없어서(빈 배열) 일정·전적�
   · expectedReturn 은 확인된 표현만 한국어로 옮기고, 모르는 표현은 원문을 그대로 둡니다.
   · 비공식 엔드포인트라 예고 없이 막히거나 바뀔 수 있습니다. 2026-12 이후 FotMob 은 서명 헤더(x-mas)를
     요구합니다 — 서명은 fotmob_common 이 만들고, 401 이면 번들에서 비밀값을 다시 읽어
-    한 번 더 시도합니다. 그래도 실패하면 생성 자체를 막지 않고, **이미 받아 둔 명단은 지우지
+    한 번 더 시도합니다. 2026-12-15부터는 Cloudflare Turnstile '인간 확인'을 통과한 브라우저만
+    응답을 받아서(fotmob_common.Blocked), 스크립트는 한 줄로 알리고 이번 실행을 건너뜁니다.
+    그래도 실패하면 생성 자체를 막지 않고, **이미 받아 둔 명단은 지우지
     않은 채** 그 사실을 note 에 남깁니다.
 
 tools/fetch_soccer.py 가 경기를 만든 뒤 annotate() 를 호출합니다.
@@ -37,6 +39,7 @@ from difflib import SequenceMatcher
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_nba import KST  # noqa: E402  (KST·캐시 경로)
+from fotmob_common import Blocked  # noqa: E402  (인간 확인 차단)
 from fotmob_common import get_json as fotmob_get_json  # noqa: E402  (x-mas 서명 헤더·캐시)
 
 FOTMOB_DATE = "https://www.fotmob.com/api/data/matches?date=%s"
@@ -250,6 +253,9 @@ def _note(kind, stamp):
         return "%s에서 이 경기를 찾지 못해 결장 명단이 없습니다." % SOURCE_NAME
     if kind == "no-lineup":
         return "%s에 이 경기 결장 명단이 아직 없습니다." % SOURCE_NAME
+    if kind == "blocked":
+        return ("%s가 자동 요청을 인간 확인(Cloudflare Turnstile)으로 막고 있어 결장 명단을 "
+                "받지 못했습니다." % SOURCE_NAME)
     return "결장 명단을 확인하지 못했습니다(%s 응답 없음)." % SOURCE_NAME
 
 
@@ -364,7 +370,11 @@ def add_ratings(game, refresh=False):
     match_id = details.get("fotmobId")
     if not match_id:
         return 0
-    det = _details(match_id, refresh)
+    try:
+        det = _details(match_id, refresh)
+    except Blocked:
+        print("  ! FotMob가 자동 요청을 막고 있습니다(인간 확인) — 선수 평점을 받지 못했습니다")
+        return 0
     lineup = ((det.get("content") or {}).get("lineup")) or {}
     home_side, away_side = lineup.get("homeTeam"), lineup.get("awayTeam")
     if not isinstance(home_side, dict) or not isinstance(away_side, dict):
@@ -433,7 +443,8 @@ def _apply(game, home_rows, away_rows, stamp, kind):
 
 def annotate(games, refresh=False, verbose=True):
     """경기 카드 목록에 FotMob 결장 명단을 채운다. 실패해도 예외를 밖으로 던지지 않는다."""
-    stats = {"total": 0, "matched": 0, "ok": 0, "empty": 0, "no_match": 0, "failed": 0, "rated": 0}
+    stats = {"total": 0, "matched": 0, "ok": 0, "empty": 0, "no_match": 0, "failed": 0, "rated": 0,
+             "blocked": 0}
     targets = [g for g in games if g.get("sport") == "soccer" and g.get("_en")]
     stats["total"] = len(targets)
     if not targets:
@@ -446,10 +457,13 @@ def annotate(games, refresh=False, verbose=True):
         for k in (-1, 0, 1):
             dates.add((d + timedelta(days=k)).strftime("%Y%m%d"))
 
-    by_league, seen = {}, set()
+    by_league, seen, blocked = {}, set(), False
     for ymd in sorted(dates):
         try:
             items = _date_list(ymd, refresh)
+        except Blocked:  # 사람 확인이 필요해진 상태 — 남은 날짜를 더 두드리지 않는다
+            blocked = True
+            break
         except Exception as e:  # 목록을 못 받으면 그 날짜만 건너뛴다
             if verbose:
                 print("  ! FotMob %s 목록 실패: %s" % (ymd, e))
@@ -461,13 +475,22 @@ def annotate(games, refresh=False, verbose=True):
             by_league.setdefault(m["league"], []).append(m)
         time.sleep(REQUEST_GAP)
 
+    if blocked:
+        if verbose:
+            print("  ! FotMob가 자동 요청을 막고 있습니다(Cloudflare Turnstile 인간 확인) "
+                  "— 이번 실행에서는 결장 명단을 받지 못하고, 이미 넣어 둔 명단은 그대로 둡니다")
+        for g in targets:
+            _apply(g, [], [], stamp, "blocked")
+        stats["blocked"] = len(targets)
+        return stats
+
     if not by_league:
         for g in targets:
             _apply(g, [], [], stamp, "failed")
             stats["failed"] += 1
         return stats
 
-    for g in targets:
+    for idx, g in enumerate(targets):
         league = ESPN_TO_FM.get(SHORT_TO_ESPN.get(g.get("league", ""), ""))
         cands = by_league.get(league) or []
         match, _score = _pick(g, cands)
@@ -478,6 +501,14 @@ def annotate(games, refresh=False, verbose=True):
         stats["matched"] += 1
         try:
             det = _details(match["id"], refresh)
+        except Blocked:
+            if verbose:
+                print("  ! FotMob가 자동 요청을 막고 있습니다(Cloudflare Turnstile 인간 확인) "
+                      "— 남은 경기의 결장 명단은 받지 못하고, 이미 넣어 둔 명단은 그대로 둡니다")
+            for rest in targets[idx:]:
+                _apply(rest, [], [], stamp, "blocked")
+            stats["blocked"] += len(targets) - idx
+            return stats
         except Exception as e:
             if verbose:
                 print("  ! FotMob %s 상세 실패: %s" % (match["id"], e))

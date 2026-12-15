@@ -19,7 +19,8 @@
   · postReview 가 아직 없는 경기는 리뷰를 비워 두고, 다음 결과 갱신에서 다시 확인한다.
     이미 review 와 carry 가 다 채워진 경기는 건드리지 않는다(같은 요청을 반복하지 않는다).
   · 키·회원가입 없이 접근하는 비공식 엔드포인트라 예고 없이 막힐 수 있다. 실패해도 결과 갱신을
-    막지 않고 그 경기만 건너뛴다.
+    막지 않고 그 경기만 건너뛴다. 2026-12-15부터는 FotMob 이 Cloudflare Turnstile '인간 확인'을
+    통과한 브라우저만 받아 주므로(fotmob_common.Blocked), 한 줄만 알리고 이번 실행을 건너뛴다.
 
 tools/auto_update.py 가 결과 갱신(results)·일일 갱신(daily) 뒤에 호출합니다.
 """
@@ -38,6 +39,7 @@ from datetime import datetime, timedelta
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from fetch_nba import KST  # noqa: E402  (KST)
+from fotmob_common import Blocked  # noqa: E402  (인간 확인 차단)
 from fotmob_common import get_json as fotmob_get_json  # noqa: E402  (x-mas 서명 헤더·캐시)
 
 ROOT = os.path.dirname(HERE)
@@ -565,6 +567,8 @@ def build_postgame(game, refresh=False, translate=True):
         return None
     try:
         det = _details(match_id, refresh)
+    except Blocked:
+        raise
     except Exception as e:
         print("  ! FotMob %s 상세 실패: %s" % (match_id, e))
         return None
@@ -716,7 +720,12 @@ def main():
         checked += 1
         print("· %s %s" % (g["id"], "%s vs %s" % ((g.get("away") or {}).get("name"),
                                                   (g.get("home") or {}).get("name"))))
-        pg = build_postgame(g, refresh=args.refresh, translate=not args.no_translate)
+        try:
+            pg = build_postgame(g, refresh=args.refresh, translate=not args.no_translate)
+        except Blocked:
+            print("  ! FotMob가 자동 요청을 막고 있습니다(Cloudflare Turnstile 인간 확인) "
+                  "— 이번 실행에서는 경기 후 리뷰·평점을 받지 못해 남은 경기를 건너뜁니다(이미 채운 값은 그대로)")
+            break
         if not pg:
             print("  · 채울 리뷰·선수 기록이 아직 없습니다")
             time.sleep(GAP)

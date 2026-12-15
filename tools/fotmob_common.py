@@ -24,6 +24,14 @@ FotMob 웹앱이 요청마다 만드는 헤더는 이 모양입니다.
 이 헤더는 FotMob 이 공개 웹 페이지를 그릴 때 쓰는 것과 같은 요청입니다. 키·회원가입·결제는
 쓰지 않으며, 비공식 엔드포인트라 예고 없이 바뀔 수 있습니다. 캐시는 fetch_nba.get_json 과
 같은 폴더(CLUTCH_CACHE_DIR, 기본 tools/cache)에 둡니다.
+
+2026-12-15 저녁부터 서명이 맞아도 `/api/data/*` 가 403 `{"code":"TURNSTILE_SILENT"}` 를
+돌려줍니다. FotMob 이 웹앱에 Cloudflare Turnstile('Checking your browser' / 'Confirm you're
+human')을 붙였고, 브라우저가 `challenges.cloudflare.com` 의 Turnstile 위젯 → POST
+`/api/turnstile/verify` → `turnstile_verified` 쿠키(24시간)를 받아야 API 가 응답합니다.
+사람이 브라우저에서 통과해야 하는 절차라 서버 스크립트에서는 통과할 수 없고, 서명값을 다시
+받아도 결과가 같습니다. 그래서 이 경우는 재시도·비밀값 갱신 없이 `Blocked` 를 올려 보내고,
+부르는 쪽이 한 줄로 알린 뒤 그 실행의 FotMob 작업만 건너뜁니다(이미 받아 둔 값은 그대로).
 """
 
 import base64
@@ -46,10 +54,20 @@ HOME = "https://www.fotmob.com/"
 # FotMob 이 'x-mas' 말고도 같이 보는 클라이언트 표식 (pub.* 호출에 쓰는 값과 같은 규칙)
 CLIENT_SALT = "nnarbfotmob"
 
-# 2026-12-03에 확인한 값. 배포가 바뀌면 refresh_params() 가 번들에서 다시 읽는다.
-DEFAULT_FOO = "production:2e6209295465638759b4e7bdbf103653b78d919c"
-DEFAULT_BUILD = "1796219728594"
-DEFAULT_SECRET = "7904890c1fc8d1be61e1f96b5de3c1c1516c8195448754e907086f5d4b5e10f4"
+# 2026-12-16에 확인한 값. 배포가 바뀌면 refresh_params() 가 번들에서 다시 읽는다.
+DEFAULT_FOO = "production:4b669c45060bc75a83ae04d17967954dd5a49407"
+DEFAULT_BUILD = "1797343822245"
+DEFAULT_SECRET = "7afd4578183415a80969e30e512322fabb1001ffa29d49806bd302af694065c2"
+
+# 서명 문제(비밀값 재확인으로 풀 수 있음)와 인간 확인(스크립트로 풀 수 없음) 구분.
+SIGNATURE_CODES = ("bad-signature", "build-too-old", "code-expired")
+TURNSTILE_CODES = ("TURNSTILE_SILENT", "TURNSTILE_REQUIRED", "TURNSTILE_CHALLENGE")
+GATE_MESSAGE = ("FotMob가 자동 요청을 막고 있습니다(Cloudflare Turnstile 인간 확인, 2026-12-15부터) "
+                "— 브라우저에서 사람이 통과해야 /api/data 응답이 오므로 스크립트로는 받을 수 없습니다")
+
+
+class Blocked(Exception):
+    """FotMob 이 자동 요청을 인간 확인(Turnstile)으로 막았을 때. 재시도·서명 갱신해도 같다."""
 
 _PARAMS = {"foo": DEFAULT_FOO, "buildTime": DEFAULT_BUILD, "secret": DEFAULT_SECRET,
            "fetchedAt": None}
@@ -163,14 +181,35 @@ def _request(url, timeout=30, refreshed=False):
         "x-mas": token(url),
         "fotmob-client": client_header(),
     })
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        code = _reject_code(e)
+        e.fotmob_code = code
+        if code in TURNSTILE_CODES:
+            raise Blocked(GATE_MESSAGE) from None
+        raise
+
+
+def _reject_code(err):
+    """HTTPError 본문의 FotMob 코드(TURNSTILE_SILENT 등). 본문이 JSON 이 아니면 None."""
+    try:
+        body = err.read().decode("utf-8", "ignore")
+    except Exception:
+        return None
+    try:
+        got = json.loads(body)
+    except ValueError:
+        return None
+    return got.get("code") if isinstance(got, dict) else None
 
 
 def get_json(url, cache_key, refresh=False, verbose=False):
     """FotMob JSON 한 건. 캐시가 있으면 쓰고, 401 이면 서명값을 갱신해 한 번 더 시도한다.
 
     성공한 응답만 캐시에 남긴다(401 본문을 캐시에 넣어 두면 다음 실행도 계속 비어 버린다).
+    Turnstile 인간 확인(Blocked)은 서명 갱신·재시도로 풀리지 않으므로 그대로 올린다.
     """
     path = _cache_path(cache_key)
     if not refresh and os.path.exists(path):
@@ -184,9 +223,13 @@ def get_json(url, cache_key, refresh=False, verbose=False):
     for attempt in range(max(1, RETRIES)):
         try:
             data = _request(url)
+        except Blocked:
+            raise
         except urllib.error.HTTPError as e:
             last = e
-            if e.code in (401, 403) and attempt == 0 and refresh_params(verbose):
+            # 서명이 틀렸을 때만 비밀값을 다시 받아 한 번 더 시도한다(403 은 인간 확인인 때가 많다).
+            if attempt == 0 and (e.code == 401 or getattr(e, "fotmob_code", None) in SIGNATURE_CODES) \
+                    and refresh_params(verbose):
                 continue  # 새 서명값으로 바로 한 번 더
             if attempt + 1 >= RETRIES:
                 raise
@@ -209,5 +252,9 @@ def get_json(url, cache_key, refresh=False, verbose=False):
 
 if __name__ == "__main__":  # 간단 확인: python3 tools/fotmob_common.py
     u = "https://www.fotmob.com/api/data/matches?date=%s" % datetime.now().strftime("%Y%m%d")
-    d = get_json(u, "fotmob-selftest", refresh=True, verbose=True)
+    try:
+        d = get_json(u, "fotmob-selftest", refresh=True, verbose=True)
+    except Blocked as e:
+        print("차단됨 · %s" % e)
+        sys.exit(2)
     print("OK · leagues=%d" % len(d.get("leagues") or []))

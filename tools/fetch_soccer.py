@@ -1332,7 +1332,9 @@ def main():
     if not args.no_injuries:
         stats = annotate_injuries([g for gs in by_day.values() for g in gs], refresh=args.refresh)
         print("· 부상·결장 명단(FotMob): %d경기 중 %d경기 짝짓기, %d경기 명단 있음, %d경기 비어 있음, %d경기 못 찾음, 끝난 경기 선수 평점 %d개" % (
-            stats["total"], stats["matched"], stats["ok"], stats["empty"], stats["no_match"], stats["rated"]))
+            stats["total"], stats["matched"], stats["ok"], stats["empty"], stats["no_match"], stats["rated"])
+            + (" — FotMob 인간 확인(Cloudflare Turnstile)으로 이번에 받지 못했습니다"
+               if stats.get("blocked") else ""))
     for gs in by_day.values():
         for g in gs:
             g.pop("_en", None)

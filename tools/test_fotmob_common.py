@@ -163,6 +163,41 @@ class GetJsonTest(unittest.TestCase):
                 fc.get_json("https://www.fotmob.com/api/data/matches?date=20261203", "k3")
         self.assertFalse(os.path.exists(self._cache_file("k3")))
 
+    def test_turnstile_403_becomes_blocked_without_retry(self):
+        """2026-12-15부터 FotMob 은 서명이 맞아도 403 {"code":"TURNSTILE_SILENT"} 를 준다.
+        인간 확인이라 재시도·서명 갱신으로 풀리지 않으므로 한 번에 Blocked 로 올린다."""
+        import io
+        body = io.BytesIO(b'{"code":"TURNSTILE_SILENT"}')
+        err = urllib.error.HTTPError("u", 403, "Forbidden", {}, body)
+        with mock.patch.object(fc.urllib.request, "urlopen", side_effect=err), \
+                mock.patch.object(fc, "refresh_params") as rp, \
+                mock.patch.object(fc, "RETRIES", 3):
+            with self.assertRaises(fc.Blocked):
+                fc.get_json("https://www.fotmob.com/api/data/matches?date=20261221", "k4")
+        rp.assert_not_called()
+        self.assertFalse(os.path.exists(self._cache_file("k4")))
+
+    def test_bad_signature_403_still_refreshes(self):
+        import io
+        first = {"n": 0}
+
+        def opener(*_a, **_k):
+            if first["n"] == 0:
+                first["n"] += 1
+                raise urllib.error.HTTPError("u", 403, "Forbidden", {},
+                                             io.BytesIO(b'{"code":"bad-signature"}'))
+            resp = mock.MagicMock()
+            resp.__enter__ = lambda s: s
+            resp.__exit__ = lambda *a: None
+            resp.read = lambda: b'{"leagues":[]}'
+            return resp
+
+        with mock.patch.object(fc.urllib.request, "urlopen", side_effect=opener), \
+                mock.patch.object(fc, "refresh_params", return_value=True) as rp:
+            got = fc.get_json("https://www.fotmob.com/api/data/matches?date=20261221", "k5")
+        self.assertEqual(got, {"leagues": []})
+        rp.assert_called_once()
+
 
 def game_with_injuries():
     return {
@@ -226,6 +261,15 @@ class ApplyTest(unittest.TestCase):
         self.assertEqual(home["injuries"], [])
         self.assertNotIn("injurySummary", home)
         self.assertIn("올라온 선수가 없습니다", home["injuryNote"])
+
+
+    def test_blocked_keeps_previous_injuries_and_notes_reason(self):
+        g = game_with_injuries()
+        fi._apply(g, [], [], "2026-12-16 06:42", "blocked")
+        home, away = g["details"]["teams"]
+        self.assertEqual(home["injurySummary"], "결장 1명")
+        self.assertEqual(home["injuries"][0]["player"], "Kim")
+        self.assertIn("인간 확인", away["injuryNote"])
 
 
 if __name__ == "__main__":
