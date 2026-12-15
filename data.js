@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-15T09:37:58+09:00",
+  updatedAt: "2026-12-15T11:32:14+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30193,7 +30193,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 3패·1위·승점 23, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 09:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 11:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30499,7 +30499,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 09:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 11:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -33597,7 +33597,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Kia Center",
           "odds": {
             "provider": "DraftKings",
@@ -33662,6 +33662,83 @@ window.CLUTCH_DATA = {
               "text": "**올랜도 매직**(홈) 12승 11패(홈 1승 7패, 최근 5경기 4승 1패), **필라델피아 세븐티식서스**(원정) 18승 8패(원정 8승 3패, 최근 5경기 2승 3패, 3연패). 직전 경기(12.13) **필라델피아 세븐티식서스**는 올랜도 매직에 100-118로 졌고, Tyrese Maxey 29점·1리바운드·2어시스트, LeBron James 16점·4리바운드·5어시스트를 기록했습니다. 직전 경기(12.13) **올랜도 매직**은 필라델피아 세븐티식서스에 118-100로 이겼고, Jalen Suggs 22점·5리바운드·4어시스트, Desmond Bane 20점·4리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 101,
+            "homeScore": 133,
+            "lines": {
+              "away": [
+                "29",
+                "23",
+                "23",
+                "26"
+              ],
+              "home": [
+                "34",
+                "34",
+                "33",
+                "32"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Joel Embiid",
+                "team": "PHI",
+                "min": "29",
+                "pts": 26,
+                "reb": "9",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
+              },
+              {
+                "name": "Jalen Suggs",
+                "team": "ORL",
+                "min": "31",
+                "pts": 26,
+                "reb": "10",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432165.png"
+              },
+              {
+                "name": "Anthony Black",
+                "team": "ORL",
+                "min": "31",
+                "pts": 26,
+                "reb": "3",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712849.png"
+              },
+              {
+                "name": "Desmond Bane",
+                "team": "ORL",
+                "min": "28",
+                "pts": 18,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
+              },
+              {
+                "name": "Tristan da Silva",
+                "team": "ORL",
+                "min": "33",
+                "pts": 17,
+                "reb": "5",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702382.png"
+              },
+              {
+                "name": "Goga Bitadze",
+                "team": "ORL",
+                "min": "28",
+                "pts": 16,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4348700.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
