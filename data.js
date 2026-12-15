@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-15T11:32:14+09:00",
+  updatedAt: "2026-12-15T13:25:50+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -30193,7 +30193,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 3패·1위·승점 23, 우리카드(원정) 5승 5패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 11:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 13:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -30499,7 +30499,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 5패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 11:32 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-15 13:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -32995,7 +32995,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Spectrum Center",
           "odds": {
             "provider": "DraftKings",
@@ -33060,6 +33060,83 @@ window.CLUTCH_DATA = {
               "text": "**샬럿 호네츠**(홈) 6승 17패(홈 4승 8패, 최근 5경기 2승 3패), **토론토 랩터스**(원정) 10승 14패(원정 5승 7패, 최근 5경기 2승 3패). 직전 경기(12.13) **토론토 랩터스**는 오클라호마시티 썬더에 110-116로 졌고, Scottie Barnes 24점·14리바운드·6어시스트, Ja'Kobe Walter 21점·6리바운드·1어시스트를 기록했습니다. 직전 경기(12.13) **샬럿 호네츠**는 워싱턴 위저즈에 96-90로 이겼고, Brandon Miller 25점·9리바운드·1어시스트, Coby White 16점·2리바운드·8어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 99,
+            "homeScore": 110,
+            "lines": {
+              "away": [
+                "28",
+                "21",
+                "29",
+                "21"
+              ],
+              "home": [
+                "23",
+                "30",
+                "29",
+                "28"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Scottie Barnes",
+                "team": "TOR",
+                "min": "36",
+                "pts": 29,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png"
+              },
+              {
+                "name": "Brandon Miller",
+                "team": "CHA",
+                "min": "33",
+                "pts": 23,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
+              },
+              {
+                "name": "Coby White",
+                "team": "CHA",
+                "min": "30",
+                "pts": 21,
+                "reb": "2",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395651.png"
+              },
+              {
+                "name": "Immanuel Quickley",
+                "team": "TOR",
+                "min": "32",
+                "pts": 17,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+              },
+              {
+                "name": "Grayson Allen",
+                "team": "CHA",
+                "min": "29",
+                "pts": 16,
+                "reb": "0",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3135045.png"
+              },
+              {
+                "name": "Jamison Battle",
+                "team": "TOR",
+                "min": "30",
+                "pts": 15,
+                "reb": "11",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431893.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -33282,7 +33359,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Little Caesars Arena",
           "odds": {
             "provider": "DraftKings",
@@ -33347,6 +33424,83 @@ window.CLUTCH_DATA = {
               "text": "**디트로이트 피스턴스**(홈) 15승 9패(홈 6승 5패, 최근 5경기 3승 2패), **브루클린 네츠**(원정) 8승 16패(원정 6승 8패, 최근 5경기 3승 2패). 직전 경기(12.13) **브루클린 네츠**는 보스턴 셀틱스에 105-115로 졌고, Julius Randle 26점·8리바운드·4어시스트, Mikel Brown Jr. 18점·5리바운드·4어시스트를 기록했습니다. 직전 경기(12.13) **디트로이트 피스턴스**는 인디애나 페이서스에 108-122로 졌고, Daniss Jenkins 23점·2리바운드·4어시스트, John Collins 19점·9리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 108,
+            "homeScore": 106,
+            "lines": {
+              "away": [
+                "22",
+                "30",
+                "25",
+                "31"
+              ],
+              "home": [
+                "28",
+                "24",
+                "29",
+                "25"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Julius Randle",
+                "team": "BKN",
+                "min": "35",
+                "pts": 25,
+                "reb": "11",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
+              },
+              {
+                "name": "Mikel Brown Jr.",
+                "team": "BKN",
+                "min": "31",
+                "pts": 22,
+                "reb": "2",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101761.png"
+              },
+              {
+                "name": "Noah Clowney",
+                "team": "BKN",
+                "min": "38",
+                "pts": 21,
+                "reb": "4",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712896.png"
+              },
+              {
+                "name": "Daniss Jenkins",
+                "team": "DET",
+                "min": "35",
+                "pts": 21,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
+              },
+              {
+                "name": "Egor Demin",
+                "team": "BKN",
+                "min": "27",
+                "pts": 19,
+                "reb": "4",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175643.png"
+              },
+              {
+                "name": "Isaiah Joe",
+                "team": "DET",
+                "min": "35",
+                "pts": 15,
+                "reb": "4",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -33998,7 +34152,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T09:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "TD Garden",
           "odds": {
             "provider": "DraftKings",
@@ -34063,6 +34217,83 @@ window.CLUTCH_DATA = {
               "text": "**보스턴 셀틱스**(홈) 17승 8패(홈 7승 2패, 최근 5경기 5승 0패, 5연승), **워싱턴 위저즈**(원정) 9승 16패(원정 5승 8패, 최근 5경기 2승 3패). 직전 경기(12.13) **워싱턴 위저즈**는 워싱턴 위저즈에 96-90로 이겼고, Brandon Miller 25점·9리바운드·1어시스트, Coby White 16점·2리바운드·8어시스트를 기록했습니다. 직전 경기(12.13) **보스턴 셀틱스**는 브루클린 네츠에 115-105로 이겼고, Jayson Tatum 36점·6리바운드·11어시스트, Derrick White 22점·0리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 103,
+            "homeScore": 134,
+            "lines": {
+              "away": [
+                "22",
+                "25",
+                "29",
+                "27"
+              ],
+              "home": [
+                "40",
+                "31",
+                "33",
+                "30"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Anthony Davis",
+                "team": "WSH",
+                "min": "33",
+                "pts": 25,
+                "reb": "13",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+              },
+              {
+                "name": "Baylor Scheierman",
+                "team": "BOS",
+                "min": "26",
+                "pts": 25,
+                "reb": "14",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593841.png"
+              },
+              {
+                "name": "Derrick White",
+                "team": "BOS",
+                "min": "31",
+                "pts": 23,
+                "reb": "4",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png"
+              },
+              {
+                "name": "Luka Garza",
+                "team": "BOS",
+                "min": "21",
+                "pts": 20,
+                "reb": "1",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277951.png"
+              },
+              {
+                "name": "Alex Sarr",
+                "team": "WSH",
+                "min": "31",
+                "pts": 17,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
+              },
+              {
+                "name": "Trae Young",
+                "team": "WSH",
+                "min": "31",
+                "pts": 17,
+                "reb": "3",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -34305,7 +34536,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "United Center",
           "odds": {
             "provider": "DraftKings",
@@ -34370,6 +34601,83 @@ window.CLUTCH_DATA = {
               "text": "**시카고 불스**(홈) 10승 14패(홈 5승 8패, 최근 5경기 3승 2패, 2연승), **마이애미 히트**(원정) 16승 8패(원정 6승 5패, 최근 5경기 4승 1패, 2연승). 직전 경기(12.13) **마이애미 히트**는 뉴욕 닉스에 104-98로 이겼고, Giannis Antetokounmpo 23점·17리바운드·7어시스트, Ryan Conwell 17점·4리바운드·0어시스트를 기록했습니다. 직전 경기(12.13) **시카고 불스**는 휴스턴 로키츠에 115-107로 이겼고, Jordan Hawkins 19점·1리바운드·0어시스트, Isaac Okoro 18점·7리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 125,
+            "homeScore": 120,
+            "lines": {
+              "away": [
+                "27",
+                "47",
+                "28",
+                "23"
+              ],
+              "home": [
+                "33",
+                "24",
+                "34",
+                "29"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Norman Powell",
+                "team": "CHI",
+                "min": "34",
+                "pts": 34,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png"
+              },
+              {
+                "name": "Bam Adebayo",
+                "team": "MIA",
+                "min": "35",
+                "pts": 30,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+              },
+              {
+                "name": "Giannis Antetokounmpo",
+                "team": "MIA",
+                "min": "33",
+                "pts": 28,
+                "reb": "13",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+              },
+              {
+                "name": "Nikola Jovic",
+                "team": "MIA",
+                "min": "16",
+                "pts": 15,
+                "reb": "2",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997528.png"
+              },
+              {
+                "name": "Klay Thompson",
+                "team": "MIA",
+                "min": "28",
+                "pts": 14,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png"
+              },
+              {
+                "name": "Josh Giddey",
+                "team": "CHI",
+                "min": "30",
+                "pts": 14,
+                "reb": "8",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -34576,7 +34884,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "American Airlines Center",
           "odds": {
             "provider": "DraftKings",
@@ -34641,6 +34949,83 @@ window.CLUTCH_DATA = {
               "text": "**댈러스 매버릭스**(홈) 13승 10패(홈 8승 5패, 최근 5경기 2승 3패), **밀워키 벅스**(원정) 5승 21패(원정 1승 11패, 최근 5경기 2승 3패, 3연패). 직전 경기(12.12) **밀워키 벅스**는 멤피스 그리즐리스에 103-136로 졌고, Jaime Jaquez Jr. 22점·0리바운드·3어시스트, Tyler Herro 17점·1리바운드·4어시스트를 기록했습니다. 직전 경기(12.11) **댈러스 매버릭스**는 포틀랜드 트레일블레이저스에 129-95로 이겼고, Cooper Flagg 25점·8리바운드·10어시스트, Daniel Gafford 22점·9리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 104,
+            "homeScore": 119,
+            "lines": {
+              "away": [
+                "26",
+                "26",
+                "24",
+                "28"
+              ],
+              "home": [
+                "20",
+                "28",
+                "40",
+                "31"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Cooper Flagg",
+                "team": "DAL",
+                "min": "38",
+                "pts": 35,
+                "reb": "7",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+              },
+              {
+                "name": "Ryan Rollins",
+                "team": "MIL",
+                "min": "32",
+                "pts": 24,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4591725.png"
+              },
+              {
+                "name": "Brayden Burries",
+                "team": "MIL",
+                "min": "25",
+                "pts": 21,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5082206.png"
+              },
+              {
+                "name": "Nate Ament",
+                "team": "MIL",
+                "min": "32",
+                "pts": 19,
+                "reb": "4",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5164559.png"
+              },
+              {
+                "name": "Zaccharie Risacher",
+                "team": "DAL",
+                "min": "28",
+                "pts": 18,
+                "reb": "2",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5211175.png"
+              },
+              {
+                "name": "Daniel Gafford",
+                "team": "DAL",
+                "min": "29",
+                "pts": 16,
+                "reb": "11",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -34892,7 +35277,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "FedExForum",
           "odds": {
             "provider": "DraftKings",
@@ -34957,6 +35342,83 @@ window.CLUTCH_DATA = {
               "text": "**멤피스 그리즐리스**(홈) 17승 9패(홈 6승 6패, 최근 5경기 2승 3패), **골든스테이트 워리어스**(원정) 14승 10패(원정 4승 8패, 최근 5경기 4승 1패, 3연승). 직전 경기(12.13) **골든스테이트 워리어스**는 클리블랜드 캐벌리어스에 116-106로 이겼고, Yaxel Lendeborg 27점·7리바운드·9어시스트, Stephen Curry 24점·4리바운드·2어시스트를 기록했습니다. 직전 경기(12.12) **멤피스 그리즐리스**는 밀워키 벅스에 136-103로 이겼고, Cedric Coward 25점·11리바운드·7어시스트, Cam Spencer 25점·3리바운드·8어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 129,
+            "homeScore": 135,
+            "lines": {
+              "away": [
+                "34",
+                "29",
+                "35",
+                "31"
+              ],
+              "home": [
+                "43",
+                "24",
+                "34",
+                "34"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Cedric Coward",
+                "team": "MEM",
+                "min": "36",
+                "pts": 44,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
+              },
+              {
+                "name": "Stephen Curry",
+                "team": "GS",
+                "min": "33",
+                "pts": 40,
+                "reb": "4",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
+              },
+              {
+                "name": "Brandon Williams",
+                "team": "GS",
+                "min": "15",
+                "pts": 22,
+                "reb": "1",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397040.png"
+              },
+              {
+                "name": "De'Anthony Melton",
+                "team": "GS",
+                "min": "25",
+                "pts": 19,
+                "reb": "2",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066436.png"
+              },
+              {
+                "name": "Jerami Grant",
+                "team": "MEM",
+                "min": "25",
+                "pts": 18,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991070.png"
+              },
+              {
+                "name": "Isaiah Stewart",
+                "team": "MEM",
+                "min": "20",
+                "pts": 15,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -35216,7 +35678,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-15T10:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Toyota Center (Houston)",
           "odds": {
             "provider": "DraftKings",
@@ -35281,6 +35743,83 @@ window.CLUTCH_DATA = {
               "text": "**휴스턴 로키츠**(홈) 19승 6패(홈 13승 1패, 최근 5경기 4승 1패), **뉴욕 닉스**(원정) 13승 12패(원정 6승 6패, 최근 5경기 1승 4패). 직전 경기(12.13) **뉴욕 닉스**는 마이애미 히트에 98-104로 졌고, Jalen Brunson 24점·3리바운드·6어시스트, OG Anunoby 21점·8리바운드·1어시스트를 기록했습니다. 직전 경기(12.13) **휴스턴 로키츠**는 시카고 불스에 107-115로 졌고, Amen Thompson 31점·7리바운드·1어시스트, Kevin Durant 26점·3리바운드·6어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 113,
+            "homeScore": 107,
+            "lines": {
+              "away": [
+                "31",
+                "24",
+                "37",
+                "21"
+              ],
+              "home": [
+                "24",
+                "32",
+                "23",
+                "28"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Mikal Bridges",
+                "team": "NY",
+                "min": "41",
+                "pts": 30,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png"
+              },
+              {
+                "name": "Kevin Durant",
+                "team": "HOU",
+                "min": "37",
+                "pts": 27,
+                "reb": "9",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png"
+              },
+              {
+                "name": "Amen Thompson",
+                "team": "HOU",
+                "min": "42",
+                "pts": 26,
+                "reb": "17",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684740.png"
+              },
+              {
+                "name": "Landry Shamet",
+                "team": "NY",
+                "min": "34",
+                "pts": 19,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3914044.png"
+              },
+              {
+                "name": "OG Anunoby",
+                "team": "NY",
+                "min": "31",
+                "pts": 17,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png"
+              },
+              {
+                "name": "Karl-Anthony Towns",
+                "team": "NY",
+                "min": "28",
+                "pts": 17,
+                "reb": "13",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
