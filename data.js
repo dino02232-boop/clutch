@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-16T12:31:01+09:00",
+  updatedAt: "2026-12-16T13:35:15+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23427,7 +23427,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 4패·1위·승점 23, 우리카드(원정) 6승 5패·5위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 12:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23784,7 +23784,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 8승 4패·1위·승점 25, 현대건설(원정) 5승 6패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 12:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -30782,7 +30782,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 3승 8패·6위·승점 12, KB손해보험(원정) 2승 9패·7위·승점 6."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 12:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -31084,7 +31084,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, 흥국생명(원정) 5승 6패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 12:30 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-16 END */,
@@ -31097,7 +31097,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-16T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Rocket Arena",
           "odds": {
             "provider": "DraftKings",
@@ -31162,6 +31162,83 @@ window.CLUTCH_DATA = {
               "text": "**클리블랜드 캐벌리어스**(홈) 10승 15패(홈 7승 7패, 최근 5경기 1승 4패, 3연패), **샌안토니오 스퍼스**(원정) 21승 5패(원정 10승 2패, 최근 5경기 4승 1패). 직전 경기(12.14) **샌안토니오 스퍼스**는 샌안토니오 스퍼스에 106-111로 졌고, Darius Garland 28점·4리바운드·7어시스트, Brandon Ingram 22점·6리바운드·6어시스트를 기록했습니다. 직전 경기(12.13) **클리블랜드 캐벌리어스**는 골든스테이트 워리어스에 106-116로 졌고, Donovan Mitchell 38점·4리바운드·4어시스트, Evan Mobley 25점·10리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 117,
+            "homeScore": 113,
+            "lines": {
+              "away": [
+                "34",
+                "31",
+                "24",
+                "28"
+              ],
+              "home": [
+                "34",
+                "25",
+                "28",
+                "26"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Victor Wembanyama",
+                "team": "SA",
+                "min": "31",
+                "pts": 39,
+                "reb": "12",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+              },
+              {
+                "name": "James Harden",
+                "team": "CLE",
+                "min": "36",
+                "pts": 24,
+                "reb": "5",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+              },
+              {
+                "name": "Stephon Castle",
+                "team": "SA",
+                "min": "36",
+                "pts": 23,
+                "reb": "6",
+                "ast": "14",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
+              },
+              {
+                "name": "Donovan Mitchell",
+                "team": "CLE",
+                "min": "36",
+                "pts": 23,
+                "reb": "6",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
+              },
+              {
+                "name": "Devin Vassell",
+                "team": "SA",
+                "min": "36",
+                "pts": 16,
+                "reb": "2",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png"
+              },
+              {
+                "name": "Jarrett Allen",
+                "team": "CLE",
+                "min": "32",
+                "pts": 15,
+                "reb": "12",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
