@@ -625,6 +625,42 @@ window.CLUTCH_REACTIONS = {
     handle: "ClutchPoints",
     url: "https://x.com/ClutchPoints/status/2132877118778556504",
     at: "2026-12-15T16:35:06Z"
+  },
+
+  /* 2026-12-16 샌안토니오 117 : 113 클리블랜드 — 웸반야마 39점 12리바운드, 4쿼터 19점으로 5연승 */
+  "nba-sas-cle-20261216|Victor Wembanyama": {
+    text: "Down four with 3:28 left, the Spurs closed on a 10–2 run to beat Cleveland 117–113. Victor Wembanyama scored 19 of his 39 points in the fourth for San Antonio’s fifth straight win.",
+    ko: "종료 3분 28초 전 4점 뒤진 스퍼스가 10-2 런으로 클리블랜드를 117-113으로 꺾었다. 빅터 웸반야마는 4쿼터에 39점 중 19점을 넣으며 샌안토니오의 5연승을 이끌었다.",
+    author: "boxingandbball",
+    handle: "boxingandbball",
+    url: "https://x.com/boxingandbball/status/2133291072302506034",
+    at: "2026-12-16T20:00:00Z"
+  },
+  "nba-sas-cle-20261216|Evan Mobley": {
+    text: "Battu par les Spurs, Cleveland (10-16) a concédé sa 9e défaite en 11 matchs. Evan Mobley, qui disputait son troisième match depuis son retour d'une entorse du gros orteil, n'a pas eu l'impact escompté avec 12 PTS (3/4 aux tirs), 8 REB et 4 AST en 35 minutes.",
+    ko: "스퍼스에 패한 클리블랜드(10승 16패)는 최근 11경기에서 9번째 패배를 당했다. 엉뚱발가락 염좌에서 돌아온 뒤 세 번째 경기에 나선 에반 모블리는 35분 동안 12점(야투 3/4) 8리바운드 4어시스트에 그치며 기대만큼의 영향력을 발휘하지 못했다.",
+    author: "Basket_Infos",
+    handle: "Basket_Infos",
+    url: "https://x.com/Basket_Infos/status/2133245782950092835",
+    at: "2026-12-16T17:00:03Z"
+  },
+
+  /* 2026-12-16 덴버 120 : 111 포틀랜드 — 요키치 30점 뒤 모랜트와 함께 퇴장 */
+  "nba-den-por-20261216|Nikola Jokic": {
+    text: "Nikola Jokić and Ja Morant were both ejected with 2:45 left in Portland. Jokić had already scored 30, and Denver held on for a 120–111 win.",
+    ko: "니콜라 요키치와 자 모랜트는 포틀랜드에서 경기 종료 2분 45초를 남기고 나란히 퇴장당했다. 요키치는 이미 30점을 넣은 상태였고, 덴버는 120-111 승리를 지켜냈다.",
+    author: "boxingandbball",
+    handle: "boxingandbball",
+    url: "https://x.com/boxingandbball/status/2133275976222322962",
+    at: "2026-12-16T19:00:01Z"
+  },
+  "nba-den-por-20261216|Sidy Cissoko": {
+    text: "What’s Going on with Sidy Cissoko?",
+    ko: "시디 시소코에게 무슨 일이 있는 걸까?",
+    author: "blazersedge",
+    handle: "blazersedge",
+    url: "https://x.com/blazersedge/status/2133267919388004802",
+    at: "2026-12-16T18:28:00Z"
   }
 
 };
