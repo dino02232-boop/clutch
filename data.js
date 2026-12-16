@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-16T15:37:30+09:00",
+  updatedAt: "2026-12-16T16:47:42+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -23427,7 +23427,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 4패·1위·승점 23, 우리카드(원정) 6승 5패·5위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 15:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 16:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23784,7 +23784,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 8승 4패·1위·승점 25, 현대건설(원정) 5승 6패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 15:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 16:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-15 END */,
@@ -30782,7 +30782,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 3승 8패·6위·승점 12, KB손해보험(원정) 2승 9패·7위·승점 6."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 15:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 16:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -31084,7 +31084,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 4승 7패·6위·승점 11, 흥국생명(원정) 5승 6패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 15:37 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-16 16:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-16 END */,
@@ -31481,7 +31481,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-16T13:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Moda Center",
           "odds": {
             "provider": "DraftKings",
@@ -31546,6 +31546,83 @@ window.CLUTCH_DATA = {
               "text": "**포틀랜드 트레일블레이저스**(홈) 15승 10패(홈 7승 5패, 최근 5경기 1승 4패, 3연패), **덴버 너기츠**(원정) 13승 10패(원정 7승 6패, 최근 5경기 2승 3패). 직전 경기(12.13) **덴버 너기츠**는 유타 재즈에 137-123로 이겼고, Jamal Murray 31점·5리바운드·4어시스트, Nikola Jokic 19점·5리바운드·10어시스트를 기록했습니다. 직전 경기(12.13) **포틀랜드 트레일블레이저스**는 애틀랜타 호크스에 114-121로 졌고, Deni Avdija 25점·8리바운드·11어시스트, Toumani Camara 20점·4리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 120,
+            "homeScore": 111,
+            "lines": {
+              "away": [
+                "24",
+                "32",
+                "34",
+                "30"
+              ],
+              "home": [
+                "26",
+                "19",
+                "28",
+                "38"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Nikola Jokic",
+                "team": "DEN",
+                "min": "34",
+                "pts": 30,
+                "reb": "5",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+              },
+              {
+                "name": "Deni Avdija",
+                "team": "POR",
+                "min": "37",
+                "pts": 25,
+                "reb": "3",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+              },
+              {
+                "name": "Ja Morant",
+                "team": "POR",
+                "min": "34",
+                "pts": 21,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
+              },
+              {
+                "name": "Jamal Murray",
+                "team": "DEN",
+                "min": "33",
+                "pts": 20,
+                "reb": "2",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
+              },
+              {
+                "name": "DeMar DeRozan",
+                "team": "DEN",
+                "min": "22",
+                "pts": 17,
+                "reb": "4",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3978.png"
+              },
+              {
+                "name": "Toumani Camara",
+                "team": "POR",
+                "min": "35",
+                "pts": 13,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-16T13:35:15+09:00
+   생성 시각(기준): 2026-12-16T16:47:41+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-16T13:35:15+09:00",
+  "updated": "2026-12-16T16:47:41+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5860,21 +5860,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
-              "team": "포틀랜드 트레일블레이저스",
-              "abbr": "POR",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-              "played": 25,
-              "win": 15,
-              "draw": null,
-              "loss": 10,
-              "points": null,
-              "diff": 85,
-              "pct": ".600",
-              "gb": "6",
-              "zone": null
-            },
-            {
-              "rank": 7,
               "team": "댈러스 매버릭스",
               "abbr": "DAL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
@@ -5889,18 +5874,33 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 8,
+              "rank": 7,
               "team": "덴버 너기츠",
               "abbr": "DEN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-              "played": 23,
-              "win": 13,
+              "played": 24,
+              "win": 14,
               "draw": null,
               "loss": 10,
               "points": null,
-              "diff": -19,
-              "pct": ".565",
-              "gb": "7",
+              "diff": -10,
+              "pct": ".583",
+              "gb": "6.5",
+              "zone": null
+            },
+            {
+              "rank": 8,
+              "team": "포틀랜드 트레일블레이저스",
+              "abbr": "POR",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+              "played": 26,
+              "win": 15,
+              "draw": null,
+              "loss": 11,
+              "points": null,
+              "diff": 76,
+              "pct": ".577",
+              "gb": "6.5",
               "zone": null
             },
             {
