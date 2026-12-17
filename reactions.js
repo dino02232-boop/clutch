@@ -661,6 +661,62 @@ window.CLUTCH_REACTIONS = {
     handle: "blazersedge",
     url: "https://x.com/blazersedge/status/2133267919388004802",
     at: "2026-12-16T18:28:00Z"
+  },
+
+  /* 2026-12-17 레이커스 121 : 118 미네소타 — 돈치치 1쿼터 31점(구단 기록) 포함 42점, 리브스 35점 */
+  "nba-lal-min-20261217|Luka Doncic": {
+    text: "Luka Doncic scored 31 in the first quarter and finished with 42 as the Lakers held off the 🐺 Timberwolves 121-118 in Minnesota. Austin Reaves added 35 points and 10 rebounds.",
+    ko: "루카 돈치치가 1쿼터에 31점을 넣고 42점으로 마무리하며 레이커스가 미네소타에서 팀버울브스를 121-118로 따돌렸다. 오스틴 리브스는 35점 10리바운드를 보탰다.",
+    author: "easydimesnba",
+    handle: "easydimesnba",
+    url: "https://x.com/easydimesnba/status/2133632383740203471",
+    at: "2026-12-17T18:36:15Z"
+  },
+  "nba-lal-min-20261217|Jonathan Kuminga": {
+    text: "Jonathan Kuminga had the worst +- of all the Minnesota Timberwolves vs the Lakers with -21. In a 3 point loss, you can blame him.",
+    ko: "조너선 쿠밍가가 레이커스전에서 -21로 미네소타 팀버울브스 선수 중 가장 나쁜 ±를 기록했다. 3점 차 패배라 그를 탓할 수 있다.",
+    author: "TruthS3rumOG",
+    handle: "TruthS3rumOG",
+    url: "https://x.com/TruthS3rumOG/status/2133596979142033702",
+    at: "2026-12-17T16:15:34Z"
+  },
+
+  /* 2026-12-17 샌안토니오 106 : 93 토론토 — 웸반야마 26점 16리바운드 8블록, 6연승 */
+  "nba-sas-tor-20261217|Victor Wembanyama": {
+    text: "Victor Wembanyama (26 points, 16 rebonds et 8 contres) et les Spurs s'imposent face aux Toronto Raptors (106-93) et restent leader de la Conférence Ouest de NBA (23V-5D).",
+    ko: "빅터 웸반야마(26점·16리바운드·8블록)와 샌안토니오 스퍼스가 토론토 랩터스를 106-93으로 꺾고 NBA 서부 콘퍼런스 1위(23승 5패)를 지켰다.",
+    author: "supplensois",
+    handle: "supplensois",
+    url: "https://x.com/supplensois/status/2133667812182741232",
+    at: "2026-12-17T20:57:02Z"
+  },
+
+  /* 2026-12-17 워싱턴 114 : 119 보스턴 — 테이텀 36점·결승 3점, 보스턴 7연승 */
+  "nba-was-bos-20261217|Jayson Tatum": {
+    text: "LOS ANGELES — Jayson Tatum scored 36 points as the Boston Celtics rolled to a seventh consecutive victory with a 119-114 defeat of the Washington Wizards on Wednesday (Thursday in Manila).",
+    ko: "제이슨 테이텀이 36점을 넣으며 보스턴 셀틱스가 워싱턴 위저즈를 119-114로 꺾고 7연승을 달렸다.",
+    author: "TheManilaTimes",
+    handle: "TheManilaTimes",
+    url: "https://x.com/TheManilaTimes/status/2133677034152787977",
+    at: "2026-12-17T21:33:41Z"
+  },
+  "nba-was-bos-20261217|Kyshawn George": {
+    text: "Les Washington Wizards de Kyshawn George n'ont pas été récompensés de leur solide performance face aux Celtics mercredi. Ils se sont inclinés 114-119 chez le leader de la Conférence Ouest de la NBA.",
+    ko: "키숀 조지의 워싱턴 위저즈는 수요일 셀틱스를 상대로 버틴 경기력에도 보답받지 못했다. 서부 콘퍼런스 1위의 홈에서 114-119로 졌다.",
+    author: "Blick_media",
+    handle: "Blick_media",
+    url: "https://x.com/Blick_media/status/2133464300157125074",
+    at: "2026-12-17T07:28:21Z"
+  },
+
+  /* 2026-12-17 새크라멘토 102 : 113 오클라호마시티 — SGA 27점, 썬더 3연승 */
+  "nba-sac-okc-20261217|Shai Gilgeous-Alexander": {
+    text: "Shai Gilgeous-Alexander scored 27 points and rookie Aday Mara added 21 as OKC won its third straight game at Paycom Center",
+    ko: "셰이 길저스앨릭더가 27점, 신인 에이데이 마라가 21점을 보태 오클라호마시티 썬더가 페이컴 센터에서 3연승을 달렸다.",
+    author: "SeriousBizNet",
+    handle: "SeriousBizNet",
+    url: "https://x.com/SeriousBizNet/status/2133571702533628349",
+    at: "2026-12-17T14:35:08Z"
   }
 
 };
