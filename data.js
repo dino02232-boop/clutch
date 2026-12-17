@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-17T13:14:40+09:00",
+  updatedAt: "2026-12-17T14:11:57+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -15962,7 +15962,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 4승 8패·6위·승점 15, KB손해보험(원정) 2승 10패·7위·승점 6."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 13:14 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 14:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -16312,7 +16312,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 5승 7패·6위·승점 14, 흥국생명(원정) 5승 7패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 13:14 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 14:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-16 END */,
@@ -17391,7 +17391,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 7승 4패·3위·승점 20, 대한항공(원정) 6승 5패·4위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 13:14 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 14:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -17695,7 +17695,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 9패·7위·승점 7, GS칼텍스(원정) 8승 3패·2위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 13:14 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-17 14:11 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-17 END */,
@@ -22250,7 +22250,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-17T11:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Target Center",
           "odds": {
             "provider": "DraftKings",
@@ -22315,6 +22315,83 @@ window.CLUTCH_DATA = {
               "text": "**미네소타 팀버울브스**(홈) 20승 7패(홈 10승 4패, 최근 5경기 4승 1패, 2연승), **LA 레이커스**(원정) 19승 6패(원정 10승 3패, 최근 5경기 3승 2패). 직전 경기(12.15) **LA 레이커스**는 뉴올리언스 펠리컨스에 111-103로 이겼고, Austin Reaves 31점·3리바운드·10어시스트, Quentin Grimes 19점·8리바운드·5어시스트를 기록했습니다. 직전 경기(12.15) **미네소타 팀버울브스**는 유타 재즈에 119-115로 이겼고, LaMelo Ball 29점·4리바운드·7어시스트, Jaden McDaniels 21점·13리바운드·7어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 121,
+            "homeScore": 118,
+            "lines": {
+              "away": [
+                "49",
+                "18",
+                "28",
+                "26"
+              ],
+              "home": [
+                "30",
+                "27",
+                "36",
+                "25"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Luka Doncic",
+                "team": "LAL",
+                "min": "35",
+                "pts": 42,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
+              },
+              {
+                "name": "Austin Reaves",
+                "team": "LAL",
+                "min": "39",
+                "pts": 35,
+                "reb": "10",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+              },
+              {
+                "name": "Ayo Dosunmu",
+                "team": "MIN",
+                "min": "42",
+                "pts": 28,
+                "reb": "10",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+              },
+              {
+                "name": "LaMelo Ball",
+                "team": "MIN",
+                "min": "39",
+                "pts": 22,
+                "reb": "5",
+                "ast": "17",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
+              },
+              {
+                "name": "Trey Lyles",
+                "team": "MIN",
+                "min": "26",
+                "pts": 21,
+                "reb": "7",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136196.png"
+              },
+              {
+                "name": "Jonathan Kuminga",
+                "team": "MIN",
+                "min": "34",
+                "pts": 18,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433247.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-17T13:14:40+09:00
+   생성 시각(기준): 2026-12-17T14:11:57+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-17T13:14:40+09:00",
+  "updated": "2026-12-17T14:11:57+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5803,33 +5803,18 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 레이커스",
               "abbr": "LAL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
-              "played": 25,
-              "win": 19,
+              "played": 26,
+              "win": 20,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 137,
-              "pct": ".760",
-              "gb": "2.5",
+              "diff": 140,
+              "pct": ".769",
+              "gb": "2",
               "zone": null
             },
             {
               "rank": 3,
-              "team": "미네소타 팀버울브스",
-              "abbr": "MIN",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-              "played": 27,
-              "win": 20,
-              "draw": null,
-              "loss": 7,
-              "points": null,
-              "diff": 236,
-              "pct": ".741",
-              "gb": "2.5",
-              "zone": null
-            },
-            {
-              "rank": 4,
               "team": "휴스턴 로키츠",
               "abbr": "HOU",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
@@ -5841,6 +5826,21 @@ window.CLUTCH_STANDINGS = {
               "diff": 224,
               "pct": ".741",
               "gb": "2.5",
+              "zone": null
+            },
+            {
+              "rank": 4,
+              "team": "미네소타 팀버울브스",
+              "abbr": "MIN",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+              "played": 28,
+              "win": 20,
+              "draw": null,
+              "loss": 8,
+              "points": null,
+              "diff": 233,
+              "pct": ".714",
+              "gb": "3",
               "zone": null
             },
             {
