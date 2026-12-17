@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-17T14:11:57+09:00
+   생성 시각(기준): 2026-12-17T21:03:28+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-17T14:11:57+09:00",
+  "updated": "2026-12-17T21:03:28+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6828,6 +6828,22 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "team": "GS칼텍스",
+              "abbr": "GSC",
+              "logo": "https://cdn.kovo.co.kr/emblems/kixx.svg",
+              "played": 12,
+              "win": 9,
+              "draw": null,
+              "loss": 3,
+              "diff": null,
+              "points": 26,
+              "pct": null,
+              "gb": null,
+              "sets": "29-14",
+              "zone": null
+            },
+            {
+              "rank": 2,
               "team": "도로공사",
               "abbr": "DOW",
               "logo": "https://cdn.kovo.co.kr/emblems/hipass.svg",
@@ -6840,22 +6856,6 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "sets": "27-17",
-              "zone": null
-            },
-            {
-              "rank": 2,
-              "team": "GS칼텍스",
-              "abbr": "GSC",
-              "logo": "https://cdn.kovo.co.kr/emblems/kixx.svg",
-              "played": 11,
-              "win": 8,
-              "draw": null,
-              "loss": 3,
-              "diff": null,
-              "points": 23,
-              "pct": null,
-              "gb": null,
-              "sets": "26-14",
               "zone": null
             },
             {
@@ -6927,15 +6927,15 @@ window.CLUTCH_STANDINGS = {
               "team": "SOOP",
               "abbr": "SOOP",
               "logo": "https://cdn.kovo.co.kr/emblems/soopers.svg",
-              "played": 11,
+              "played": 12,
               "win": 2,
               "draw": null,
-              "loss": 9,
+              "loss": 10,
               "diff": null,
               "points": 7,
               "pct": null,
               "gb": null,
-              "sets": "13-28",
+              "sets": "13-31",
               "zone": null
             }
           ]
