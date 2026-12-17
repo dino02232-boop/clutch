@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-17T22:29:37+09:00
+   생성 시각(기준): 2026-12-17T23:20:59+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-17T22:29:37+09:00",
+  "updated": "2026-12-17T23:20:59+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6025,9 +6025,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
               "team": "LA 레이커스",
               "teamAbbr": "LAL",
-              "value": 35.857143,
-              "display": "35.9점",
-              "played": 21
+              "value": 36.136364,
+              "display": "36.1점",
+              "played": 22
             },
             {
               "rank": 2,
@@ -6036,9 +6036,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 32.44,
-              "display": "32.4점",
-              "played": 25
+              "value": 32.192307,
+              "display": "32.2점",
+              "played": 26
             },
             {
               "rank": 3,
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
               "team": "오클라호마시티 썬더",
               "teamAbbr": "OKC",
-              "value": 31.333334,
-              "display": "31.3점",
-              "played": 24
+              "value": 31.16,
+              "display": "31.2점",
+              "played": 25
             },
             {
               "rank": 4,
@@ -6058,9 +6058,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433134.png",
               "team": "토론토 랩터스",
               "teamAbbr": "TOR",
-              "value": 28.736841,
-              "display": "28.7점",
-              "played": 19
+              "value": 28.05,
+              "display": "28.1점",
+              "played": 20
             },
             {
               "rank": 5,
@@ -6069,9 +6069,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 27.869566,
-              "display": "27.9점",
-              "played": 23
+              "value": 27.208334,
+              "display": "27.2점",
+              "played": 24
             },
             {
               "rank": 6,
@@ -6080,9 +6080,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
               "team": "보스턴 셀틱스",
               "teamAbbr": "BOS",
-              "value": 26.73913,
-              "display": "26.7점",
-              "played": 23
+              "value": 27.125,
+              "display": "27.1점",
+              "played": 24
             },
             {
               "rank": 7,
@@ -6091,9 +6091,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
               "team": "댈러스 매버릭스",
               "teamAbbr": "DAL",
-              "value": 25.652174,
-              "display": "25.7점",
-              "played": 23
+              "value": 26.041666,
+              "display": "26.0점",
+              "played": 24
             },
             {
               "rank": 8,
@@ -6108,25 +6108,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 9,
-              "name": "Darius Acuff Jr.",
-              "id": "5142620",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
-              "team": "새크라멘토 킹스",
-              "teamAbbr": "SAC",
-              "value": 25.541666,
-              "display": "25.5점",
-              "played": 24
+              "name": "Devin Booker",
+              "id": "3136193",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png",
+              "team": "피닉스 선즈",
+              "teamAbbr": "PHX",
+              "value": 25.384615,
+              "display": "25.4점",
+              "played": 26
             },
             {
               "rank": 10,
-              "name": "Donovan Mitchell",
-              "id": "3908809",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png",
-              "team": "클리블랜드 캐벌리어스",
-              "teamAbbr": "CLE",
-              "value": 25.52,
-              "display": "25.5점",
-              "played": 25
+              "name": "Austin Reaves",
+              "id": "4066457",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
+              "team": "LA 레이커스",
+              "teamAbbr": "LAL",
+              "value": 25.35,
+              "display": "25.4점",
+              "played": 20
             },
             {
               "rank": 11,
@@ -6135,34 +6135,45 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
               "team": "뉴욕 닉스",
               "teamAbbr": "NY",
-              "value": 25.26923,
+              "value": 25.25926,
               "display": "25.3점",
-              "played": 26
+              "played": 27
             },
             {
               "rank": 12,
-              "name": "Austin Reaves",
-              "id": "4066457",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
-              "team": "LA 레이커스",
-              "teamAbbr": "LAL",
-              "value": 24.842106,
-              "display": "24.8점",
-              "played": 19
+              "name": "Donovan Mitchell",
+              "id": "3908809",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png",
+              "team": "클리블랜드 캐벌리어스",
+              "teamAbbr": "CLE",
+              "value": 25.23077,
+              "display": "25.2점",
+              "played": 26
             },
             {
               "rank": 13,
-              "name": "Devin Booker",
-              "id": "3136193",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png",
-              "team": "피닉스 선즈",
-              "teamAbbr": "PHX",
-              "value": 24.8,
-              "display": "24.8점",
+              "name": "Darius Acuff Jr.",
+              "id": "5142620",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
+              "team": "새크라멘토 킹스",
+              "teamAbbr": "SAC",
+              "value": 24.92,
+              "display": "24.9점",
               "played": 25
             },
             {
               "rank": 14,
+              "name": "Anthony Davis",
+              "id": "6583",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
+              "team": "워싱턴 위저즈",
+              "teamAbbr": "WSH",
+              "value": 24.75,
+              "display": "24.8점",
+              "played": 24
+            },
+            {
+              "rank": 15,
               "name": "Franz Wagner",
               "id": "4566434",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
@@ -6170,17 +6181,6 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "ORL",
               "value": 24.695652,
               "display": "24.7점",
-              "played": 23
-            },
-            {
-              "rank": 15,
-              "name": "Anthony Davis",
-              "id": "6583",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png",
-              "team": "워싱턴 위저즈",
-              "teamAbbr": "WSH",
-              "value": 24.47826,
-              "display": "24.5점",
               "played": 23
             },
             {
@@ -6223,9 +6223,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
               "team": "뉴올리언스 펠리컨스",
               "teamAbbr": "NO",
-              "value": 23.166666,
-              "display": "23.2점",
-              "played": 24
+              "value": 23.36,
+              "display": "23.4점",
+              "played": 25
             },
             {
               "rank": 20,
@@ -6234,9 +6234,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png",
               "team": "브루클린 네츠",
               "teamAbbr": "BKN",
-              "value": 22.68,
-              "display": "22.7점",
-              "played": 25
+              "value": 22.884615,
+              "display": "22.9점",
+              "played": 26
             }
           ]
         },
