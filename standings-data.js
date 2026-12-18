@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-18T23:15:38+09:00
+   생성 시각(기준): 2026-12-19T04:55:55+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-18T23:15:38+09:00",
+  "updated": "2026-12-19T04:55:55+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -2431,12 +2431,12 @@ window.CLUTCH_STANDINGS = {
               "team": "라치오",
               "abbr": "LAZ",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-              "played": 15,
-              "win": 12,
+              "played": 16,
+              "win": 13,
               "draw": 3,
               "loss": 0,
-              "points": 39,
-              "diff": 21,
+              "points": 42,
+              "diff": 25,
               "pct": null,
               "gb": null,
               "zone": {
@@ -2526,12 +2526,12 @@ window.CLUTCH_STANDINGS = {
               "team": "프로시노네",
               "abbr": "FRO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-              "played": 15,
+              "played": 16,
               "win": 8,
               "draw": 3,
-              "loss": 4,
+              "loss": 5,
               "points": 27,
-              "diff": 9,
+              "diff": 5,
               "pct": null,
               "gb": null,
               "zone": {
