@@ -717,6 +717,60 @@ window.CLUTCH_REACTIONS = {
     handle: "SeriousBizNet",
     url: "https://x.com/SeriousBizNet/status/2133571702533628349",
     at: "2026-12-17T14:35:08Z"
+  },
+
+  /* 2026-12-18 인디애나 100 : 108 포틀랜드 — 아브디야 22점 10리바운드 7어시스트, 포틀랜드 4연패 탈출 */
+  "nba-por-ind-20261218|Deni Avdija": {
+    text: "Deni Avdija had 22 points, 10 rebounds and seven assists on Thursday to help the Portland Trail Blazers earn a 108-100 victory over the Indiana Pacers in Indianapolis.",
+    ko: "데니 아브디야가 목요일 22점·10리바운드·7어시스트를 올리며 포틀랜드 트레일블레이저스가 인디애나폴리스에서 인디애나 페이서스를 108-100으로 이겼다.",
+    author: "fastbreaknewsph",
+    handle: "fastbreaknewsph",
+    url: "https://x.com/fastbreaknewsph/status/2133757848505188397",
+    at: "2026-12-18T02:54:49Z"
+  },
+  "nba-por-ind-20261218|Aaron Nesmith": {
+    text: "Aaron Nesmith down on the baseline clutching his right ankle. Tweaked it to the outside.",
+    ko: "에런 네스미스가 베이스라인에서 오른쪽 발목을 움켜쥐고 쓰러졌다. 바깥쪽으로 접질렸다.",
+    author: "ScottAgness",
+    handle: "ScottAgness",
+    url: "https://x.com/ScottAgness/status/2133751028487262713",
+    at: "2026-12-18T02:27:43Z"
+  },
+
+  /* 2026-12-18 필라델피아 111 : 108 댈러스 — 맥시 31점·엠비드 30점, 필라 4연패 탈출 */
+  "nba-dal-phi-20261218|Tyrese Maxey": {
+    text: "Tyrese Maxey drained a monster three-pointer from near halfway in a 31-point performance as the Philadelphia 76ers halted their four-game losing streak with a 111-108 defeat of the Dallas Mavericks.",
+    ko: "타이리스 맥시가 하프코트 근처에서 괴물 같은 3점슛을 꽂으며 31점을 올려, 필라델피아 세븐티식서스가 댈러스 매버릭스를 111-108로 꺾고 4연패를 끊었다.",
+    author: "TheManilaTimes",
+    handle: "TheManilaTimes",
+    url: "https://x.com/TheManilaTimes/status/2134044060637704387",
+    at: "2026-12-18T21:52:07Z"
+  },
+  "nba-dal-phi-20261218|Zaccharie Risacher": {
+    text: "Mavericks : Risacher titulaire mais absent du money time ! Titulaire face aux Sixers, Zaccharie Risacher a inscrit 12 points en 22 minutes, mais n'a pas joué le dernier quart-temps.",
+    ko: "매버릭스: 리사셰는 선발이었지만 승부처엔 없었다! 식서스전에 선발로 나선 자카리 리사셰는 22분 동안 12점을 넣었지만 4쿼터에는 뛰지 않았다.",
+    author: "FilSport",
+    handle: "FilSport",
+    url: "https://x.com/FilSport/status/2133866286492827986",
+    at: "2026-12-18T10:05:42Z"
+  },
+
+  /* 2026-12-18 덴버 115 : 122 애틀랜타 — 19점 차 뒤집은 애틀랜타, 알렉산더-워커 32점 */
+  "nba-atl-den-20261218|Nickeil Alexander-Walker": {
+    text: "Nickeil Alexander-Walker scored 32 points, rookie Kingston Flemings had 19 points, and the Atlanta Hawks rallied from a 19-point deficit to beat the short-handed Denver Nuggets 122-115 on Thursday night.",
+    ko: "니켈 알렉산더-워커가 32점, 신인 킹스턴 플레밍스가 19점을 넣으며 애틀랜타 호크스가 19점 차 열세를 뒤집고 전력이 빠진 덴버 너기츠를 122-115로 꺾었다.",
+    author: "CBSNewsATL",
+    handle: "CBSNewsATL",
+    url: "https://x.com/CBSNewsATL/status/2133902639070855634",
+    at: "2026-12-18T12:30:09Z"
+  },
+  "nba-atl-den-20261218|Trevon Brazile": {
+    text: "TREVON BRAZILE SHUTTING EVERYTHING DOWN AT THE RIM ❌ The rookie has 2 blocks late in the 1st quarter for the Nuggets.",
+    ko: "트레본 브래자일이 골밑을 전부 막아섰다 ❌ 이 루키는 1쿼터 막판에 덴버를 위해 블록 2개를 기록했다.",
+    author: "ClutchPoints",
+    handle: "ClutchPoints",
+    url: "https://x.com/ClutchPoints/status/2133750697120112809",
+    at: "2026-12-18T02:26:24Z"
   }
 
 };
