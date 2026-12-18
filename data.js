@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-18T12:34:50+09:00",
+  updatedAt: "2026-12-18T13:36:56+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -9344,7 +9344,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 7승 5패·4위·승점 20, 대한항공(원정) 7승 5패·3위·승점 21."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 13:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -9695,7 +9695,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 10패·7위·승점 7, GS칼텍스(원정) 9승 3패·1위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 13:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-17 END */,
@@ -14935,7 +14935,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 4패·2위·승점 21, 우리카드(원정) 6승 5패·5위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 13:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15239,7 +15239,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 6패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 12:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 13:36 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-18 END */,
@@ -16064,7 +16064,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-18T11:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Ball Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -16129,6 +16129,83 @@ window.CLUTCH_DATA = {
               "text": "**덴버 너기츠**(홈) 14승 10패(홈 5승 4패, 최근 5경기 3승 2패, 2연승), **애틀랜타 호크스**(원정) 15승 10패(원정 9승 5패, 최근 5경기 2승 3패). 직전 경기(12.15) **애틀랜타 호크스**는 피닉스 선즈에 106-124로 졌고, Onyeka Okongwu 18점·5리바운드·2어시스트, Kingston Flemings 18점·2리바운드·6어시스트를 기록했습니다. 직전 경기(12.16) **덴버 너기츠**는 포틀랜드 트레일블레이저스에 120-111로 이겼고, Nikola Jokic 30점·5리바운드·6어시스트, Jamal Murray 20점·2리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 122,
+            "homeScore": 115,
+            "lines": {
+              "away": [
+                "22",
+                "34",
+                "35",
+                "31"
+              ],
+              "home": [
+                "36",
+                "30",
+                "25",
+                "24"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Jamal Murray",
+                "team": "DEN",
+                "min": "39",
+                "pts": 33,
+                "reb": "5",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
+              },
+              {
+                "name": "Nickeil Alexander-Walker",
+                "team": "ATL",
+                "min": "33",
+                "pts": 32,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png"
+              },
+              {
+                "name": "Nikola Jokic",
+                "team": "DEN",
+                "min": "39",
+                "pts": 29,
+                "reb": "11",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+              },
+              {
+                "name": "Kingston Flemings",
+                "team": "ATL",
+                "min": "35",
+                "pts": 19,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png"
+              },
+              {
+                "name": "Onyeka Okongwu",
+                "team": "ATL",
+                "min": "29",
+                "pts": 17,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
+              },
+              {
+                "name": "Corey Kispert",
+                "team": "ATL",
+                "min": "25",
+                "pts": 16,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4280151.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
