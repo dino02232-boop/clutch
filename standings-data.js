@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-18T13:36:56+09:00
+   생성 시각(기준): 2026-12-18T21:05:30+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-18T13:36:56+09:00",
+  "updated": "2026-12-18T21:05:30+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6711,6 +6711,22 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "team": "한국전력",
+              "abbr": "KEP",
+              "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
+              "played": 12,
+              "win": 8,
+              "draw": null,
+              "loss": 4,
+              "diff": null,
+              "points": 24,
+              "pct": null,
+              "gb": null,
+              "sets": "29-19",
+              "zone": null
+            },
+            {
+              "rank": 2,
               "team": "현대캐피탈",
               "abbr": "HYC",
               "logo": "https://cdn.kovo.co.kr/emblems/skywalkers.svg",
@@ -6723,22 +6739,6 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "sets": "28-20",
-              "zone": null
-            },
-            {
-              "rank": 2,
-              "team": "한국전력",
-              "abbr": "KEP",
-              "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
-              "played": 11,
-              "win": 7,
-              "draw": null,
-              "loss": 4,
-              "diff": null,
-              "points": 21,
-              "pct": null,
-              "gb": null,
-              "sets": "26-19",
               "zone": null
             },
             {
@@ -6778,15 +6778,15 @@ window.CLUTCH_STANDINGS = {
               "team": "우리카드",
               "abbr": "WOO",
               "logo": "https://cdn.kovo.co.kr/emblems/wooriwon.svg",
-              "played": 11,
+              "played": 12,
               "win": 6,
               "draw": null,
-              "loss": 5,
+              "loss": 6,
               "diff": null,
               "points": 17,
               "pct": null,
               "gb": null,
-              "sets": "20-22",
+              "sets": "20-25",
               "zone": null
             },
             {
@@ -6844,6 +6844,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
+              "team": "IBK기업은행",
+              "abbr": "IBK",
+              "logo": "https://cdn.kovo.co.kr/emblems/altos.svg",
+              "played": 12,
+              "win": 8,
+              "draw": null,
+              "loss": 4,
+              "diff": null,
+              "points": 25,
+              "pct": null,
+              "gb": null,
+              "sets": "28-16",
+              "zone": null
+            },
+            {
+              "rank": 3,
               "team": "도로공사",
               "abbr": "DOW",
               "logo": "https://cdn.kovo.co.kr/emblems/hipass.svg",
@@ -6859,35 +6875,19 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 3,
-              "team": "IBK기업은행",
-              "abbr": "IBK",
-              "logo": "https://cdn.kovo.co.kr/emblems/altos.svg",
-              "played": 11,
-              "win": 7,
-              "draw": null,
-              "loss": 4,
-              "diff": null,
-              "points": 22,
-              "pct": null,
-              "gb": null,
-              "sets": "25-16",
-              "zone": null
-            },
-            {
               "rank": 4,
               "team": "현대건설",
               "abbr": "HDC",
               "logo": "https://cdn.kovo.co.kr/emblems/hillstate.svg",
-              "played": 11,
+              "played": 12,
               "win": 5,
               "draw": null,
-              "loss": 6,
+              "loss": 7,
               "diff": null,
               "points": 15,
               "pct": null,
               "gb": null,
-              "sets": "18-20",
+              "sets": "18-23",
               "zone": null
             },
             {
