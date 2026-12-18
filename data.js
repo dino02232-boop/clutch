@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-18T10:44:14+09:00",
+  updatedAt: "2026-12-18T11:35:08+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -9344,7 +9344,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 7승 5패·4위·승점 20, 대한항공(원정) 7승 5패·3위·승점 21."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 10:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 11:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -9695,7 +9695,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 10패·7위·승점 7, GS칼텍스(원정) 9승 3패·1위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 10:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 11:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-17 END */,
@@ -14935,7 +14935,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 7승 4패·2위·승점 21, 우리카드(원정) 6승 5패·5위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 10:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 11:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15239,7 +15239,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 7승 4패·3위·승점 22, 현대건설(원정) 5승 6패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 10:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-18 11:34 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-18 END */,
@@ -15252,7 +15252,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-18T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Gainbridge Fieldhouse",
           "odds": {
             "provider": "Draft Kings",
@@ -15317,6 +15317,83 @@ window.CLUTCH_DATA = {
               "text": "**인디애나 페이서스**(홈) 11승 15패(홈 6승 6패, 최근 5경기 4승 1패, 2연승), **포틀랜드 트레일블레이저스**(원정) 15승 11패(원정 8승 5패, 최근 5경기 1승 4패, 4연패). 직전 경기(12.16) **포틀랜드 트레일블레이저스**는 덴버 너기츠에 111-120로 졌고, Deni Avdija 25점·3리바운드·6어시스트, Ja Morant 21점·7리바운드·4어시스트를 기록했습니다. 직전 경기(12.17) **인디애나 페이서스**는 골든스테이트 워리어스에 129-106로 이겼고, Kelly Oubre Jr. 33점·2리바운드·1어시스트, Obi Toppin 15점·4리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 108,
+            "homeScore": 100,
+            "lines": {
+              "away": [
+                "27",
+                "35",
+                "21",
+                "25"
+              ],
+              "home": [
+                "16",
+                "31",
+                "25",
+                "28"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Deni Avdija",
+                "team": "POR",
+                "min": "36",
+                "pts": 22,
+                "reb": "10",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+              },
+              {
+                "name": "Aaron Nesmith",
+                "team": "IND",
+                "min": "33",
+                "pts": 22,
+                "reb": "2",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png"
+              },
+              {
+                "name": "Ja Morant",
+                "team": "POR",
+                "min": "36",
+                "pts": 21,
+                "reb": "5",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
+              },
+              {
+                "name": "Toumani Camara",
+                "team": "POR",
+                "min": "37",
+                "pts": 18,
+                "reb": "6",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
+              },
+              {
+                "name": "Pascal Siakam",
+                "team": "IND",
+                "min": "36",
+                "pts": 18,
+                "reb": "1",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+              },
+              {
+                "name": "Ivica Zubac",
+                "team": "IND",
+                "min": "28",
+                "pts": 16,
+                "reb": "10",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -15581,7 +15658,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-18T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Xfinity Mobile Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -15646,6 +15723,83 @@ window.CLUTCH_DATA = {
               "text": "**필라델피아 세븐티식서스**(홈) 18승 9패(홈 10승 5패, 최근 5경기 1승 4패, 4연패), **댈러스 매버릭스**(원정) 15승 10패(원정 6승 5패, 최근 5경기 3승 2패, 3연승). 직전 경기(12.17) **댈러스 매버릭스**는 브루클린 네츠에 124-118로 이겼고, Cooper Flagg 35점·7리바운드·13어시스트, Naji Marshall 24점·0리바운드·1어시스트를 기록했습니다. 직전 경기(12.15) **필라델피아 세븐티식서스**는 올랜도 매직에 101-133로 졌고, Joel Embiid 26점·9리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 108,
+            "homeScore": 111,
+            "lines": {
+              "away": [
+                "27",
+                "28",
+                "30",
+                "23"
+              ],
+              "home": [
+                "25",
+                "34",
+                "29",
+                "23"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Tyrese Maxey",
+                "team": "PHI",
+                "min": "33",
+                "pts": 31,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
+              },
+              {
+                "name": "Joel Embiid",
+                "team": "PHI",
+                "min": "31",
+                "pts": 30,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
+              },
+              {
+                "name": "Santi Aldama",
+                "team": "DAL",
+                "min": "39",
+                "pts": 23,
+                "reb": "9",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593125.png"
+              },
+              {
+                "name": "LeBron James",
+                "team": "PHI",
+                "min": "38",
+                "pts": 21,
+                "reb": "7",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
+              },
+              {
+                "name": "Cooper Flagg",
+                "team": "DAL",
+                "min": "39",
+                "pts": 19,
+                "reb": "13",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+              },
+              {
+                "name": "Daniel Gafford",
+                "team": "DAL",
+                "min": "27",
+                "pts": 18,
+                "reb": "8",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
