@@ -771,6 +771,62 @@ window.CLUTCH_REACTIONS = {
     handle: "ClutchPoints",
     url: "https://x.com/ClutchPoints/status/2133750697120112809",
     at: "2026-12-18T02:26:24Z"
+  },
+
+  /* 2026-12-19 유타 129 : 144 보스턴 — 테이텀 35점 11어시스트, 보스턴 시즌 최다 3점 28개로 9연승 */
+  "nba-utah-bos-20261219|Jayson Tatum": {
+    text: "Jayson Tatum joined Larry Bird and John Havlicek as the only Celtics with three straight games of 35 PTS, 5 REB and 5 AST. He had 35 and 11 AST in 30 minutes, and Boston made a season-high 28 3s, one shy of the NBA record, in a 144-129 win over the Jazz for its 9th straight win, counting the NBA Cup final",
+    ko: "제이슨 테이텀이 래리 버드, 존 하블리첵과 함께 3경기 연속 35점·5리바운드·5어시스트를 기록한 셀틱스 선수가 됐다. 그는 30분 동안 35점 11어시스트를 올렸고, 보스턴은 NBA 기록에 1개 모자란 시즌 최다 28개의 3점슛으로 유타를 144-129로 꺾고 NBA컵 결승을 포함해 9연승을 달렸다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134370683874369760",
+    at: "2026-12-19T19:30:00Z"
+  },
+
+  /* 2026-12-19 올랜도 101 : 97 브루클린 — 서그스 개인 최다 45점, 종료 50초 전 결승슛 */
+  "nba-orl-bkn-20261219|Jalen Suggs": {
+    text: "Jalen Suggs joined Tracy McGrady and Paolo Banchero as the only players in Magic history with 45 PTS, 5 REB and 5 AST in a game. He scored a career-high 45 on 17 of 28 shooting and hit the go-ahead 10-footer with 50 seconds left as Orlando, without Banchero, Franz Wagner and Wendell Carter Jr., won 101-97 in Brooklyn for its 6th straight road win",
+    ko: "젤런 서그스가 트레이시 맥그레이디, 파올로 반케로와 함께 매직 역대 45점·5리바운드·5어시스트를 기록한 선수가 됐다. 그는 야투 17-28로 개인 최다 45점을 올리며 종료 50초 전 앞서 나가는 10피트 슛을 꽂았고, 반케로·프란츠 바그너·웬델 카터 주니어 없이 나선 올랜도는 브루클린에서 101-97로 이겨 원정 6연승을 달렸다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134370683874369760",
+    at: "2026-12-19T19:30:00Z"
+  },
+  "nba-orl-bkn-20261219|Trey Murphy III": {
+    text: "Trey Murphy III: 13 points (2PT 2/4, 3PT 3/9, FT 0/1) / Orlando Magic @ Brooklyn Nets, Dec 18, 2026",
+    ko: "트레이 머피 3세: 13점 (2점슛 2/4, 3점슛 3/9, 자유투 0/1) / 올랜도 매직 @ 브루클린 네츠, 2026년 12월 18일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2134265454336327943",
+    at: "2026-12-19T12:31:51Z"
+  },
+
+  /* 2026-12-19 LA 클리퍼스 106 : 117 마이애미 — 아데토쿤보 30점 14리바운드, 시즌 10번째 30점 */
+  "nba-lac-mia-20261219|Giannis Antetokounmpo": {
+    text: "Giannis Antetokounmpo had 30 PTS and 14 REB, his 10th 30-point game of the season, as the Heat beat the Clippers 117-106",
+    ko: "지아니스 아데토쿤보가 30점 14리바운드를 올리며 시즌 10번째 30점 경기를 만들었고, 마이애미 히트는 LA 클리퍼스를 117-106으로 꺾었다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134370683874369760",
+    at: "2026-12-19T19:30:00Z"
+  },
+
+  /* 2026-12-19 LA 레이커스 131 : 116 미네소타 — 돈치치 42점 11어시스트·리브스 35점, 3연승 */
+  "nba-lal-min-20261219|Austin Reaves": {
+    text: "Luka Doncic and Austin Reaves became the first Lakers teammates to each score 35+ in back-to-back games since Jerry West and Elgin Baylor in 1965. Doncic had 42 PTS and 11 AST, Reaves had 35, the same totals as Wednesday, and Doncic scored 16 in the 4th as the Lakers won 131-116 in Minnesota for their 3rd straight win",
+    ko: "루카 돈치치와 오스틴 리브스가 1965년 제리 웨스트·엘진 베일러 이후 처음으로 레이커스 동료로서 두 경기 연속 각각 35점 이상을 넣었다. 돈치치는 42점 11어시스트, 리브스는 수요일과 같은 35점을 올렸고, 돈치치가 4쿼터에 16점을 넣은 레이커스는 미네소타에서 131-116으로 이기며 3연승을 달렸다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134370683874369760",
+    at: "2026-12-19T19:30:00Z"
+  },
+  "nba-lal-min-20261219|Ayo Dosunmu": {
+    text: "Ayo Dosunmu: 16 points (2PT 5/7, 3PT 2/6, FT 0/0) / Los Angeles Lakers @ Minnesota Timberwolves, Dec 18, 2026",
+    ko: "아요 도순무: 16점 (2점슛 5/7, 3점슛 2/6, 자유투 0/0) / LA 레이커스 @ 미네소타 팀버울브스, 2026년 12월 18일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2134345457560100914",
+    at: "2026-12-19T17:49:45Z"
   }
 
 };
