@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-19T08:17:31+09:00",
+  updatedAt: "2026-12-19T11:26:10+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -7579,7 +7579,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 8승 4패·1위·승점 24, 우리카드(원정) 6승 6패·5위·승점 17."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 08:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 11:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -7931,7 +7931,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 8승 4패·2위·승점 25, 현대건설(원정) 5승 7패·4위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 08:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 11:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-18 END */,
@@ -9456,7 +9456,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 8승 4패·2위·승점 23, KB손해보험(원정) 2승 10패·7위·승점 6."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 08:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 11:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -9758,7 +9758,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 8승 4패·3위·승점 25, 흥국생명(원정) 5승 7패·5위·승점 14."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 08:17 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-19 11:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-19 END */,
@@ -13770,7 +13770,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-19T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Spectrum Center",
           "odds": {
             "provider": "DraftKings",
@@ -13835,6 +13835,83 @@ window.CLUTCH_DATA = {
               "text": "**샬럿 호네츠**(홈) 8승 17패(홈 6승 8패, 최근 5경기 3승 2패, 3연승), **오클라호마시티 썬더**(원정) 14승 12패(원정 6승 8패, 최근 5경기 3승 2패, 3연승). 직전 경기(12.17) **오클라호마시티 썬더**는 새크라멘토 킹스에 113-102로 이겼고, Shai Gilgeous-Alexander 27점·5리바운드·5어시스트, Aday Mara 21점·8리바운드·2어시스트를 기록했습니다. 직전 경기(12.17) **샬럿 호네츠**는 LA 클리퍼스에 109-86로 이겼고, Brandon Miller 23점·13리바운드·6어시스트, Coby White 21점·5리바운드·2어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 109,
+            "homeScore": 121,
+            "lines": {
+              "away": [
+                "31",
+                "26",
+                "29",
+                "23"
+              ],
+              "home": [
+                "25",
+                "33",
+                "38",
+                "25"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Grayson Allen",
+                "team": "CHA",
+                "min": "36",
+                "pts": 28,
+                "reb": "1",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3135045.png"
+              },
+              {
+                "name": "Jared McCain",
+                "team": "OKC",
+                "min": "31",
+                "pts": 23,
+                "reb": "1",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
+              },
+              {
+                "name": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "min": "35",
+                "pts": 20,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+              },
+              {
+                "name": "Ryan Kalkbrenner",
+                "team": "CHA",
+                "min": "26",
+                "pts": 16,
+                "reb": "13",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4576060.png"
+              },
+              {
+                "name": "Christian Anderson",
+                "team": "CHA",
+                "min": "25",
+                "pts": 16,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5060701.png"
+              },
+              {
+                "name": "Nikola Topic",
+                "team": "OKC",
+                "min": "22",
+                "pts": 15,
+                "reb": "2",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5159925.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
