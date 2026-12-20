@@ -827,6 +827,70 @@ window.CLUTCH_REACTIONS = {
     handle: "nbavideoclips",
     url: "https://x.com/nbavideoclips/status/2134345457560100914",
     at: "2026-12-19T17:49:45Z"
+  },
+
+  /* 2026-12-20 포틀랜드 119 : 108 샬럿 — 카마라 종료 3.3초 전 동점 3점, 연장에 8점 몰아넣어 역전 */
+  "nba-por-cha-20261220|Toumani Camara": {
+    text: "CHARLOTTE, North Carolina — Ja Morant scored a season-high 31 points, Toumani Camara scored eight of his 23 points in overtime and the Portland Trail Blazers overcame a 12-point second-half deficit and beat the Charlotte Hornets, 119-108, on Saturday.",
+    ko: "샬럿(노스캐롤라이나) — 자 모란트가 시즌 최다 31점을 올리고 투마니 카마라가 자신의 23점 중 8점을 연장에 넣으며 포틀랜드 트레일블레이저스가 후반 12점 열세를 뒤집어 샬럿 호네츠를 119-108로 꺾었다.",
+    author: "TheManilaTimes",
+    handle: "TheManilaTimes",
+    url: "https://x.com/TheManilaTimes/status/2134759225620377748",
+    at: "2026-12-20T21:13:55Z"
+  },
+
+  /* 2026-12-20 올랜도 91 : 99 애틀랜타 — 알렉산더-워커 24점, 2Q 39-28로 뒤집어 매직 원정 6연승 저지 */
+  "nba-orl-atl-20261220|Nickeil Alexander-Walker": {
+    text: "Nickeil Alexander-Walker scored 24 and Corey Kispert added 15 as the Hawks beat the Magic 99-91 for their 2nd straight win",
+    ko: "닉힐 알렉산더-워커가 24점, 코리 키스퍼트가 15점을 넣으며 애틀랜타 호크스가 올랜도 매직을 99-91로 꺾고 2연승을 달렸다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134778374023197064",
+    at: "2026-12-20T22:30:01Z"
+  },
+  "nba-orl-atl-20261220|Goga Bitadze": {
+    text: "The Magic say center Goga Bitadze has been diagnosed with a season-ending ruptured left pectoral tendon injury.",
+    ko: "매직 구단은 센터 고가 비타제가 왼쪽 가슴근(대흉근) 힘줄 파열로 시즌을 마치게 됐다고 밝혔다.",
+    author: "TheSteinLine",
+    handle: "TheSteinLine",
+    url: "https://x.com/TheSteinLine/status/2134741966042595632",
+    at: "2026-12-20T20:05:20Z"
+  },
+
+  /* 2026-12-20 시카고 107 : 128 댈러스 — 플래그 10대 마지막 경기서 시즌 최다 48점 */
+  "nba-chi-dal-20261220|Cooper Flagg": {
+    text: "Cooper Flagg tied LeBron James for the most 30-point games by a teenager in NBA history with 20. In his final game before turning 20, he scored a season-high 48 on 18 of 24 shooting, with 8 AST, 7 REB, 3 STL and 2 BLK, as the Mavericks beat the Bulls 128-107",
+    ko: "쿠퍼 플래그가 10대 시절 30점 이상 경기 20회로 르브론 제임스와 NBA 역대 최다 기록을 함께 했다. 20살이 되기 전 마지막 경기에서 시즌 최다 48점을 야투 18-24, 8어시스트, 7리바운드, 3스틸, 2블록으로 올리며 댈러스 매버릭스가 시카고 불스를 128-107로 꺾었다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134778374023197064",
+    at: "2026-12-20T22:30:01Z"
+  },
+  "nba-chi-dal-20261220|Norman Powell": {
+    text: "Norman Powell: 16 points (2PT 3/9, 3PT 2/4, FT 4/5) / Chicago Bulls @ Dallas Mavericks, Dec 19, 2026",
+    ko: "노먼 파월: 16점 (2점슛 3/9, 3점슛 2/4, 자유투 4/5) / 시카고 불스 @ 댈러스 매버릭스, 2026년 12월 19일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2134613604447989805",
+    at: "2026-12-20T11:35:17Z"
+  },
+
+  /* 2026-12-20 LA 레이커스 114 : 106 덴버 — 돈치치 없이 리브스 27점·그라임스 25점, 4Q 30-20 역전 */
+  "nba-lal-den-20261220|Austin Reaves": {
+    text: "Austin Reaves scored 27 and Quentin Grimes added 25 as the Lakers, without Luka Doncic, won 114-106 in Denver for their 4th straight win",
+    ko: "오스틴 리브스가 27점, 쿠엔틴 그라임스가 25점을 넣으며 루카 돈치치 없는 레이커스가 덴버에서 114-106으로 이겨 4연승을 달렸다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2134778374023197064",
+    at: "2026-12-20T22:30:01Z"
+  },
+  "nba-lal-den-20261220|Nikola Jokic": {
+    text: "The Lakers held Nikola Jokic to 18 points and four rebounds while limiting the Nuggets to just SIX points in the final five minutes. JJ Redick revealed the key adjustment that helped the Lakers pull off the upset in Denver, via @_RicardoSand",
+    ko: "LA 레이커스는 니콜라 요키치를 18점·4리바운드로 묶고 덴버를 마지막 5분 동안 단 6점으로 막았다. JJ 레딕 감독은 덴버에서 이변을 일으킨 레이커스를 승리로 이끈 핵심 조정을 밝혔다.",
+    author: "LakersOnSI",
+    handle: "LakersOnSI",
+    url: "https://x.com/LakersOnSI/status/2134698243103809580",
+    at: "2026-12-20T17:11:36Z"
   }
 
 };
