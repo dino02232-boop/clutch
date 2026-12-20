@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-21T07:35:09+09:00",
+  updatedAt: "2026-12-21T08:45:03+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -11814,7 +11814,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 8승 5패·3위·승점 23, OK저축은행(원정) 4승 9패·6위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 05:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 08:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12174,7 +12174,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 11패·7위·승점 8, 정관장(원정) 6승 7패·4위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 05:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 08:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-20 END */,
@@ -23960,6 +23960,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "분데스리가에서는 샬케 04가 16위(승점 13, 득실 -11)로 하위권, 묀헨글라트바흐가 18위(승점 6, 득실 -17)로 하위권입니다. 홈에서 샬케 04는 1승 3무 3패, 원정에서 묀헨글라트바흐는 1승 1무 6패이고, 최근 5경기는 샬케 04 1승 1무 3패, 묀헨글라트바흐 2무 3패입니다. 두 팀 평균 득점을 합치면 2.2골, 평균 실점은 4.2골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 1,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "0",
+                "1"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": "home"
+          },
           "details": {
             "teams": [
               {
@@ -24249,7 +24266,8 @@ window.CLUTCH_DATA = {
               ],
               "summary": "최근 5차례 맞대결"
             }
-          }
+          },
+          "status": "final"
         },
         {
           "id": "soccer-nap-ata-20261221",
@@ -24326,6 +24344,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "세리에 A에서는 아탈란타가 9위(승점 23, 득실 +1)로 중위권, 나폴리가 10위(승점 21, 득실 +4)로 중위권입니다. 홈에서 아탈란타는 4승 3무 2패, 원정에서 나폴리는 2승 3무 3패이고, 최근 5경기는 아탈란타 4승 1무, 나폴리 1승 2무 2패입니다. 두 팀 평균 득점을 합치면 3.3골, 평균 실점은 2.9골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 2,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "1",
+                "1"
+              ]
+            },
+            "winner": null
+          },
           "details": {
             "teams": [
               {
@@ -24613,7 +24648,8 @@ window.CLUTCH_DATA = {
               ],
               "summary": "최근 5차례 맞대결"
             }
-          }
+          },
+          "status": "final"
         },
         {
           "id": "soccer-rma-dep-20261221",
@@ -24690,6 +24726,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "라리가에서는 데포르티보가 13위(승점 19, 득실 -7)로 중위권, 레알 마드리드가 2위(승점 43, 득실 +33)로 상위권입니다. 홈에서 데포르티보는 2승 4무 3패, 원정에서 레알 마드리드는 7승 1무 2패이고, 최근 5경기는 데포르티보 3승 1무 1패, 레알 마드리드 4승 1무입니다. 두 팀 평균 득점을 합치면 3.8골, 평균 실점은 2.4골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 3,
+            "homeScore": 0,
+            "lines": {
+              "away": [
+                "1",
+                "2"
+              ],
+              "home": [
+                "0",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -24958,7 +25011,8 @@ window.CLUTCH_DATA = {
               ],
               "summary": "최근 5차례 맞대결"
             }
-          }
+          },
+          "status": "final"
         }
         /* SOCCER-AUTO 2026-12-21 END */,
 
@@ -24970,7 +25024,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-21T05:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Barclays Center",
           "odds": {
             "provider": "DraftKings",
@@ -25036,8 +25090,8 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "End of 4th Quarter",
+            "state": "final",
+            "detail": "Final",
             "awayScore": 102,
             "homeScore": 105,
             "lines": {
@@ -25054,6 +25108,7 @@ window.CLUTCH_DATA = {
                 "26"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Anthony Davis",
@@ -25061,7 +25116,8 @@ window.CLUTCH_DATA = {
                 "min": "35",
                 "pts": 23,
                 "reb": "9",
-                "ast": "3"
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
               },
               {
                 "name": "Trey Murphy III",
@@ -25069,7 +25125,8 @@ window.CLUTCH_DATA = {
                 "min": "33",
                 "pts": 22,
                 "reb": "0",
-                "ast": "2"
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png"
               },
               {
                 "name": "Trae Young",
@@ -25077,7 +25134,8 @@ window.CLUTCH_DATA = {
                 "min": "37",
                 "pts": 21,
                 "reb": "3",
-                "ast": "9"
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
               },
               {
                 "name": "Mikel Brown Jr.",
@@ -25085,15 +25143,17 @@ window.CLUTCH_DATA = {
                 "min": "32",
                 "pts": 20,
                 "reb": "8",
-                "ast": "4"
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101761.png"
               },
               {
                 "name": "Kyshawn George",
                 "team": "WSH",
                 "min": "33",
                 "pts": 18,
-                "reb": "2",
-                "ast": "1"
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png"
               },
               {
                 "name": "Egor Demin",
@@ -25101,7 +25161,8 @@ window.CLUTCH_DATA = {
                 "min": "25",
                 "pts": 17,
                 "reb": "6",
-                "ast": "4"
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5175643.png"
               }
             ]
           },
@@ -25333,7 +25394,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-21T05:30:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Scotiabank Arena",
           "odds": {
             "provider": "DraftKings",
@@ -25399,72 +25460,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "9:15 - 4th Quarter",
-            "awayScore": 81,
-            "homeScore": 87,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 106,
+            "homeScore": 108,
             "lines": {
               "away": [
                 "32",
                 "27",
                 "20",
-                "2"
+                "27"
               ],
               "home": [
                 "29",
                 "22",
                 "31",
-                "2"
+                "26"
               ]
             },
+            "winner": "home",
             "top": [
-              {
-                "name": "Kevin Durant",
-                "team": "HOU",
-                "min": "29",
-                "pts": 21,
-                "reb": "2",
-                "ast": "2"
-              },
               {
                 "name": "Alperen Sengun",
                 "team": "HOU",
-                "min": "28",
-                "pts": 16,
+                "min": "36",
+                "pts": 26,
                 "reb": "10",
-                "ast": "7"
-              },
-              {
-                "name": "Immanuel Quickley",
-                "team": "TOR",
-                "min": "24",
-                "pts": 15,
-                "reb": "1",
-                "ast": "7"
-              },
-              {
-                "name": "RJ Barrett",
-                "team": "TOR",
-                "min": "30",
-                "pts": 14,
-                "reb": "7",
-                "ast": "3"
-              },
-              {
-                "name": "Collin Murray-Boyles",
-                "team": "TOR",
-                "min": "24",
-                "pts": 14,
-                "reb": "8",
-                "ast": "3"
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
               },
               {
                 "name": "Fred VanVleet",
                 "team": "HOU",
-                "min": "25",
-                "pts": 13,
-                "reb": "2",
-                "ast": "1"
+                "min": "34",
+                "pts": 22,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png"
+              },
+              {
+                "name": "Kevin Durant",
+                "team": "HOU",
+                "min": "35",
+                "pts": 21,
+                "reb": "1",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3202.png"
+              },
+              {
+                "name": "Collin Murray-Boyles",
+                "team": "TOR",
+                "min": "31",
+                "pts": 20,
+                "reb": "8",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
+              },
+              {
+                "name": "Immanuel Quickley",
+                "team": "TOR",
+                "min": "29",
+                "pts": 18,
+                "reb": "1",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+              },
+              {
+                "name": "Ja'Kobe Walter",
+                "team": "TOR",
+                "min": "32",
+                "pts": 17,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684272.png"
               }
             ]
           },
@@ -25703,7 +25771,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-21T06:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "FedExForum",
           "odds": {
             "provider": "DraftKings",
@@ -25769,70 +25837,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "7:11 - 3rd Quarter",
-            "awayScore": 59,
-            "homeScore": 67,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 105,
+            "homeScore": 96,
             "lines": {
               "away": [
                 "22",
                 "26",
-                "11"
+                "34",
+                "23"
               ],
               "home": [
                 "23",
                 "26",
-                "18"
+                "25",
+                "22"
               ]
             },
+            "winner": "away",
             "top": [
               {
                 "name": "Devin Booker",
                 "team": "PHX",
-                "min": "24",
-                "pts": 21,
-                "reb": "5",
-                "ast": "4"
+                "min": "39",
+                "pts": 35,
+                "reb": "9",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
               },
               {
                 "name": "Cedric Coward",
                 "team": "MEM",
-                "min": "19",
-                "pts": 16,
-                "reb": "4",
-                "ast": "3"
+                "min": "36",
+                "pts": 31,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
+              },
+              {
+                "name": "Miles Bridges",
+                "team": "PHX",
+                "min": "38",
+                "pts": 19,
+                "reb": "6",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066383.png"
+              },
+              {
+                "name": "Dejounte Murray",
+                "team": "PHX",
+                "min": "32",
+                "pts": 15,
+                "reb": "3",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3907497.png"
               },
               {
                 "name": "Isaiah Stewart",
                 "team": "MEM",
-                "min": "12",
+                "min": "22",
                 "pts": 14,
-                "reb": "4",
-                "ast": "0"
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png"
               },
               {
                 "name": "Jordan Goodwin",
                 "team": "PHX",
-                "min": "12",
+                "min": "20",
                 "pts": 12,
                 "reb": "2",
-                "ast": "0"
-              },
-              {
-                "name": "Cam Spencer",
-                "team": "MEM",
-                "min": "22",
-                "pts": 9,
-                "reb": "4",
-                "ast": "5"
-              },
-              {
-                "name": "Jerami Grant",
-                "team": "MEM",
-                "min": "9",
-                "pts": 9,
-                "reb": "2",
-                "ast": "0"
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278402.png"
               }
             ]
           },
