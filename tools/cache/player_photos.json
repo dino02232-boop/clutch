@@ -1917,6 +1917,15 @@
    "espnId": "358496",
    "checked": "2026-11-20T23:23:05+09:00"
   },
+  "maxim de cuyper": {
+   "name": "Maxim De Cuyper",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Maxim_De_Cuyper_USMNT_v_Belgium_Mar_28_2026-79_%28cropped%29.jpg/120px-Maxim_De_Cuyper_USMNT_v_Belgium_Mar_28_2026-79_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Maxim De Cuyper",
+   "espnId": "301327",
+   "checked": "2026-12-22T07:40:08+09:00"
+  },
   "maximilian beier": {
    "name": "Maximilian Beier",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Maximilian_Beier_Ecuador_v_Germany_25_June_2026-152.jpg/120px-Maximilian_Beier_Ecuador_v_Germany_25_June_2026-152.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -3016,5 +3025,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-21T08:47:32+09:00"
+ "updatedAt": "2026-12-22T07:40:14+09:00"
 }
