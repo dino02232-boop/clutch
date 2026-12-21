@@ -891,6 +891,78 @@ window.CLUTCH_REACTIONS = {
     handle: "LakersOnSI",
     url: "https://x.com/LakersOnSI/status/2134698243103809580",
     at: "2026-12-20T17:11:36Z"
+  },
+
+  /* 2026-12-21 오클라호마시티 120 : 110 애틀랜타 — 셰이 34점·맥케인 시즌 최다 25점, 썬더 원정 승리 */
+  "nba-okc-atl-20261221|Shai Gilgeous-Alexander": {
+    text: "Shai Gilgeous-Alexander scored 34 and Jared McCain added a season-high 25 as the Thunder won 120-110 in Atlanta",
+    ko: "셰이 길저스앨릭더가 34점, 재러드 맥케인이 시즌 최다 25점을 넣으며 오클라호마시티 썬더가 애틀랜타에서 120-110으로 이겼다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135042626030288955",
+    at: "2026-12-21T16:00:03Z"
+  },
+  "nba-okc-atl-20261221|Nickeil Alexander-Walker": {
+    text: "Nickeil Alexander-Walker: 22 points (2PT 5/11, 3PT 3/8, FT 3/4) / Oklahoma City Thunder @ Atlanta Hawks, Dec 20, 2026",
+    ko: "닉힐 알렉산더-워커: 22점 (2점슛 5/11, 3점슛 3/8, 자유투 3/4) / 오클라호마시티 썬더 @ 애틀랜타 호크스, 2026년 12월 20일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2134988109477798119",
+    at: "2026-12-21T12:23:26Z"
+  },
+
+  /* 2026-12-21 샌안토니오 109 : 96 뉴올리언스 — 바셀 21점·웸반야마 27점 12리바운드 */
+  "nba-sas-nop-20261221|Devin Vassell": {
+    text: "Devin Vassell: 21 points (2PT 5/8, 3PT 3/7, FT 2/2) / San Antonio Spurs @ New Orleans Pelicans, Dec 20, 2026",
+    ko: "데빈 바셀: 21점 (2점슛 5/8, 3점슛 3/7, 자유투 2/2) / 샌안토니오 스퍼스 @ 뉴올리언스 펠리컨스, 2026년 12월 20일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2134996415336346046",
+    at: "2026-12-21T12:56:26Z"
+  },
+  "nba-sas-nop-20261221|Jeremiah Fears": {
+    text: "Jeremiah Fears: 12 points (2PT 3/12, 3PT 2/4, FT 0/0) / San Antonio Spurs @ New Orleans Pelicans, Dec 20, 2026",
+    ko: "제레미아 피어스: 12점 (2점슛 3/12, 3점슛 2/4, 자유투 0/0) / 샌안토니오 스퍼스 @ 뉴올리언스 펠리컨스, 2026년 12월 20일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135000257557619088",
+    at: "2026-12-21T13:11:42Z"
+  },
+
+  /* 2026-12-21 디트로이트 115 : 118 보스턴 — 테이텀 35점·조지 30점, 셀틱스 118-115로 9연승 */
+  "nba-det-bos-20261221|Jayson Tatum": {
+    text: "Jayson Tatum scored 35, including 14 of Boston's final 16 points, and Paul George made 11 of his first 13 shots on the way to 30 as the Celtics held off the Pistons 118-115 for their 10th straight win, counting the NBA Cup final. It was Tatum's 4th straight game with 35 or more",
+    ko: "제이슨 테이텀이 보스턴의 마지막 16점 중 14점을 포함해 35점을 넣고, 폴 조지가 첫 13개 슛 가운데 11개를 성공하며 30점을 올린 가운데 보스턴 셀틱스가 디트로이트 피스톤스를 118-115로 꺾고 NBA 컵 결승을 포함해 10연승을 달렸다. 테이텀은 4경기 연속 35점 이상을 기록했다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135042626030288955",
+    at: "2026-12-21T16:00:03Z"
+  },
+  "nba-det-bos-20261221|Daniss Jenkins": {
+    text: "Daniss Jenkins: 23 points (2PT 4/4, 3PT 4/8, FT 3/3) / Detroit Pistons @ Boston Celtics, Dec 20, 2026",
+    ko: "대니스 젠킨스: 23점 (2점슛 4/4, 3점슛 4/8, 자유투 3/3) / 디트로이트 피스톤스 @ 보스턴 셀틱스, 2026년 12월 20일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135005559199830067",
+    at: "2026-12-21T13:32:46Z"
+  },
+
+  /* 2026-12-21 골든스테이트 116 : 101 밀워키 — 커리 31점·렌더보그 26점, 3Q 36-22로 역전 */
+  "nba-gsw-mil-20261221|Yaxel Lendeborg": {
+    text: "Stephen Curry scored 31 with six 3s, and rookie Yaxel Lendeborg added 26 as the Warriors won 116-101 in Milwaukee",
+    ko: "스티븐 커리가 3점슛 6개를 포함해 31점을 넣고, 신인 야셀 렌더보그가 26점을 보태며 골든스테이트 워리어스가 밀워키에서 116-101로 이겼다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135042626030288955",
+    at: "2026-12-21T16:00:03Z"
+  },
+  "nba-gsw-mil-20261221|Ryan Rollins": {
+    text: "Ryan Rollins: 24 points (2PT 5/10, 3PT 4/4, FT 2/2) / Golden State Warriors @ Milwaukee Bucks, Dec 20, 2026",
+    ko: "라이언 롤린스: 24점 (2점슛 5/10, 3점슛 4/4, 자유투 2/2) / 골든스테이트 워리어스 @ 밀워키 벅스, 2026년 12월 20일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135015470902174041",
+    at: "2026-12-21T14:12:09Z"
   }
 
 };
