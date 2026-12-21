@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-21T12:35:44+09:00",
+  updatedAt: "2026-12-21T20:27:37+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -11814,7 +11814,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 8승 5패·3위·승점 23, OK저축은행(원정) 4승 9패·6위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 12:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 20:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12174,7 +12174,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 11패·7위·승점 8, 정관장(원정) 6승 7패·4위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 12:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-21 20:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-20 END */,
@@ -27626,7 +27626,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-21T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "TD Garden",
           "odds": {
             "provider": "Draft Kings",
@@ -27691,6 +27691,83 @@ window.CLUTCH_DATA = {
               "text": "**보스턴 셀틱스**(홈) 20승 8패(홈 10승 2패, 최근 5경기 5승 0패, 5연승), **디트로이트 피스턴스**(원정) 16승 11패(원정 9승 4패, 최근 5경기 2승 3패). 직전 경기(12.19) **디트로이트 피스턴스**는 클리블랜드 캐벌리어스에 118-109로 이겼고, Ausar Thompson 18점·13리바운드·4어시스트, Kevin Huerter 17점·2리바운드·6어시스트를 기록했습니다. 직전 경기(12.19) **보스턴 셀틱스**는 유타 재즈에 144-129로 이겼고, Jayson Tatum 35점·6리바운드·11어시스트, Paul George 23점·1리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 115,
+            "homeScore": 118,
+            "lines": {
+              "away": [
+                "37",
+                "26",
+                "29",
+                "23"
+              ],
+              "home": [
+                "33",
+                "32",
+                "26",
+                "27"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Jayson Tatum",
+                "team": "BOS",
+                "min": "36",
+                "pts": 35,
+                "reb": "9",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+              },
+              {
+                "name": "Paul George",
+                "team": "BOS",
+                "min": "32",
+                "pts": 30,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png"
+              },
+              {
+                "name": "Daniss Jenkins",
+                "team": "DET",
+                "min": "31",
+                "pts": 23,
+                "reb": "1",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
+              },
+              {
+                "name": "John Collins",
+                "team": "DET",
+                "min": "30",
+                "pts": 16,
+                "reb": "10",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908845.png"
+              },
+              {
+                "name": "Derrick White",
+                "team": "BOS",
+                "min": "36",
+                "pts": 16,
+                "reb": "5",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3078576.png"
+              },
+              {
+                "name": "Duncan Robinson",
+                "team": "DET",
+                "min": "34",
+                "pts": 15,
+                "reb": "3",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -28335,7 +28412,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-21T12:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Intuit Dome",
           "odds": {
             "provider": "Draft Kings",
@@ -28400,6 +28477,83 @@ window.CLUTCH_DATA = {
               "text": "**LA 클리퍼스**(홈) 5승 21패(홈 4승 7패, 최근 5경기 0승 5패, 5연패), **인디애나 페이서스**(원정) 11승 16패(원정 5승 8패, 최근 5경기 3승 2패). 직전 경기(12.18) **인디애나 페이서스**는 포틀랜드 트레일블레이저스에 100-108로 졌고, Aaron Nesmith 22점·2리바운드·1어시스트, Pascal Siakam 18점·1리바운드·3어시스트를 기록했습니다. 직전 경기(12.19) **LA 클리퍼스**는 마이애미 히트에 106-117로 졌고, Keaton Wagler 20점·4리바운드·1어시스트, Darius Garland 16점·2리바운드·7어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 132,
+            "homeScore": 124,
+            "lines": {
+              "away": [
+                "38",
+                "29",
+                "38",
+                "27"
+              ],
+              "home": [
+                "35",
+                "32",
+                "31",
+                "26"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Max Strus",
+                "team": "LAC",
+                "min": "36",
+                "pts": 25,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
+              },
+              {
+                "name": "Pascal Siakam",
+                "team": "IND",
+                "min": "36",
+                "pts": 24,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+              },
+              {
+                "name": "Brandon Ingram",
+                "team": "LAC",
+                "min": "30",
+                "pts": 22,
+                "reb": "3",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
+              },
+              {
+                "name": "Andrew Nembhard",
+                "team": "IND",
+                "min": "33",
+                "pts": 21,
+                "reb": "5",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
+              },
+              {
+                "name": "Brook Lopez",
+                "team": "LAC",
+                "min": "28",
+                "pts": 21,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
+              },
+              {
+                "name": "Darius Garland",
+                "team": "LAC",
+                "min": "37",
+                "pts": 18,
+                "reb": "3",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
