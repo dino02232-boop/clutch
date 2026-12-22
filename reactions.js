@@ -963,6 +963,70 @@ window.CLUTCH_REACTIONS = {
     handle: "nbavideoclips",
     url: "https://x.com/nbavideoclips/status/2135015470902174041",
     at: "2026-12-21T14:12:09Z"
+  },
+
+  /* 2026-12-22 필라델피아 96 : 107 샬럿 — 앨런 22점·리드 17점 16리바운드, 호네츠 107-96 승 */
+  "nba-phi-cha-20261222|Grayson Allen": {
+    text: "Coby White scored 8 of his 18 in the final 1:41, Grayson Allen had 22 and Naz Reid posted 17 PTS and 16 REB as the Hornets beat the 76ers 107-96 for their 5th win in 6 games",
+    ko: "코비 화이트가 18점 가운데 8점을 마지막 1분 41초에 넣고 그레이슨 앨런이 22점, 나즈 리드가 17점·16리바운드를 올리며 샬럿 호네츠가 필라델피아 세븐티식서스를 107-96으로 꺾고 최근 6경기에서 5승을 거뒀다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135405011161186747",
+    at: "2026-12-22T16:00:03Z"
+  },
+  "nba-phi-cha-20261222|Tyrese Maxey": {
+    text: "The Philadelphia 76ers discusses Tyrese Maxey's tough night after a road loss to the Charlotte Hornets on Monday.",
+    ko: "필라델피아 세븐티식서스가 월요일 샬럿 호네츠와의 원정 경기 패배 뒤 타이리스 맥시의 힘든 하루에 대해 이야기했다.",
+    author: "SixersWire",
+    handle: "SixersWire",
+    url: "https://x.com/SixersWire/status/2135435246472474967",
+    at: "2026-12-22T18:00:11Z"
+  },
+
+  /* 2026-12-22 뉴욕 100 : 107 클리블랜드 — 메릴 3점 8개·시즌 최다 26점, 캐벌리어스 107-100 */
+  "nba-nyk-cle-20261222|Sam Merrill": {
+    text: "Sam Merrill drilled eight 3s for a season-high 26 as the Cavaliers led the Knicks wire to wire, 107-100. It was his 5th career game with at least eight, passing Kevin Love and JR Smith for 2nd most in Cavaliers history.",
+    ko: "샘 메릴이 3점슛 8개를 터뜨리며 시즌 최다 26점을 올렸고, 클리블랜드 캐벌리어스는 뉴욕 닉스를 상대로 경기 내내 리드를 지키며 107-100으로 이겼다. 그는 한 경기 3점슛 8개 이상을 넣은 커리어 5번째 경기를 치러 케빈 러브와 JR 스미스를 넘어 캐벌리어스 구단 역대 단독 2위에 올랐다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135405011161186747",
+    at: "2026-12-22T16:00:03Z"
+  },
+
+  /* 2026-12-22 새크라멘토 103 : 136 올랜도 — 베인 3점 7개·30점, 매직 136-103 */
+  "nba-sac-orl-20261222|Desmond Bane": {
+    text: "Desmond Bane went 7 of 9 from deep and scored a season-high 30 in 27 minutes. He has five games with seven or more 3s this season, tying Dennis Scott and Nick Anderson in 1995-96 for the most in a season in Magic history.",
+    ko: "데스먼드 베인이 3점슛 9개 가운데 7개를 성공시키며 27분 만에 시즌 최다 30점을 올렸다. 그는 이번 시즌 3점슛 7개 이상을 넣은 5경기를 기록해 1995-96시즌 데니스 스콧과 닉 앤더슨이 세운 매직 구단 한 시즌 최다 기록과 타이를 이뤘다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135405011161186747",
+    at: "2026-12-22T16:00:03Z"
+  },
+  "nba-sac-orl-20261222|Darius Acuff Jr.": {
+    text: "Darius Acuff Jr.: 17 points (2PT 5/14, 3PT 2/5, FT 1/2) / Sacramento Kings @ Orlando Magic, Dec 21, 2026",
+    ko: "다리우스 아커프 주니어: 17점 (2점슛 5/14, 3점슛 2/5, 자유투 1/2) / 새크라멘토 킹스 @ 올랜도 매직, 2026년 12월 21일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135351365409124556",
+    at: "2026-12-22T12:26:53Z"
+  },
+
+  /* 2026-12-22 포틀랜드 95 : 112 브루클린 — 빌로도 커리어 최다 19점, 네츠 112-95 */
+  "nba-por-bkn-20261222|Tyler Bilodeau": {
+    text: "Tyler Bilodeau scored a career-high 19 on 5 of 6 shooting, and Egor Demin matched him with 19 as the Nets beat the Trail Blazers 112-95",
+    ko: "타일러 빌로도가 6개 슛 가운데 5개를 성공시키며 커리어 최다 19점을 올리고, 에고르 데민도 19점으로 힘을 보태 브루클린 네츠가 포틀랜드 트레일블레이저스를 112-95로 꺾었다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135405011161186747",
+    at: "2026-12-22T16:00:03Z"
+  },
+  "nba-por-bkn-20261222|Deni Avdija": {
+    text: "Deni Avdija: 12 points (2PT 5/12, 3PT 0/8, FT 2/7) / Portland Trail Blazers @ Brooklyn Nets, Dec 21, 2026",
+    ko: "데니 아브디야: 12점 (2점슛 5/12, 3점슛 0/8, 자유투 2/7) / 포틀랜드 트레일블레이저스 @ 브루클린 네츠, 2026년 12월 21일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135310276136443974",
+    at: "2026-12-22T09:43:36Z"
   }
 
 };
