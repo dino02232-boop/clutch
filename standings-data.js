@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-23T02:03:07+09:00
+   생성 시각(기준): 2026-12-23T07:16:10+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-23T02:03:07+09:00",
+  "updated": "2026-12-23T07:16:10+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -1520,7 +1520,7 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 11,
-              "name": "Javi Guerra",
+              "name": "Javier Guerra",
               "id": "16340",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/16340.png",
               "team": "발렌시아",
