@@ -1278,6 +1278,15 @@
    "espnId": "272135",
    "checked": "2026-11-20T23:22:57+09:00"
   },
+  "johan manzambi": {
+   "name": "Johan Manzambi",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/7meluk1763231191.jpg",
+   "src": "thesportsdb",
+   "conf": "club",
+   "title": "Johan Manzambi",
+   "espnId": "386992",
+   "checked": "2026-12-23T07:34:29+09:00"
+  },
   "john mcginn": {
    "name": "John McGinn",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/John_McGinn_Scotland_v_Bolivia_6_June_2026-2.jpg/120px-John_McGinn_Scotland_v_Bolivia_6_June_2026-2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -3025,5 +3034,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-22T11:21:27+09:00"
+ "updatedAt": "2026-12-23T07:34:38+09:00"
 }
