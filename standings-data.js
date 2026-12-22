@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-22T05:23:14+09:00
+   생성 시각(기준): 2026-12-22T11:17:10+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-22T05:23:14+09:00",
+  "updated": "2026-12-22T11:17:10+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -133,6 +133,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 7,
+              "team": "애스턴 빌라",
+              "abbr": "AVL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+              "played": 16,
+              "win": 6,
+              "draw": 7,
+              "loss": 3,
+              "points": 25,
+              "diff": 6,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 8,
               "team": "뉴캐슬 유나이티드",
               "abbr": "NEW",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -147,7 +162,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 8,
+              "rank": 9,
               "team": "헐 시티",
               "abbr": "HUL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
@@ -162,22 +177,22 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 9,
+              "rank": 10,
               "team": "첼시",
               "abbr": "CHE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-              "played": 15,
+              "played": 16,
               "win": 7,
               "draw": 2,
-              "loss": 6,
+              "loss": 7,
               "points": 23,
-              "diff": 3,
+              "diff": 1,
               "pct": null,
               "gb": null,
               "zone": null
             },
             {
-              "rank": 10,
+              "rank": 11,
               "team": "본머스",
               "abbr": "BOU",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
@@ -187,21 +202,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 5,
               "points": 23,
               "diff": 0,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 11,
-              "team": "애스턴 빌라",
-              "abbr": "AVL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-              "played": 15,
-              "win": 5,
-              "draw": 7,
-              "loss": 3,
-              "points": 22,
-              "diff": 4,
               "pct": null,
               "gb": null,
               "zone": null
@@ -888,12 +888,12 @@ window.CLUTCH_STANDINGS = {
               "team": "레알 베티스",
               "abbr": "BET",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-              "played": 16,
+              "played": 17,
               "win": 9,
               "draw": 4,
-              "loss": 3,
+              "loss": 4,
               "points": 31,
-              "diff": 5,
+              "diff": 4,
               "pct": null,
               "gb": null,
               "zone": {
@@ -923,6 +923,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "team": "아틀레틱 빌바오",
+              "abbr": "ATH",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+              "played": 17,
+              "win": 7,
+              "draw": 6,
+              "loss": 4,
+              "points": 27,
+              "diff": 10,
+              "pct": null,
+              "gb": null,
+              "zone": {
+                "label": "유로파리그",
+                "color": "#c6d1e0",
+                "src": "Europa League"
+              }
+            },
+            {
+              "rank": 7,
               "team": "비야레알",
               "abbr": "VIL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
@@ -935,13 +954,13 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "zone": {
-                "label": "유로파리그",
-                "color": "#c6d1e0",
-                "src": "Europa League"
+                "label": "컨퍼런스리그 예선",
+                "color": "#B2BFD0",
+                "src": "Conference League qualifying"
               }
             },
             {
-              "rank": 7,
+              "rank": 8,
               "team": "레알 소시에다드",
               "abbr": "RSO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
@@ -951,25 +970,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 9,
               "points": 25,
               "diff": -9,
-              "pct": null,
-              "gb": null,
-              "zone": {
-                "label": "컨퍼런스리그 예선",
-                "color": "#B2BFD0",
-                "src": "Conference League qualifying"
-              }
-            },
-            {
-              "rank": 8,
-              "team": "아틀레틱 빌바오",
-              "abbr": "ATH",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-              "played": 16,
-              "win": 6,
-              "draw": 6,
-              "loss": 4,
-              "points": 24,
-              "diff": 9,
               "pct": null,
               "gb": null,
               "zone": null
