@@ -1027,6 +1027,60 @@ window.CLUTCH_REACTIONS = {
     handle: "nbavideoclips",
     url: "https://x.com/nbavideoclips/status/2135310276136443974",
     at: "2026-12-22T09:43:36Z"
+  },
+
+  /* 2026-12-23 토론토 102 : 109 워싱턴 — 디반차·조지 나란히 23점, 위저즈 109-102 */
+  "nba-tor-was-20261223|AJ Dybantsa": {
+    text: "Rookie AJ Dybantsa and Kyshawn George scored 23 apiece as the Wizards closed out the Raptors 109-102. Down seven in the 4th, Washington answered with a 16-2 run.",
+    ko: "신인 AJ 디반차와 키션 조지가 각각 23점을 올리며 워싱턴 위저즈가 토론토 랩터스를 109-102로 꺾었다. 4쿼터에 7점차로 뒤지던 워싱턴은 16-2의 공세로 응수했다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135759848440492049",
+    at: "2026-12-23T15:30:03Z"
+  },
+  "nba-tor-was-20261223|Jamal Shead": {
+    text: "Jamal Shead: 8 points (2PT 2/2, 3PT 0/3, FT 4/4) / Toronto Raptors @ Washington Wizards, Dec 22, 2026",
+    ko: "자말 셰드: 8점 (2점슛 2/2, 3점슛 0/3, 자유투 4/4) / 토론토 랩터스 @ 워싱턴 위저즈, 2026년 12월 22일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135671252006195203",
+    at: "2026-12-23T09:37:59Z"
+  },
+
+  /* 2026-12-23 디트로이트 127 : 117 오클라호마시티 — 던컨 로빈슨 22점, 피스턴스 127-117 */
+  "nba-det-okc-20261223|Duncan Robinson": {
+    text: "Detroit made a season-high 20 threes to win 127-117 in Oklahoma City. Duncan Robinson scored 22, Daniss Jenkins added 21, and Isaiah Joe had 14 PTS and 8 AST in his first game back in the building where he won the 2025 title",
+    ko: "디트로이트 피스턴스는 시즌 최다 3점슛 20개를 터뜨리며 오클라호마시티에서 127-117로 이겼다. 던컨 로빈슨이 22점, 대니스 젠킨스가 21점을 더했고, 아이제아 조는 2025년 우승을 차지했던 경기장에 돌아온 첫 경기에서 14점 8어시스트를 기록했다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135759848440492049",
+    at: "2026-12-23T15:30:03Z"
+  },
+  "nba-det-okc-20261223|Kenrich Williams": {
+    text: "Kenrich Williams: 14 points (2PT 4/4, 3PT 2/2, FT 0/0) / Detroit Pistons @ Oklahoma City Thunder, Dec 22, 2026",
+    ko: "켄리치 윌리엄스: 14점 (2점슛 4/4, 3점슛 2/2, 자유투 0/0) / 디트로이트 피스턴스 @ 오클라호마시티 썬더, 2026년 12월 22일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135737545677791645",
+    at: "2026-12-23T14:01:25Z"
+  },
+
+  /* 2026-12-23 댈러스 128 : 118 골든스테이트 — 쿠퍼 플래그 29점·8리바운드·7어시스트, 매버릭스 128-118 */
+  "nba-dal-gsw-20261223|Cooper Flagg": {
+    text: "One day after his 20th birthday, Cooper Flagg had 29 PTS, 8 REB, 7 AST and 2 BLK in San Francisco. He scored or assisted on Dallas' final 10 points, and the Mavericks beat the Warriors 128-118 for their 5th win in 6 games.",
+    ko: "20번째 생일을 맞은 다음 날, 쿠퍼 플래그는 샌프란시스코에서 29점 8리바운드 7어시스트 2블록을 기록했다. 그는 댈러스의 마지막 10점을 직접 넣거나 어시스트했고, 댈러스 매버릭스는 골든스테이트 워리어스를 128-118로 꺾어 최근 6경기에서 5승을 거뒀다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2135759848440492049",
+    at: "2026-12-23T15:30:03Z"
+  },
+  "nba-dal-gsw-20261223|Charles Bassey": {
+    text: "Charles Bassey: 13 points (2PT 5/9, 3PT 0/0, FT 3/4) / Dallas Mavericks @ Golden State Warriors, Dec 22, 2026",
+    ko: "찰스 배시: 13점 (2점슛 5/9, 3점슛 0/0, 자유투 3/4) / 댈러스 매버릭스 @ 골든스테이트 워리어스, 2026년 12월 22일",
+    author: "nbavideoclips",
+    handle: "nbavideoclips",
+    url: "https://x.com/nbavideoclips/status/2135748929614655643",
+    at: "2026-12-23T14:46:39Z"
   }
 
 };
