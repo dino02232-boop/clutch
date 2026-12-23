@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-23T11:41:34+09:00",
+  updatedAt: "2026-12-23T18:27:53+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -17814,7 +17814,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 8승 5패·3위·승점 24, 현대캐피탈(원정) 9승 5패·1위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 18:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -18165,7 +18165,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 9승 4패·2위·승점 26, 도로공사(원정) 10승 4패·1위·승점 30."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 18:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-22 END */,
@@ -22935,7 +22935,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 6승 6패·5위·승점 17, 한국전력(원정) 8승 4패·2위·승점 24."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 18:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23241,7 +23241,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 현대건설(홈) 5승 7패·5위·승점 15, IBK기업은행(원정) 8승 4패·3위·승점 25."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 18:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-23 END */,
@@ -23636,7 +23636,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-23T10:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Paycom Center",
           "odds": {
             "provider": "Draft Kings",
@@ -23701,6 +23701,83 @@ window.CLUTCH_DATA = {
               "text": "**오클라호마시티 썬더**(홈) 15승 13패(홈 8승 4패, 최근 5경기 4승 1패), **디트로이트 피스턴스**(원정) 16승 12패(원정 9승 5패, 최근 5경기 1승 4패). 직전 경기(12.21) **디트로이트 피스턴스**는 보스턴 셀틱스에 115-118로 졌고, Daniss Jenkins 23점·1리바운드·4어시스트, John Collins 16점·10리바운드·4어시스트를 기록했습니다. 직전 경기(12.21) **오클라호마시티 썬더**는 애틀랜타 호크스에 120-110로 이겼고, Shai Gilgeous-Alexander 34점·6리바운드·6어시스트, Jared McCain 25점·2리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 127,
+            "homeScore": 117,
+            "lines": {
+              "away": [
+                "32",
+                "37",
+                "35",
+                "23"
+              ],
+              "home": [
+                "32",
+                "28",
+                "35",
+                "22"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Shai Gilgeous-Alexander",
+                "team": "OKC",
+                "min": "36",
+                "pts": 31,
+                "reb": "2",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+              },
+              {
+                "name": "Duncan Robinson",
+                "team": "DET",
+                "min": "33",
+                "pts": 22,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png"
+              },
+              {
+                "name": "Daniss Jenkins",
+                "team": "DET",
+                "min": "36",
+                "pts": 21,
+                "reb": "5",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
+              },
+              {
+                "name": "Isaiah Hartenstein",
+                "team": "OKC",
+                "min": "34",
+                "pts": 19,
+                "reb": "12",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png"
+              },
+              {
+                "name": "John Collins",
+                "team": "DET",
+                "min": "31",
+                "pts": 17,
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908845.png"
+              },
+              {
+                "name": "Aday Mara",
+                "team": "OKC",
+                "min": "30",
+                "pts": 16,
+                "reb": "7",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -23956,7 +24033,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-23T12:30:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Chase Center",
           "odds": {
             "provider": "Draft Kings",
@@ -24021,6 +24098,83 @@ window.CLUTCH_DATA = {
               "text": "**골든스테이트 워리어스**(홈) 15승 13패(홈 10승 2패, 최근 5경기 2승 3패), **댈러스 매버릭스**(원정) 16승 11패(원정 6승 6패, 최근 5경기 4승 1패). 직전 경기(12.20) **댈러스 매버릭스**는 시카고 불스에 128-107로 이겼고, Cooper Flagg 48점·7리바운드·8어시스트, Zaccharie Risacher 15점·5리바운드·2어시스트를 기록했습니다. 직전 경기(12.21) **골든스테이트 워리어스**는 밀워키 벅스에 116-101로 이겼고, Stephen Curry 31점·2리바운드·6어시스트, Yaxel Lendeborg 26점·6리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 128,
+            "homeScore": 118,
+            "lines": {
+              "away": [
+                "34",
+                "32",
+                "37",
+                "25"
+              ],
+              "home": [
+                "32",
+                "26",
+                "32",
+                "28"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Cooper Flagg",
+                "team": "DAL",
+                "min": "37",
+                "pts": 29,
+                "reb": "8",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+              },
+              {
+                "name": "Brandin Podziemski",
+                "team": "GS",
+                "min": "33",
+                "pts": 29,
+                "reb": "4",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
+              },
+              {
+                "name": "Max Christie",
+                "team": "DAL",
+                "min": "30",
+                "pts": 22,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432582.png"
+              },
+              {
+                "name": "Zaccharie Risacher",
+                "team": "DAL",
+                "min": "29",
+                "pts": 20,
+                "reb": "2",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5211175.png"
+              },
+              {
+                "name": "Gui Santos",
+                "team": "GS",
+                "min": "27",
+                "pts": 18,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png"
+              },
+              {
+                "name": "Caleb Martin",
+                "team": "DAL",
+                "min": "26",
+                "pts": 16,
+                "reb": "1",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
