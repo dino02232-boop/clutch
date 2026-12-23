@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-23T09:38:59+09:00",
+  updatedAt: "2026-12-23T11:41:34+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -17814,7 +17814,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 8승 5패·3위·승점 24, 현대캐피탈(원정) 9승 5패·1위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 07:15 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -18165,7 +18165,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 9승 4패·2위·승점 26, 도로공사(원정) 10승 4패·1위·승점 30."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 07:15 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-22 END */,
@@ -22935,7 +22935,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 6승 6패·5위·승점 17, 한국전력(원정) 8승 4패·2위·승점 24."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 09:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -23241,7 +23241,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 현대건설(홈) 5승 7패·5위·승점 15, IBK기업은행(원정) 8승 4패·3위·승점 25."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 09:38 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-23 11:41 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-23 END */,
@@ -23254,7 +23254,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-23T09:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Capital One Arena",
           "odds": {
             "provider": "Draft Kings",
@@ -23320,66 +23320,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "1:36 - 1st Quarter",
-            "awayScore": 14,
-            "homeScore": 28,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 102,
+            "homeScore": 109,
             "lines": {
               "away": [
-                "14"
+                "21",
+                "35",
+                "27",
+                "19"
               ],
               "home": [
-                "28"
+                "29",
+                "25",
+                "24",
+                "31"
               ]
             },
+            "winner": "home",
             "top": [
               {
-                "name": "Anthony Davis",
-                "team": "WSH",
-                "min": "9",
-                "pts": 8,
-                "reb": "7",
-                "ast": "1"
-              },
-              {
-                "name": "Collin Murray-Boyles",
+                "name": "Immanuel Quickley",
                 "team": "TOR",
-                "min": "8",
-                "pts": 6,
-                "reb": "1",
-                "ast": "0"
-              },
-              {
-                "name": "Jamison Battle",
-                "team": "TOR",
-                "min": "4",
-                "pts": 6,
-                "reb": "0",
-                "ast": "0"
+                "min": "35",
+                "pts": 40,
+                "reb": "3",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
               },
               {
                 "name": "AJ Dybantsa",
                 "team": "WSH",
-                "min": "9",
-                "pts": 6,
-                "reb": "1",
-                "ast": "2"
+                "min": "35",
+                "pts": 23,
+                "reb": "6",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
               },
               {
                 "name": "Kyshawn George",
                 "team": "WSH",
-                "min": "8",
-                "pts": 4,
-                "reb": "1",
-                "ast": "0"
+                "min": "37",
+                "pts": 23,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png"
               },
               {
-                "name": "Alex Sarr",
+                "name": "Collin Murray-Boyles",
+                "team": "TOR",
+                "min": "35",
+                "pts": 22,
+                "reb": "11",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
+              },
+              {
+                "name": "Anthony Davis",
                 "team": "WSH",
-                "min": "8",
-                "pts": 4,
-                "reb": "1",
-                "ast": "1"
+                "min": "33",
+                "pts": 15,
+                "reb": "16",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+              },
+              {
+                "name": "Will Riley",
+                "team": "WSH",
+                "min": "26",
+                "pts": 13,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144126.png"
               }
             ]
           },
