@@ -1081,6 +1081,78 @@ window.CLUTCH_REACTIONS = {
     handle: "nbavideoclips",
     url: "https://x.com/nbavideoclips/status/2135748929614655643",
     at: "2026-12-23T14:46:39Z"
+  },
+
+  /* 2026-12-24 덴버 132 : 110 LA 레이커스 — 머레이 39점·3점 8개, 덴버 132-110 */
+  "nba-den-lal-20261224|Jamal Murray": {
+    text: "Jamal Murray scored 39 on 12 of 16 shooting, went 8 of 12 from deep and added 7 REB and 7 AST in Los Angeles. The Nuggets made a season-high 22 threes and beat the Lakers 132-110",
+    ko: "제이말 머레이가 LA에서 16개 중 12개를 성공시키며 39점에 3점슛 8개(12개 시도), 7리바운드 7어시스트를 더했다. 덴버는 시즌 최다 22개의 3점슛을 터뜨리며 레이커스를 132-110으로 꺾었다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2136146219420323857",
+    at: "2026-12-24T17:05:21Z"
+  },
+  "nba-den-lal-20261224|Quentin Grimes": {
+    text: "The Lakers have whiffed at least a dozen layups today, the most recent coming from Quentin Grimes, which prompted loud groans from the crowd. One fan as he walks out: \"Worst game I've ever been to.\"",
+    ko: "레이커스는 오늘 최소 열두 번의 레이업을 놓쳤는데, 가장 최근 실수는 쿠엔틴 그라임스가 나와 관중의 큰 탄성을 자아냈다. 그가 빠져나갈 때 한 팬은 \"내가 본 최악의 경기\"라고 했다.",
+    author: "thucnhi21",
+    handle: "thucnhi21",
+    url: "https://x.com/thucnhi21/status/2135966513949807091",
+    at: "2026-12-24T05:11:15Z"
+  },
+
+  /* 2026-12-24 댈러스 117 : 111 새크라멘토 — 플래그 39점·15어시스트, 매버릭스 117-111 */
+  "nba-dal-sac-20261224|Cooper Flagg": {
+    text: "Cooper Flagg had 39 PTS, a career-high 15 AST and 7 REB in Sacramento, making him the youngest player in NBA history with at least 35 points and 15 assists in a game. Trae Young had held that mark.",
+    ko: "쿠퍼 플래그는 새크라멘토에서 39점에 개인 최다 15어시스트, 7리바운드를 기록하며 한 경기에서 최소 35점 15어시스트를 올린 NBA 역사상 최연소 선수가 됐다. 이전까지 그 기록은 트레이 영이 갖고 있었다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2136146219420323857",
+    at: "2026-12-24T17:05:21Z"
+  },
+  "nba-dal-sac-20261224|De'Andre Hunter": {
+    text: "Three-pointer by De'Andre Hunter gives the Kings their first lead of the game, 69-68 with 7:27 left in the third.",
+    ko: "디안드레 헌터의 3점슛으로 새크라멘토가 3쿼터 7분 27초를 남기고 69-68로 이 경기 첫 리드를 잡았다.",
+    author: "ESefko",
+    handle: "ESefko",
+    url: "https://x.com/ESefko/status/2135960116411478078",
+    at: "2026-12-24T04:45:50Z"
+  },
+
+  /* 2026-12-24 골든스테이트 109 : 114 LA 클리퍼스 — 커리 27,000점에도 클리퍼스 114-109 */
+  "nba-gsw-lac-20261224|Brook Lopez": {
+    text: "38 years old. 42.2% from three. And the Clippers want a first-round pick for Brook Lopez. He just dropped 18 in 22 minutes against Golden State, 5-of-7 from deep, plus-22, best on the floor.",
+    ko: "38세에 3점 성공률 42.2%. 클리퍼스는 브루크 로페즈 몸값으로 1라운드 픽을 원한다. 그는 골든스테이트전에서 22분 동안 18점, 3점슛 7개 중 5개, ±+22로 코트에서 가장 좋은 활약을 펼쳤다.",
+    author: "msbhje",
+    handle: "msbhje",
+    url: "https://x.com/msbhje/status/2136046480607883663",
+    at: "2026-12-24T10:29:01Z"
+  },
+  "nba-gsw-lac-20261224|Yaxel Lendeborg": {
+    text: "Even on a 3-for-13 night vs. the Clippers, Warriors rookie Yaxel Lendeborg posted 9 PTS, 10 REB, 8 AST, 1 TO and a team-best +9. Steve Kerr took accountability for the rough shooting night and praised his growth: “You can’t fast-track it.”",
+    ko: "클리퍼스전에서 13개 중 3개만 넣는 부진한 밤에도 워리어스 신인 억셀 렌더보그는 9점 10리바운드 8어시스트, 턴오버 1개에 팀 내 최고 +9를 기록했다. 스티브 커 감독은 이날 슈팅 부진에 책임을 지며 그의 성장을 칭찬했다: \"빨리 재촉할 수는 없다.\"",
+    author: "ScoopB",
+    handle: "ScoopB",
+    url: "https://x.com/ScoopB/status/2136146183055663127",
+    at: "2026-12-24T17:05:12Z"
+  },
+
+  /* 2026-12-24 샌안토니오 94 : 90 브루클린 — 웸반야마 25점·16리바운드, 스퍼스 94-90 */
+  "nba-sas-bkn-20261224|Victor Wembanyama": {
+    text: "Victor Wembanyama had 25 PTS and 16 REB in Brooklyn, and Dylan Harper added 21 as the Spurs won 94-90",
+    ko: "빅터 웸반야마가 브루클린에서 25점 16리바운드를 올리고 딜런 하퍼가 21점을 보태며 샌안토니오가 94-90으로 이겼다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2136146219420323857",
+    at: "2026-12-24T17:05:21Z"
+  },
+  "nba-sas-bkn-20261224|Mikel Brown Jr.": {
+    text: "Mikel Brown Jr. was due for a clunker amid his recent hot stretch. We're getting it tonight. He's 0/8 with three assists and three turnovers midway through the third quarter.",
+    ko: "최근 뜨거운 흐름을 이어온 마이클 브라운 주니어가 한 번은 부진할 때가 됐다. 바로 오늘 밤이다. 3쿼터 중반까지 야투 0/8에 어시스트 3개, 턴오버 3개다.",
+    author: "ErikSlater_",
+    handle: "ErikSlater_",
+    url: "https://x.com/ErikSlater_/status/2135922283868783074",
+    at: "2026-12-24T02:15:30Z"
   }
 
 };
