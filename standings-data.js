@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-25T01:41:51+09:00
+   생성 시각(기준): 2026-12-25T18:18:06+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-25T01:41:51+09:00",
+  "updated": "2026-12-25T18:18:06+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -6711,6 +6711,22 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "team": "대한항공",
+              "abbr": "KAL",
+              "logo": "https://cdn.kovo.co.kr/emblems/jumbos.svg",
+              "played": 14,
+              "win": 9,
+              "draw": null,
+              "loss": 5,
+              "diff": null,
+              "points": 27,
+              "pct": null,
+              "gb": null,
+              "sets": "31-22",
+              "zone": null
+            },
+            {
+              "rank": 2,
               "team": "한국전력",
               "abbr": "KEP",
               "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
@@ -6726,7 +6742,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 2,
+              "rank": 3,
               "team": "현대캐피탈",
               "abbr": "HYC",
               "logo": "https://cdn.kovo.co.kr/emblems/skywalkers.svg",
@@ -6739,22 +6755,6 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "sets": "32-24",
-              "zone": null
-            },
-            {
-              "rank": 3,
-              "team": "대한항공",
-              "abbr": "KAL",
-              "logo": "https://cdn.kovo.co.kr/emblems/jumbos.svg",
-              "played": 13,
-              "win": 8,
-              "draw": null,
-              "loss": 5,
-              "diff": null,
-              "points": 24,
-              "pct": null,
-              "gb": null,
-              "sets": "28-21",
               "zone": null
             },
             {
@@ -6794,15 +6794,15 @@ window.CLUTCH_STANDINGS = {
               "team": "OK저축은행",
               "abbr": "OK",
               "logo": "https://cdn.kovo.co.kr/emblems/okman.svg",
-              "played": 13,
+              "played": 14,
               "win": 4,
               "draw": null,
-              "loss": 9,
+              "loss": 10,
               "diff": null,
               "points": 15,
               "pct": null,
               "gb": null,
-              "sets": "23-32",
+              "sets": "24-35",
               "zone": null
             },
             {
@@ -6847,15 +6847,15 @@ window.CLUTCH_STANDINGS = {
               "team": "GS칼텍스",
               "abbr": "GSC",
               "logo": "https://cdn.kovo.co.kr/emblems/kixx.svg",
-              "played": 13,
-              "win": 9,
+              "played": 14,
+              "win": 10,
               "draw": null,
               "loss": 4,
               "diff": null,
-              "points": 26,
+              "points": 29,
               "pct": null,
               "gb": null,
-              "sets": "29-17",
+              "sets": "32-17",
               "zone": null
             },
             {
@@ -6911,15 +6911,15 @@ window.CLUTCH_STANDINGS = {
               "team": "정관장",
               "abbr": "JKG",
               "logo": "https://cdn.kovo.co.kr/emblems/redsparks.svg",
-              "played": 13,
+              "played": 14,
               "win": 6,
               "draw": null,
-              "loss": 7,
+              "loss": 8,
               "diff": null,
               "points": 16,
               "pct": null,
               "gb": null,
-              "sets": "21-29",
+              "sets": "21-32",
               "zone": null
             },
             {
