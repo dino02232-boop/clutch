@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-26T01:44:28+09:00",
+  updatedAt: "2026-12-26T06:47:47+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -14011,7 +14011,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 4승 10패·6위·승점 15, 대한항공(원정) 9승 5패·1위·승점 27."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 01:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 06:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -14362,7 +14362,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 6승 8패·6위·승점 16, GS칼텍스(원정) 10승 4패·2위·승점 29."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 01:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 06:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-25 END */
@@ -14675,7 +14675,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 9승 5패·3위·승점 26, 한국전력(원정) 9승 4패·2위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 01:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 06:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -14979,7 +14979,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 10승 4패·1위·승점 30, IBK기업은행(원정) 8승 5패·3위·승점 25."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 01:44 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 06:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-26 END */,
@@ -15355,7 +15355,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-26T02:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Madison Square Garden",
           "odds": {
             "provider": "DraftKings",
@@ -15420,6 +15420,83 @@ window.CLUTCH_DATA = {
               "text": "**뉴욕 닉스**(홈) 15승 15패(홈 7승 7패, 최근 5경기 2승 3패, 3연패), **샌안토니오 스퍼스**(원정) 26승 6패(원정 14승 2패, 최근 5경기 4승 1패, 3연승). 직전 경기(12.24) **샌안토니오 스퍼스**는 브루클린 네츠에 94-90로 이겼고, Victor Wembanyama 25점·16리바운드·0어시스트, Dylan Harper 21점·8리바운드·2어시스트를 기록했습니다. 직전 경기(12.24) **뉴욕 닉스**는 뉴욕 닉스에 127-114로 이겼고, Lauri Markkanen 30점·5리바운드·1어시스트, Ace Bailey 22점·3리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 93,
+            "homeScore": 91,
+            "lines": {
+              "away": [
+                "21",
+                "33",
+                "14",
+                "25"
+              ],
+              "home": [
+                "18",
+                "24",
+                "19",
+                "30"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Victor Wembanyama",
+                "team": "SA",
+                "min": "35",
+                "pts": 41,
+                "reb": "13",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+              },
+              {
+                "name": "Jalen Brunson",
+                "team": "NY",
+                "min": "38",
+                "pts": 32,
+                "reb": "7",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
+              },
+              {
+                "name": "Josh Hart",
+                "team": "NY",
+                "min": "33",
+                "pts": 17,
+                "reb": "10",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png"
+              },
+              {
+                "name": "Devin Vassell",
+                "team": "SA",
+                "min": "37",
+                "pts": 15,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png"
+              },
+              {
+                "name": "Karl-Anthony Towns",
+                "team": "NY",
+                "min": "35",
+                "pts": 15,
+                "reb": "11",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
+              },
+              {
+                "name": "Jose Alvarado",
+                "team": "NY",
+                "min": "24",
+                "pts": 9,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277869.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {

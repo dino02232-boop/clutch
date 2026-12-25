@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-25T18:18:06+09:00
+   생성 시각(기준): 2026-12-26T06:47:47+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-25T18:18:06+09:00",
+  "updated": "2026-12-26T06:47:47+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5648,14 +5648,14 @@ window.CLUTCH_STANDINGS = {
               "team": "뉴욕 닉스",
               "abbr": "NY",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
-              "played": 30,
+              "played": 31,
               "win": 15,
               "draw": null,
-              "loss": 15,
+              "loss": 16,
               "points": null,
-              "diff": 58,
-              "pct": ".500",
-              "gb": "7",
+              "diff": 56,
+              "pct": ".484",
+              "gb": "7.5",
               "zone": null
             },
             {
@@ -5788,13 +5788,13 @@ window.CLUTCH_STANDINGS = {
               "team": "샌안토니오 스퍼스",
               "abbr": "SA",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
-              "played": 32,
-              "win": 26,
+              "played": 33,
+              "win": 27,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 317,
-              "pct": ".813",
+              "diff": 319,
+              "pct": ".818",
               "gb": "-",
               "zone": null
             },
@@ -5810,7 +5810,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 142,
               "pct": ".767",
-              "gb": "2",
+              "gb": "2.5",
               "zone": null
             },
             {
@@ -5825,7 +5825,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 276,
               "pct": ".733",
-              "gb": "3",
+              "gb": "3.5",
               "zone": null
             },
             {
@@ -5840,7 +5840,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 220,
               "pct": ".677",
-              "gb": "4.5",
+              "gb": "5",
               "zone": null
             },
             {
@@ -5855,7 +5855,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 216,
               "pct": ".656",
-              "gb": "5",
+              "gb": "5.5",
               "zone": null
             },
             {
@@ -5870,7 +5870,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 72,
               "pct": ".621",
-              "gb": "6.5",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5885,7 +5885,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 35,
               "pct": ".571",
-              "gb": "8",
+              "gb": "8.5",
               "zone": null
             },
             {
@@ -5900,7 +5900,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 75,
               "pct": ".567",
-              "gb": "8",
+              "gb": "8.5",
               "zone": null
             },
             {
@@ -5915,7 +5915,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 72,
               "pct": ".533",
-              "gb": "9",
+              "gb": "9.5",
               "zone": null
             },
             {
@@ -5930,7 +5930,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -15,
               "pct": ".500",
-              "gb": "10",
+              "gb": "10.5",
               "zone": null
             },
             {
@@ -5945,7 +5945,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -47,
               "pct": ".500",
-              "gb": "10",
+              "gb": "10.5",
               "zone": null
             },
             {
@@ -5960,7 +5960,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -185,
               "pct": ".258",
-              "gb": "17.5",
+              "gb": "18",
               "zone": null
             },
             {
@@ -5975,7 +5975,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -201,
               "pct": ".250",
-              "gb": "18",
+              "gb": "18.5",
               "zone": null
             },
             {
@@ -5990,7 +5990,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -217,
               "pct": ".207",
-              "gb": "18.5",
+              "gb": "19",
               "zone": null
             },
             {
@@ -6005,7 +6005,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -346,
               "pct": ".138",
-              "gb": "20.5",
+              "gb": "21",
               "zone": null
             }
           ]
