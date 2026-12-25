@@ -1153,6 +1153,25 @@ window.CLUTCH_REACTIONS = {
     handle: "ErikSlater_",
     url: "https://x.com/ErikSlater_/status/2135922283868783074",
     at: "2026-12-24T02:15:30Z"
-  }
+  },
 
+  /* 2026-12-26 샌안토니오 93 : 91 뉴욕 — 웸반야마 41점·13리바운드, 4쿼터 18점으로 스퍼스 93-91 */
+  "nba-sas-nyk-20261226|Victor Wembanyama": {
+    text: "The French superstar scored 18 points in the fourth quarter to lead the Spurs to a 93-91 win in the first meeting between the teams since the 2026 NBA Finals.",
+    ko: "프랑스의 슈퍼스타는 4쿼터에 18점을 몰아넣으며 스퍼스를 93-91 승리로 이끌었다. 2026 NBA 파이널 이후 두 팀이 처음 맞붙은 경기였다.",
+    author: "Spurs Nation",
+    handle: "Spurs_Nation",
+    url: "https://x.com/Spurs_Nation/status/2136597900264161472",
+    at: "2026-12-25T23:00:10Z"
+  },
+
+  /* 2026-12-26 마이애미 85 : 131 보스턴 — 테이텀 30점·9어시스트, 셀틱스 131-85 대승 */
+  "nba-mia-bos-20261226|Jayson Tatum": {
+    text: "The Celtics post the 2nd largest NBA Christmas Day win after a 46-point win the Heat, 131-85 🙌\n\nJayson Tatum:\n30 points\n9 assists\n4 steals\n\nDerrick White:\n20 points on 8-of-12 FG\n6 rebounds",
+    ko: "셀틱스는 히트를 46점 차(131-85)로 꺾으며 NBA 크리스마스 경기 역대 두 번째로 큰 점수 차 승리를 거뒀다 🙌\n\n제이슨 테이텀:\n30점\n9어시스트\n4스틸\n\n데릭 화이트:\n야투 12개 중 8개 성공으로 20점\n6리바운드",
+    author: "ClutchPoints",
+    handle: "ClutchPoints",
+    url: "https://x.com/ClutchPoints/status/2136585417449452028",
+    at: "2026-12-25T22:10:34Z"
+  }
 };
