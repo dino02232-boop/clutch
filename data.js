@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-27T08:18:43+09:00",
+  updatedAt: "2026-12-27T08:53:59+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -10544,7 +10544,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 8승 6패·4위·승점 23, 우리카드(원정) 6승 7패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -10848,7 +10848,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 12패·7위·승점 8, 현대건설(원정) 6승 7패·4위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-27 END */,
@@ -13069,7 +13069,7 @@ window.CLUTCH_DATA = {
           "venue": "Coventry Building Society Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:30+09:00",
+            "at": "2026-12-27T08:53:33+09:00",
             "moneyline": {
               "away": -155,
               "draw": 330,
@@ -13373,7 +13373,7 @@ window.CLUTCH_DATA = {
               "**코번트리 시티** — 리그 16위, 승점 16, 득실 -17.",
               "**첼시** — 리그 10위, 승점 23, 득실 +1."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -13407,7 +13407,7 @@ window.CLUTCH_DATA = {
           "venue": "Capital One Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
               "away": -296,
               "draw": null,
@@ -13453,7 +13453,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 8명",
+              "text": "결장 6명",
               "tone": "warn"
             }
           ],
@@ -13715,22 +13715,22 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 16.4점 · 야투 33.8%"
                   }
                 ],
-                "focus": "최근 3경기 Anthony Davis의 평균은 23.0점·야투 53.1%·3점 40.0%입니다. 결장 5명의 시즌 평균 득점 합계는 49.1점입니다. 직전 경기에서는 Kyshawn George가 26점·2리바운드·5어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
-                "injuryOut": 5,
-                "injuryPpg": 49.1,
+                "focus": "최근 3경기 Anthony Davis의 평균은 23.0점·야투 53.1%·3점 40.0%입니다. 결장 3명의 시즌 평균 득점 합계는 7.2점입니다. 직전 경기에서는 Kyshawn George가 26점·2리바운드·5어시스트를 기록했습니다.",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
+                "injuryOut": 3,
+                "injuryPpg": 7.2,
                 "injuries": [
                   {
                     "player": "Kyshawn George",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 2옵션 · 17.6점 · 4.7리바운드"
                   },
                   {
                     "player": "Anthony Davis",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 1옵션 · 24.3점 · 11.3리바운드"
                   },
@@ -13763,7 +13763,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:52 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -13777,7 +13777,7 @@ window.CLUTCH_DATA = {
           "venue": "State Farm Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
               "away": 180,
               "draw": null,
@@ -13823,12 +13823,8 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 9명",
+              "text": "결장 6명",
               "tone": "warn"
-            },
-            {
-              "text": "평균 106.0점 · 105.0점",
-              "tone": "info"
             }
           ],
           "rows": [
@@ -13857,7 +13853,6 @@ window.CLUTCH_DATA = {
                 "18"
               ]
             },
-            "winner": "away",
             "top": [
               {
                 "name": "Naz Reid",
@@ -13865,8 +13860,7 @@ window.CLUTCH_DATA = {
                 "min": "34",
                 "pts": 31,
                 "reb": "10",
-                "ast": "3",
-                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+                "ast": "3"
               },
               {
                 "name": "Onyeka Okongwu",
@@ -13874,8 +13868,7 @@ window.CLUTCH_DATA = {
                 "min": "33",
                 "pts": 29,
                 "reb": "8",
-                "ast": "3",
-                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
+                "ast": "3"
               },
               {
                 "name": "Dyson Daniels",
@@ -13883,8 +13876,7 @@ window.CLUTCH_DATA = {
                 "min": "35",
                 "pts": 22,
                 "reb": "14",
-                "ast": "4",
-                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+                "ast": "4"
               },
               {
                 "name": "Dennis Schroder",
@@ -13892,8 +13884,7 @@ window.CLUTCH_DATA = {
                 "min": "33",
                 "pts": 20,
                 "reb": "2",
-                "ast": "5",
-                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
+                "ast": "5"
               },
               {
                 "name": "Brandon Miller",
@@ -13901,8 +13892,7 @@ window.CLUTCH_DATA = {
                 "min": "36",
                 "pts": 19,
                 "reb": "5",
-                "ast": "7",
-                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
+                "ast": "7"
               },
               {
                 "name": "Luguentz Dort",
@@ -13910,10 +13900,10 @@ window.CLUTCH_DATA = {
                 "min": "33",
                 "pts": 19,
                 "reb": "2",
-                "ast": "0",
-                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png"
+                "ast": "0"
               }
-            ]
+            ],
+            "winner": "away"
           },
           "details": {
             "teams": [
@@ -13963,9 +13953,6 @@ window.CLUTCH_DATA = {
                     "res": "승"
                   }
                 ],
-                "ppg": 106.0,
-                "rpg": 33.0,
-                "tp": 45.9,
                 "players": [
                   {
                     "name": "Brandon Miller",
@@ -13998,31 +13985,31 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 17.8점 · 야투 45.9%"
                   }
                 ],
-                "focus": "최근 5경기 Brandon Miller의 평균은 19.4점·야투 41.5%·3점 28.6%입니다. 결장 4명의 시즌 평균 득점 합계는 44.9점입니다. 직전 경기에서는 Brandon Miller가 35점·3리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 2·4·5·14위)",
-                "injuryOut": 4,
-                "injuryPpg": 44.9,
+                "focus": "최근 5경기 Brandon Miller의 평균은 19.4점·야투 41.5%·3점 28.6%입니다. 결장 1명의 시즌 평균 득점 합계는 3.0점입니다. 직전 경기에서는 Brandon Miller가 35점·3리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 1명(팀 득점 14위) · 출전 불투명 3명",
+                "injuryOut": 1,
+                "injuryPpg": 3.0,
                 "injuries": [
                   {
-                    "player": "Coby White",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
+                    "player": "Moussa Diabate",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
                   },
                   {
                     "player": "Grayson Allen",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "G",
                     "line": "팀 내 4옵션 · 14.0점 · 3.2리바운드"
                   },
                   {
-                    "player": "Moussa Diabate",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
+                    "player": "Coby White",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "G",
+                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
                   },
                   {
                     "player": "Kon Knueppel",
@@ -14078,9 +14065,6 @@ window.CLUTCH_DATA = {
                     "res": "패"
                   }
                 ],
-                "ppg": 105.0,
-                "rpg": 39.0,
-                "tp": 28.6,
                 "players": [
                   {
                     "name": "Nickeil Alexander-Walker",
@@ -14155,13 +14139,12 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "해외 배당을 확률로 환산하면 샬럿 호네츠 승 34.3% · 애틀랜타 호크스 승 65.7%입니다.",
-              "시즌 평균 득점은 **애틀랜타 호크스**(홈) 105.0점 · **샬럿 호네츠**(원정) 106.0점, 평균 리바운드는 홈 39.0개 · 원정 33.0개, 3점 성공률은 홈 28.6% · 원정 45.9%. 평균 득점 차가 1.0점으로 작고, 3점 성공률 차 17.3%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
-              "**시즌 맞대결** — 이번 시즌 상대 전적 2-0."
+              "**시즌 맞대결** — 이번 시즌 상대 전적 2-1."
             ],
             "h2h": {
-              "summary": "이번 시즌 상대 전적 2-0."
+              "summary": "이번 시즌 상대 전적 2-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:52 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -14175,7 +14158,7 @@ window.CLUTCH_DATA = {
           "venue": "Delta Center",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
               "away": -130,
               "draw": null,
@@ -14225,7 +14208,7 @@ window.CLUTCH_DATA = {
               "tone": "warn"
             },
             {
-              "text": "평균 27.0점 · 17.0점",
+              "text": "평균 94.0점 · 83.0점",
               "tone": "info"
             }
           ],
@@ -14238,67 +14221,69 @@ window.CLUTCH_DATA = {
           ],
           "result": {
             "state": "live",
-            "detail": "11:57 - 2nd Quarter",
-            "awayScore": 27,
-            "homeScore": 17,
+            "detail": "22.6 - 3rd Quarter",
+            "awayScore": 97,
+            "homeScore": 83,
             "lines": {
               "away": [
                 "27",
-                "0"
+                "34",
+                "36"
               ],
               "home": [
                 "17",
-                "0"
+                "32",
+                "34"
               ]
             },
             "top": [
               {
+                "name": "Pascal Siakam",
+                "team": "IND",
+                "min": "24",
+                "pts": 16,
+                "reb": "2",
+                "ast": "5"
+              },
+              {
+                "name": "Aaron Nesmith",
+                "team": "IND",
+                "min": "24",
+                "pts": 15,
+                "reb": "0",
+                "ast": "2"
+              },
+              {
+                "name": "Ivica Zubac",
+                "team": "IND",
+                "min": "24",
+                "pts": 13,
+                "reb": "11",
+                "ast": "1"
+              },
+              {
                 "name": "Kelly Oubre Jr.",
                 "team": "IND",
-                "min": "8",
-                "pts": 8,
-                "reb": "5",
+                "min": "23",
+                "pts": 13,
+                "reb": "6",
                 "ast": "0"
               },
               {
-                "name": "Johnny Furphy",
-                "team": "IND",
-                "min": "4",
-                "pts": 6,
+                "name": "Lauri Markkanen",
+                "team": "UTAH",
+                "min": "25",
+                "pts": 13,
                 "reb": "3",
                 "ast": "0"
               },
               {
-                "name": "Pascal Siakam",
-                "team": "IND",
-                "min": "7",
-                "pts": 5,
-                "reb": "0",
-                "ast": "1"
-              },
-              {
-                "name": "Brice Sensabaugh",
+                "name": "Keyonte George",
                 "team": "UTAH",
-                "min": "10",
-                "pts": 5,
-                "reb": "1",
-                "ast": "1"
-              },
-              {
-                "name": "T.J. McConnell",
-                "team": "IND",
-                "min": "5",
-                "pts": 4,
-                "reb": "0",
-                "ast": "1"
-              },
-              {
-                "name": "Josh Okogie",
-                "team": "UTAH",
-                "min": "5",
-                "pts": 3,
-                "reb": "2",
-                "ast": "1"
+                "min": "24",
+                "pts": 12,
+                "reb": "3",
+                "ast": "6"
               }
             ]
           },
@@ -14349,9 +14334,9 @@ window.CLUTCH_DATA = {
                     "res": "승"
                   }
                 ],
-                "ppg": 27.0,
-                "rpg": 16.0,
-                "tp": 14.3,
+                "ppg": 94.0,
+                "rpg": 34.0,
+                "tp": 41.7,
                 "players": [
                   {
                     "name": "Pascal Siakam",
@@ -14456,9 +14441,9 @@ window.CLUTCH_DATA = {
                     "res": "패"
                   }
                 ],
-                "ppg": 17.0,
-                "rpg": 11.0,
-                "tp": 20.0,
+                "ppg": 83.0,
+                "rpg": 27.0,
+                "tp": 33.3,
                 "players": [
                   {
                     "name": "Keyonte George",
@@ -14521,13 +14506,13 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "해외 배당을 확률로 환산하면 인디애나 페이서스 승 54.3% · 유타 재즈 승 45.7%입니다.",
-              "시즌 평균 득점은 **유타 재즈**(홈) 17.0점 · **인디애나 페이서스**(원정) 27.0점, 평균 리바운드는 홈 11.0개 · 원정 16.0개, 3점 성공률은 홈 20.0% · 원정 14.3%. 평균 득점 차 10.0점이 실제 경기 템포로 이어지는지가 관전 포인트입니다.",
+              "시즌 평균 득점은 **유타 재즈**(홈) 83.0점 · **인디애나 페이서스**(원정) 94.0점, 평균 리바운드는 홈 27.0개 · 원정 34.0개, 3점 성공률은 홈 33.3% · 원정 41.7%. 평균 득점 차 11.0점이 실제 경기 템포로 이어지는지가 관전 포인트입니다.",
               "**시즌 맞대결** — 이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             ],
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:52 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -14537,11 +14522,11 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-27T08:00:00+09:00",
-          "status": "scheduled",
+          "status": "live",
           "venue": "Barclays Center",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
               "away": 119,
               "draw": null,
@@ -14554,9 +14539,9 @@ window.CLUTCH_DATA = {
               "away": -112
             },
             "total": {
-              "line": "223.5",
-              "over": -108,
-              "under": -112
+              "line": "221.5",
+              "over": -115,
+              "under": -105
             },
             "implied": {
               "away": 43.8,
@@ -14591,7 +14576,7 @@ window.CLUTCH_DATA = {
               "tone": "warn"
             },
             {
-              "text": "평균 112.3점 · 109.8점",
+              "text": "평균 38.0점 · 38.0점",
               "tone": "info"
             }
           ],
@@ -14602,6 +14587,72 @@ window.CLUTCH_DATA = {
               "text": "**브루클린 네츠**(홈) 11승 19패(홈 4승 11패, 최근 5경기 2승 3패), **뉴올리언스 펠리컨스**(원정) 8승 24패(원정 4승 9패, 최근 5경기 0승 5패, 5연패). 직전 경기(12.24) **뉴올리언스 펠리컨스**는 오클라호마시티 썬더에 98-108로 졌고, Jeremiah Fears 24점·5리바운드·6어시스트, Jalen Green 19점·0리바운드·1어시스트를 기록했습니다. 직전 경기(12.24) **브루클린 네츠**는 샌안토니오 스퍼스에 90-94로 졌고, Julius Randle 19점·14리바운드·5어시스트, Trey Murphy III 13점·7리바운드·1어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "live",
+            "detail": "6:10 - 2nd Quarter",
+            "awayScore": 38,
+            "homeScore": 38,
+            "lines": {
+              "away": [
+                "27",
+                "11"
+              ],
+              "home": [
+                "28",
+                "10"
+              ]
+            },
+            "top": [
+              {
+                "name": "Julius Randle",
+                "team": "BKN",
+                "min": "13",
+                "pts": 11,
+                "reb": "3",
+                "ast": "0"
+              },
+              {
+                "name": "Saddiq Bey",
+                "team": "NO",
+                "min": "10",
+                "pts": 9,
+                "reb": "2",
+                "ast": "1"
+              },
+              {
+                "name": "Jalen Green",
+                "team": "NO",
+                "min": "8",
+                "pts": 7,
+                "reb": "1",
+                "ast": "0"
+              },
+              {
+                "name": "Michael Porter Jr.",
+                "team": "NO",
+                "min": "10",
+                "pts": 6,
+                "reb": "3",
+                "ast": "0"
+              },
+              {
+                "name": "Mikel Brown Jr.",
+                "team": "BKN",
+                "min": "9",
+                "pts": 6,
+                "reb": "0",
+                "ast": "2"
+              },
+              {
+                "name": "Zion Williamson",
+                "team": "NO",
+                "min": "13",
+                "pts": 5,
+                "reb": "1",
+                "ast": "2"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
@@ -14650,9 +14701,9 @@ window.CLUTCH_DATA = {
                     "res": "패"
                   }
                 ],
-                "ppg": 112.3,
-                "rpg": 42.9,
-                "tp": 33.5,
+                "ppg": 38.0,
+                "rpg": 13.0,
+                "tp": 42.9,
                 "players": [
                   {
                     "name": "Zion Williamson",
@@ -14733,9 +14784,9 @@ window.CLUTCH_DATA = {
                     "res": "패"
                   }
                 ],
-                "ppg": 109.8,
-                "rpg": 41.8,
-                "tp": 36.8,
+                "ppg": 38.0,
+                "rpg": 15.0,
+                "tp": 26.7,
                 "players": [
                   {
                     "name": "Julius Randle",
@@ -14785,14 +14836,13 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "해외 배당을 확률로 환산하면 뉴올리언스 펠리컨스 승 43.8% · 브루클린 네츠 승 56.2%입니다.",
-              "시즌 평균 득점은 **브루클린 네츠**(홈) 109.8점 · **뉴올리언스 펠리컨스**(원정) 112.3점, 평균 리바운드는 홈 41.8개 · 원정 42.9개, 3점 성공률은 홈 36.8% · 원정 33.5%. 평균 득점 차가 2.5점으로 작고, 3점 성공률 차 3.3%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
-              "**ESPN 매치업 예측** — 뉴올리언스 펠리컨스 승률 42.0%, 브루클린 네츠 58.0%.",
+              "시즌 평균 득점은 **브루클린 네츠**(홈) 38.0점 · **뉴올리언스 펠리컨스**(원정) 38.0점, 평균 리바운드는 홈 15.0개 · 원정 13.0개, 3점 성공률은 홈 26.7% · 원정 42.9%. 평균 득점 차가 0.0점으로 작고, 3점 성공률 차 16.2%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
               "**시즌 맞대결** — 이번 시즌 상대 전적 2-0."
             ],
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:52 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -14806,26 +14856,26 @@ window.CLUTCH_DATA = {
           "venue": "Kia Center",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
-              "away": 142,
+              "away": 150,
               "draw": null,
-              "home": -169
+              "home": -178
             },
             "spread": {
-              "homeLine": "-3.5",
-              "awayLine": "+3.5",
-              "home": -115,
-              "away": -105
+              "homeLine": "-4.5",
+              "awayLine": "+4.5",
+              "home": -104,
+              "away": -116
             },
             "total": {
-              "line": "216.5",
-              "over": -109,
-              "under": -111
+              "line": "215.5",
+              "over": -113,
+              "under": -107
             },
             "implied": {
-              "away": 39.7,
-              "home": 60.3
+              "away": 38.4,
+              "home": 61.6
             }
           },
           "away": {
@@ -14947,24 +14997,17 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 16.0점 · 야투 38.5%"
                   }
                 ],
-                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 61.5점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 1·2·7·13위) · 출전 불투명 1명",
+                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 60.7점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명(팀 득점 1·2·8·13위)",
                 "injuryOut": 4,
-                "injuryPpg": 61.5,
+                "injuryPpg": 60.7,
                 "injuries": [
                   {
                     "player": "Jamison Battle",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
-                  },
-                  {
-                    "player": "Jakob Poeltl",
                     "status": "OUT",
                     "note": "결장",
-                    "pos": "C",
-                    "line": "팀 내 7옵션 · 10.6점 · 7.2리바운드"
+                    "pos": "F",
+                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
                   },
                   {
                     "player": "Trayce Jackson-Davis",
@@ -15108,7 +15151,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 토론토 랩터스 승 39.7% · 올랜도 매직 승 60.3%입니다.",
+              "해외 배당을 확률로 환산하면 토론토 랩터스 승 38.4% · 올랜도 매직 승 61.6%입니다.",
               "시즌 평균 득점은 **올랜도 매직**(홈) 109.6점 · **토론토 랩터스**(원정) 111.3점, 평균 리바운드는 홈 44.3개 · 원정 40.8개, 3점 성공률은 홈 36.7% · 원정 33.8%. 평균 득점 차가 1.7점으로 작고, 3점 성공률 차 2.9%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 토론토 랩터스 승률 41.0%, 올랜도 매직 59.0%.",
               "**시즌 맞대결** — 이번 시즌 상대 전적 1-1."
@@ -15116,7 +15159,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:52 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -15130,9 +15173,9 @@ window.CLUTCH_DATA = {
           "venue": "United Center",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
-              "away": -185,
+              "away": -186,
               "draw": null,
               "home": 155
             },
@@ -15176,7 +15219,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 6명",
+              "text": "결장 5명",
               "tone": "warn"
             },
             {
@@ -15377,10 +15420,10 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 15.2점 · 야투 46.3%"
                   }
                 ],
-                "focus": "최근 5경기 Norman Powell의 평균은 21.2점·야투 38.7%·3점 46.4%입니다. 결장 3명의 시즌 평균 득점 합계는 38.3점입니다. 직전 경기에서는 Buddy Hield가 25점·4리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명(팀 득점 2·4·11위) · 출전 불투명 1명",
-                "injuryOut": 3,
-                "injuryPpg": 38.3,
+                "focus": "최근 5경기 Norman Powell의 평균은 21.2점·야투 38.7%·3점 46.4%입니다. 결장 2명의 시즌 평균 득점 합계는 19.4점입니다. 직전 경기에서는 Buddy Hield가 25점·4리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 2명(팀 득점 4·11위) · 출전 불투명 1명",
+                "injuryOut": 2,
+                "injuryPpg": 19.4,
                 "injuries": [
                   {
                     "player": "Noa Essengue",
@@ -15395,13 +15438,6 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "F",
                     "line": "팀 내 11옵션 · 6.6점 · 3.0리바운드"
-                  },
-                  {
-                    "player": "Caleb Wilson",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 2옵션 · 18.9점 · 6.2리바운드"
                   },
                   {
                     "player": "Jalen Smith",
@@ -15422,7 +15458,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -15436,17 +15472,17 @@ window.CLUTCH_DATA = {
           "venue": "American Airlines Center",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
-              "away": 119,
+              "away": 123,
               "draw": null,
-              "home": -140
+              "home": -146
             },
             "spread": {
               "homeLine": "-2.5",
               "awayLine": "+2.5",
-              "home": -108,
-              "away": -112
+              "home": -113,
+              "away": -107
             },
             "total": {
               "line": "220.5",
@@ -15454,8 +15490,8 @@ window.CLUTCH_DATA = {
               "under": -113
             },
             "implied": {
-              "away": 43.8,
-              "home": 56.2
+              "away": 43.0,
+              "home": 57.0
             }
           },
           "away": {
@@ -15482,7 +15518,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 7명",
+              "text": "결장 8명",
               "tone": "warn"
             },
             {
@@ -15690,30 +15726,17 @@ window.CLUTCH_DATA = {
                     "sub": "야투 44.3% · 3점 36.0% · 팀 내 3옵션"
                   }
                 ],
-                "focus": "최근 5경기 Cooper Flagg의 평균은 34.0점·야투 53.7%·3점 34.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.3점입니다. 직전 경기에서는 Cooper Flagg가 39점·7리바운드·15어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 2명",
-                "injuryOut": 3,
-                "injuryPpg": 21.3,
+                "focus": "최근 5경기 Cooper Flagg의 평균은 34.0점·야투 53.7%·3점 34.6%입니다. 결장 4명의 시즌 평균 득점 합계는 35.3점입니다. 직전 경기에서는 Cooper Flagg가 39점·7리바운드·15어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명 · 출전 불투명 1명",
+                "injuryOut": 4,
+                "injuryPpg": 35.3,
                 "injuries": [
-                  {
-                    "player": "Tarik Biberovic",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F"
-                  },
                   {
                     "player": "Tobi Lawal",
                     "status": "DAY-TO-DAY",
                     "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 15옵션 · 1.4점 · 1.1리바운드"
-                  },
-                  {
-                    "player": "Naji Marshall",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 10.2점 · 2.4리바운드"
                   },
                   {
                     "player": "Kyrie Irving",
@@ -15728,12 +15751,25 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "G",
                     "line": "팀 내 14옵션 · 1.9점 · 0.1리바운드"
+                  },
+                  {
+                    "player": "Dereck Lively II",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "C"
+                  },
+                  {
+                    "player": "P.J. Washington",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 3옵션 · 14.0점 · 6.7리바운드"
                   }
                 ]
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 피닉스 선즈 승 43.8% · 댈러스 매버릭스 승 56.2%입니다.",
+              "해외 배당을 확률로 환산하면 피닉스 선즈 승 43.0% · 댈러스 매버릭스 승 57.0%입니다.",
               "시즌 평균 득점은 **댈러스 매버릭스**(홈) 114.3점 · **피닉스 선즈**(원정) 112.0점, 평균 리바운드는 홈 43.4개 · 원정 41.2개, 3점 성공률은 홈 33.9% · 원정 36.1%. 평균 득점 차가 2.3점으로 작고, 3점 성공률 차 2.2%p가 외곽 승부를 가르는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 피닉스 선즈 승률 44.4%, 댈러스 매버릭스 55.6%.",
               "**시즌 맞대결** — 이번 시즌 상대 전적 1-0."
@@ -15741,7 +15777,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -15755,7 +15791,7 @@ window.CLUTCH_DATA = {
           "venue": "Intuit Dome",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:01+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
               "away": -372,
               "draw": null,
@@ -15764,8 +15800,8 @@ window.CLUTCH_DATA = {
             "spread": {
               "homeLine": "+9.5",
               "awayLine": "-9.5",
-              "home": -116,
-              "away": -104
+              "home": -111,
+              "away": -109
             },
             "total": {
               "line": "222.5",
@@ -16062,7 +16098,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-27 END */
@@ -16085,7 +16121,7 @@ window.CLUTCH_DATA = {
           "venue": "Old Trafford",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:30+09:00",
+            "at": "2026-12-27T08:53:33+09:00",
             "moneyline": {
               "away": 235,
               "draw": 270,
@@ -16389,7 +16425,7 @@ window.CLUTCH_DATA = {
               "**맨체스터 유나이티드** — 리그 20위, 승점 11, 득실 -14.",
               "**노팅엄 포리스트** — 리그 13위, 승점 18, 득실 -4."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -16438,7 +16474,7 @@ window.CLUTCH_DATA = {
           "venue": "Selhurst Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:30+09:00",
+            "at": "2026-12-27T08:53:33+09:00",
             "moneyline": {
               "away": -260,
               "draw": 400,
@@ -16452,8 +16488,8 @@ window.CLUTCH_DATA = {
             },
             "total": {
               "line": "2.5",
-              "over": -170,
-              "under": 140
+              "over": -165,
+              "under": 135
             },
             "implied": {
               "away": 69.0,
@@ -16749,7 +16785,7 @@ window.CLUTCH_DATA = {
               "**크리스털 팰리스** — 리그 19위, 승점 12, 득실 -16.",
               "**아스널** — 리그 1위, 승점 37, 득실 +14."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -16801,26 +16837,26 @@ window.CLUTCH_DATA = {
           "venue": "Toyota Center (Houston)",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:02+09:00",
+            "at": "2026-12-27T08:52:38+09:00",
             "moneyline": {
-              "away": 238,
+              "away": 640,
               "draw": null,
-              "home": -292
+              "home": -960
             },
             "spread": {
-              "homeLine": "-7.5",
-              "awayLine": "+7.5",
+              "homeLine": "-13.5",
+              "awayLine": "+13.5",
               "home": -112,
-              "away": -108
+              "away": -107
             },
             "total": {
-              "line": "221.5",
-              "over": -115,
-              "under": -105
+              "line": "216.5",
+              "over": -110,
+              "under": -110
             },
             "implied": {
-              "away": 28.4,
-              "home": 71.6
+              "away": 12.9,
+              "home": 87.1
             }
           },
           "away": {
@@ -16944,11 +16980,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 23.2점 · 야투 52.0%"
                   }
                 ],
-                "focus": "최근 5경기 Shai Gilgeous-Alexander의 평균은 28.6점·야투 43.8%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 40.0점입니다. 직전 경기에서는 Shai Gilgeous-Alexander가 38점·4리바운드·7어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
+                "focus": "최근 5경기 Shai Gilgeous-Alexander의 평균은 28.6점·야투 43.8%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 68.1점입니다. 직전 경기에서는 Shai Gilgeous-Alexander가 38점·4리바운드·7어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명(팀 득점 1·2·7·9·15위)",
                 "injuryOut": 5,
-                "injuryPpg": 40.0,
+                "injuryPpg": 68.1,
                 "injuries": [
+                  {
+                    "player": "Isaiah Hartenstein",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "C",
+                    "line": "팀 내 9옵션 · 8.6점 · 11.0리바운드"
+                  },
                   {
                     "player": "Jaylin Williams",
                     "status": "OUT",
@@ -16957,31 +17000,25 @@ window.CLUTCH_DATA = {
                     "line": "팀 내 15옵션 · 2.8점 · 4.0리바운드"
                   },
                   {
+                    "player": "Alex Caruso",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "G",
+                    "line": "팀 내 7옵션 · 8.8점 · 3.5리바운드"
+                  },
+                  {
+                    "player": "Shai Gilgeous-Alexander",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "G",
+                    "line": "팀 내 1옵션 · 30.7점 · 4.1리바운드"
+                  },
+                  {
                     "player": "Ajay Mitchell",
                     "status": "OUT",
                     "note": "결장",
                     "pos": "G",
                     "line": "팀 내 2옵션 · 17.2점 · 3.5리바운드"
-                  },
-                  {
-                    "player": "Jalen Williams",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 4옵션 · 13.7점 · 4.7리바운드"
-                  },
-                  {
-                    "player": "Thomas Sorber",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "C"
-                  },
-                  {
-                    "player": "Cason Wallace",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 11옵션 · 6.3점 · 2.7리바운드"
                   }
                 ]
               },
@@ -17079,7 +17116,7 @@ window.CLUTCH_DATA = {
               }
             ],
             "checkpoints": [
-              "해외 배당을 확률로 환산하면 오클라호마시티 썬더 승 28.4% · 휴스턴 로키츠 승 71.6%입니다.",
+              "해외 배당을 확률로 환산하면 오클라호마시티 썬더 승 12.9% · 휴스턴 로키츠 승 87.1%입니다.",
               "시즌 평균 득점은 **휴스턴 로키츠**(홈) 118.2점 · **오클라호마시티 썬더**(원정) 113.3점, 평균 리바운드는 홈 45.0개 · 원정 44.6개, 3점 성공률은 홈 37.4% · 원정 35.9%. 평균 득점 차 4.9점이 실제 경기 템포로 이어지는지가 관전 포인트입니다.",
               "**ESPN 매치업 예측** — 오클라호마시티 썬더 승률 27.6%, 휴스턴 로키츠 72.4%.",
               "**시즌 맞대결** — 이번 시즌 상대 전적 1-0."
@@ -17087,7 +17124,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -17123,7 +17160,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 7명",
+              "text": "결장 5명",
               "tone": "warn"
             },
             {
@@ -17218,22 +17255,22 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 15.6점 · 야투 32.8%"
                   }
                 ],
-                "focus": "최근 2경기 Anthony Davis의 평균은 19.0점·야투 60.9%·3점 50.0%입니다. 결장 5명의 시즌 평균 득점 합계는 49.1점입니다. 직전 경기에서는 AJ Dybantsa가 25점·3리바운드·5어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
-                "injuryOut": 5,
-                "injuryPpg": 49.1,
+                "focus": "최근 2경기 Anthony Davis의 평균은 19.0점·야투 60.9%·3점 50.0%입니다. 결장 3명의 시즌 평균 득점 합계는 7.2점입니다. 직전 경기에서는 AJ Dybantsa가 25점·3리바운드·5어시스트를 기록했습니다.",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
+                "injuryOut": 3,
+                "injuryPpg": 7.2,
                 "injuries": [
                   {
                     "player": "Kyshawn George",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 2옵션 · 17.6점 · 4.7리바운드"
                   },
                   {
                     "player": "Anthony Davis",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 1옵션 · 24.3점 · 11.3리바운드"
                   },
@@ -17368,7 +17405,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -17383,10 +17420,10 @@ window.CLUTCH_DATA = {
           "away": {
             "name": "샬럿 호네츠",
             "abbr": "CHA",
-            "record": "11승 18패",
+            "record": "12승 18패",
             "badges": [
               {
-                "text": "원정 3승 9패",
+                "text": "원정 4승 9패",
                 "tone": ""
               }
             ]
@@ -17404,7 +17441,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 4명",
+              "text": "결장 1명",
               "tone": "warn"
             },
             {
@@ -17416,7 +17453,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**마이애미 히트**(홈) 20승 11패(홈 13승 4패, 최근 5경기 3승 2패, 2연패), **샬럿 호네츠**(원정) 11승 18패(원정 3승 9패, 최근 5경기 4승 1패, 2연승). 직전 경기(12.24) **샬럿 호네츠**는 올랜도 매직에 129-114로 이겼고, Brandon Miller 35점·3리바운드·3어시스트, Naz Reid 23점·9리바운드·4어시스트를 기록했습니다. 직전 경기(12.25) **마이애미 히트**는 보스턴 셀틱스에 85-131로 졌고, Giannis Antetokounmpo 21점·7리바운드·1어시스트를 기록했습니다."
+              "text": "**마이애미 히트**(홈) 20승 11패(홈 13승 4패, 최근 5경기 3승 2패, 2연패), **샬럿 호네츠**(원정) 12승 18패(원정 4승 9패, 최근 5경기 4승 1패, 3연승). 직전 경기(12.26) **샬럿 호네츠**는 애틀랜타 호크스에 111-107로 이겼고, Naz Reid 31점·10리바운드·3어시스트, Dennis Schroder 20점·2리바운드·5어시스트를 기록했습니다. 직전 경기(12.25) **마이애미 히트**는 보스턴 셀틱스에 85-131로 졌고, Giannis Antetokounmpo 21점·7리바운드·1어시스트를 기록했습니다."
             }
           ],
           "details": {
@@ -17425,12 +17462,19 @@ window.CLUTCH_DATA = {
                 "abbr": "CHA",
                 "name": "샬럿 호네츠",
                 "side": "away",
-                "record": "11승 18패",
-                "venueRecord": "원정 3승 9패",
-                "streak": "2연승",
+                "record": "12승 18패",
+                "venueRecord": "원정 4승 9패",
+                "streak": "3연승",
                 "last5": "4승 1패",
-                "lastGame": "129-114 승",
+                "lastGame": "111-107 승",
                 "last5Detail": [
+                  {
+                    "date": "2026-12-26",
+                    "opp": "애틀랜타 호크스",
+                    "ha": "원정",
+                    "score": "111-107",
+                    "res": "승"
+                  },
                   {
                     "date": "2026-12-24",
                     "opp": "올랜도 매직",
@@ -17458,13 +17502,6 @@ window.CLUTCH_DATA = {
                     "ha": "홈",
                     "score": "121-109",
                     "res": "승"
-                  },
-                  {
-                    "date": "2026-12-17",
-                    "opp": "LA 클리퍼스",
-                    "ha": "홈",
-                    "score": "109-86",
-                    "res": "승"
                   }
                 ],
                 "ppg": 104.8,
@@ -17478,8 +17515,8 @@ window.CLUTCH_DATA = {
                     "pos": "F",
                     "stat": "19.5점 · 4.6리바운드 · 3.0어시스트",
                     "sub": "야투 37.8% · 3점 28.6% · 팀 내 1옵션",
-                    "last": "직전 39분 35점 3리바운드 3어시스트, 야투 13-21",
-                    "recent": "최근 5경기 19.4점 · 야투 41.5%"
+                    "last": "직전 36분 19점 5리바운드 7어시스트, 야투 7-15",
+                    "recent": "최근 5경기 18.6점 · 야투 45.3%"
                   },
                   {
                     "name": "Coby White",
@@ -17488,8 +17525,7 @@ window.CLUTCH_DATA = {
                     "pos": "G",
                     "stat": "18.1점 · 2.5리바운드 · 4.2어시스트",
                     "sub": "야투 41.3% · 3점 35.2% · 팀 내 2옵션",
-                    "last": "직전 13분 7점 2리바운드 3어시스트, 야투 1-6",
-                    "recent": "최근 4경기 19.0점 · 야투 49.0%"
+                    "recent": "최근 3경기 18.3점 · 야투 44.4%"
                   },
                   {
                     "name": "Naz Reid",
@@ -17498,35 +17534,35 @@ window.CLUTCH_DATA = {
                     "pos": "C",
                     "stat": "17.2점 · 8.6리바운드 · 2.6어시스트",
                     "sub": "야투 39.1% · 3점 34.5% · 팀 내 3옵션",
-                    "last": "직전 36분 23점 9리바운드 4어시스트, 야투 8-14",
-                    "recent": "최근 5경기 17.8점 · 야투 45.9%"
+                    "last": "직전 34분 31점 10리바운드 3어시스트, 야투 12-18",
+                    "recent": "최근 5경기 22.6점 · 야투 52.4%"
                   }
                 ],
-                "focus": "최근 5경기 Brandon Miller의 평균은 19.4점·야투 41.5%·3점 28.6%입니다. 결장 4명의 시즌 평균 득점 합계는 44.9점입니다. 직전 경기에서는 Brandon Miller가 35점·3리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 2·4·5·14위)",
-                "injuryOut": 4,
-                "injuryPpg": 44.9,
+                "focus": "최근 5경기 Brandon Miller의 평균은 18.6점·야투 45.3%·3점 36.7%입니다. 결장 1명의 시즌 평균 득점 합계는 3.0점입니다. 직전 경기에서는 Naz Reid가 31점·10리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 1명(팀 득점 14위) · 출전 불투명 3명",
+                "injuryOut": 1,
+                "injuryPpg": 3.0,
                 "injuries": [
                   {
-                    "player": "Coby White",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
+                    "player": "Moussa Diabate",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
                   },
                   {
                     "player": "Grayson Allen",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "G",
                     "line": "팀 내 4옵션 · 14.0점 · 3.2리바운드"
                   },
                   {
-                    "player": "Moussa Diabate",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
+                    "player": "Coby White",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "G",
+                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
                   },
                   {
                     "player": "Kon Knueppel",
@@ -17631,7 +17667,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -17896,7 +17932,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -18195,7 +18231,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -18472,7 +18508,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 3경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -18746,7 +18782,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -18761,7 +18797,7 @@ window.CLUTCH_DATA = {
           "away": {
             "name": "애틀랜타 호크스",
             "abbr": "ATL",
-            "record": "18승 11패",
+            "record": "18승 12패",
             "badges": [
               {
                 "text": "원정 10승 5패",
@@ -18794,7 +18830,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**샌안토니오 스퍼스**(홈) 27승 6패(홈 12승 4패, 최근 5경기 4승 1패, 4연승), **애틀랜타 호크스**(원정) 18승 11패(원정 10승 5패, 최근 5경기 3승 2패). 직전 경기(12.24) **애틀랜타 호크스**는 디트로이트 피스턴스에 129-102로 이겼고, Luguentz Dort 27점·9리바운드·4어시스트, Onyeka Okongwu 21점·5리바운드·2어시스트를 기록했습니다. 직전 경기(12.25) **샌안토니오 스퍼스**는 뉴욕 닉스에 93-91로 이겼고, Victor Wembanyama 41점·13리바운드·0어시스트, Devin Vassell 15점·7리바운드·1어시스트를 기록했습니다."
+              "text": "**샌안토니오 스퍼스**(홈) 27승 6패(홈 12승 4패, 최근 5경기 4승 1패, 4연승), **애틀랜타 호크스**(원정) 18승 12패(원정 10승 5패, 최근 5경기 3승 2패). 직전 경기(12.26) **애틀랜타 호크스**는 샬럿 호네츠에 107-111로 졌고, Onyeka Okongwu 29점·8리바운드·3어시스트, Dyson Daniels 22점·14리바운드·4어시스트를 기록했습니다. 직전 경기(12.25) **샌안토니오 스퍼스**는 뉴욕 닉스에 93-91로 이겼고, Victor Wembanyama 41점·13리바운드·0어시스트, Devin Vassell 15점·7리바운드·1어시스트를 기록했습니다."
             }
           ],
           "details": {
@@ -18803,11 +18839,18 @@ window.CLUTCH_DATA = {
                 "abbr": "ATL",
                 "name": "애틀랜타 호크스",
                 "side": "away",
-                "record": "18승 11패",
+                "record": "18승 12패",
                 "venueRecord": "원정 10승 5패",
                 "last5": "3승 2패",
-                "lastGame": "129-102 승",
+                "lastGame": "107-111 패",
                 "last5Detail": [
+                  {
+                    "date": "2026-12-26",
+                    "opp": "샬럿 호네츠",
+                    "ha": "홈",
+                    "score": "107-111",
+                    "res": "패"
+                  },
                   {
                     "date": "2026-12-24",
                     "opp": "디트로이트 피스턴스",
@@ -18835,13 +18878,6 @@ window.CLUTCH_DATA = {
                     "ha": "원정",
                     "score": "122-115",
                     "res": "승"
-                  },
-                  {
-                    "date": "2026-12-15",
-                    "opp": "피닉스 선즈",
-                    "ha": "원정",
-                    "score": "106-124",
-                    "res": "패"
                   }
                 ],
                 "ppg": 114.2,
@@ -18855,8 +18891,8 @@ window.CLUTCH_DATA = {
                     "pos": "G",
                     "stat": "20.8점 · 3.4리바운드 · 3.0어시스트",
                     "sub": "야투 40.1% · 3점 33.3% · 팀 내 1옵션",
-                    "last": "직전 32분 19점 2리바운드 5어시스트, 야투 6-15",
-                    "recent": "최근 5경기 22.4점 · 야투 39.6%"
+                    "last": "직전 31분 12점 4리바운드 4어시스트, 야투 4-15",
+                    "recent": "최근 5경기 21.8점 · 야투 37.6%"
                   },
                   {
                     "name": "Jalen Johnson",
@@ -18873,11 +18909,11 @@ window.CLUTCH_DATA = {
                     "pos": "F",
                     "stat": "14.9점 · 7.9리바운드 · 2.7어시스트",
                     "sub": "야투 48.8% · 3점 33.9% · 팀 내 3옵션",
-                    "last": "직전 26분 21점 5리바운드 2어시스트, 야투 7-11",
-                    "recent": "최근 5경기 18.6점 · 야투 49.3%"
+                    "last": "직전 33분 29점 8리바운드 3어시스트, 야투 11-16",
+                    "recent": "최근 5경기 20.8점 · 야투 52.8%"
                   }
                 ],
-                "focus": "최근 5경기 Nickeil Alexander-Walker의 평균은 22.4점·야투 39.6%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 51.5점입니다. 직전 경기에서는 Luguentz Dort가 27점·9리바운드·4어시스트를 기록했습니다.",
+                "focus": "최근 5경기 Nickeil Alexander-Walker의 평균은 21.8점·야투 37.6%·3점 29.5%입니다. 결장 5명의 시즌 평균 득점 합계는 51.5점입니다. 직전 경기에서는 Onyeka Okongwu가 29점·8리바운드·3어시스트를 기록했습니다.",
                 "injurySummary": "결장 5명",
                 "injuryOut": 5,
                 "injuryPpg": 51.5,
@@ -19000,10 +19036,17 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "최근 4경기 Victor Wembanyama의 평균은 30.2점·야투 43.6%·3점 31.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.0점입니다. 직전 경기에서는 Victor Wembanyama가 41점·13리바운드·0어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 1명",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
                 "injuryOut": 3,
                 "injuryPpg": 21.0,
                 "injuries": [
+                  {
+                    "player": "Victor Wembanyama",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 1옵션 · 31.9점 · 12.7리바운드"
+                  },
                   {
                     "player": "Maliq Brown",
                     "status": "DAY-TO-DAY",
@@ -19042,7 +19085,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -19326,7 +19369,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -19621,7 +19664,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -19895,7 +19938,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -20170,7 +20213,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-28 END */
@@ -20483,7 +20526,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 3승 11패·7위·승점 9, 대한항공(원정) 9승 5패·2위·승점 27."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -20785,7 +20828,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 10승 4패·2위·승점 29, 흥국생명(원정) 6승 8패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-29 END */,
@@ -21003,24 +21046,17 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 16.0점 · 야투 38.5%"
                   }
                 ],
-                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 61.5점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 1·2·7·13위) · 출전 불투명 1명",
+                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 60.7점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명(팀 득점 1·2·8·13위)",
                 "injuryOut": 4,
-                "injuryPpg": 61.5,
+                "injuryPpg": 60.7,
                 "injuries": [
                   {
                     "player": "Jamison Battle",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
-                  },
-                  {
-                    "player": "Jakob Poeltl",
                     "status": "OUT",
                     "note": "결장",
-                    "pos": "C",
-                    "line": "팀 내 7옵션 · 10.6점 · 7.2리바운드"
+                    "pos": "F",
+                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
                   },
                   {
                     "player": "Trayce Jackson-Davis",
@@ -21054,7 +21090,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -21310,7 +21346,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 3경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -21598,7 +21634,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -21895,7 +21931,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-29 END */
@@ -22210,7 +22246,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 10승 4패·1위·승점 29, OK저축은행(원정) 4승 10패·6위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -22514,7 +22550,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 8승 6패·3위·승점 25, 정관장(원정) 6승 8패·6위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-30 END */,
@@ -22531,16 +22567,16 @@ window.CLUTCH_DATA = {
           "venue": "Tottenham Hotspur Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:36+09:00",
             "moneyline": {
               "away": 150,
-              "draw": 250,
-              "home": 175
+              "draw": 240,
+              "home": 185
             },
             "spread": {
               "homeLine": "+0.5",
               "awayLine": "-0.5",
-              "home": -195,
+              "home": -185,
               "away": 135
             },
             "total": {
@@ -22549,9 +22585,9 @@ window.CLUTCH_DATA = {
               "under": 105
             },
             "implied": {
-              "away": 38.1,
-              "draw": 27.2,
-              "home": 34.7
+              "away": 38.3,
+              "draw": 28.1,
+              "home": 33.6
             }
           },
           "away": {
@@ -22595,7 +22631,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **토트넘 홋스퍼**(홈) 1.1골 · **브라이턴**(원정) 2.1골, 평균 실점은 홈 1.0골 · 원정 0.6골. 해외 배당을 확률로 환산하면 토트넘 홋스퍼 승 34.7% · 무 27.2% · 브라이턴 승 38.1%."
+              "text": "두 팀 평균 득점은 **토트넘 홋스퍼**(홈) 1.1골 · **브라이턴**(원정) 2.1골, 평균 실점은 홈 1.0골 · 원정 0.6골. 해외 배당을 확률로 환산하면 토트넘 홋스퍼 승 33.6% · 무 28.1% · 브라이턴 승 38.3%."
             }
           ],
           "preview": "프리미어리그에서는 토트넘 홋스퍼가 11위(승점 23, 득실 +1)로 중위권, 브라이턴이 3위(승점 33, 득실 +25)로 상위권입니다. 홈에서 토트넘 홋스퍼는 4승 3무 2패, 원정에서 브라이턴은 4승 2무 3패이고, 최근 5경기는 토트넘 홋스퍼 1승 2무 2패, 브라이턴 2승 3무입니다. 두 팀 평균 득점을 합치면 3.2골, 평균 실점은 1.6골입니다.",
@@ -22842,7 +22878,7 @@ window.CLUTCH_DATA = {
               "**토트넘 홋스퍼** — 리그 11위, 승점 23, 득실 +1.",
               "**브라이턴** — 리그 3위, 승점 33, 득실 +25."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -22891,7 +22927,7 @@ window.CLUTCH_DATA = {
           "venue": "The MKM Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:36+09:00",
             "moneyline": {
               "away": -120,
               "draw": 260,
@@ -23202,7 +23238,7 @@ window.CLUTCH_DATA = {
               "**헐 시티** — 리그 8위, 승점 25, 득실 +6.",
               "**리즈 유나이티드** — 리그 6위, 승점 27, 득실 +8."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -23251,27 +23287,27 @@ window.CLUTCH_DATA = {
           "venue": "Hill Dickinson Stadium",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:36+09:00",
             "moneyline": {
-              "away": -145,
-              "draw": 310,
-              "home": 370
+              "away": -150,
+              "draw": 320,
+              "home": 380
             },
             "spread": {
               "homeLine": "+0.5",
               "awayLine": "-0.5",
-              "home": 115,
-              "away": -160
+              "home": 120,
+              "away": -165
             },
             "total": {
               "line": "2.5",
               "over": -160,
-              "under": 125
+              "under": 130
             },
             "implied": {
-              "away": 56.4,
-              "draw": 23.3,
-              "home": 20.3
+              "away": 57.3,
+              "draw": 22.8,
+              "home": 19.9
             }
           },
           "away": {
@@ -23315,7 +23351,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **에버턴**(홈) 1.1골 · **맨체스터 시티**(원정) 2.0골, 평균 실점은 홈 1.5골 · 원정 1.3골. 해외 배당을 확률로 환산하면 에버턴 승 20.3% · 무 23.3% · 맨체스터 시티 승 56.4%."
+              "text": "두 팀 평균 득점은 **에버턴**(홈) 1.1골 · **맨체스터 시티**(원정) 2.0골, 평균 실점은 홈 1.5골 · 원정 1.3골. 해외 배당을 확률로 환산하면 에버턴 승 19.9% · 무 22.8% · 맨체스터 시티 승 57.3%."
             }
           ],
           "preview": "프리미어리그에서는 에버턴이 14위(승점 18, 득실 -7)로 중위권, 맨체스터 시티가 2위(승점 34, 득실 +12)로 상위권입니다. 홈에서 에버턴은 3승 3무 2패, 원정에서 맨체스터 시티는 4승 2무 2패이고, 최근 5경기는 에버턴 1승 1무 3패, 맨체스터 시티 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 3.1골, 평균 실점은 2.8골입니다.",
@@ -23555,7 +23591,7 @@ window.CLUTCH_DATA = {
               "**에버턴** — 리그 14위, 승점 18, 득실 -7.",
               "**맨체스터 시티** — 리그 2위, 승점 34, 득실 +12."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -23619,17 +23655,17 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "애틀랜타 호크스",
             "abbr": "ATL",
-            "record": "18승 11패",
+            "record": "18승 12패",
             "badges": [
               {
-                "text": "홈 8승 6패",
+                "text": "홈 8승 7패",
                 "tone": ""
               }
             ]
           },
           "tags": [
             {
-              "text": "결장 8명",
+              "text": "결장 7명",
               "tone": "warn"
             },
             {
@@ -23641,7 +23677,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**애틀랜타 호크스**(홈) 18승 11패(홈 8승 6패, 최근 5경기 3승 2패), **시카고 불스**(원정) 13승 17패(원정 7승 8패, 최근 5경기 3승 2패). 직전 경기(12.24) **시카고 불스**는 마이애미 히트에 143-110로 이겼고, Buddy Hield 25점·4리바운드·3어시스트, Tre Jones 15점·2리바운드·6어시스트를 기록했습니다. 직전 경기(12.24) **애틀랜타 호크스**는 디트로이트 피스턴스에 129-102로 이겼고, Luguentz Dort 27점·9리바운드·4어시스트, Onyeka Okongwu 21점·5리바운드·2어시스트를 기록했습니다."
+              "text": "**애틀랜타 호크스**(홈) 18승 12패(홈 8승 7패, 최근 5경기 3승 2패), **시카고 불스**(원정) 13승 17패(원정 7승 8패, 최근 5경기 3승 2패). 직전 경기(12.24) **시카고 불스**는 마이애미 히트에 143-110로 이겼고, Buddy Hield 25점·4리바운드·3어시스트, Tre Jones 15점·2리바운드·6어시스트를 기록했습니다. 직전 경기(12.26) **애틀랜타 호크스**는 샬럿 호네츠에 107-111로 졌고, Onyeka Okongwu 29점·8리바운드·3어시스트, Dyson Daniels 22점·14리바운드·4어시스트를 기록했습니다."
             }
           ],
           "details": {
@@ -23724,10 +23760,10 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 15.2점 · 야투 46.3%"
                   }
                 ],
-                "focus": "최근 5경기 Norman Powell의 평균은 21.2점·야투 38.7%·3점 46.4%입니다. 결장 3명의 시즌 평균 득점 합계는 38.3점입니다. 직전 경기에서는 Buddy Hield가 25점·4리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명(팀 득점 2·4·11위) · 출전 불투명 1명",
-                "injuryOut": 3,
-                "injuryPpg": 38.3,
+                "focus": "최근 5경기 Norman Powell의 평균은 21.2점·야투 38.7%·3점 46.4%입니다. 결장 2명의 시즌 평균 득점 합계는 19.4점입니다. 직전 경기에서는 Buddy Hield가 25점·4리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 2명(팀 득점 4·11위) · 출전 불투명 1명",
+                "injuryOut": 2,
+                "injuryPpg": 19.4,
                 "injuries": [
                   {
                     "player": "Noa Essengue",
@@ -23744,13 +23780,6 @@ window.CLUTCH_DATA = {
                     "line": "팀 내 11옵션 · 6.6점 · 3.0리바운드"
                   },
                   {
-                    "player": "Caleb Wilson",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 2옵션 · 18.9점 · 6.2리바운드"
-                  },
-                  {
                     "player": "Jalen Smith",
                     "status": "OUT",
                     "note": "결장",
@@ -23763,11 +23792,18 @@ window.CLUTCH_DATA = {
                 "abbr": "ATL",
                 "name": "애틀랜타 호크스",
                 "side": "home",
-                "record": "18승 11패",
-                "venueRecord": "홈 8승 6패",
+                "record": "18승 12패",
+                "venueRecord": "홈 8승 7패",
                 "last5": "3승 2패",
-                "lastGame": "129-102 승",
+                "lastGame": "107-111 패",
                 "last5Detail": [
+                  {
+                    "date": "2026-12-26",
+                    "opp": "샬럿 호네츠",
+                    "ha": "홈",
+                    "score": "107-111",
+                    "res": "패"
+                  },
                   {
                     "date": "2026-12-24",
                     "opp": "디트로이트 피스턴스",
@@ -23795,13 +23831,6 @@ window.CLUTCH_DATA = {
                     "ha": "원정",
                     "score": "122-115",
                     "res": "승"
-                  },
-                  {
-                    "date": "2026-12-15",
-                    "opp": "피닉스 선즈",
-                    "ha": "원정",
-                    "score": "106-124",
-                    "res": "패"
                   }
                 ],
                 "ppg": 114.2,
@@ -23815,8 +23844,8 @@ window.CLUTCH_DATA = {
                     "pos": "G",
                     "stat": "20.8점 · 3.4리바운드 · 3.0어시스트",
                     "sub": "야투 40.1% · 3점 33.3% · 팀 내 1옵션",
-                    "last": "직전 32분 19점 2리바운드 5어시스트, 야투 6-15",
-                    "recent": "최근 5경기 22.4점 · 야투 39.6%"
+                    "last": "직전 31분 12점 4리바운드 4어시스트, 야투 4-15",
+                    "recent": "최근 5경기 21.8점 · 야투 37.6%"
                   },
                   {
                     "name": "Jalen Johnson",
@@ -23833,11 +23862,11 @@ window.CLUTCH_DATA = {
                     "pos": "F",
                     "stat": "14.9점 · 7.9리바운드 · 2.7어시스트",
                     "sub": "야투 48.8% · 3점 33.9% · 팀 내 3옵션",
-                    "last": "직전 26분 21점 5리바운드 2어시스트, 야투 7-11",
-                    "recent": "최근 5경기 18.6점 · 야투 49.3%"
+                    "last": "직전 33분 29점 8리바운드 3어시스트, 야투 11-16",
+                    "recent": "최근 5경기 20.8점 · 야투 52.8%"
                   }
                 ],
-                "focus": "최근 5경기 Nickeil Alexander-Walker의 평균은 22.4점·야투 39.6%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 51.5점입니다. 직전 경기에서는 Luguentz Dort가 27점·9리바운드·4어시스트를 기록했습니다.",
+                "focus": "최근 5경기 Nickeil Alexander-Walker의 평균은 21.8점·야투 37.6%·3점 29.5%입니다. 결장 5명의 시즌 평균 득점 합계는 51.5점입니다. 직전 경기에서는 Onyeka Okongwu가 29점·8리바운드·3어시스트를 기록했습니다.",
                 "injurySummary": "결장 5명",
                 "injuryOut": 5,
                 "injuryPpg": 51.5,
@@ -23887,7 +23916,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -23913,7 +23942,7 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "샬럿 호네츠",
             "abbr": "CHA",
-            "record": "11승 18패",
+            "record": "12승 18패",
             "badges": [
               {
                 "text": "홈 8승 9패",
@@ -23923,7 +23952,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 9명",
+              "text": "결장 6명",
               "tone": "warn"
             },
             {
@@ -23935,7 +23964,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**샬럿 호네츠**(홈) 11승 18패(홈 8승 9패, 최근 5경기 4승 1패, 2연승), **올랜도 매직**(원정) 15승 14패(원정 12승 5패, 최근 5경기 2승 3패). 직전 경기(12.24) **올랜도 매직**은 샬럿 호네츠에 114-129로 졌고, Desmond Bane 28점·3리바운드·4어시스트, Anthony Black 19점·3리바운드·3어시스트를 기록했습니다. 직전 경기(12.24) **샬럿 호네츠**는 올랜도 매직에 129-114로 이겼고, Brandon Miller 35점·3리바운드·3어시스트, Naz Reid 23점·9리바운드·4어시스트를 기록했습니다."
+              "text": "**샬럿 호네츠**(홈) 12승 18패(홈 8승 9패, 최근 5경기 4승 1패, 3연승), **올랜도 매직**(원정) 15승 14패(원정 12승 5패, 최근 5경기 2승 3패). 직전 경기(12.24) **올랜도 매직**은 샬럿 호네츠에 114-129로 졌고, Desmond Bane 28점·3리바운드·4어시스트, Anthony Black 19점·3리바운드·3어시스트를 기록했습니다. 직전 경기(12.26) **샬럿 호네츠**는 애틀랜타 호크스에 111-107로 이겼고, Naz Reid 31점·10리바운드·3어시스트, Dennis Schroder 20점·2리바운드·5어시스트를 기록했습니다."
             }
           ],
           "details": {
@@ -24061,12 +24090,19 @@ window.CLUTCH_DATA = {
                 "abbr": "CHA",
                 "name": "샬럿 호네츠",
                 "side": "home",
-                "record": "11승 18패",
+                "record": "12승 18패",
                 "venueRecord": "홈 8승 9패",
-                "streak": "2연승",
+                "streak": "3연승",
                 "last5": "4승 1패",
-                "lastGame": "129-114 승",
+                "lastGame": "111-107 승",
                 "last5Detail": [
+                  {
+                    "date": "2026-12-26",
+                    "opp": "애틀랜타 호크스",
+                    "ha": "원정",
+                    "score": "111-107",
+                    "res": "승"
+                  },
                   {
                     "date": "2026-12-24",
                     "opp": "올랜도 매직",
@@ -24094,13 +24130,6 @@ window.CLUTCH_DATA = {
                     "ha": "홈",
                     "score": "121-109",
                     "res": "승"
-                  },
-                  {
-                    "date": "2026-12-17",
-                    "opp": "LA 클리퍼스",
-                    "ha": "홈",
-                    "score": "109-86",
-                    "res": "승"
                   }
                 ],
                 "ppg": 104.8,
@@ -24114,8 +24143,8 @@ window.CLUTCH_DATA = {
                     "pos": "F",
                     "stat": "19.5점 · 4.6리바운드 · 3.0어시스트",
                     "sub": "야투 37.8% · 3점 28.6% · 팀 내 1옵션",
-                    "last": "직전 39분 35점 3리바운드 3어시스트, 야투 13-21",
-                    "recent": "최근 5경기 19.4점 · 야투 41.5%"
+                    "last": "직전 36분 19점 5리바운드 7어시스트, 야투 7-15",
+                    "recent": "최근 5경기 18.6점 · 야투 45.3%"
                   },
                   {
                     "name": "Coby White",
@@ -24124,8 +24153,7 @@ window.CLUTCH_DATA = {
                     "pos": "G",
                     "stat": "18.1점 · 2.5리바운드 · 4.2어시스트",
                     "sub": "야투 41.3% · 3점 35.2% · 팀 내 2옵션",
-                    "last": "직전 13분 7점 2리바운드 3어시스트, 야투 1-6",
-                    "recent": "최근 4경기 19.0점 · 야투 49.0%"
+                    "recent": "최근 3경기 18.3점 · 야투 44.4%"
                   },
                   {
                     "name": "Naz Reid",
@@ -24134,35 +24162,35 @@ window.CLUTCH_DATA = {
                     "pos": "C",
                     "stat": "17.2점 · 8.6리바운드 · 2.6어시스트",
                     "sub": "야투 39.1% · 3점 34.5% · 팀 내 3옵션",
-                    "last": "직전 36분 23점 9리바운드 4어시스트, 야투 8-14",
-                    "recent": "최근 5경기 17.8점 · 야투 45.9%"
+                    "last": "직전 34분 31점 10리바운드 3어시스트, 야투 12-18",
+                    "recent": "최근 5경기 22.6점 · 야투 52.4%"
                   }
                 ],
-                "focus": "최근 5경기 Brandon Miller의 평균은 19.4점·야투 41.5%·3점 28.6%입니다. 결장 4명의 시즌 평균 득점 합계는 44.9점입니다. 직전 경기에서는 Brandon Miller가 35점·3리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 2·4·5·14위)",
-                "injuryOut": 4,
-                "injuryPpg": 44.9,
+                "focus": "최근 5경기 Brandon Miller의 평균은 18.6점·야투 45.3%·3점 36.7%입니다. 결장 1명의 시즌 평균 득점 합계는 3.0점입니다. 직전 경기에서는 Naz Reid가 31점·10리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 1명(팀 득점 14위) · 출전 불투명 3명",
+                "injuryOut": 1,
+                "injuryPpg": 3.0,
                 "injuries": [
                   {
-                    "player": "Coby White",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
+                    "player": "Moussa Diabate",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
                   },
                   {
                     "player": "Grayson Allen",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "G",
                     "line": "팀 내 4옵션 · 14.0점 · 3.2리바운드"
                   },
                   {
-                    "player": "Moussa Diabate",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
+                    "player": "Coby White",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "G",
+                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
                   },
                   {
                     "player": "Kon Knueppel",
@@ -24182,7 +24210,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -24464,7 +24492,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -24500,7 +24528,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 3명",
+              "text": "결장 4명",
               "tone": "warn"
             },
             {
@@ -24680,30 +24708,17 @@ window.CLUTCH_DATA = {
                     "sub": "야투 44.3% · 3점 36.0% · 팀 내 3옵션"
                   }
                 ],
-                "focus": "최근 5경기 Cooper Flagg의 평균은 34.0점·야투 53.7%·3점 34.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.3점입니다. 직전 경기에서는 Cooper Flagg가 39점·7리바운드·15어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 2명",
-                "injuryOut": 3,
-                "injuryPpg": 21.3,
+                "focus": "최근 5경기 Cooper Flagg의 평균은 34.0점·야투 53.7%·3점 34.6%입니다. 결장 4명의 시즌 평균 득점 합계는 35.3점입니다. 직전 경기에서는 Cooper Flagg가 39점·7리바운드·15어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명 · 출전 불투명 1명",
+                "injuryOut": 4,
+                "injuryPpg": 35.3,
                 "injuries": [
-                  {
-                    "player": "Tarik Biberovic",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F"
-                  },
                   {
                     "player": "Tobi Lawal",
                     "status": "DAY-TO-DAY",
                     "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 15옵션 · 1.4점 · 1.1리바운드"
-                  },
-                  {
-                    "player": "Naji Marshall",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 10.2점 · 2.4리바운드"
                   },
                   {
                     "player": "Kyrie Irving",
@@ -24718,6 +24733,19 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "G",
                     "line": "팀 내 14옵션 · 1.9점 · 0.1리바운드"
+                  },
+                  {
+                    "player": "Dereck Lively II",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "C"
+                  },
+                  {
+                    "player": "P.J. Washington",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 3옵션 · 14.0점 · 6.7리바운드"
                   }
                 ]
               }
@@ -24730,7 +24758,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -24865,10 +24893,17 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "최근 4경기 Victor Wembanyama의 평균은 30.2점·야투 43.6%·3점 31.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.0점입니다. 직전 경기에서는 Victor Wembanyama가 41점·13리바운드·0어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 1명",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
                 "injuryOut": 3,
                 "injuryPpg": 21.0,
                 "injuries": [
+                  {
+                    "player": "Victor Wembanyama",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 1옵션 · 31.9점 · 12.7리바운드"
+                  },
                   {
                     "player": "Maliq Brown",
                     "status": "DAY-TO-DAY",
@@ -25028,7 +25063,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -25281,11 +25316,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 23.2점 · 야투 52.0%"
                   }
                 ],
-                "focus": "최근 5경기 Shai Gilgeous-Alexander의 평균은 28.6점·야투 43.8%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 40.0점입니다. 직전 경기에서는 Shai Gilgeous-Alexander가 38점·4리바운드·7어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
+                "focus": "최근 5경기 Shai Gilgeous-Alexander의 평균은 28.6점·야투 43.8%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 68.1점입니다. 직전 경기에서는 Shai Gilgeous-Alexander가 38점·4리바운드·7어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명(팀 득점 1·2·7·9·15위)",
                 "injuryOut": 5,
-                "injuryPpg": 40.0,
+                "injuryPpg": 68.1,
                 "injuries": [
+                  {
+                    "player": "Isaiah Hartenstein",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "C",
+                    "line": "팀 내 9옵션 · 8.6점 · 11.0리바운드"
+                  },
                   {
                     "player": "Jaylin Williams",
                     "status": "OUT",
@@ -25294,31 +25336,25 @@ window.CLUTCH_DATA = {
                     "line": "팀 내 15옵션 · 2.8점 · 4.0리바운드"
                   },
                   {
+                    "player": "Alex Caruso",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "G",
+                    "line": "팀 내 7옵션 · 8.8점 · 3.5리바운드"
+                  },
+                  {
+                    "player": "Shai Gilgeous-Alexander",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "G",
+                    "line": "팀 내 1옵션 · 30.7점 · 4.1리바운드"
+                  },
+                  {
                     "player": "Ajay Mitchell",
                     "status": "OUT",
                     "note": "결장",
                     "pos": "G",
                     "line": "팀 내 2옵션 · 17.2점 · 3.5리바운드"
-                  },
-                  {
-                    "player": "Jalen Williams",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 4옵션 · 13.7점 · 4.7리바운드"
-                  },
-                  {
-                    "player": "Thomas Sorber",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "C"
-                  },
-                  {
-                    "player": "Cason Wallace",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 11옵션 · 6.3점 · 2.7리바운드"
                   }
                 ]
               }
@@ -25331,7 +25367,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -25593,7 +25629,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -25862,7 +25898,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -26108,7 +26144,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-30 END */
@@ -26421,7 +26457,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 6승 7패·5위·승점 18, 현대캐피탈(원정) 9승 6패·3위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -26725,7 +26761,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 현대건설(홈) 6승 7패·4위·승점 18, 도로공사(원정) 11승 4패·1위·승점 33."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-31 END */,
@@ -26742,7 +26778,7 @@ window.CLUTCH_DATA = {
           "venue": "Craven Cottage",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": -210,
               "draw": 350,
@@ -27053,7 +27089,7 @@ window.CLUTCH_DATA = {
               "**풀럼** — 리그 17위, 승점 13, 득실 -12.",
               "**아스널** — 리그 1위, 승점 37, 득실 +14."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -27102,7 +27138,7 @@ window.CLUTCH_DATA = {
           "venue": "Selhurst Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": -105,
               "draw": 275,
@@ -27406,7 +27442,7 @@ window.CLUTCH_DATA = {
               "**크리스털 팰리스** — 리그 19위, 승점 12, 득실 -16.",
               "**본머스** — 리그 12위, 승점 23, 득실 -1."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -27455,7 +27491,7 @@ window.CLUTCH_DATA = {
           "venue": "Coventry Building Society Arena",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": -120,
               "draw": 300,
@@ -27759,7 +27795,7 @@ window.CLUTCH_DATA = {
               "**코번트리 시티** — 리그 16위, 승점 16, 득실 -17.",
               "**브렌트퍼드** — 리그 7위, 승점 26, 득실 +12."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -27808,7 +27844,7 @@ window.CLUTCH_DATA = {
           "venue": "St. James' Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": 230,
               "draw": 260,
@@ -28119,7 +28155,7 @@ window.CLUTCH_DATA = {
               "**뉴캐슬 유나이티드** — 리그 9위, 승점 25, 득실 +3.",
               "**노팅엄 포리스트** — 리그 13위, 승점 18, 득실 -4."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -28168,11 +28204,11 @@ window.CLUTCH_DATA = {
           "venue": "Old Trafford",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": 400,
-              "draw": 310,
-              "home": -160
+              "draw": 320,
+              "home": -165
             },
             "spread": {
               "homeLine": "-0.5",
@@ -28182,13 +28218,13 @@ window.CLUTCH_DATA = {
             },
             "total": {
               "line": "2.5",
-              "over": -145,
-              "under": 110
+              "over": -155,
+              "under": 120
             },
             "implied": {
-              "away": 18.8,
-              "draw": 23.0,
-              "home": 58.2
+              "away": 18.9,
+              "draw": 22.5,
+              "home": 58.6
             }
           },
           "away": {
@@ -28232,7 +28268,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "두 팀 평균 득점은 **맨체스터 유나이티드**(홈) 1.3골 · **선덜랜드**(원정) 0.9골, 평균 실점은 홈 2.2골 · 원정 1.5골. 해외 배당을 확률로 환산하면 맨체스터 유나이티드 승 58.2% · 무 23.0% · 선덜랜드 승 18.8%."
+              "text": "두 팀 평균 득점은 **맨체스터 유나이티드**(홈) 1.3골 · **선덜랜드**(원정) 0.9골, 평균 실점은 홈 2.2골 · 원정 1.5골. 해외 배당을 확률로 환산하면 맨체스터 유나이티드 승 58.6% · 무 22.5% · 선덜랜드 승 18.9%."
             }
           ],
           "preview": "프리미어리그에서는 맨체스터 유나이티드가 20위(승점 11, 득실 -14)로 하위권, 선덜랜드가 15위(승점 17, 득실 -9)로 하위권입니다. 홈에서 맨체스터 유나이티드는 2승 2무 3패, 원정에서 선덜랜드는 2승 2무 5패이고, 최근 5경기는 맨체스터 유나이티드 1승 1무 3패, 선덜랜드 1승 2무 2패입니다. 두 팀 평균 득점을 합치면 2.2골, 평균 실점은 3.7골입니다.",
@@ -28472,7 +28508,7 @@ window.CLUTCH_DATA = {
               "**맨체스터 유나이티드** — 리그 20위, 승점 11, 득실 -14.",
               "**선덜랜드** — 리그 15위, 승점 17, 득실 -9."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -28521,7 +28557,7 @@ window.CLUTCH_DATA = {
           "venue": "Portman Road",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": -150,
               "draw": 330,
@@ -28832,7 +28868,7 @@ window.CLUTCH_DATA = {
               "**입스위치 타운** — 리그 18위, 승점 13, 득실 -17.",
               "**첼시** — 리그 10위, 승점 23, 득실 +1."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -28881,7 +28917,7 @@ window.CLUTCH_DATA = {
           "venue": "Villa Park",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:31+09:00",
+            "at": "2026-12-27T08:53:37+09:00",
             "moneyline": {
               "away": 140,
               "draw": 285,
@@ -29192,7 +29228,7 @@ window.CLUTCH_DATA = {
               "**애스턴 빌라** — 리그 5위, 승점 28, 득실 +8.",
               "**리버풀** — 리그 4위, 승점 30, 득실 +7."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -29482,7 +29518,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -29518,7 +29554,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 9명",
+              "text": "결장 7명",
               "tone": "warn"
             },
             {
@@ -29613,22 +29649,22 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 15.6점 · 야투 32.8%"
                   }
                 ],
-                "focus": "최근 2경기 Anthony Davis의 평균은 19.0점·야투 60.9%·3점 50.0%입니다. 결장 5명의 시즌 평균 득점 합계는 49.1점입니다. 직전 경기에서는 AJ Dybantsa가 25점·3리바운드·5어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
-                "injuryOut": 5,
-                "injuryPpg": 49.1,
+                "focus": "최근 2경기 Anthony Davis의 평균은 19.0점·야투 60.9%·3점 50.0%입니다. 결장 3명의 시즌 평균 득점 합계는 7.2점입니다. 직전 경기에서는 AJ Dybantsa가 25점·3리바운드·5어시스트를 기록했습니다.",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
+                "injuryOut": 3,
+                "injuryPpg": 7.2,
                 "injuries": [
                   {
                     "player": "Kyshawn George",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 2옵션 · 17.6점 · 4.7리바운드"
                   },
                   {
                     "player": "Anthony Davis",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 1옵션 · 24.3점 · 11.3리바운드"
                   },
@@ -29731,24 +29767,17 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 16.0점 · 야투 38.5%"
                   }
                 ],
-                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 61.5점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 1·2·7·13위) · 출전 불투명 1명",
+                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 60.7점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명(팀 득점 1·2·8·13위)",
                 "injuryOut": 4,
-                "injuryPpg": 61.5,
+                "injuryPpg": 60.7,
                 "injuries": [
                   {
                     "player": "Jamison Battle",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
-                  },
-                  {
-                    "player": "Jakob Poeltl",
                     "status": "OUT",
                     "note": "결장",
-                    "pos": "C",
-                    "line": "팀 내 7옵션 · 10.6점 · 7.2리바운드"
+                    "pos": "F",
+                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
                   },
                   {
                     "player": "Trayce Jackson-Davis",
@@ -29782,7 +29811,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -29818,7 +29847,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 3명",
+              "text": "결장 2명",
               "tone": "warn"
             },
             {
@@ -30006,10 +30035,10 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 15.2점 · 야투 46.3%"
                   }
                 ],
-                "focus": "최근 5경기 Norman Powell의 평균은 21.2점·야투 38.7%·3점 46.4%입니다. 결장 3명의 시즌 평균 득점 합계는 38.3점입니다. 직전 경기에서는 Buddy Hield가 25점·4리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명(팀 득점 2·4·11위) · 출전 불투명 1명",
-                "injuryOut": 3,
-                "injuryPpg": 38.3,
+                "focus": "최근 5경기 Norman Powell의 평균은 21.2점·야투 38.7%·3점 46.4%입니다. 결장 2명의 시즌 평균 득점 합계는 19.4점입니다. 직전 경기에서는 Buddy Hield가 25점·4리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 2명(팀 득점 4·11위) · 출전 불투명 1명",
+                "injuryOut": 2,
+                "injuryPpg": 19.4,
                 "injuries": [
                   {
                     "player": "Noa Essengue",
@@ -30024,13 +30053,6 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "F",
                     "line": "팀 내 11옵션 · 6.6점 · 3.0리바운드"
-                  },
-                  {
-                    "player": "Caleb Wilson",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 2옵션 · 18.9점 · 6.2리바운드"
                   },
                   {
                     "player": "Jalen Smith",
@@ -30050,7 +30072,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -30324,7 +30346,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -30602,7 +30624,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -30869,7 +30891,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2026-12-31 END */
@@ -31180,7 +31202,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 9승 5패·2위·승점 27, 삼성화재(원정) 8승 6패·4위·승점 23."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -31482,7 +31504,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 10승 4패·2위·승점 29, SOOP(원정) 2승 12패·7위·승점 8."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2027-01-01 END */,
@@ -31511,7 +31533,7 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "샬럿 호네츠",
             "abbr": "CHA",
-            "record": "11승 18패",
+            "record": "12승 18패",
             "badges": [
               {
                 "text": "홈 8승 9패",
@@ -31521,7 +31543,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 7명",
+              "text": "결장 4명",
               "tone": "warn"
             },
             {
@@ -31533,7 +31555,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**샬럿 호네츠**(홈) 11승 18패(홈 8승 9패, 최근 5경기 4승 1패, 2연승), **샌안토니오 스퍼스**(원정) 27승 6패(원정 15승 2패, 최근 5경기 4승 1패, 4연승). 직전 경기(12.25) **샌안토니오 스퍼스**는 뉴욕 닉스에 93-91로 이겼고, Victor Wembanyama 41점·13리바운드·0어시스트, Devin Vassell 15점·7리바운드·1어시스트를 기록했습니다. 직전 경기(12.24) **샬럿 호네츠**는 올랜도 매직에 129-114로 이겼고, Brandon Miller 35점·3리바운드·3어시스트, Naz Reid 23점·9리바운드·4어시스트를 기록했습니다."
+              "text": "**샬럿 호네츠**(홈) 12승 18패(홈 8승 9패, 최근 5경기 4승 1패, 3연승), **샌안토니오 스퍼스**(원정) 27승 6패(원정 15승 2패, 최근 5경기 4승 1패, 4연승). 직전 경기(12.25) **샌안토니오 스퍼스**는 뉴욕 닉스에 93-91로 이겼고, Victor Wembanyama 41점·13리바운드·0어시스트, Devin Vassell 15점·7리바운드·1어시스트를 기록했습니다. 직전 경기(12.26) **샬럿 호네츠**는 애틀랜타 호크스에 111-107로 이겼고, Naz Reid 31점·10리바운드·3어시스트, Dennis Schroder 20점·2리바운드·5어시스트를 기록했습니다."
             }
           ],
           "details": {
@@ -31620,10 +31642,17 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "최근 4경기 Victor Wembanyama의 평균은 30.2점·야투 43.6%·3점 31.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.0점입니다. 직전 경기에서는 Victor Wembanyama가 41점·13리바운드·0어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 1명",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
                 "injuryOut": 3,
                 "injuryPpg": 21.0,
                 "injuries": [
+                  {
+                    "player": "Victor Wembanyama",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 1옵션 · 31.9점 · 12.7리바운드"
+                  },
                   {
                     "player": "Maliq Brown",
                     "status": "DAY-TO-DAY",
@@ -31657,12 +31686,19 @@ window.CLUTCH_DATA = {
                 "abbr": "CHA",
                 "name": "샬럿 호네츠",
                 "side": "home",
-                "record": "11승 18패",
+                "record": "12승 18패",
                 "venueRecord": "홈 8승 9패",
-                "streak": "2연승",
+                "streak": "3연승",
                 "last5": "4승 1패",
-                "lastGame": "129-114 승",
+                "lastGame": "111-107 승",
                 "last5Detail": [
+                  {
+                    "date": "2026-12-26",
+                    "opp": "애틀랜타 호크스",
+                    "ha": "원정",
+                    "score": "111-107",
+                    "res": "승"
+                  },
                   {
                     "date": "2026-12-24",
                     "opp": "올랜도 매직",
@@ -31690,13 +31726,6 @@ window.CLUTCH_DATA = {
                     "ha": "홈",
                     "score": "121-109",
                     "res": "승"
-                  },
-                  {
-                    "date": "2026-12-17",
-                    "opp": "LA 클리퍼스",
-                    "ha": "홈",
-                    "score": "109-86",
-                    "res": "승"
                   }
                 ],
                 "ppg": 104.8,
@@ -31710,8 +31739,8 @@ window.CLUTCH_DATA = {
                     "pos": "F",
                     "stat": "19.5점 · 4.6리바운드 · 3.0어시스트",
                     "sub": "야투 37.8% · 3점 28.6% · 팀 내 1옵션",
-                    "last": "직전 39분 35점 3리바운드 3어시스트, 야투 13-21",
-                    "recent": "최근 5경기 19.4점 · 야투 41.5%"
+                    "last": "직전 36분 19점 5리바운드 7어시스트, 야투 7-15",
+                    "recent": "최근 5경기 18.6점 · 야투 45.3%"
                   },
                   {
                     "name": "Coby White",
@@ -31720,8 +31749,7 @@ window.CLUTCH_DATA = {
                     "pos": "G",
                     "stat": "18.1점 · 2.5리바운드 · 4.2어시스트",
                     "sub": "야투 41.3% · 3점 35.2% · 팀 내 2옵션",
-                    "last": "직전 13분 7점 2리바운드 3어시스트, 야투 1-6",
-                    "recent": "최근 4경기 19.0점 · 야투 49.0%"
+                    "recent": "최근 3경기 18.3점 · 야투 44.4%"
                   },
                   {
                     "name": "Naz Reid",
@@ -31730,35 +31758,35 @@ window.CLUTCH_DATA = {
                     "pos": "C",
                     "stat": "17.2점 · 8.6리바운드 · 2.6어시스트",
                     "sub": "야투 39.1% · 3점 34.5% · 팀 내 3옵션",
-                    "last": "직전 36분 23점 9리바운드 4어시스트, 야투 8-14",
-                    "recent": "최근 5경기 17.8점 · 야투 45.9%"
+                    "last": "직전 34분 31점 10리바운드 3어시스트, 야투 12-18",
+                    "recent": "최근 5경기 22.6점 · 야투 52.4%"
                   }
                 ],
-                "focus": "최근 5경기 Brandon Miller의 평균은 19.4점·야투 41.5%·3점 28.6%입니다. 결장 4명의 시즌 평균 득점 합계는 44.9점입니다. 직전 경기에서는 Brandon Miller가 35점·3리바운드·3어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 2·4·5·14위)",
-                "injuryOut": 4,
-                "injuryPpg": 44.9,
+                "focus": "최근 5경기 Brandon Miller의 평균은 18.6점·야투 45.3%·3점 36.7%입니다. 결장 1명의 시즌 평균 득점 합계는 3.0점입니다. 직전 경기에서는 Naz Reid가 31점·10리바운드·3어시스트를 기록했습니다.",
+                "injurySummary": "결장 1명(팀 득점 14위) · 출전 불투명 3명",
+                "injuryOut": 1,
+                "injuryPpg": 3.0,
                 "injuries": [
                   {
-                    "player": "Coby White",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
+                    "player": "Moussa Diabate",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
                   },
                   {
                     "player": "Grayson Allen",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "G",
                     "line": "팀 내 4옵션 · 14.0점 · 3.2리바운드"
                   },
                   {
-                    "player": "Moussa Diabate",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 9.8점 · 10.2리바운드"
+                    "player": "Coby White",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "G",
+                    "line": "팀 내 2옵션 · 18.1점 · 2.5리바운드"
                   },
                   {
                     "player": "Kon Knueppel",
@@ -31778,7 +31806,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -31804,10 +31832,10 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "애틀랜타 호크스",
             "abbr": "ATL",
-            "record": "18승 11패",
+            "record": "18승 12패",
             "badges": [
               {
-                "text": "홈 8승 6패",
+                "text": "홈 8승 7패",
                 "tone": ""
               }
             ]
@@ -31826,7 +31854,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**애틀랜타 호크스**(홈) 18승 11패(홈 8승 6패, 최근 5경기 3승 2패), **밀워키 벅스**(원정) 5승 27패(원정 1승 14패, 최근 5경기 0승 5패, 5연패). 직전 경기(12.24) **밀워키 벅스**는 미네소타 팀버울브스에 96-104로 졌고, Kyle Kuzma 23점·6리바운드·4어시스트, Ryan Rollins 21점·5리바운드·4어시스트를 기록했습니다. 직전 경기(12.24) **애틀랜타 호크스**는 디트로이트 피스턴스에 129-102로 이겼고, Luguentz Dort 27점·9리바운드·4어시스트, Onyeka Okongwu 21점·5리바운드·2어시스트를 기록했습니다."
+              "text": "**애틀랜타 호크스**(홈) 18승 12패(홈 8승 7패, 최근 5경기 3승 2패), **밀워키 벅스**(원정) 5승 27패(원정 1승 14패, 최근 5경기 0승 5패, 5연패). 직전 경기(12.24) **밀워키 벅스**는 미네소타 팀버울브스에 96-104로 졌고, Kyle Kuzma 23점·6리바운드·4어시스트, Ryan Rollins 21점·5리바운드·4어시스트를 기록했습니다. 직전 경기(12.26) **애틀랜타 호크스**는 샬럿 호네츠에 107-111로 졌고, Onyeka Okongwu 29점·8리바운드·3어시스트, Dyson Daniels 22점·14리바운드·4어시스트를 기록했습니다."
             }
           ],
           "details": {
@@ -31955,11 +31983,18 @@ window.CLUTCH_DATA = {
                 "abbr": "ATL",
                 "name": "애틀랜타 호크스",
                 "side": "home",
-                "record": "18승 11패",
-                "venueRecord": "홈 8승 6패",
+                "record": "18승 12패",
+                "venueRecord": "홈 8승 7패",
                 "last5": "3승 2패",
-                "lastGame": "129-102 승",
+                "lastGame": "107-111 패",
                 "last5Detail": [
+                  {
+                    "date": "2026-12-26",
+                    "opp": "샬럿 호네츠",
+                    "ha": "홈",
+                    "score": "107-111",
+                    "res": "패"
+                  },
                   {
                     "date": "2026-12-24",
                     "opp": "디트로이트 피스턴스",
@@ -31987,13 +32022,6 @@ window.CLUTCH_DATA = {
                     "ha": "원정",
                     "score": "122-115",
                     "res": "승"
-                  },
-                  {
-                    "date": "2026-12-15",
-                    "opp": "피닉스 선즈",
-                    "ha": "원정",
-                    "score": "106-124",
-                    "res": "패"
                   }
                 ],
                 "ppg": 114.2,
@@ -32007,8 +32035,8 @@ window.CLUTCH_DATA = {
                     "pos": "G",
                     "stat": "20.8점 · 3.4리바운드 · 3.0어시스트",
                     "sub": "야투 40.1% · 3점 33.3% · 팀 내 1옵션",
-                    "last": "직전 32분 19점 2리바운드 5어시스트, 야투 6-15",
-                    "recent": "최근 5경기 22.4점 · 야투 39.6%"
+                    "last": "직전 31분 12점 4리바운드 4어시스트, 야투 4-15",
+                    "recent": "최근 5경기 21.8점 · 야투 37.6%"
                   },
                   {
                     "name": "Jalen Johnson",
@@ -32025,11 +32053,11 @@ window.CLUTCH_DATA = {
                     "pos": "F",
                     "stat": "14.9점 · 7.9리바운드 · 2.7어시스트",
                     "sub": "야투 48.8% · 3점 33.9% · 팀 내 3옵션",
-                    "last": "직전 26분 21점 5리바운드 2어시스트, 야투 7-11",
-                    "recent": "최근 5경기 18.6점 · 야투 49.3%"
+                    "last": "직전 33분 29점 8리바운드 3어시스트, 야투 11-16",
+                    "recent": "최근 5경기 20.8점 · 야투 52.8%"
                   }
                 ],
-                "focus": "최근 5경기 Nickeil Alexander-Walker의 평균은 22.4점·야투 39.6%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 51.5점입니다. 직전 경기에서는 Luguentz Dort가 27점·9리바운드·4어시스트를 기록했습니다.",
+                "focus": "최근 5경기 Nickeil Alexander-Walker의 평균은 21.8점·야투 37.6%·3점 29.5%입니다. 결장 5명의 시즌 평균 득점 합계는 51.5점입니다. 직전 경기에서는 Onyeka Okongwu가 29점·8리바운드·3어시스트를 기록했습니다.",
                 "injurySummary": "결장 5명",
                 "injuryOut": 5,
                 "injuryPpg": 51.5,
@@ -32079,7 +32107,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -32355,7 +32383,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -32641,7 +32669,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -32938,7 +32966,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 4경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -33202,7 +33230,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -33440,7 +33468,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -33658,11 +33686,18 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 23.2점 · 야투 52.0%"
                   }
                 ],
-                "focus": "최근 5경기 Shai Gilgeous-Alexander의 평균은 28.6점·야투 43.8%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 40.0점입니다. 직전 경기에서는 Shai Gilgeous-Alexander가 38점·4리바운드·7어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
+                "focus": "최근 5경기 Shai Gilgeous-Alexander의 평균은 28.6점·야투 43.8%·3점 33.3%입니다. 결장 5명의 시즌 평균 득점 합계는 68.1점입니다. 직전 경기에서는 Shai Gilgeous-Alexander가 38점·4리바운드·7어시스트를 기록했습니다.",
+                "injurySummary": "결장 5명(팀 득점 1·2·7·9·15위)",
                 "injuryOut": 5,
-                "injuryPpg": 40.0,
+                "injuryPpg": 68.1,
                 "injuries": [
+                  {
+                    "player": "Isaiah Hartenstein",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "C",
+                    "line": "팀 내 9옵션 · 8.6점 · 11.0리바운드"
+                  },
                   {
                     "player": "Jaylin Williams",
                     "status": "OUT",
@@ -33671,31 +33706,25 @@ window.CLUTCH_DATA = {
                     "line": "팀 내 15옵션 · 2.8점 · 4.0리바운드"
                   },
                   {
+                    "player": "Alex Caruso",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "G",
+                    "line": "팀 내 7옵션 · 8.8점 · 3.5리바운드"
+                  },
+                  {
+                    "player": "Shai Gilgeous-Alexander",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "G",
+                    "line": "팀 내 1옵션 · 30.7점 · 4.1리바운드"
+                  },
+                  {
                     "player": "Ajay Mitchell",
                     "status": "OUT",
                     "note": "결장",
                     "pos": "G",
                     "line": "팀 내 2옵션 · 17.2점 · 3.5리바운드"
-                  },
-                  {
-                    "player": "Jalen Williams",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 4옵션 · 13.7점 · 4.7리바운드"
-                  },
-                  {
-                    "player": "Thomas Sorber",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "C"
-                  },
-                  {
-                    "player": "Cason Wallace",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "G",
-                    "line": "팀 내 11옵션 · 6.3점 · 2.7리바운드"
                   }
                 ]
               }
@@ -33708,7 +33737,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -33992,7 +34021,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2027-01-01 END */
@@ -34303,7 +34332,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 10승 4패·1위·승점 29, KB손해보험(원정) 3승 11패·7위·승점 9."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -34605,7 +34634,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 8승 6패·3위·승점 25, 흥국생명(원정) 6승 8패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2027-01-02 END */,
@@ -34897,7 +34926,7 @@ window.CLUTCH_DATA = {
               "**리즈 유나이티드** — 리그 6위, 승점 27, 득실 +8.",
               "**에버턴** — 리그 14위, 승점 18, 득실 -7."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -34946,7 +34975,7 @@ window.CLUTCH_DATA = {
           "venue": "Unipol Domus",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:35+09:00",
+            "at": "2026-12-27T08:53:44+09:00",
             "moneyline": {
               "away": 175,
               "draw": 185,
@@ -35256,7 +35285,7 @@ window.CLUTCH_DATA = {
               "**칼리아리** — 리그 13위, 승점 17, 득실 -11.",
               "**제노아** — 리그 14위, 승점 17, 득실 -12."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -35580,7 +35609,7 @@ window.CLUTCH_DATA = {
               "**브라이턴** — 리그 3위, 승점 33, 득실 +25.",
               "**맨체스터 유나이티드** — 리그 20위, 승점 11, 득실 -14."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -35629,7 +35658,7 @@ window.CLUTCH_DATA = {
           "venue": "Estadio de Vallecas",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:33+09:00",
+            "at": "2026-12-27T08:53:41+09:00",
             "moneyline": {
               "away": -140,
               "draw": 295,
@@ -35940,7 +35969,7 @@ window.CLUTCH_DATA = {
               "**라요 바예카노** — 리그 11위, 승점 21, 득실 -11.",
               "**아틀레티코 마드리드** — 리그 3위, 승점 38, 득실 +17."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -35989,7 +36018,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Artemio Franchi",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:35+09:00",
+            "at": "2026-12-27T08:53:44+09:00",
             "moneyline": {
               "away": -105,
               "draw": 265,
@@ -36300,7 +36329,7 @@ window.CLUTCH_DATA = {
               "**피오렌티나** — 리그 17위, 승점 12, 득실 -13.",
               "**라치오** — 리그 1위, 승점 42, 득실 +25."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -36349,7 +36378,7 @@ window.CLUTCH_DATA = {
           "venue": "Stadio Olimpico Grande Torino",
           "odds": {
             "provider": "DraftKings",
-            "at": "2026-12-27T07:42:35+09:00",
+            "at": "2026-12-27T08:53:44+09:00",
             "moneyline": {
               "away": 210,
               "draw": 215,
@@ -36660,7 +36689,7 @@ window.CLUTCH_DATA = {
               "**토리노** — 리그 11위, 승점 19, 득실 -3.",
               "**베네치아** — 리그 19위, 승점 11, 득실 -17."
             ],
-            "note": "일정·전적·순위는 ESPN 2026-12-27 07:42 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
+            "note": "일정·전적·순위는 ESPN 2026-12-27 08:53 기준입니다. 부상·결장 정보는 ESPN 축구 데이터에 없습니다.",
             "h2h": {
               "games": [
                 {
@@ -36728,7 +36757,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 8명",
+              "text": "결장 6명",
               "tone": "warn"
             },
             {
@@ -36827,10 +36856,17 @@ window.CLUTCH_DATA = {
                   }
                 ],
                 "focus": "최근 4경기 Victor Wembanyama의 평균은 30.2점·야투 43.6%·3점 31.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.0점입니다. 직전 경기에서는 Victor Wembanyama가 41점·13리바운드·0어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 1명",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
                 "injuryOut": 3,
                 "injuryPpg": 21.0,
                 "injuries": [
+                  {
+                    "player": "Victor Wembanyama",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
+                    "pos": "F",
+                    "line": "팀 내 1옵션 · 31.9점 · 12.7리바운드"
+                  },
                   {
                     "player": "Maliq Brown",
                     "status": "DAY-TO-DAY",
@@ -36938,22 +36974,22 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 15.6점 · 야투 32.8%"
                   }
                 ],
-                "focus": "최근 2경기 Anthony Davis의 평균은 19.0점·야투 60.9%·3점 50.0%입니다. 결장 5명의 시즌 평균 득점 합계는 49.1점입니다. 직전 경기에서는 AJ Dybantsa가 25점·3리바운드·5어시스트를 기록했습니다.",
-                "injurySummary": "결장 5명",
-                "injuryOut": 5,
-                "injuryPpg": 49.1,
+                "focus": "최근 2경기 Anthony Davis의 평균은 19.0점·야투 60.9%·3점 50.0%입니다. 결장 3명의 시즌 평균 득점 합계는 7.2점입니다. 직전 경기에서는 AJ Dybantsa가 25점·3리바운드·5어시스트를 기록했습니다.",
+                "injurySummary": "결장 3명 · 출전 불투명 2명",
+                "injuryOut": 3,
+                "injuryPpg": 7.2,
                 "injuries": [
                   {
                     "player": "Kyshawn George",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 2옵션 · 17.6점 · 4.7리바운드"
                   },
                   {
                     "player": "Anthony Davis",
-                    "status": "OUT",
-                    "note": "결장",
+                    "status": "DAY-TO-DAY",
+                    "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 1옵션 · 24.3점 · 11.3리바운드"
                   },
@@ -36987,7 +37023,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 첫 맞대결입니다. 정규시즌 2경기 중 첫 경기입니다."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -37272,7 +37308,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -37516,24 +37552,17 @@ window.CLUTCH_DATA = {
                     "recent": "최근 5경기 16.0점 · 야투 38.5%"
                   }
                 ],
-                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 61.5점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
-                "injurySummary": "결장 4명(팀 득점 1·2·7·13위) · 출전 불투명 1명",
+                "focus": "최근 1경기 Scottie Barnes의 평균은 15.0점·야투 45.5%입니다. 결장 4명의 시즌 평균 득점 합계는 60.7점입니다. 직전 경기에서는 Nate Bittle가 20점·2리바운드·1어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명(팀 득점 1·2·8·13위)",
                 "injuryOut": 4,
-                "injuryPpg": 61.5,
+                "injuryPpg": 60.7,
                 "injuries": [
                   {
                     "player": "Jamison Battle",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
-                  },
-                  {
-                    "player": "Jakob Poeltl",
                     "status": "OUT",
                     "note": "결장",
-                    "pos": "C",
-                    "line": "팀 내 7옵션 · 10.6점 · 7.2리바운드"
+                    "pos": "F",
+                    "line": "팀 내 8옵션 · 9.8점 · 3.1리바운드"
                   },
                   {
                     "player": "Trayce Jackson-Davis",
@@ -37567,7 +37596,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -37848,7 +37877,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 2-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -37884,7 +37913,7 @@ window.CLUTCH_DATA = {
           },
           "tags": [
             {
-              "text": "결장 3명",
+              "text": "결장 4명",
               "tone": "warn"
             },
             {
@@ -37979,30 +38008,17 @@ window.CLUTCH_DATA = {
                     "sub": "야투 44.3% · 3점 36.0% · 팀 내 3옵션"
                   }
                 ],
-                "focus": "최근 5경기 Cooper Flagg의 평균은 34.0점·야투 53.7%·3점 34.6%입니다. 결장 3명의 시즌 평균 득점 합계는 21.3점입니다. 직전 경기에서는 Cooper Flagg가 39점·7리바운드·15어시스트를 기록했습니다.",
-                "injurySummary": "결장 3명 · 출전 불투명 2명",
-                "injuryOut": 3,
-                "injuryPpg": 21.3,
+                "focus": "최근 5경기 Cooper Flagg의 평균은 34.0점·야투 53.7%·3점 34.6%입니다. 결장 4명의 시즌 평균 득점 합계는 35.3점입니다. 직전 경기에서는 Cooper Flagg가 39점·7리바운드·15어시스트를 기록했습니다.",
+                "injurySummary": "결장 4명 · 출전 불투명 1명",
+                "injuryOut": 4,
+                "injuryPpg": 35.3,
                 "injuries": [
-                  {
-                    "player": "Tarik Biberovic",
-                    "status": "OUT",
-                    "note": "결장",
-                    "pos": "F"
-                  },
                   {
                     "player": "Tobi Lawal",
                     "status": "DAY-TO-DAY",
                     "note": "당일 체크",
                     "pos": "F",
                     "line": "팀 내 15옵션 · 1.4점 · 1.1리바운드"
-                  },
-                  {
-                    "player": "Naji Marshall",
-                    "status": "DAY-TO-DAY",
-                    "note": "당일 체크",
-                    "pos": "F",
-                    "line": "팀 내 5옵션 · 10.2점 · 2.4리바운드"
                   },
                   {
                     "player": "Kyrie Irving",
@@ -38017,6 +38033,19 @@ window.CLUTCH_DATA = {
                     "note": "결장",
                     "pos": "G",
                     "line": "팀 내 14옵션 · 1.9점 · 0.1리바운드"
+                  },
+                  {
+                    "player": "Dereck Lively II",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "C"
+                  },
+                  {
+                    "player": "P.J. Washington",
+                    "status": "OUT",
+                    "note": "결장",
+                    "pos": "F",
+                    "line": "팀 내 3옵션 · 14.0점 · 6.7리바운드"
                   }
                 ]
               },
@@ -38121,7 +38150,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-1."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         },
         {
@@ -38383,7 +38412,7 @@ window.CLUTCH_DATA = {
             "h2h": {
               "summary": "이번 시즌 상대 전적 1-0."
             },
-            "note": "출전 여부는 ESPN 2026-12-27 07:42 기준이며 경기 전까지 변동될 수 있습니다."
+            "note": "출전 여부는 ESPN 2026-12-27 08:53 기준이며 경기 전까지 변동될 수 있습니다."
           }
         }
         /* NBA-AUTO 2027-01-02 END */
