@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-26T17:20:20+09:00
+   생성 시각(기준): 2026-12-27T00:02:38+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-26T17:20:20+09:00",
+  "updated": "2026-12-27T00:02:38+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -99,15 +99,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
-              "team": "리즈 유나이티드",
-              "abbr": "LEE",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-              "played": 16,
+              "team": "애스턴 빌라",
+              "abbr": "AVL",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+              "played": 17,
               "win": 7,
-              "draw": 6,
+              "draw": 7,
               "loss": 3,
-              "points": 27,
-              "diff": 10,
+              "points": 28,
+              "diff": 8,
               "pct": null,
               "gb": null,
               "zone": {
@@ -118,6 +118,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "team": "리즈 유나이티드",
+              "abbr": "LEE",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+              "played": 17,
+              "win": 7,
+              "draw": 6,
+              "loss": 4,
+              "points": 27,
+              "diff": 8,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 7,
               "team": "브렌트퍼드",
               "abbr": "BRE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
@@ -127,21 +142,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 3,
               "points": 25,
               "diff": 12,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 7,
-              "team": "애스턴 빌라",
-              "abbr": "AVL",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-              "played": 16,
-              "win": 6,
-              "draw": 7,
-              "loss": 3,
-              "points": 25,
-              "diff": 6,
               "pct": null,
               "gb": null,
               "zone": null
@@ -6036,9 +6036,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 31.62069,
-              "display": "31.6점",
-              "played": 29
+              "value": 31.933332,
+              "display": "31.9점",
+              "played": 30
             },
             {
               "rank": 3,
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
               "team": "오클라호마시티 썬더",
               "teamAbbr": "OKC",
-              "value": 30.48276,
-              "display": "30.5점",
-              "played": 29
+              "value": 30.733334,
+              "display": "30.7점",
+              "played": 30
             },
             {
               "rank": 4,
@@ -6058,9 +6058,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
               "team": "보스턴 셀틱스",
               "teamAbbr": "BOS",
-              "value": 27.666666,
-              "display": "27.7점",
-              "played": 27
+              "value": 27.75,
+              "display": "27.8점",
+              "played": 28
             },
             {
               "rank": 5,
@@ -6069,9 +6069,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
               "team": "마이애미 히트",
               "teamAbbr": "MIA",
-              "value": 27.428572,
-              "display": "27.4점",
-              "played": 28
+              "value": 27.206896,
+              "display": "27.2점",
+              "played": 29
             },
             {
               "rank": 6,
@@ -6102,9 +6102,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png",
               "team": "덴버 너기츠",
               "teamAbbr": "DEN",
-              "value": 26.11111,
+              "value": 26.142857,
               "display": "26.1점",
-              "played": 27
+              "played": 28
             },
             {
               "rank": 9,
@@ -6113,9 +6113,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
               "team": "뉴욕 닉스",
               "teamAbbr": "NY",
-              "value": 25.48276,
-              "display": "25.5점",
-              "played": 29
+              "value": 25.7,
+              "display": "25.7점",
+              "played": 30
             },
             {
               "rank": 10,
@@ -6124,9 +6124,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
               "team": "LA 레이커스",
               "teamAbbr": "LAL",
-              "value": 25.125,
+              "value": 25.12,
               "display": "25.1점",
-              "played": 24
+              "played": 25
             },
             {
               "rank": 11,
@@ -6179,9 +6179,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
               "team": "필라델피아 세븐티식서스",
               "teamAbbr": "PHI",
-              "value": 24.034483,
-              "display": "24.0점",
-              "played": 29
+              "value": 24.2,
+              "display": "24.2점",
+              "played": 30
             },
             {
               "rank": 16,
@@ -6201,9 +6201,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
               "team": "덴버 너기츠",
               "teamAbbr": "DEN",
-              "value": 23.285715,
-              "display": "23.3점",
-              "played": 28
+              "value": 23.241379,
+              "display": "23.2점",
+              "played": 29
             },
             {
               "rank": 18,
@@ -6831,15 +6831,15 @@ window.CLUTCH_STANDINGS = {
               "team": "도로공사",
               "abbr": "DOW",
               "logo": "https://cdn.kovo.co.kr/emblems/hipass.svg",
-              "played": 14,
-              "win": 10,
+              "played": 15,
+              "win": 11,
               "draw": null,
               "loss": 4,
               "diff": null,
-              "points": 30,
+              "points": 33,
               "pct": null,
               "gb": null,
-              "sets": "33-19",
+              "sets": "36-19",
               "zone": null
             },
             {
@@ -6863,15 +6863,15 @@ window.CLUTCH_STANDINGS = {
               "team": "IBK기업은행",
               "abbr": "IBK",
               "logo": "https://cdn.kovo.co.kr/emblems/altos.svg",
-              "played": 13,
+              "played": 14,
               "win": 8,
               "draw": null,
-              "loss": 5,
+              "loss": 6,
               "diff": null,
               "points": 25,
               "pct": null,
               "gb": null,
-              "sets": "29-19",
+              "sets": "29-22",
               "zone": null
             },
             {
