@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-26T10:59:01+09:00
+   생성 시각(기준): 2026-12-26T17:20:20+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-26T10:59:01+09:00",
+  "updated": "2026-12-26T17:20:20+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5833,14 +5833,14 @@ window.CLUTCH_STANDINGS = {
               "team": "미네소타 팀버울브스",
               "abbr": "MIN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-              "played": 31,
+              "played": 32,
               "win": 21,
               "draw": null,
-              "loss": 10,
+              "loss": 11,
               "points": null,
-              "diff": 220,
-              "pct": ".677",
-              "gb": "5",
+              "diff": 213,
+              "pct": ".656",
+              "gb": "5.5",
               "zone": null
             },
             {
@@ -5878,14 +5878,14 @@ window.CLUTCH_STANDINGS = {
               "team": "덴버 너기츠",
               "abbr": "DEN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
-              "played": 28,
-              "win": 16,
+              "played": 29,
+              "win": 17,
               "draw": null,
               "loss": 12,
               "points": null,
-              "diff": 35,
-              "pct": ".571",
-              "gb": "8.5",
+              "diff": 43,
+              "pct": ".586",
+              "gb": "8",
               "zone": null
             },
             {
@@ -5908,33 +5908,18 @@ window.CLUTCH_STANDINGS = {
               "team": "오클라호마시티 썬더",
               "abbr": "OKC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-              "played": 30,
-              "win": 16,
+              "played": 31,
+              "win": 17,
               "draw": null,
               "loss": 14,
               "points": null,
-              "diff": 72,
-              "pct": ".533",
-              "gb": "9.5",
+              "diff": 79,
+              "pct": ".548",
+              "gb": "9",
               "zone": null
             },
             {
               "rank": 10,
-              "team": "골든스테이트 워리어스",
-              "abbr": "GS",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
-              "played": 30,
-              "win": 15,
-              "draw": null,
-              "loss": 15,
-              "points": null,
-              "diff": -15,
-              "pct": ".500",
-              "gb": "10.5",
-              "zone": null
-            },
-            {
-              "rank": 11,
               "team": "피닉스 선즈",
               "abbr": "PHX",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
@@ -5946,6 +5931,21 @@ window.CLUTCH_STANDINGS = {
               "diff": -47,
               "pct": ".500",
               "gb": "10.5",
+              "zone": null
+            },
+            {
+              "rank": 11,
+              "team": "골든스테이트 워리어스",
+              "abbr": "GS",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+              "played": 31,
+              "win": 15,
+              "draw": null,
+              "loss": 16,
+              "points": null,
+              "diff": -23,
+              "pct": ".484",
+              "gb": "11",
               "zone": null
             },
             {
@@ -6711,6 +6711,22 @@ window.CLUTCH_STANDINGS = {
           "rows": [
             {
               "rank": 1,
+              "team": "한국전력",
+              "abbr": "KEP",
+              "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
+              "played": 14,
+              "win": 10,
+              "draw": null,
+              "loss": 4,
+              "diff": null,
+              "points": 29,
+              "pct": null,
+              "gb": null,
+              "sets": "35-22",
+              "zone": null
+            },
+            {
+              "rank": 2,
               "team": "대한항공",
               "abbr": "KAL",
               "logo": "https://cdn.kovo.co.kr/emblems/jumbos.svg",
@@ -6726,35 +6742,19 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 2,
-              "team": "한국전력",
-              "abbr": "KEP",
-              "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
-              "played": 13,
-              "win": 9,
-              "draw": null,
-              "loss": 4,
-              "diff": null,
-              "points": 26,
-              "pct": null,
-              "gb": null,
-              "sets": "32-21",
-              "zone": null
-            },
-            {
               "rank": 3,
               "team": "현대캐피탈",
               "abbr": "HYC",
               "logo": "https://cdn.kovo.co.kr/emblems/skywalkers.svg",
-              "played": 14,
+              "played": 15,
               "win": 9,
               "draw": null,
-              "loss": 5,
+              "loss": 6,
               "diff": null,
               "points": 26,
               "pct": null,
               "gb": null,
-              "sets": "32-24",
+              "sets": "33-27",
               "zone": null
             },
             {
