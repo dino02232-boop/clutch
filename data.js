@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-26T09:24:01+09:00",
+  updatedAt: "2026-12-26T10:59:01+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -8836,7 +8836,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 부산강서체육관에서 열립니다.",
               "**순위표** — OK저축은행(홈) 4승 10패·6위·승점 15, 대한항공(원정) 9승 5패·1위·승점 27."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 06:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 10:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -9187,7 +9187,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 정관장(홈) 6승 8패·6위·승점 16, GS칼텍스(원정) 10승 4패·2위·승점 29."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 06:47 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 10:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-25 END */
@@ -9500,7 +9500,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 9승 5패·3위·승점 26, 한국전력(원정) 9승 4패·2위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 09:23 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 10:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -9804,7 +9804,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 10승 4패·1위·승점 30, IBK기업은행(원정) 8승 5패·3위·승점 25."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 09:23 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-26 10:58 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-26 END */,
@@ -10875,7 +10875,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-26T07:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "crypto.com Arena",
           "odds": {
             "provider": "DraftKings",
@@ -10941,72 +10941,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "7:46 - 4th Quarter",
-            "awayScore": 109,
-            "homeScore": 91,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 126,
+            "homeScore": 104,
             "lines": {
               "away": [
                 "26",
                 "37",
                 "32",
-                "14"
+                "31"
               ],
               "home": [
                 "39",
                 "22",
                 "27",
-                "3"
+                "16"
               ]
             },
+            "winner": "away",
             "top": [
               {
                 "name": "Tyrese Maxey",
                 "team": "PHI",
-                "min": "34",
-                "pts": 27,
-                "reb": "3",
-                "ast": "4"
+                "min": "37",
+                "pts": 29,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
               },
               {
                 "name": "Austin Reaves",
                 "team": "LAL",
-                "min": "32",
+                "min": "34",
                 "pts": 25,
                 "reb": "7",
-                "ast": "6"
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
               },
               {
                 "name": "LeBron James",
                 "team": "PHI",
-                "min": "29",
+                "min": "32",
                 "pts": 24,
-                "reb": "9",
-                "ast": "5"
+                "reb": "12",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
               },
               {
                 "name": "VJ Edgecombe",
                 "team": "PHI",
-                "min": "30",
-                "pts": 18,
-                "reb": "5",
-                "ast": "4"
+                "min": "31",
+                "pts": 21,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5124612.png"
               },
               {
                 "name": "Quentin Grimes",
                 "team": "LAL",
-                "min": "30",
+                "min": "32",
                 "pts": 18,
                 "reb": "2",
-                "ast": "5"
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
               },
               {
-                "name": "Matisse Thybulle",
+                "name": "Collin Sexton",
                 "team": "LAL",
-                "min": "25",
-                "pts": 13,
-                "reb": "1",
-                "ast": "0"
+                "min": "20",
+                "pts": 14,
+                "reb": "4",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277811.png"
               }
             ]
           },
