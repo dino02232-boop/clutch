@@ -963,6 +963,15 @@
    "espnId": "338266",
    "checked": "2026-11-30T06:16:38+09:00"
   },
+  "hamed traoré": {
+   "name": "Hamed Traoré",
+   "photo": null,
+   "src": "none",
+   "conf": "",
+   "title": null,
+   "espnId": "257058",
+   "checked": "2026-12-27T07:37:38+09:00"
+  },
   "haris tabakovic": {
    "name": "Haris Tabakovic",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/FC_Red_Bull_Salzburg_gegen_TSV_Hartberg_%28Bundesliga_2026-27_Erste_Runde%29_05.jpg/120px-FC_Red_Bull_Salzburg_gegen_TSV_Hartberg_%28Bundesliga_2026-27_Erste_Runde%29_05.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -3034,5 +3043,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-27T04:31:34+09:00"
+ "updatedAt": "2026-12-27T07:37:38+09:00"
 }
