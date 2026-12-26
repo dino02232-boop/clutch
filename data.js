@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-27T07:42:46+09:00",
+  updatedAt: "2026-12-27T08:18:43+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -7639,7 +7639,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 9승 6패·3위·승점 26, 한국전력(원정) 10승 4패·1위·승점 29."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 04:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -7990,7 +7990,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 11승 4패·1위·승점 33, IBK기업은행(원정) 8승 6패·3위·승점 25."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 04:31 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-26 END */,
@@ -10544,7 +10544,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 8승 6패·4위·승점 23, 우리카드(원정) 6승 7패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -10848,7 +10848,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 12패·7위·승점 8, 현대건설(원정) 6승 7패·4위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 07:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-27 END */,
@@ -12805,6 +12805,23 @@ window.CLUTCH_DATA = {
             }
           ],
           "preview": "프리미어리그에서는 뉴캐슬 유나이티드가 9위(승점 25, 득실 +3)로 중위권, 맨체스터 시티가 2위(승점 34, 득실 +12)로 상위권입니다. 홈에서 뉴캐슬 유나이티드는 2승 3무 4패, 원정에서 맨체스터 시티는 4승 2무 2패이고, 최근 5경기는 뉴캐슬 유나이티드 4승 1패, 맨체스터 시티 2승 2무 1패입니다. 두 팀 평균 득점을 합치면 3.5골, 평균 실점은 2.7골입니다.",
+          "result": {
+            "state": "final",
+            "detail": "FT",
+            "awayScore": 2,
+            "homeScore": 1,
+            "lines": {
+              "away": [
+                "2",
+                "0"
+              ],
+              "home": [
+                "1",
+                "0"
+              ]
+            },
+            "winner": "away"
+          },
           "details": {
             "teams": [
               {
@@ -13038,7 +13055,8 @@ window.CLUTCH_DATA = {
               ],
               "summary": "최근 5차례 맞대결"
             }
-          }
+          },
+          "status": "final"
         },
         {
           "id": "soccer-che-cov-20261227",
@@ -13755,7 +13773,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-27T05:30:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "State Farm Arena",
           "odds": {
             "provider": "DraftKings",
@@ -13821,72 +13839,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "2:47 - 4th Quarter",
-            "awayScore": 106,
-            "homeScore": 105,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 111,
+            "homeScore": 107,
             "lines": {
               "away": [
                 "36",
                 "26",
                 "30",
-                "14"
+                "19"
               ],
               "home": [
                 "37",
                 "29",
                 "23",
-                "16"
+                "18"
               ]
             },
+            "winner": "away",
             "top": [
-              {
-                "name": "Onyeka Okongwu",
-                "team": "ATL",
-                "min": "30",
-                "pts": 29,
-                "reb": "8",
-                "ast": "3"
-              },
               {
                 "name": "Naz Reid",
                 "team": "CHA",
-                "min": "31",
-                "pts": 26,
+                "min": "34",
+                "pts": 31,
+                "reb": "10",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+              },
+              {
+                "name": "Onyeka Okongwu",
+                "team": "ATL",
+                "min": "33",
+                "pts": 29,
                 "reb": "8",
-                "ast": "3"
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
               },
               {
                 "name": "Dyson Daniels",
                 "team": "ATL",
-                "min": "32",
+                "min": "35",
                 "pts": 22,
                 "reb": "14",
-                "ast": "4"
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
               },
               {
                 "name": "Dennis Schroder",
                 "team": "CHA",
-                "min": "30",
+                "min": "33",
                 "pts": 20,
                 "reb": "2",
-                "ast": "5"
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
               },
               {
                 "name": "Brandon Miller",
                 "team": "CHA",
-                "min": "33",
+                "min": "36",
                 "pts": 19,
                 "reb": "5",
-                "ast": "7"
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
               },
               {
                 "name": "Luguentz Dort",
                 "team": "ATL",
-                "min": "30",
+                "min": "33",
                 "pts": 19,
                 "reb": "2",
-                "ast": "0"
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png"
               }
             ]
           },
