@@ -1173,5 +1173,77 @@ window.CLUTCH_REACTIONS = {
     handle: "ClutchPoints",
     url: "https://x.com/ClutchPoints/status/2136585417449452028",
     at: "2026-12-25T22:10:34Z"
+  },
+
+  /* 2026-12-26 오클라호마시티 114 : 107 미네소타 — SGA 38점·7어시스트, 썬더 114-107 */
+  "nba-okc-min-20261226|Shai Gilgeous-Alexander": {
+    text: "Shai Gilgeous-Alexander has 240 games with 30-plus points as a Thunder, the most in the Thunder era (since 2008-09), passing Kevin Durant. SGA scored 38 in a 114-107 Christmas win at Minnesota on 15-of-23 shooting, with 7 assists, 3 steals and 3 blocks.",
+    ko: "샤이 길저스-알렉산더는 썬더 소속으로 30점 이상 경기를 240회 치러 썬더 구단 역사(2008-09시즌 이후) 최다를 세우며 케빈 듀랜트를 넘어섰다. SGA는 미네소타에서 열린 크리스마스 경기에서 야투 15-23으로 38점을 넣고 7어시스트·3스틸·3블록을 더해 114-107 승리를 이끌었다.",
+    author: "Cover3_mx",
+    handle: "Cover3_mx",
+    url: "https://x.com/Cover3_mx/status/2136933950798914041",
+    at: "2026-12-26T21:15:30Z"
+  },
+  "nba-okc-min-20261226|Rudy Gobert": {
+    text: "Minnesota Timberwolves so gostili ekipo Oklahoma City Thunder, po tekmi pa je v središču pozornosti ostal Rudy Gobert. 👀",
+    ko: "미네소타 팀버울브스는 오클라호마시티 썬더를 홈으로 불러들였고, 경기 후에는 루디 고베르가 관심의 중심에 섰다. 👀",
+    author: "Sport_Klub_Slo",
+    handle: "Sport_Klub_Slo",
+    url: "https://x.com/Sport_Klub_Slo/status/2136806663021560248",
+    at: "2026-12-26T12:49:43Z"
+  },
+
+  /* 2026-12-26 덴버 116 : 108 골든스테이트 — 머리 27점·요키치 트리플더블, 덴버 116-108 */
+  "nba-den-gsw-20261226|Jamal Murray": {
+    text: "“Nikola Jokic is no longer the 𝑪𝑳𝑶𝑺𝑬𝑹 on this team. It’s Jamal Murray.” - @DLineCo 🗣️\n\n“He’s unflappable.”",
+    ko: "“니콜라 요키치는 더 이상 이 팀의 클로저가 아니다. 잼말 머리다.” - @DLineCo 🗣️\n\n“그는 흔들리지 않는다.”",
+    author: "DNVR_Nuggets",
+    handle: "DNVR_Nuggets",
+    url: "https://x.com/DNVR_Nuggets/status/2136889683909165394",
+    at: "2026-12-26T18:19:36Z"
+  },
+  "nba-den-gsw-20261226|Stephen Curry": {
+    text: "The Stephen Curry-Draymond Green magic was absent and the Golden State Warriors found the new-look Denver Nuggets to be formidable in a 116-108 loss at Chase Center on Friday night.",
+    ko: "스테픈 커리와 드레이먼드 그린의 마법은 없었고, 골든스테이트 워리어스는 금요일 밤 체이스 센터에서 열린 116-108 패배에서 바뀐 덴버 너기츠가 만만치 않은 상대임을 실감했다.",
+    author: "sfchronicle",
+    handle: "sfchronicle",
+    url: "https://x.com/sfchronicle/status/2136950200895771056",
+    at: "2026-12-26T22:20:05Z"
+  },
+
+  /* 2026-12-27 포틀랜드 113 : 123 워싱턴 — 윌 라일리 24점·9리바운드, 위저즈 123-113 */
+  "nba-por-was-20261227|Will Riley": {
+    text: "AJ Dybantsa, Alex Sarr et Will Riley portent les Wizards face aux Blazers de Ja Morant, battus 123-113.",
+    ko: "AJ 디반차, 알렉스 사르, 윌 라일리가 위저즈를 이끌며 자 모랜트의 블레이저스를 123-113으로 꺾었다.",
+    author: "basketusa",
+    handle: "basketusa",
+    url: "https://x.com/basketusa/status/2136945122764026010",
+    at: "2026-12-26T21:59:54Z"
+  },
+  "nba-por-was-20261227|Deni Avdija": {
+    text: "Deni Avdija full highlights vs. Washington Wizards today (123-113 L): 9 Points on 3/11 FG (27.3%), 0/3 from 3, 3/5 from the line, 6 Rebounds (1 Off. Reb), 4 Assists (3 TOV), 2 Steals, 1 Block, 4 fouls, and a +/- of -17 (game worst) in 33:30 minutes played\n\nRegardless, he played poorly, though he had one great highlight.",
+    ko: "덴니 아브디야의 오늘 워싱턴 위저즈전(123-113 패) 전체 하이라이트: 33분 30초 출전해 9점(야투 3/11, 27.3%), 3점 0/3, 자유투 3/5, 6리바운드(공격 1), 4어시스트(턴오버 3), 2스틸, 1블록, 4파울, ±-17(경기 최저).\n\n그와 별개로, 그는 멋진 장면 하나를 제외하면 부진했다.",
+    author: "MrBuckBuckNBA",
+    handle: "MrBuckBuckNBA",
+    url: "https://x.com/MrBuckBuckNBA/status/2136953960204239167",
+    at: "2026-12-26T22:35:01Z"
+  },
+
+  /* 2026-12-27 샬럿 111 : 107 애틀랜타 — 나즈 리드 31점·10리바운드, 호네츠 111-107 */
+  "nba-cha-atl-20261227|Naz Reid": {
+    text: "NAZ REID DOUBLE-DOUBLE ON THE ROAD, HORNETS WIN THIRD STRAIGHT.\n\n🐝 31p (11 in 4Q) I 10r I 3a I 3 threes\n\n@hornets have won 7 of their last 8!",
+    ko: "나즈 리드, 원정에서 더블더블… 호네츠는 3연승.\n\n🐝 31점(4쿼터 11점) I 10리바운드 I 3어시스트 I 3점슛 3개\n\n@hornets는 최근 8경기에서 7승!",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2136964783320748174",
+    at: "2026-12-26T23:18:01Z"
+  },
+  "nba-cha-atl-20261227|Nickeil Alexander-Walker": {
+    text: "Hawks have nobody to go to for the big shot. Nickeil Alexander-Walker is 4/14.",
+    ko: "호크스에는 결정타를 맡길 선수가 없다. 니킬 알렉산더-워커는 야투 4/14다.",
+    author: "OhhMar24",
+    handle: "OhhMar24",
+    url: "https://x.com/OhhMar24/status/2136957596804301157",
+    at: "2026-12-26T22:49:28Z"
   }
 };
