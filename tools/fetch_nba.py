@@ -263,8 +263,10 @@ def team_block(abbr_disp, name, side, competitor, summary, ps=None, by_team=None
                     last_lines = plmod.last_game_stats(last_ev)
                     gi = plmod.game_summary(last_ev)
                     if gi and gi.get("home") and gi.get("away"):
-                        mine_home = abbr_disp.upper() in (
-                            str(gi["home"]).upper(), *ALIASES.get(abbr_disp.upper(), ()))
+                        # gi["home"] 은 ESPN 약어(NY·SA·GS…)이고 abbr_disp 는 화면 약어(NYK·SAS·GSW…).
+                        # ESPN 쪽 약어가 우리 팀(화면 약어 또는 그 별칭)인지로 판단한다.
+                        mine_home = str(gi["home"]).upper() in (
+                            abbr_disp.upper(), *ALIASES.get(abbr_disp.upper(), ()))
                         my = gi["homeScore"] if mine_home else gi["awayScore"]
                         op = gi["awayScore"] if mine_home else gi["homeScore"]
                         op_ab = gi["away"] if mine_home else gi["home"]
@@ -333,7 +335,7 @@ def team_block(abbr_disp, name, side, competitor, summary, ps=None, by_team=None
             last_lines = plmod.last_game_stats(last_ev)
             gi = plmod.game_summary(last_ev)
             if gi and gi.get("home") and gi.get("away"):
-                mine_home = abbr_disp.upper() in (str(gi["home"]).upper(), *ALIASES.get(abbr_disp.upper(), ()))
+                mine_home = str(gi["home"]).upper() in (abbr_disp.upper(), *ALIASES.get(abbr_disp.upper(), ()))
                 my = gi["homeScore"] if mine_home else gi["awayScore"]
                 op = gi["awayScore"] if mine_home else gi["homeScore"]
                 op_ab = gi["away"] if mine_home else gi["home"]
