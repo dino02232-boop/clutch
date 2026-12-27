@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-27T18:44:15+09:00
+   생성 시각(기준): 2026-12-28T01:45:53+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-27T18:44:15+09:00",
+  "updated": "2026-12-28T01:45:53+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -148,6 +148,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
+              "team": "첼시",
+              "abbr": "CHE",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+              "played": 17,
+              "win": 8,
+              "draw": 2,
+              "loss": 7,
+              "points": 26,
+              "diff": 3,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 9,
               "team": "헐 시티",
               "abbr": "HUL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
@@ -162,7 +177,7 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 9,
+              "rank": 10,
               "team": "뉴캐슬 유나이티드",
               "abbr": "NEW",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -172,21 +187,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 6,
               "points": 25,
               "diff": 3,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 10,
-              "team": "첼시",
-              "abbr": "CHE",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-              "played": 16,
-              "win": 7,
-              "draw": 2,
-              "loss": 7,
-              "points": 23,
-              "diff": 1,
               "pct": null,
               "gb": null,
               "zone": null
@@ -271,12 +271,12 @@ window.CLUTCH_STANDINGS = {
               "team": "코번트리 시티",
               "abbr": "COV",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-              "played": 16,
+              "played": 17,
               "win": 5,
               "draw": 1,
-              "loss": 10,
+              "loss": 11,
               "points": 16,
-              "diff": -17,
+              "diff": -19,
               "pct": null,
               "gb": null,
               "zone": null
@@ -6064,6 +6064,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
+              "name": "Cooper Flagg",
+              "id": "5041939",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
+              "team": "댈러스 매버릭스",
+              "teamAbbr": "DAL",
+              "value": 27.62069,
+              "display": "27.6점",
+              "played": 29
+            },
+            {
+              "rank": 6,
               "name": "Giannis Antetokounmpo",
               "id": "3032977",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
@@ -6074,26 +6085,15 @@ window.CLUTCH_STANDINGS = {
               "played": 29
             },
             {
-              "rank": 6,
-              "name": "Cooper Flagg",
-              "id": "5041939",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
-              "team": "댈러스 매버릭스",
-              "teamAbbr": "DAL",
-              "value": 27.142857,
-              "display": "27.1점",
-              "played": 28
-            },
-            {
               "rank": 7,
               "name": "Devin Booker",
               "id": "3136193",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png",
               "team": "피닉스 선즈",
               "teamAbbr": "PHX",
-              "value": 26.5,
-              "display": "26.5점",
-              "played": 30
+              "value": 26.64516,
+              "display": "26.6점",
+              "played": 31
             },
             {
               "rank": 8,
@@ -6185,17 +6185,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 16,
-              "name": "Deni Avdija",
-              "id": "4683021",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
-              "team": "포틀랜드 트레일블레이저스",
-              "teamAbbr": "POR",
-              "value": 23.392857,
-              "display": "23.4점",
-              "played": 28
-            },
-            {
-              "rank": 17,
               "name": "Nikola Jokic",
               "id": "3112335",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
@@ -6206,7 +6195,29 @@ window.CLUTCH_STANDINGS = {
               "played": 29
             },
             {
+              "rank": 17,
+              "name": "Deni Avdija",
+              "id": "4683021",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
+              "team": "포틀랜드 트레일블레이저스",
+              "teamAbbr": "POR",
+              "value": 22.896551,
+              "display": "22.9점",
+              "played": 29
+            },
+            {
               "rank": 18,
+              "name": "Zion Williamson",
+              "id": "4395628",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
+              "team": "뉴올리언스 펠리컨스",
+              "teamAbbr": "NO",
+              "value": 22.689655,
+              "display": "22.7점",
+              "played": 29
+            },
+            {
+              "rank": 19,
               "name": "Alperen Sengun",
               "id": "4871144",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
@@ -6217,26 +6228,15 @@ window.CLUTCH_STANDINGS = {
               "played": 27
             },
             {
-              "rank": 19,
-              "name": "Zion Williamson",
-              "id": "4395628",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png",
-              "team": "뉴올리언스 펠리컨스",
-              "teamAbbr": "NO",
-              "value": 22.464285,
-              "display": "22.5점",
-              "played": 28
-            },
-            {
               "rank": 20,
               "name": "Julius Randle",
               "id": "3064514",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png",
               "team": "브루클린 네츠",
               "teamAbbr": "BKN",
-              "value": 22.1,
-              "display": "22.1점",
-              "played": 30
+              "value": 22.451612,
+              "display": "22.5점",
+              "played": 31
             }
           ]
         },
