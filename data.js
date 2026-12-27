@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-27T08:53:59+09:00",
+  updatedAt: "2026-12-27T11:42:47+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -7639,7 +7639,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 천안유관순체육관에서 열립니다.",
               "**순위표** — 현대캐피탈(홈) 9승 6패·3위·승점 26, 한국전력(원정) 10승 4패·1위·승점 29."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 11:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -7990,7 +7990,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 김천실내체육관에서 열립니다.",
               "**순위표** — 도로공사(홈) 11승 4패·1위·승점 33, IBK기업은행(원정) 8승 6패·3위·승점 25."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:18 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 11:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-26 END */,
@@ -10544,7 +10544,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 8승 6패·4위·승점 23, 우리카드(원정) 6승 7패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 11:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -10848,7 +10848,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 2승 12패·7위·승점 8, 현대건설(원정) 6승 7패·4위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 08:53 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-27 11:42 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-27 END */,
@@ -14154,7 +14154,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-27T07:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Delta Center",
           "odds": {
             "provider": "DraftKings",
@@ -14220,70 +14220,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "22.6 - 3rd Quarter",
-            "awayScore": 97,
-            "homeScore": 83,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 118,
+            "homeScore": 114,
             "lines": {
               "away": [
                 "27",
                 "34",
-                "36"
+                "36",
+                "21"
               ],
               "home": [
                 "17",
                 "32",
-                "34"
+                "34",
+                "31"
               ]
             },
+            "winner": "away",
             "top": [
               {
                 "name": "Pascal Siakam",
                 "team": "IND",
-                "min": "24",
-                "pts": 16,
-                "reb": "2",
-                "ast": "5"
-              },
-              {
-                "name": "Aaron Nesmith",
-                "team": "IND",
-                "min": "24",
-                "pts": 15,
-                "reb": "0",
-                "ast": "2"
-              },
-              {
-                "name": "Ivica Zubac",
-                "team": "IND",
-                "min": "24",
-                "pts": 13,
-                "reb": "11",
-                "ast": "1"
-              },
-              {
-                "name": "Kelly Oubre Jr.",
-                "team": "IND",
-                "min": "23",
-                "pts": 13,
-                "reb": "6",
-                "ast": "0"
+                "min": "34",
+                "pts": 20,
+                "reb": "5",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
               },
               {
                 "name": "Lauri Markkanen",
                 "team": "UTAH",
-                "min": "25",
-                "pts": 13,
-                "reb": "3",
-                "ast": "0"
+                "min": "37",
+                "pts": 19,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
+              },
+              {
+                "name": "Kelly Oubre Jr.",
+                "team": "IND",
+                "min": "30",
+                "pts": 18,
+                "reb": "8",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png"
+              },
+              {
+                "name": "Aaron Nesmith",
+                "team": "IND",
+                "min": "34",
+                "pts": 18,
+                "reb": "1",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png"
+              },
+              {
+                "name": "Cam Thomas",
+                "team": "UTAH",
+                "min": "24",
+                "pts": 18,
+                "reb": "2",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432174.png"
               },
               {
                 "name": "Keyonte George",
                 "team": "UTAH",
-                "min": "24",
-                "pts": 12,
+                "min": "35",
+                "pts": 17,
                 "reb": "3",
-                "ast": "6"
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
               }
             ]
           },
@@ -14522,7 +14531,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-27T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Barclays Center",
           "odds": {
             "provider": "DraftKings",
@@ -14588,68 +14597,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "6:10 - 2nd Quarter",
-            "awayScore": 38,
-            "homeScore": 38,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 110,
+            "homeScore": 113,
             "lines": {
               "away": [
                 "27",
-                "11"
+                "28",
+                "22",
+                "33"
               ],
               "home": [
                 "28",
-                "10"
+                "29",
+                "24",
+                "32"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Julius Randle",
                 "team": "BKN",
-                "min": "13",
-                "pts": 11,
-                "reb": "3",
-                "ast": "0"
-              },
-              {
-                "name": "Saddiq Bey",
-                "team": "NO",
-                "min": "10",
-                "pts": 9,
-                "reb": "2",
-                "ast": "1"
-              },
-              {
-                "name": "Jalen Green",
-                "team": "NO",
-                "min": "8",
-                "pts": 7,
-                "reb": "1",
-                "ast": "0"
-              },
-              {
-                "name": "Michael Porter Jr.",
-                "team": "NO",
-                "min": "10",
-                "pts": 6,
-                "reb": "3",
-                "ast": "0"
-              },
-              {
-                "name": "Mikel Brown Jr.",
-                "team": "BKN",
-                "min": "9",
-                "pts": 6,
-                "reb": "0",
-                "ast": "2"
+                "min": "39",
+                "pts": 33,
+                "reb": "9",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
               },
               {
                 "name": "Zion Williamson",
                 "team": "NO",
-                "min": "13",
-                "pts": 5,
-                "reb": "1",
-                "ast": "2"
+                "min": "39",
+                "pts": 29,
+                "reb": "4",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+              },
+              {
+                "name": "Trey Murphy III",
+                "team": "BKN",
+                "min": "35",
+                "pts": 27,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png"
+              },
+              {
+                "name": "Mikel Brown Jr.",
+                "team": "BKN",
+                "min": "31",
+                "pts": 23,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5101761.png"
+              },
+              {
+                "name": "Michael Porter Jr.",
+                "team": "NO",
+                "min": "32",
+                "pts": 19,
+                "reb": "9",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278104.png"
+              },
+              {
+                "name": "Saddiq Bey",
+                "team": "NO",
+                "min": "25",
+                "pts": 17,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397136.png"
               }
             ]
           },
@@ -14852,7 +14872,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-27T09:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Kia Center",
           "odds": {
             "provider": "DraftKings",
@@ -14917,6 +14937,83 @@ window.CLUTCH_DATA = {
               "text": "**올랜도 매직**(홈) 15승 14패(홈 3승 9패, 최근 5경기 2승 3패), **토론토 랩터스**(원정) 12승 18패(원정 5승 10패, 최근 5경기 2승 3패, 2연패). 직전 경기(12.24) **토론토 랩터스**는 멤피스 그리즐리스에 104-141로 졌고, Nate Bittle 20점·2리바운드·1어시스트, RJ Barrett 19점·3리바운드·3어시스트를 기록했습니다. 직전 경기(12.24) **올랜도 매직**은 샬럿 호네츠에 114-129로 졌고, Desmond Bane 28점·3리바운드·4어시스트, Anthony Black 19점·3리바운드·3어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 84,
+            "homeScore": 94,
+            "lines": {
+              "away": [
+                "22",
+                "31",
+                "13",
+                "18"
+              ],
+              "home": [
+                "25",
+                "18",
+                "28",
+                "23"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Desmond Bane",
+                "team": "ORL",
+                "min": "38",
+                "pts": 29,
+                "reb": "2",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
+              },
+              {
+                "name": "RJ Barrett",
+                "team": "TOR",
+                "min": "38",
+                "pts": 28,
+                "reb": "9",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
+              },
+              {
+                "name": "Anthony Black",
+                "team": "ORL",
+                "min": "37",
+                "pts": 18,
+                "reb": "7",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712849.png"
+              },
+              {
+                "name": "Immanuel Quickley",
+                "team": "TOR",
+                "min": "35",
+                "pts": 17,
+                "reb": "5",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+              },
+              {
+                "name": "Tristan da Silva",
+                "team": "ORL",
+                "min": "35",
+                "pts": 17,
+                "reb": "3",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4702382.png"
+              },
+              {
+                "name": "Collin Murray-Boyles",
+                "team": "TOR",
+                "min": "27",
+                "pts": 12,
+                "reb": "9",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
