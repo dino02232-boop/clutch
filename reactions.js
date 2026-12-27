@@ -1245,5 +1245,69 @@ window.CLUTCH_REACTIONS = {
     handle: "OhhMar24",
     url: "https://x.com/OhhMar24/status/2136957596804301157",
     at: "2026-12-26T22:49:28Z"
+  },
+
+  /* 2026-12-27 토론토 84 : 94 올랜도 — 베인 29점, 매직 후반 51-31 역전 */
+  "nba-tor-orl-20261227|Desmond Bane": {
+    text: "🏀 NBA ICYMI | Dec 26\nNo Paolo, no Franz, down 10 at the half, no problem 🪄 Desmond Bane dropped 29, Anthony Black added 18, and the Magic came back to beat the Raptors 94-84.\n#Magic #DesmondBane",
+    ko: "🏀 NBA ICYMI | 12월 26일\n파올로도, 프란츠도 없이, 전반을 10점 차로 뒤졌지만 문제없었다 🪄 데스몬드 베인이 29점, 앤서니 블랙이 18점을 넣으며 매직이 랩터스를 94-84로 꺾고 역전승을 거뒀다.\n#Magic #DesmondBane",
+    author: "thePeachBasket_",
+    handle: "thePeachBasket_",
+    url: "https://x.com/thePeachBasket_/status/2137206907043549230",
+    at: "2026-12-27T15:20:08Z"
+  },
+  "nba-tor-orl-20261227|Collin Murray-Boyles": {
+    text: "🦖 Collin Murray Boyles | Year 2\n\n12 PTS | 9 REB | 4 STL | 2 BLK\n\nHe scored all 12 of his points before halftime in Orlando. His defense stayed active after that.",
+    ko: "🦖 콜린 머리-보일스 | 2년 차\n\n12점 | 9리바운드 | 4스틸 | 2블록\n\n올랜도 원정에서 전반까지 12점을 모두 넣었다. 그 뒤에도 수비는 계속 살아 있었다.",
+    author: "FirstFourNBA",
+    handle: "FirstFourNBA",
+    url: "https://x.com/FirstFourNBA/status/2137153766218498479",
+    at: "2026-12-27T11:48:58Z"
+  },
+
+  /* 2026-12-27 디트로이트 115 : 106 시카고 — 아이제아 조 28점·3점 7개, 피스턴스 원정 승 */
+  "nba-det-chi-20261227|Isaiah Joe": {
+    text: "Isaiah Joe scored 28 points in the Detroit Pistons' win over the Bulls. \"With a lot of the firepower that we have missing right now, he's proven that he can help carry the load. And the way that he does it's not easy,\" J.B. Bickerstaff said.",
+    ko: "아이제아 조가 시카고 불스를 꺾은 디트로이트 피스턴스 승리에서 28점을 넣었다. J.B. 비커스태프 감독은 \"지금 우리에게 빠진 공격력이 많은데, 그가 짐을 나눠 지는 걸 해낼 수 있다는 걸 증명했다. 그 방식이 쉽지는 않은데도 말이다\"라고 말했다.",
+    author: "nbapresserwire",
+    handle: "nbapresserwire",
+    url: "https://x.com/nbapresserwire/status/2137226798283038907",
+    at: "2026-12-27T16:39:11Z"
+  },
+  "nba-det-chi-20261227|Caleb Wilson": {
+    text: "Caleb Wilson first game post-injury. \n\n8 PTS, 4 REB, 2 AST, 2 BLK, 3/8 FG vs Pistons",
+    ko: "케일럽 윌슨, 부상 복귀 후 첫 경기.\n\n피스턴스전 8점, 4리바운드, 2어시스트, 2블록, 야투 3/8",
+    author: "BullsTalkOnly",
+    handle: "BullsTalkOnly",
+    url: "https://x.com/BullsTalkOnly/status/2137257166939857351",
+    at: "2026-12-27T18:39:51Z"
+  },
+
+  /* 2026-12-27 피닉스 109 : 117 댈러스 — 쿠퍼 플래그 41점·15어시스트, 매버릭스 4Q 역전 */
+  "nba-phx-dal-20261227|Cooper Flagg": {
+    text: "Cooper Flagg: 41 points, 15 assists, aged 20 years and 5 days. The youngest ever to have 40 and 15 in a game.\n\nThe record was Trae Young's, from a night that went to four overtimes. Flagg didn't need one.\n\nMavs 117-109 Suns.\n\n@dallasmavs",
+    ko: "쿠퍼 플래그: 20세 5일의 나이로 41점·15어시스트. 한 경기 40점·15어시스트를 기록한 역대 최연소다.\n\n종전 기록은 4차 연장까지 갔던 밤에 트레이 영이 세운 것이었다. 플래그는 연장이 필요 없었다.\n\n매버릭스 117-109 선즈.\n\n@dallasmavs",
+    author: "Ultrafanmedia",
+    handle: "Ultrafanmedia",
+    url: "https://x.com/Ultrafanmedia/status/2137307657866227952",
+    at: "2026-12-27T22:00:29Z"
+  },
+  "nba-phx-dal-20261227|Ryan Dunn": {
+    text: "What a sequence from Ryan Dunn 😤",
+    ko: "라이언 던의 멋진 연속 장면 😤",
+    author: "PHNX_Suns",
+    handle: "PHNX_Suns",
+    url: "https://x.com/PHNX_Suns/status/2137020907856228827",
+    at: "2026-12-27T03:01:03Z"
+  },
+
+  /* 2026-12-27 멤피스 122 : 100 클리퍼스 — 캠 스펜서 20점·11어시스트, 그리즐리스 완승 */
+  "nba-mem-lac-20261227|Cam Spencer": {
+    text: "Taylor Hendricks scored a career-high 23 points off the bench and Cam Spencer had 20 points and 11 assists as Memphis beat the Clippers 122-100 in LA. #NBA #GrindCity #Grizzlies #Clippers",
+    ko: "테일러 헨드릭스가 교체로 나와 커리어 하이 23점을 넣고 캠 스펜서가 20점·11어시스트를 기록하며 멤피스가 LA에서 클리퍼스를 122-100으로 꺾었다. #NBA #GrindCity #Grizzlies #Clippers",
+    author: "jake_myhre",
+    handle: "jake_myhre",
+    url: "https://x.com/jake_myhre/status/2137249406915158268",
+    at: "2026-12-27T18:09:01Z"
   }
 };
