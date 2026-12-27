@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-28T01:45:53+09:00
+   생성 시각(기준): 2026-12-28T06:13:51+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-28T01:45:53+09:00",
+  "updated": "2026-12-28T06:13:51+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -26,11 +26,11 @@ window.CLUTCH_STANDINGS = {
               "team": "아스널",
               "abbr": "ARS",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-              "played": 16,
+              "played": 17,
               "win": 11,
-              "draw": 4,
+              "draw": 5,
               "loss": 1,
-              "points": 37,
+              "points": 38,
               "diff": 14,
               "pct": null,
               "gb": null,
@@ -226,12 +226,12 @@ window.CLUTCH_STANDINGS = {
               "team": "노팅엄 포리스트",
               "abbr": "NFO",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-              "played": 16,
+              "played": 17,
               "win": 4,
               "draw": 6,
-              "loss": 6,
+              "loss": 7,
               "points": 18,
-              "diff": -4,
+              "diff": -6,
               "pct": null,
               "gb": null,
               "zone": null
@@ -283,6 +283,21 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 17,
+              "team": "맨체스터 유나이티드",
+              "abbr": "MAN",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+              "played": 17,
+              "win": 3,
+              "draw": 5,
+              "loss": 9,
+              "points": 14,
+              "diff": -12,
+              "pct": null,
+              "gb": null,
+              "zone": null
+            },
+            {
+              "rank": 18,
               "team": "풀럼",
               "abbr": "FUL",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
@@ -292,21 +307,6 @@ window.CLUTCH_STANDINGS = {
               "loss": 8,
               "points": 13,
               "diff": -12,
-              "pct": null,
-              "gb": null,
-              "zone": null
-            },
-            {
-              "rank": 18,
-              "team": "입스위치 타운",
-              "abbr": "IPS",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-              "played": 17,
-              "win": 3,
-              "draw": 4,
-              "loss": 10,
-              "points": 13,
-              "diff": -17,
               "pct": null,
               "gb": null,
               "zone": {
@@ -320,11 +320,11 @@ window.CLUTCH_STANDINGS = {
               "team": "크리스털 팰리스",
               "abbr": "CRY",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
-              "played": 16,
+              "played": 17,
               "win": 3,
-              "draw": 3,
+              "draw": 4,
               "loss": 10,
-              "points": 12,
+              "points": 13,
               "diff": -16,
               "pct": null,
               "gb": null,
@@ -336,15 +336,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 20,
-              "team": "맨체스터 유나이티드",
-              "abbr": "MAN",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-              "played": 16,
-              "win": 2,
-              "draw": 5,
-              "loss": 9,
-              "points": 11,
-              "diff": -14,
+              "team": "입스위치 타운",
+              "abbr": "IPS",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+              "played": 17,
+              "win": 3,
+              "draw": 4,
+              "loss": 10,
+              "points": 13,
+              "diff": -17,
               "pct": null,
               "gb": null,
               "zone": {
@@ -6330,9 +6330,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
               "team": "포틀랜드 트레일블레이저스",
               "teamAbbr": "POR",
-              "value": 10.733334,
-              "display": "10.7리바운드",
-              "played": 30
+              "value": 10.83871,
+              "display": "10.8리바운드",
+              "played": 31
             },
             {
               "rank": 9,
@@ -6352,9 +6352,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 10.16,
-              "display": "10.2리바운드",
-              "played": 25
+              "value": 10.307693,
+              "display": "10.3리바운드",
+              "played": 26
             },
             {
               "rank": 11,
@@ -6407,12 +6407,23 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png",
               "team": "샬럿 호네츠",
               "teamAbbr": "CHA",
-              "value": 8.620689,
-              "display": "8.6리바운드",
-              "played": 29
+              "value": 8.666667,
+              "display": "8.7리바운드",
+              "played": 30
             },
             {
               "rank": 16,
+              "name": "Wendell Carter Jr.",
+              "id": "4277847",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png",
+              "team": "올랜도 매직",
+              "teamAbbr": "ORL",
+              "value": 8.655172,
+              "display": "8.7리바운드",
+              "played": 29
+            },
+            {
+              "rank": 17,
               "name": "Bam Adebayo",
               "id": "4066261",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png",
@@ -6423,26 +6434,15 @@ window.CLUTCH_STANDINGS = {
               "played": 31
             },
             {
-              "rank": 17,
-              "name": "Wendell Carter Jr.",
-              "id": "4277847",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png",
-              "team": "올랜도 매직",
-              "teamAbbr": "ORL",
-              "value": 8.535714,
-              "display": "8.5리바운드",
-              "played": 28
-            },
-            {
               "rank": 18,
-              "name": "Ausar Thompson",
-              "id": "4684742",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
-              "team": "디트로이트 피스턴스",
-              "teamAbbr": "DET",
-              "value": 8.448276,
+              "name": "Dyson Daniels",
+              "id": "4869342",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
+              "team": "애틀랜타 호크스",
+              "teamAbbr": "ATL",
+              "value": 8.4,
               "display": "8.4리바운드",
-              "played": 29
+              "played": 30
             },
             {
               "rank": 19,
@@ -6457,14 +6457,14 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 20,
-              "name": "Dyson Daniels",
-              "id": "4869342",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
-              "team": "애틀랜타 호크스",
-              "teamAbbr": "ATL",
-              "value": 8.206897,
-              "display": "8.2리바운드",
-              "played": 29
+              "name": "Ausar Thompson",
+              "id": "4684742",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png",
+              "team": "디트로이트 피스턴스",
+              "teamAbbr": "DET",
+              "value": 8.266666,
+              "display": "8.3리바운드",
+              "played": 30
             }
           ]
         },
@@ -6492,9 +6492,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png",
               "team": "워싱턴 위저즈",
               "teamAbbr": "WSH",
-              "value": 8.903226,
+              "value": 8.9375,
               "display": "8.9어시스트",
-              "played": 31
+              "played": 32
             },
             {
               "rank": 3,
@@ -6503,9 +6503,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
               "team": "시카고 불스",
               "teamAbbr": "CHI",
-              "value": 8.857142,
+              "value": 8.862069,
               "display": "8.9어시스트",
-              "played": 28
+              "played": 29
             },
             {
               "rank": 4,
@@ -6525,9 +6525,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
               "team": "댈러스 매버릭스",
               "teamAbbr": "DAL",
-              "value": 7.928571,
-              "display": "7.9어시스트",
-              "played": 28
+              "value": 8.172414,
+              "display": "8.2어시스트",
+              "played": 29
             },
             {
               "rank": 6,
@@ -6558,9 +6558,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png",
               "team": "인디애나 페이서스",
               "teamAbbr": "IND",
-              "value": 7.6153846,
+              "value": 7.5555553,
               "display": "7.6어시스트",
-              "played": 26
+              "played": 27
             },
             {
               "rank": 9,
@@ -6586,25 +6586,25 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 11,
-              "name": "Immanuel Quickley",
-              "id": "4395724",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
-              "team": "토론토 랩터스",
-              "teamAbbr": "TOR",
-              "value": 7.037037,
-              "display": "7.0어시스트",
-              "played": 27
-            },
-            {
-              "rank": 12,
               "name": "Keyonte George",
               "id": "4433627",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png",
               "team": "유타 재즈",
               "teamAbbr": "UTAH",
-              "value": 7.0333333,
+              "value": 7.064516,
+              "display": "7.1어시스트",
+              "played": 31
+            },
+            {
+              "rank": 12,
+              "name": "Immanuel Quickley",
+              "id": "4395724",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png",
+              "team": "토론토 랩터스",
+              "teamAbbr": "TOR",
+              "value": 7.0,
               "display": "7.0어시스트",
-              "played": 30
+              "played": 28
             },
             {
               "rank": 13,
@@ -6679,20 +6679,20 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
               "team": "포틀랜드 트레일블레이저스",
               "teamAbbr": "POR",
-              "value": 6.392857,
-              "display": "6.4어시스트",
-              "played": 28
+              "value": 6.3103447,
+              "display": "6.3어시스트",
+              "played": 29
             },
             {
               "rank": 20,
-              "name": "Jalen Johnson",
-              "id": "4701230",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4701230.png",
-              "team": "애틀랜타 호크스",
-              "teamAbbr": "ATL",
-              "value": 6.1904764,
+              "name": "Cam Spencer",
+              "id": "4433083",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png",
+              "team": "멤피스 그리즐리스",
+              "teamAbbr": "MEM",
+              "value": 6.242424,
               "display": "6.2어시스트",
-              "played": 21
+              "played": 33
             }
           ]
         }
