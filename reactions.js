@@ -1309,5 +1309,69 @@ window.CLUTCH_REACTIONS = {
     handle: "jake_myhre",
     url: "https://x.com/jake_myhre/status/2137249406915158268",
     at: "2026-12-27T18:09:01Z"
+  },
+
+  /* 2026-12-28 인디애나 102 : 125 덴버 — 제이말 머리 38점·요키치 24점 12어시스트, 너기츠 4연승 */
+  "nba-ind-den-20261228|Jamal Murray": {
+    text: "Jamal Murray scored 38 points, Nikola Jokic had 24 points and 12 assists as the Nuggets blew past the Pacers 125-102 in Denver on Sunday night.",
+    ko: "제이말 머리가 38점을 넣고 니콜라 요키치가 24점·12어시스트를 기록하며, 너기츠가 일요일 밤 덴버에서 페이서스를 125-102로 완파했다.",
+    author: "indystar",
+    handle: "indystar",
+    url: "https://x.com/indystar/status/2137405720559501314",
+    at: "2026-12-28T04:30:09Z"
+  },
+  "nba-ind-den-20261228|Andrew Nembhard": {
+    text: "A moment the Nembhard brothers will never forget 🥹\n\nRyan and Andrew shared the court as opponents in an NBA game for the first time ever in tonight's Pacers/Nuggets matchup!",
+    ko: "넴바드 형제가 결코 잊지 못할 순간 🥹\n\n라이언과 앤드루가 오늘 페이서스/너기츠전에서 NBA 경기에서 처음으로 적으로서 같은 코트를 누볐다!",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2137391522995695819",
+    at: "2026-12-28T03:33:44Z"
+  },
+
+  /* 2026-12-28 미네소타 104 : 105 골든스테이트 — 렌데보그 28점·커리 23점, 워리어스 1점차 승 */
+  "nba-min-gsw-20261228|Stephen Curry": {
+    text: "🏀 SUNDAY’S FINAL SCORES 🏀\n\nYaxel Lendeborg scores 16 of his 28 PTS in the 4Q to lift the @warriors to victory at home!\n\nStephen Curry: 23 PTS, 8 REB, 4 AST, 2 STL, 2 BLK, 5 3PM\nGui Santos: 14 PTS, 10 REB, 2 BLK, 4 3PM",
+    ko: "🏀 일요일 최종 스코어 🏀\n\n야셀 렌데보그가 4쿼터에 28점 중 16점을 몰아넣으며 @warriors를 홈 승리로 이끌었다!\n\n스테픈 커리: 23점, 8리바운드, 4어시스트, 2스틸, 2블록, 3점슛 5개\n구이 산투스: 14점, 10리바운드, 2블록, 3점슛 4개",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2137449943921299894",
+    at: "2026-12-28T07:25:53Z"
+  },
+  "nba-min-gsw-20261228|Ayo Dosunmu": {
+    text: "Yaxel Lendeborg carries the Warriors to a win and nearly throws it away, as he hits a big clutch 3 to cut the Timberwolves' lead to 1, then a clutch block on LaMelo Ball, then makes two clutch free throws to put the Warriors up 1.\nAyo Dosunmu misses a potential game winner, and Yaxel grabs the rebound and, instead of holding the ball, passes the ball away only to get stolen by Ayo, who misses a potential game-winning heave\n\nSteve Kerr was sweating, and Yaxel apologized to his teammates - \"My bad\".",
+    ko: "야셀 렌데보그가 클러치 3점으로 팀버울브스 리드를 1점 차로 좁히고, 라멜로 볼을 클러치 블록한 뒤 클러치 자유투 2개를 성공시키며 워리어스를 승리로 이끄는 듯했지만 하마터면 승리를 날릴 뻔했다.\n에이요 도순무가 잠재적인 게임 위닝샷을 놓쳤고, 렌데보그가 리바운드를 잡고 공을 붙잡고 있지 않고 패스했다가 에이요에게 스틸을 당했는데, 에이요는 잠재적인 게임 위닝 장거리슛을 놓쳤다.\n\n스티브 커 감독은 땀을 흘렸고, 렌데보그는 팀 동료들에게 \"내 잘못\"이라고 사과했다.",
+    author: "MrBuckBuckNBA",
+    handle: "MrBuckBuckNBA",
+    url: "https://x.com/MrBuckBuckNBA/status/2137399332617744466",
+    at: "2026-12-28T04:04:46Z"
+  },
+
+  /* 2026-12-28 필라델피아 119 : 117 LA 클리퍼스 — 타이리스 맥시 39점·3점 7개, 76ers 2점차 승 */
+  "nba-phi-lac-20261228|Tyrese Maxey": {
+    text: "Tyrese Maxey goes OFF for 39 POINTS on 15-of-24 shooting to lift the 76ers past the Clippers in a thrilling 119-117 finish! 🔥\n\n#NBAPhilippines #NBAHighlights",
+    ko: "타이리스 맥시가 15-24야투로 39점을 터뜨리며 76ers가 119-117의 짜릿한 승부로 클리퍼스를 꺾었다! 🔥\n\n#NBAPhilippines #NBAHighlights",
+    author: "NBA_Philippines",
+    handle: "NBA_Philippines",
+    url: "https://x.com/NBA_Philippines/status/2137410068916420628",
+    at: "2026-12-28T04:47:26Z"
+  },
+  "nba-phi-lac-20261228|Cam Christie": {
+    text: "Cam Christie lays the HAMMER!! 💥🔨",
+    ko: "캠 크리스티, 내리꽂는 덩크!! 💥🔨",
+    author: "LAClippers",
+    handle: "LAClippers",
+    url: "https://x.com/LAClippers/status/2137376439901311364",
+    at: "2026-12-28T02:33:48Z"
+  },
+
+  /* 2026-12-28 멤피스 98 : 110 LA 레이커스 — 오스틴 리브스 40점·9어시스트, 레이커스 3Q 36-16 역전 */
+  "nba-mem-lal-20261228|Austin Reaves": {
+    text: "Ailing Austin Reaves scores 40 as Lakers surge to defeat Grizzlies",
+    ko: "몸이 좋지 않은 와중에 오스틴 리브스가 40점을 넣으며, 레이커스가 기세를 올려 그리즐리스를 꺾었다.",
+    author: "latimes",
+    handle: "latimes",
+    url: "https://x.com/latimes/status/2137424586928972124",
+    at: "2026-12-28T05:45:07Z"
   }
 };
