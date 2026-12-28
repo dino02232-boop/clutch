@@ -477,6 +477,15 @@
    "espnId": "360061",
    "checked": "2026-11-20T23:29:19+09:00"
   },
+  "chidera ejuke": {
+   "name": "Chidera Ejuke",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Chidera_Ejuke_2020.jpg/120px-Chidera_Ejuke_2020.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Chidera Ejuke",
+   "espnId": "254270",
+   "checked": "2026-12-28T09:08:07+09:00"
+  },
   "chiquinho": {
    "name": "Chiquinho",
    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Chiquinho%2C_SLB_2023.png/120px-Chiquinho%2C_SLB_2023.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
@@ -485,6 +494,15 @@
    "title": "Chiquinho (footballer, born 1995)",
    "espnId": "275935",
    "checked": "2026-11-26T09:22:53+09:00"
+  },
+  "christian pulisic": {
+   "name": "Christian Pulisic",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_%28cropped%29.jpg/120px-Christian_Pulisic_USMNT_v_Belgium_Mar_28_2026-73_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Christian Pulisic",
+   "espnId": "225607",
+   "checked": "2026-12-28T09:08:14+09:00"
   },
   "christophe kabongo": {
    "name": "Christophe Kabongo",
@@ -1204,7 +1222,7 @@
    "conf": "",
    "title": null,
    "espnId": "367946",
-   "checked": "2026-11-20T23:22:35+09:00"
+   "checked": "2026-12-28T09:08:06+09:00"
   },
   "javi rodríguez": {
    "name": "Javi Rodríguez",
@@ -1565,6 +1583,15 @@
    "title": "Kostas Tsimikas",
    "espnId": "226177",
    "checked": "2026-11-20T23:32:36+09:00"
+  },
+  "kristian thorstvedt": {
+   "name": "Kristian Thorstvedt",
+   "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kristian_Thorstvedt_France_v_Norway_26_June_26-015.jpg/120px-Kristian_Thorstvedt_France_v_Norway_26_June_26-015.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "src": "wikipedia",
+   "conf": "club",
+   "title": "Kristian Thorstvedt",
+   "espnId": "284212",
+   "checked": "2026-12-28T09:08:16+09:00"
   },
   "kristoffer zachariassen": {
    "name": "Kristoffer Zachariassen",
@@ -2470,10 +2497,10 @@
    "name": "Roberto Fernández",
    "photo": null,
    "src": "none",
-   "conf": "",
-   "title": null,
+   "conf": "club",
+   "title": "Roberto Fernández (footballer, born 2002)",
    "espnId": "318773",
-   "checked": "2026-11-20T23:22:33+09:00"
+   "checked": "2026-12-28T09:08:04+09:00"
   },
   "robin koch": {
    "name": "Robin Koch",
@@ -2914,7 +2941,7 @@
    "conf": "",
    "title": null,
    "espnId": "332354",
-   "checked": "2026-11-24T06:17:05+09:00"
+   "checked": "2026-12-28T09:08:13+09:00"
   },
   "williot swedberg": {
    "name": "Williot Swedberg",
@@ -3043,5 +3070,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-28T06:13:33+09:00"
+ "updatedAt": "2026-12-28T09:08:17+09:00"
 }
