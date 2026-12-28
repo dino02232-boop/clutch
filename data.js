@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-28T09:08:30+09:00",
+  updatedAt: "2026-12-28T10:27:43+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -4130,7 +4130,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 대전충무체육관에서 열립니다.",
               "**순위표** — 삼성화재(홈) 9승 6패·3위·승점 26, 우리카드(원정) 6승 8패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-28 06:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-28 10:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -4487,7 +4487,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 숲 스타디움에서 열립니다.",
               "**순위표** — SOOP(홈) 3승 12패·7위·승점 10, 현대건설(원정) 6승 8패·4위·승점 19."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-28 06:13 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-28 10:27 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-27 END */,
@@ -11206,7 +11206,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-28T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Rocket Arena",
           "odds": {
             "provider": "DraftKings",
@@ -11272,68 +11272,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "2:03 - 2nd Quarter",
-            "awayScore": 46,
-            "homeScore": 47,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 104,
+            "homeScore": 123,
             "lines": {
               "away": [
                 "29",
-                "17"
+                "23",
+                "20",
+                "32"
               ],
               "home": [
                 "30",
-                "19"
+                "23",
+                "39",
+                "31"
               ]
             },
+            "winner": "home",
             "top": [
-              {
-                "name": "James Harden",
-                "team": "CLE",
-                "min": "17",
-                "pts": 15,
-                "reb": "5",
-                "ast": "3"
-              },
               {
                 "name": "Donovan Mitchell",
                 "team": "CLE",
-                "min": "14",
-                "pts": 12,
-                "reb": "0",
-                "ast": "1"
+                "min": "37",
+                "pts": 34,
+                "reb": "4",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
+              },
+              {
+                "name": "James Harden",
+                "team": "CLE",
+                "min": "36",
+                "pts": 29,
+                "reb": "5",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+              },
+              {
+                "name": "Trae Young",
+                "team": "WSH",
+                "min": "34",
+                "pts": 24,
+                "reb": "5",
+                "ast": "13",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
               },
               {
                 "name": "Anthony Davis",
                 "team": "WSH",
-                "min": "16",
-                "pts": 11,
-                "reb": "6",
-                "ast": "1"
+                "min": "34",
+                "pts": 22,
+                "reb": "10",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
               },
               {
-                "name": "Bub Carrington",
-                "team": "WSH",
-                "min": "13",
-                "pts": 11,
-                "reb": "3",
-                "ast": "1"
+                "name": "Evan Mobley",
+                "team": "CLE",
+                "min": "33",
+                "pts": 17,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432158.png"
               },
               {
                 "name": "Jarrett Allen",
                 "team": "CLE",
-                "min": "14",
-                "pts": 9,
-                "reb": "4",
-                "ast": "0"
-              },
-              {
-                "name": "AJ Dybantsa",
-                "team": "WSH",
-                "min": "14",
-                "pts": 6,
-                "reb": "2",
-                "ast": "1"
+                "min": "31",
+                "pts": 16,
+                "reb": "10",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
               }
             ]
           },
@@ -12270,7 +12281,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-28T08:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Kia Center",
           "odds": {
             "provider": "DraftKings",
@@ -12336,68 +12347,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "30.2 - 2nd Quarter",
-            "awayScore": 45,
-            "homeScore": 54,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 92,
+            "homeScore": 113,
             "lines": {
               "away": [
                 "24",
-                "21"
+                "23",
+                "19",
+                "26"
               ],
               "home": [
                 "31",
-                "23"
+                "23",
+                "34",
+                "25"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Kevin Porter Jr.",
                 "team": "ORL",
-                "min": "12",
-                "pts": 18,
-                "reb": "4",
-                "ast": "0"
-              },
-              {
-                "name": "Kel'el Ware",
-                "team": "MIL",
-                "min": "19",
-                "pts": 12,
-                "reb": "5",
-                "ast": "1"
+                "min": "24",
+                "pts": 27,
+                "reb": "8",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
               },
               {
                 "name": "Anthony Black",
                 "team": "ORL",
-                "min": "15",
-                "pts": 11,
-                "reb": "2",
-                "ast": "3"
+                "min": "36",
+                "pts": 20,
+                "reb": "7",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4712849.png"
               },
               {
-                "name": "Jalen Suggs",
+                "name": "Desmond Bane",
                 "team": "ORL",
-                "min": "18",
-                "pts": 9,
-                "reb": "1",
-                "ast": "1"
+                "min": "29",
+                "pts": 19,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
+              },
+              {
+                "name": "Kel'el Ware",
+                "team": "MIL",
+                "min": "31",
+                "pts": 16,
+                "reb": "11",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
+              },
+              {
+                "name": "Brayden Burries",
+                "team": "MIL",
+                "min": "24",
+                "pts": 16,
+                "reb": "2",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5082206.png"
               },
               {
                 "name": "Kasparas Jakucionis",
                 "team": "MIL",
-                "min": "11",
-                "pts": 8,
+                "min": "26",
+                "pts": 16,
                 "reb": "4",
-                "ast": "3"
-              },
-              {
-                "name": "Nate Ament",
-                "team": "MIL",
-                "min": "11",
-                "pts": 7,
-                "reb": "2",
-                "ast": "0"
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png"
               }
             ]
           },
