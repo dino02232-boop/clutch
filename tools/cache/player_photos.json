@@ -1384,7 +1384,7 @@
    "conf": "",
    "title": null,
    "espnId": "259916",
-   "checked": "2026-11-20T23:31:37+09:00"
+   "checked": "2026-12-29T12:07:57+09:00"
   },
   "joy-lance mickels": {
    "name": "Joy-Lance Mickels",
@@ -1394,6 +1394,15 @@
    "title": "Joy-Lance Mickels",
    "espnId": "291791",
    "checked": "2026-12-03T07:17:09+09:00"
+  },
+  "joão pedro": {
+   "name": "João Pedro",
+   "photo": null,
+   "src": "none",
+   "conf": "",
+   "title": null,
+   "espnId": "284960",
+   "checked": "2026-12-29T12:07:48+09:00"
   },
   "juan miranda": {
    "name": "Juan Miranda",
@@ -1879,7 +1888,7 @@
    "conf": "",
    "title": null,
    "espnId": "297353",
-   "checked": "2026-11-20T23:22:43+09:00"
+   "checked": "2026-12-29T12:08:00+09:00"
   },
   "martin ødegaard": {
    "name": "Martin Ødegaard",
@@ -2293,7 +2302,7 @@
    "conf": "club",
    "title": "Pablo Martínez (Spanish footballer)",
    "espnId": "271151",
-   "checked": "2026-11-20T23:29:07+09:00"
+   "checked": "2026-12-29T12:07:55+09:00"
   },
   "pascal gross": {
    "name": "Pascal Gross",
@@ -2693,12 +2702,12 @@
   },
   "simone lontani": {
    "name": "Simone Lontani",
-   "photo": null,
-   "src": "none",
+   "photo": "https://r2.thesportsdb.com/images/media/player/thumb/r8d1ls1795193620.jpg",
+   "src": "thesportsdb",
    "conf": "club",
    "title": "Simone Lontani",
    "espnId": "413818",
-   "checked": "2026-11-20T23:26:07+09:00"
+   "checked": "2026-12-29T12:08:09+09:00"
   },
   "sondre brunstad fet": {
    "name": "Sondre Brunstad Fet",
@@ -3070,5 +3079,5 @@
    "checked": "2026-12-09T06:19:31+09:00"
   }
  },
- "updatedAt": "2026-12-28T09:08:17+09:00"
+ "updatedAt": "2026-12-29T12:08:09+09:00"
 }
