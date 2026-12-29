@@ -1373,5 +1373,69 @@ window.CLUTCH_REACTIONS = {
     handle: "latimes",
     url: "https://x.com/latimes/status/2137424586928972124",
     at: "2026-12-28T05:45:07Z"
+  },
+
+  /* 2026-12-29 뉴올리언스 95 : 108 토론토 — 이매뉴얼 퀵리 23점·11어시스트, 3Q 19-2 달아난 랩터스에 펠리컨스 8연패 */
+  "nba-nop-tor-20261229|Immanuel Quickley": {
+    text: "RJ Barrett scored 27 points and Immanuel Quickley added 23 points and 11 assists as Toronto beat New Orleans 108-95 on Monday. It was the Pelicans' eighth straight loss.",
+    ko: "RJ 배럿이 27점을 올리고 이매뉴얼 퀵리가 23점·11어시스트를 보태며 토론토가 월요일 뉴올리언스를 108-95로 꺾었다. 펠리컨스는 8연패에 빠졌다.",
+    author: "jake_myhre",
+    handle: "jake_myhre",
+    url: "https://x.com/jake_myhre/status/2137919779402875099",
+    at: "2026-12-29T14:32:50Z"
+  },
+  "nba-nop-tor-20261229|Zion Williamson": {
+    text: "Toronto Raptors hold Zion Williamson to merely 12 points to register a dominant 108-95 win",
+    ko: "토론토 랩터스가 자이언 윌리엄슨을 고작 12점으로 묶으며 108-95 완승을 거뒀다.",
+    author: "AthlonSports",
+    handle: "AthlonSports",
+    url: "https://x.com/AthlonSports/status/2137777481813741604",
+    at: "2026-12-29T05:07:24Z"
+  },
+
+  /* 2026-12-29 클리블랜드 120 : 134 보스턴 — 퍼트리처 28점·3점 7개, 4Q 39-27 몰아친 셀틱스 12연승 */
+  "nba-cle-bos-20261229|Paul George": {
+    text: "Best plus-minus in December:\n\n+152 — Paul George\n+144 — Derrick White\n+112 — Desmond Bane\n+104 — Stephon Castle\n\nThe Celtics are 9-0 when George plays this month.",
+    ko: "12월 최다 ±:\n\n+152 — 폴 조지\n+144 — 데릭 화이트\n+112 — 데즈먼드 베인\n+104 — 스테폰 캐슬\n\n셀틱스는 이번 달 조지가 뛴 경기에서 9전 전승이다.",
+    author: "statmuse",
+    handle: "statmuse",
+    url: "https://x.com/statmuse/status/2138042377210339639",
+    at: "2026-12-29T22:40:00Z"
+  },
+  "nba-cle-bos-20261229|Evan Mobley": {
+    text: "Evan Mobley -17, Donovan Mitchell -11 the Cleveland Cavaliers will be lucky to be a play in team, all the recent wins against bottom feeders missing their best players. The next stretch of 10 games they’ll be lucky to win 2.",
+    ko: "에번 모블리 -17, 도노번 미첼 -11인 클리블랜드 캐벌리어스는 플레이인 팀이나 되는 게 다행일 것이다. 최근 승리는 모두 상대 에이스가 빠진 하위권 팀을 상대로 거둔 것뿐이다. 앞으로 10경기에서는 2승이나 하면 다행일 것이다.",
+    author: "ThePh4nt0m_6",
+    handle: "ThePh4nt0m_6",
+    url: "https://x.com/ThePh4nt0m_6/status/2138020700208468319",
+    at: "2026-12-29T21:13:52Z"
+  },
+
+  /* 2026-12-29 골든스테이트 107 : 110 피닉스 — 부커 32점·머레이 23점, 2Q 39-21 뒤집은 선즈 */
+  "nba-gsw-phx-20261229|Dejounte Murray": {
+    text: "Arrivé en provenance de New Orleans début décembre, Dejounte Murray a signé cette nuit son meilleur match sous le maillot des Suns. Le meneur a compilé 23 points, son record de saison, à 10/18 dont 3/6 à 3-pts, 6 passes, 3 interceptions et seulement 2 ballons perdus avec un +/- de +23 en moins de 30 minutes.",
+    ko: "12월 초 뉴올리언스에서 넘어온 드존트 머레이가 이번 밤 선즈 유니폼을 입고 최고의 경기를 펼쳤다. 이 가드는 시즌 최다인 23점을 비롯해 야투 10/18(3점 3/6), 6어시스트, 3스틸에 턴오버는 2개만 기록하며 30분 미만 출전에 ± +23을 남겼다.",
+    author: "Basket_Infos",
+    handle: "Basket_Infos",
+    url: "https://x.com/Basket_Infos/status/2137888873686396981",
+    at: "2026-12-29T12:30:02Z"
+  },
+  "nba-gsw-phx-20261229|Yaxel Lendeborg": {
+    text: "-Yaxel Lendeborg once again played an absolutely dreadful game on both ends of the floor, and he looks completely unreliable when Curry isn't available, especially on defense. He's been so bad, I am very close to actually being OUT on him - he's been THAT bad",
+    ko: "-야셀 렌데보그는 이번에도 공수 양면에서 정말 형편없는 경기를 했다. 특히 커리가 없을 때 수비에서 완전히 믿을 수 없는 선수처럼 보인다. 그는 너무 못해서 내가 그를 정말 포기할 뻔했다 — 그 정도로 심각했다.",
+    author: "Sheridanblog",
+    handle: "Sheridanblog",
+    url: "https://x.com/Sheridanblog/status/2137878756991643966",
+    at: "2026-12-29T11:49:50Z"
+  },
+
+  /* 2026-12-29 미네소타 113 : 101 덴버 — 맥대니얼스 25점·고버트 17점 20리바운드, 덴버 4연승 끊어 */
+  "nba-min-den-20261229|Jaden McDaniels": {
+    text: "Jaden McDaniels' 25-point performance last night led the @Timberwolves in scoring for a career-best 7th time this season & tied a career-long 3-game streak with 20+ points.\n\nMcDaniels is averaging career-highs in:\n\nPPG (17.6)\nFG% (52.6)\nRPG (6.4)\nAPG (3.8)\nMPG (34.3)",
+    ko: "어젯밤 제이든 맥대니얼스의 25점 활약은 이번 시즌 커리어 최다인 7번째로 @Timberwolves 팀 내 최다 득점이었고, 20점 이상 3경기 연속 기록은 커리어 최장과 타이를 이뤘다.\n\n맥대니얼스는 커리어 최고 기록을 세우는 중이다:\n\n경기당 득점 (17.6)\n야투 성공률 (52.6)\n경기당 리바운드 (6.4)\n경기당 어시스트 (3.8)\n경기당 출전시간 (34.3)",
+    author: "Twolves_PR",
+    handle: "Twolves_PR",
+    url: "https://x.com/Twolves_PR/status/2138015598537801863",
+    at: "2026-12-29T20:53:35Z"
   }
 };
