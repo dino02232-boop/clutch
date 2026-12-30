@@ -1437,5 +1437,73 @@ window.CLUTCH_REACTIONS = {
     handle: "Twolves_PR",
     url: "https://x.com/Twolves_PR/status/2138015598537801863",
     at: "2026-12-29T20:53:35Z"
+  },
+
+  /* 2026-12-30 휴스턴 113 : 131 레이커스 — 돈치치 복귀전 40점·10어시스트, 1Q 36-27 앞선 레이커스 승리 */
+  "nba-hou-lal-20261230|Luka Doncic": {
+    text: "New story: Luka returned with another 40-point night, but the Lakers had many contributions in Tuesday’s win over Houston",
+    ko: "새 기사: 루카는 복귀전에서 또 40득점을 올렸고, 레이커스는 화요일 휴스턴전 승리에서 여러 선수의 활약을 받았다.",
+    author: "Dave McMenamin",
+    handle: "mcten",
+    url: "https://x.com/mcten/status/2138278047342338290",
+    at: "2026-12-30T14:16:28Z"
+  },
+
+  "nba-hou-lal-20261230|Amen Thompson": {
+    text: "Amen Thompson tonight:\n\n15 PTS\n8 REB\n8 AST\n1 STL\n54% FG\n-23 (team-worst)\n\nRockets lose by almost 20 to LA.",
+    ko: "오늘 아멘 톰슨:\n\n15득점\n8리바운드\n8어시스트\n1스틸\n야투 54%\n-23 (팀 내 최저)\n\n로키츠는 LA에 20점 가까이 차로 패했다.",
+    author: "AmenMuse",
+    handle: "_AmenMuse_",
+    url: "https://x.com/_AmenMuse_/status/2138182203536257302",
+    at: "2026-12-30T07:55:37Z"
+  },
+
+  /* 2026-12-30 마이애미 99 : 115 댈러스 — 플래그 39점·11리바운드·10어시스트 트리플더블, 댈러스 5연승 */
+  "nba-mia-dal-20261230|Cooper Flagg": {
+    text: "In a month where he’s made a habit of making history, Cooper Flagg saved his best for last.\n\nMavericks 115, Heat 99: In a showdown against a top-three team in the East, Flagg took over in all facets, posting 39 points, 11 boards, 10 dimes, 3 blocks and 3 steals – all without committing a single turnover – to power Dallas to its fifth straight dub and 12th in its last 16 games.",
+    ko: "역사를 쓰는 게 습관이 된 한 달 동안, 쿠퍼 플래그는 가장 좋은 활약을 마지막에 남겼다.\n\n매버릭스 115, 히트 99: 동부 3위 팀과의 맞대결에서 플래그는 39점·11리바운드·10어시스트·3블록·3스틸을 턴오버 없이 기록하며 전방위로 경기를 장악해 댈러스의 5연승과 최근 16경기 중 12승을 이끌었다.",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2138365611810103550",
+    at: "2026-12-30T20:04:25Z"
+  },
+
+  "nba-mia-dal-20261230|Giannis Antetokounmpo": {
+    text: "Giannis had 12 points and 5 turnovers in Dallas while Cooper Flagg dropped 39. That's twice in three games Giannis has been outplayed by an opposing star, and the Heat can't afford it.",
+    ko: "야니스는 댈러스에서 12점·5턴오버에 그친 반면 쿠퍼 플래그는 39점을 넣었다. 최근 3경기 중 두 번이나 야니스가 상대 에이스를 상대로 밀렸는데, 히트는 그럴 여유가 없다.",
+    author: "Locked On Heat",
+    handle: "LockedOnHeat",
+    url: "https://x.com/LockedOnHeat/status/2138310287845458163",
+    at: "2026-12-30T16:24:35Z"
+  },
+
+  /* 2026-12-30 밀워키 104 : 116 오클라호마시티 — 길저스-알렉산더 40점(17-25)·9어시스트, 썬더 홈 승리 */
+  "nba-mil-okc-20261230|Shai Gilgeous-Alexander": {
+    text: "Shai Gilgeous-Alexander drops a 40-piece with 9 AST on the side to power OKC to a W ⚡\n\n#NBAPhilippines #NBAHighlights",
+    ko: "셰이 길저스-알렉산더가 40득점에 9어시스트를 보태며 OKC를 승리로 이끌었다 ⚡\n\n#NBAPhilippines #NBAHighlights",
+    author: "NBA Philippines",
+    handle: "NBA_Philippines",
+    url: "https://x.com/NBA_Philippines/status/2138141910636417052",
+    at: "2026-12-30T05:15:30Z"
+  },
+
+  /* 2026-12-30 샌안토니오 123 : 104 멤피스 — 캐슬 19점·8어시스트, 스퍼스 2Q 41-18 몰아치며 승리 */
+  "nba-sas-mem-20261230|Stephon Castle": {
+    text: "\"The connectedness that we’ve been playing with has definitely been helping us,\" - Stephon Castle\n\nSpurs 123, Grizzlies 104: What they said after the game",
+    ko: "\"우리가 함께 플레이하면서 쌓아 온 연결감이 분명히 우리에게 도움이 되고 있습니다.\" — 스테폰 캐슬\n\n스퍼스 123, 그리즐리스 104: 경기 후 인터뷰",
+    author: "JeffGSpursZone",
+    handle: "JeffGSpursZone",
+    url: "https://x.com/JeffGSpursZone/status/2138296572454539453",
+    at: "2026-12-30T15:30:05Z"
+  },
+
+  "nba-sas-mem-20261230|Cameron Boozer": {
+    text: "Welcome to the Wembanyama experience, Cameron Boozer.\n\nThe Memphis rookie went 0-for-4 from the field Tuesday night, with Victor Wembanyama blocking three of his four shot attempts.",
+    ko: "웸반야마의 세계에 오신 걸 환영합니다, 캐머런 부저.\n\n멤피스의 루키는 화요일 밤 야투 4개를 모두 놓쳤고, 그중 3개를 빅터 웸반야마가 블록했다.",
+    author: "SpursReporter",
+    handle: "SpursReporter",
+    url: "https://x.com/SpursReporter/status/2138184590585930013",
+    at: "2026-12-30T08:05:06Z"
   }
+
 };
