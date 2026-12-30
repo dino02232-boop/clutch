@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-30T13:35:27+09:00
+   생성 시각(기준): 2026-12-30T21:29:50+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-30T13:35:27+09:00",
+  "updated": "2026-12-30T21:29:50+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -372,10 +372,21 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "MNC",
               "value": 16.0,
               "display": "16골",
-              "played": 17
+              "played": 18
             },
             {
               "rank": 2,
+              "name": "Dominic Calvert-Lewin",
+              "id": "197717",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/197717.png",
+              "team": "리즈 유나이티드",
+              "teamAbbr": "LEE",
+              "value": 10.0,
+              "display": "10골",
+              "played": 18
+            },
+            {
+              "rank": 3,
               "name": "Nicolas Jackson",
               "id": "308524",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/308524.png",
@@ -384,17 +395,6 @@ window.CLUTCH_STANDINGS = {
               "value": 10.0,
               "display": "10골",
               "played": 16
-            },
-            {
-              "rank": 3,
-              "name": "Dominic Calvert-Lewin",
-              "id": "197717",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/197717.png",
-              "team": "리즈 유나이티드",
-              "teamAbbr": "LEE",
-              "value": 9.0,
-              "display": "9골",
-              "played": 17
             },
             {
               "rank": 4,
@@ -438,7 +438,7 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "EVE",
               "value": 7.0,
               "display": "7골",
-              "played": 17
+              "played": 18
             },
             {
               "rank": 8,
@@ -486,6 +486,28 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 12,
+              "name": "Pascal Gross",
+              "id": "132659",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/132659.png",
+              "team": "브라이턴",
+              "teamAbbr": "BHA",
+              "value": 6.0,
+              "display": "6골",
+              "played": 18
+            },
+            {
+              "rank": 13,
+              "name": "Charalambos Kostoulas",
+              "id": "387655",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/387655.png",
+              "team": "브라이턴",
+              "teamAbbr": "BHA",
+              "value": 6.0,
+              "display": "6골",
+              "played": 18
+            },
+            {
+              "rank": 14,
               "name": "Morgan Rogers",
               "id": "265653",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265653.png",
@@ -496,18 +518,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 13,
-              "name": "Pascal Gross",
-              "id": "132659",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/132659.png",
-              "team": "브라이턴",
-              "teamAbbr": "BHA",
-              "value": 6.0,
-              "display": "6골",
-              "played": 17
-            },
-            {
-              "rank": 14,
+              "rank": 15,
               "name": "Marcus Tavernier",
               "id": "243364",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/243364.png",
@@ -518,7 +529,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 15,
+              "rank": 16,
               "name": "Evanilson",
               "id": "102368",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/102368.png",
@@ -529,7 +540,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 16,
+              "rank": 17,
               "name": "Martin Ødegaard",
               "id": "203669",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/203669.png",
@@ -540,7 +551,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 17,
+              "rank": 18,
               "name": "Bryan Mbeumo",
               "id": "271170",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/271170.png",
@@ -551,23 +562,12 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 18,
+              "rank": 19,
               "name": "Keane Lewis-Potter",
               "id": "284490",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/284490.png",
               "team": "브렌트퍼드",
               "teamAbbr": "BRE",
-              "value": 5.0,
-              "display": "5골",
-              "played": 17
-            },
-            {
-              "rank": 19,
-              "name": "Charalambos Kostoulas",
-              "id": "387655",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/387655.png",
-              "team": "브라이턴",
-              "teamAbbr": "BHA",
               "value": 5.0,
               "display": "5골",
               "played": 17
@@ -611,7 +611,7 @@ window.CLUTCH_STANDINGS = {
               "teamAbbr": "BHA",
               "value": 6.0,
               "display": "6도움",
-              "played": 17
+              "played": 18
             },
             {
               "rank": 3,
@@ -648,6 +648,17 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
+              "name": "Pascal Gross",
+              "id": "132659",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/132659.png",
+              "team": "브라이턴",
+              "teamAbbr": "BHA",
+              "value": 5.0,
+              "display": "5도움",
+              "played": 18
+            },
+            {
+              "rank": 7,
               "name": "Evanilson",
               "id": "102368",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/102368.png",
@@ -658,7 +669,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 7,
+              "rank": 8,
               "name": "John McGinn",
               "id": "162843",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/162843.png",
@@ -669,7 +680,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 8,
+              "rank": 9,
               "name": "Pedro Neto",
               "id": "256115",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/256115.png",
@@ -680,7 +691,7 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 9,
+              "rank": 10,
               "name": "Bruno Fernandes",
               "id": "124091",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/124091.png",
@@ -691,7 +702,7 @@ window.CLUTCH_STANDINGS = {
               "played": 16
             },
             {
-              "rank": 10,
+              "rank": 11,
               "name": "Bradley Barcola",
               "id": "328238",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/328238.png",
@@ -702,7 +713,7 @@ window.CLUTCH_STANDINGS = {
               "played": 13
             },
             {
-              "rank": 11,
+              "rank": 12,
               "name": "Ben White",
               "id": "241077",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/241077.png",
@@ -713,18 +724,18 @@ window.CLUTCH_STANDINGS = {
               "played": 11
             },
             {
-              "rank": 12,
-              "name": "Pascal Gross",
-              "id": "132659",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/132659.png",
+              "rank": 13,
+              "name": "Diego Gómez",
+              "id": "192278",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/192278.png",
               "team": "브라이턴",
               "teamAbbr": "BHA",
               "value": 4.0,
               "display": "4도움",
-              "played": 17
+              "played": 18
             },
             {
-              "rank": 13,
+              "rank": 14,
               "name": "Daichi Kamada",
               "id": "219362",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/219362.png",
@@ -735,23 +746,12 @@ window.CLUTCH_STANDINGS = {
               "played": 17
             },
             {
-              "rank": 14,
+              "rank": 15,
               "name": "Cole Palmer",
               "id": "296395",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/296395.png",
               "team": "첼시",
               "teamAbbr": "CHE",
-              "value": 4.0,
-              "display": "4도움",
-              "played": 17
-            },
-            {
-              "rank": 15,
-              "name": "Diego Gómez",
-              "id": "192278",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/192278.png",
-              "team": "브라이턴",
-              "teamAbbr": "BHA",
               "value": 4.0,
               "display": "4도움",
               "played": 17
@@ -791,22 +791,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 19,
-              "name": "Jaidon Anthony",
-              "id": "307657",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/307657.png",
-              "team": "브렌트퍼드",
-              "teamAbbr": "BRE",
+              "name": "Andy Robertson",
+              "id": "104943",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/104943.png",
+              "team": "토트넘 홋스퍼",
+              "teamAbbr": "TOT",
               "value": 4.0,
               "display": "4도움",
               "played": 16
             },
             {
               "rank": 20,
-              "name": "Jacob Murphy",
-              "id": "172836",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/172836.png",
-              "team": "뉴캐슬 유나이티드",
-              "teamAbbr": "NEW",
+              "name": "Jaidon Anthony",
+              "id": "307657",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/307657.png",
+              "team": "브렌트퍼드",
+              "teamAbbr": "BRE",
               "value": 4.0,
               "display": "4도움",
               "played": 16
@@ -5573,14 +5573,14 @@ window.CLUTCH_STANDINGS = {
               "team": "필라델피아 세븐티식서스",
               "abbr": "PHI",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-              "played": 32,
-              "win": 21,
+              "played": 33,
+              "win": 22,
               "draw": null,
               "loss": 11,
               "points": null,
-              "diff": -39,
-              "pct": ".656",
-              "gb": "3",
+              "diff": 4,
+              "pct": ".667",
+              "gb": "2.5",
               "zone": null
             },
             {
@@ -5738,14 +5738,14 @@ window.CLUTCH_STANDINGS = {
               "team": "브루클린 네츠",
               "abbr": "BKN",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
-              "played": 32,
+              "played": 33,
               "win": 12,
               "draw": null,
-              "loss": 20,
+              "loss": 21,
               "points": null,
-              "diff": -136,
-              "pct": ".375",
-              "gb": "12",
+              "diff": -150,
+              "pct": ".364",
+              "gb": "12.5",
               "zone": null
             },
             {
@@ -5803,14 +5803,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 레이커스",
               "abbr": "LAL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
-              "played": 32,
-              "win": 24,
+              "played": 33,
+              "win": 25,
               "draw": null,
               "loss": 8,
               "points": null,
-              "diff": 132,
-              "pct": ".750",
-              "gb": "3.5",
+              "diff": 150,
+              "pct": ".758",
+              "gb": "3",
               "zone": null
             },
             {
@@ -5818,14 +5818,14 @@ window.CLUTCH_STANDINGS = {
               "team": "휴스턴 로키츠",
               "abbr": "HOU",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
-              "played": 31,
+              "played": 32,
               "win": 22,
               "draw": null,
-              "loss": 9,
+              "loss": 10,
               "points": null,
-              "diff": 259,
-              "pct": ".710",
-              "gb": "5",
+              "diff": 241,
+              "pct": ".688",
+              "gb": "5.5",
               "zone": null
             },
             {
@@ -5908,14 +5908,14 @@ window.CLUTCH_STANDINGS = {
               "team": "포틀랜드 트레일블레이저스",
               "abbr": "POR",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-              "played": 32,
-              "win": 17,
+              "played": 33,
+              "win": 18,
               "draw": null,
               "loss": 15,
               "points": null,
-              "diff": 58,
-              "pct": ".531",
-              "gb": "10.5",
+              "diff": 72,
+              "pct": ".545",
+              "gb": "10",
               "zone": null
             },
             {
@@ -5998,14 +5998,14 @@ window.CLUTCH_STANDINGS = {
               "team": "새크라멘토 킹스",
               "abbr": "SAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
-              "played": 30,
+              "played": 31,
               "win": 4,
               "draw": null,
-              "loss": 26,
+              "loss": 27,
               "points": null,
-              "diff": -351,
-              "pct": ".133",
-              "gb": "22.5",
+              "diff": -394,
+              "pct": ".129",
+              "gb": "23",
               "zone": null
             }
           ]
@@ -6025,9 +6025,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
               "team": "LA 레이커스",
               "teamAbbr": "LAL",
-              "value": 36.0,
-              "display": "36.0점",
-              "played": 25
+              "value": 36.153847,
+              "display": "36.2점",
+              "played": 26
             },
             {
               "rank": 2,
@@ -6036,9 +6036,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
               "team": "샌안토니오 스퍼스",
               "teamAbbr": "SA",
-              "value": 31.933332,
-              "display": "31.9점",
-              "played": 30
+              "value": 31.709677,
+              "display": "31.7점",
+              "played": 31
             },
             {
               "rank": 3,
@@ -6047,9 +6047,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
               "team": "오클라호마시티 썬더",
               "teamAbbr": "OKC",
-              "value": 30.733334,
-              "display": "30.7점",
-              "played": 30
+              "value": 31.032259,
+              "display": "31.0점",
+              "played": 31
             },
             {
               "rank": 4,
@@ -6058,9 +6058,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png",
               "team": "댈러스 매버릭스",
               "teamAbbr": "DAL",
-              "value": 27.62069,
-              "display": "27.6점",
-              "played": 29
+              "value": 28.0,
+              "display": "28.0점",
+              "played": 30
             },
             {
               "rank": 5,
@@ -6075,17 +6075,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 6,
-              "name": "Giannis Antetokounmpo",
-              "id": "3032977",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
-              "team": "마이애미 히트",
-              "teamAbbr": "MIA",
-              "value": 27.2,
-              "display": "27.2점",
-              "played": 30
-            },
-            {
-              "rank": 7,
               "name": "Devin Booker",
               "id": "3136193",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png",
@@ -6094,6 +6083,17 @@ window.CLUTCH_STANDINGS = {
               "value": 26.8125,
               "display": "26.8점",
               "played": 32
+            },
+            {
+              "rank": 7,
+              "name": "Giannis Antetokounmpo",
+              "id": "3032977",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
+              "team": "마이애미 히트",
+              "teamAbbr": "MIA",
+              "value": 26.709677,
+              "display": "26.7점",
+              "played": 31
             },
             {
               "rank": 8,
@@ -6124,9 +6124,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png",
               "team": "LA 레이커스",
               "teamAbbr": "LAL",
-              "value": 25.692308,
-              "display": "25.7점",
-              "played": 26
+              "value": 25.444445,
+              "display": "25.4점",
+              "played": 27
             },
             {
               "rank": 11,
@@ -6141,17 +6141,6 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 12,
-              "name": "Darius Acuff Jr.",
-              "id": "5142620",
-              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
-              "team": "새크라멘토 킹스",
-              "teamAbbr": "SAC",
-              "value": 25.0,
-              "display": "25.0점",
-              "played": 30
-            },
-            {
-              "rank": 13,
               "name": "Franz Wagner",
               "id": "4566434",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
@@ -6162,15 +6151,26 @@ window.CLUTCH_STANDINGS = {
               "played": 23
             },
             {
+              "rank": 13,
+              "name": "Darius Acuff Jr.",
+              "id": "5142620",
+              "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png",
+              "team": "새크라멘토 킹스",
+              "teamAbbr": "SAC",
+              "value": 24.64516,
+              "display": "24.6점",
+              "played": 31
+            },
+            {
               "rank": 14,
               "name": "Tyrese Maxey",
               "id": "4431678",
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png",
               "team": "필라델피아 세븐티식서스",
               "teamAbbr": "PHI",
-              "value": 24.67742,
-              "display": "24.7점",
-              "played": 31
+              "value": 24.46875,
+              "display": "24.5점",
+              "played": 32
             },
             {
               "rank": 15,
@@ -6201,9 +6201,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png",
               "team": "휴스턴 로키츠",
               "teamAbbr": "HOU",
-              "value": 23.0,
-              "display": "23.0점",
-              "played": 28
+              "value": 23.172413,
+              "display": "23.2점",
+              "played": 29
             },
             {
               "rank": 18,
@@ -6212,9 +6212,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png",
               "team": "포틀랜드 트레일블레이저스",
               "teamAbbr": "POR",
-              "value": 22.566668,
-              "display": "22.6점",
-              "played": 30
+              "value": 22.935484,
+              "display": "22.9점",
+              "played": 31
             },
             {
               "rank": 19,
@@ -6223,9 +6223,9 @@ window.CLUTCH_STANDINGS = {
               "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png",
               "team": "브루클린 네츠",
               "teamAbbr": "BKN",
-              "value": 22.46875,
-              "display": "22.5점",
-              "played": 32
+              "value": 22.575758,
+              "display": "22.6점",
+              "played": 33
             },
             {
               "rank": 20,
@@ -6714,15 +6714,15 @@ window.CLUTCH_STANDINGS = {
               "team": "한국전력",
               "abbr": "KEP",
               "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
-              "played": 14,
-              "win": 10,
+              "played": 15,
+              "win": 11,
               "draw": null,
               "loss": 4,
               "diff": null,
-              "points": 29,
+              "points": 32,
               "pct": null,
               "gb": null,
-              "sets": "35-22",
+              "sets": "38-22",
               "zone": null
             },
             {
@@ -6794,15 +6794,15 @@ window.CLUTCH_STANDINGS = {
               "team": "OK저축은행",
               "abbr": "OK",
               "logo": "https://cdn.kovo.co.kr/emblems/okman.svg",
-              "played": 14,
+              "played": 15,
               "win": 4,
               "draw": null,
-              "loss": 10,
+              "loss": 11,
               "diff": null,
               "points": 15,
               "pct": null,
               "gb": null,
-              "sets": "24-35",
+              "sets": "24-38",
               "zone": null
             },
             {
@@ -6863,15 +6863,15 @@ window.CLUTCH_STANDINGS = {
               "team": "IBK기업은행",
               "abbr": "IBK",
               "logo": "https://cdn.kovo.co.kr/emblems/altos.svg",
-              "played": 14,
-              "win": 8,
+              "played": 15,
+              "win": 9,
               "draw": null,
               "loss": 6,
               "diff": null,
-              "points": 25,
+              "points": 28,
               "pct": null,
               "gb": null,
-              "sets": "29-22",
+              "sets": "32-23",
               "zone": null
             },
             {
@@ -6911,15 +6911,15 @@ window.CLUTCH_STANDINGS = {
               "team": "정관장",
               "abbr": "JKG",
               "logo": "https://cdn.kovo.co.kr/emblems/redsparks.svg",
-              "played": 14,
+              "played": 15,
               "win": 6,
               "draw": null,
-              "loss": 8,
+              "loss": 9,
               "diff": null,
               "points": 16,
               "pct": null,
               "gb": null,
-              "sets": "21-32",
+              "sets": "22-35",
               "zone": null
             },
             {
