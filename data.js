@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2026-12-30T10:28:10+09:00",
+  updatedAt: "2026-12-30T13:35:27+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -12135,7 +12135,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 평택이충문화체육관에서 열립니다.",
               "**순위표** — KB손해보험(홈) 4승 11패·7위·승점 12, 대한항공(원정) 9승 6패·2위·승점 27."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 08:50 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -12487,7 +12487,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 11승 4패·2위·승점 32, 흥국생명(원정) 6승 9패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 08:50 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-29 END */,
@@ -14274,7 +14274,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 10승 4패·1위·승점 29, OK저축은행(원정) 4승 10패·6위·승점 15."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 10:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -14578,7 +14578,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 8승 6패·3위·승점 25, 정관장(원정) 6승 8패·6위·승점 16."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 10:28 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2026-12-30 13:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-30 END */,
@@ -15721,7 +15721,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-30T09:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "State Farm Arena",
           "odds": {
             "provider": "DraftKings",
@@ -15787,70 +15787,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "8:20 - 3rd Quarter",
-            "awayScore": 56,
-            "homeScore": 51,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 111,
+            "homeScore": 112,
             "lines": {
               "away": [
                 "28",
                 "22",
-                "6"
+                "22",
+                "39"
               ],
               "home": [
                 "22",
                 "22",
-                "7"
+                "33",
+                "35"
               ]
             },
+            "winner": "home",
             "top": [
               {
-                "name": "Matas Buzelis",
-                "team": "CHI",
-                "min": "19",
-                "pts": 12,
-                "reb": "6",
-                "ast": "1"
-              },
-              {
-                "name": "Kingston Flemings",
+                "name": "Nickeil Alexander-Walker",
                 "team": "ATL",
-                "min": "18",
-                "pts": 11,
-                "reb": "2",
-                "ast": "2"
+                "min": "32",
+                "pts": 28,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278039.png"
               },
               {
                 "name": "Dyson Daniels",
                 "team": "ATL",
-                "min": "19",
-                "pts": 10,
-                "reb": "7",
-                "ast": "3"
+                "min": "36",
+                "pts": 18,
+                "reb": "15",
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
               },
               {
-                "name": "Nickeil Alexander-Walker",
-                "team": "ATL",
-                "min": "20",
-                "pts": 8,
+                "name": "Norman Powell",
+                "team": "CHI",
+                "min": "27",
+                "pts": 17,
                 "reb": "3",
-                "ast": "2"
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/2595516.png"
+              },
+              {
+                "name": "Kingston Flemings",
+                "team": "ATL",
+                "min": "30",
+                "pts": 16,
+                "reb": "3",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png"
               },
               {
                 "name": "Josh Giddey",
                 "team": "CHI",
-                "min": "19",
-                "pts": 7,
-                "reb": "9",
-                "ast": "7"
+                "min": "30",
+                "pts": 15,
+                "reb": "11",
+                "ast": "12",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png"
               },
               {
-                "name": "Nic Claxton",
-                "team": "CHI",
-                "min": "17",
-                "pts": 6,
-                "reb": "7",
-                "ast": "2"
+                "name": "Onyeka Okongwu",
+                "team": "ATL",
+                "min": "29",
+                "pts": 15,
+                "reb": "8",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
               }
             ]
           },
@@ -16087,7 +16096,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-30T09:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Spectrum Center",
           "odds": {
             "provider": "DraftKings",
@@ -16153,68 +16162,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "Halftime",
-            "awayScore": 46,
-            "homeScore": 50,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 79,
+            "homeScore": 102,
             "lines": {
               "away": [
                 "23",
-                "23"
+                "23",
+                "16",
+                "17"
               ],
               "home": [
                 "31",
-                "19"
+                "19",
+                "29",
+                "23"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Naz Reid",
                 "team": "CHA",
-                "min": "18",
-                "pts": 10,
-                "reb": "5",
-                "ast": "3"
-              },
-              {
-                "name": "Jalen Suggs",
-                "team": "ORL",
-                "min": "18",
-                "pts": 9,
-                "reb": "1",
-                "ast": "1"
-              },
-              {
-                "name": "Dennis Schroder",
-                "team": "CHA",
-                "min": "13",
-                "pts": 9,
-                "reb": "3",
-                "ast": "4"
-              },
-              {
-                "name": "Tristan da Silva",
-                "team": "ORL",
-                "min": "19",
-                "pts": 8,
-                "reb": "5",
-                "ast": "1"
-              },
-              {
-                "name": "Nikola Vucevic",
-                "team": "ORL",
-                "min": "15",
-                "pts": 8,
-                "reb": "5",
-                "ast": "1"
+                "min": "31",
+                "pts": 20,
+                "reb": "10",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
               },
               {
                 "name": "Kevin Porter Jr.",
                 "team": "ORL",
-                "min": "13",
-                "pts": 8,
+                "min": "24",
+                "pts": 19,
                 "reb": "3",
-                "ast": "3"
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
+              },
+              {
+                "name": "Brandon Miller",
+                "team": "CHA",
+                "min": "26",
+                "pts": 18,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
+              },
+              {
+                "name": "Christian Anderson",
+                "team": "CHA",
+                "min": "25",
+                "pts": 18,
+                "reb": "0",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5060701.png"
+              },
+              {
+                "name": "Dennis Schroder",
+                "team": "CHA",
+                "min": "28",
+                "pts": 13,
+                "reb": "4",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
+              },
+              {
+                "name": "Moussa Diabate",
+                "team": "CHA",
+                "min": "31",
+                "pts": 12,
+                "reb": "5",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png"
               }
             ]
           },
@@ -16456,7 +16476,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-30T09:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Gainbridge Fieldhouse",
           "odds": {
             "provider": "DraftKings",
@@ -16522,70 +16542,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "8:21 - 3rd Quarter",
-            "awayScore": 75,
-            "homeScore": 58,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 118,
+            "homeScore": 120,
             "lines": {
               "away": [
                 "30",
                 "37",
-                "8"
+                "30",
+                "21"
               ],
               "home": [
                 "30",
                 "18",
-                "10"
+                "32",
+                "40"
               ]
             },
+            "winner": "home",
             "top": [
+              {
+                "name": "Pascal Siakam",
+                "team": "IND",
+                "min": "33",
+                "pts": 26,
+                "reb": "3",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+              },
               {
                 "name": "Aaron Gordon",
                 "team": "LAC",
-                "min": "18",
-                "pts": 15,
-                "reb": "7",
-                "ast": "0"
+                "min": "29",
+                "pts": 21,
+                "reb": "10",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png"
               },
               {
                 "name": "Keaton Wagler",
                 "team": "LAC",
-                "min": "18",
-                "pts": 15,
-                "reb": "2",
-                "ast": "1"
+                "min": "29",
+                "pts": 21,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5254165.png"
               },
               {
-                "name": "Pascal Siakam",
-                "team": "IND",
+                "name": "Baba Miller",
+                "team": "LAC",
                 "min": "19",
-                "pts": 13,
-                "reb": "2",
-                "ast": "2"
+                "pts": 19,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5075626.png"
               },
               {
-                "name": "Ivica Zubac",
+                "name": "Kelly Oubre Jr.",
                 "team": "IND",
-                "min": "20",
-                "pts": 11,
-                "reb": "8",
-                "ast": "0"
+                "min": "33",
+                "pts": 19,
+                "reb": "2",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png"
               },
               {
                 "name": "Brandon Ingram",
                 "team": "LAC",
-                "min": "19",
-                "pts": 10,
-                "reb": "2",
-                "ast": "4"
-              },
-              {
-                "name": "Max Strus",
-                "team": "LAC",
-                "min": "13",
-                "pts": 8,
-                "reb": "2",
-                "ast": "2"
+                "min": "35",
+                "pts": 18,
+                "reb": "4",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
               }
             ]
           },
@@ -16819,7 +16848,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-30T10:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "American Airlines Center",
           "odds": {
             "provider": "DraftKings",
@@ -16885,66 +16914,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "6:13 - 1st Quarter",
-            "awayScore": 13,
-            "homeScore": 18,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 99,
+            "homeScore": 115,
             "lines": {
               "away": [
-                "13"
+                "17",
+                "26",
+                "34",
+                "22"
               ],
               "home": [
-                "18"
+                "41",
+                "28",
+                "23",
+                "23"
               ]
             },
+            "winner": "home",
             "top": [
-              {
-                "name": "Pelle Larsson",
-                "team": "MIA",
-                "min": "6",
-                "pts": 8,
-                "reb": "2",
-                "ast": "0"
-              },
-              {
-                "name": "Morez Johnson Jr.",
-                "team": "DAL",
-                "min": "5",
-                "pts": 5,
-                "reb": "2",
-                "ast": "0"
-              },
               {
                 "name": "Cooper Flagg",
                 "team": "DAL",
-                "min": "6",
-                "pts": 5,
-                "reb": "1",
-                "ast": "2"
-              },
-              {
-                "name": "Zaccharie Risacher",
-                "team": "DAL",
-                "min": "6",
-                "pts": 5,
-                "reb": "3",
-                "ast": "1"
+                "min": "37",
+                "pts": 39,
+                "reb": "11",
+                "ast": "10",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
               },
               {
                 "name": "Santi Aldama",
                 "team": "DAL",
-                "min": "1",
-                "pts": 3,
-                "reb": "0",
-                "ast": "0"
+                "min": "32",
+                "pts": 24,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4593125.png"
               },
               {
                 "name": "Bam Adebayo",
                 "team": "MIA",
-                "min": "6",
-                "pts": 2,
-                "reb": "0",
-                "ast": "1"
+                "min": "36",
+                "pts": 17,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+              },
+              {
+                "name": "Myron Gardner",
+                "team": "MIA",
+                "min": "26",
+                "pts": 17,
+                "reb": "7",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431772.png"
+              },
+              {
+                "name": "Naji Marshall",
+                "team": "DAL",
+                "min": "24",
+                "pts": 15,
+                "reb": "3",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278594.png"
+              },
+              {
+                "name": "Klay Thompson",
+                "team": "MIA",
+                "min": "26",
+                "pts": 13,
+                "reb": "1",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png"
               }
             ]
           },
@@ -17172,7 +17214,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-30T10:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "FedExForum",
           "odds": {
             "provider": "DraftKings",
@@ -17238,66 +17280,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "5:08 - 1st Quarter",
-            "awayScore": 17,
-            "homeScore": 8,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 123,
+            "homeScore": 104,
             "lines": {
               "away": [
-                "17"
+                "24",
+                "41",
+                "29",
+                "29"
               ],
               "home": [
-                "8"
+                "17",
+                "18",
+                "41",
+                "28"
               ]
             },
+            "winner": "away",
             "top": [
-              {
-                "name": "Stephon Castle",
-                "team": "SA",
-                "min": "7",
-                "pts": 10,
-                "reb": "2",
-                "ast": "0"
-              },
               {
                 "name": "Victor Wembanyama",
                 "team": "SA",
-                "min": "4",
-                "pts": 5,
-                "reb": "4",
-                "ast": "0"
-              },
-              {
-                "name": "Jaylen Wells",
-                "team": "MEM",
-                "min": "6",
-                "pts": 3,
-                "reb": "2",
-                "ast": "0"
+                "min": "28",
+                "pts": 25,
+                "reb": "9",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
               },
               {
                 "name": "Dylan Harper",
                 "team": "SA",
-                "min": "5",
-                "pts": 2,
-                "reb": "1",
-                "ast": "2"
+                "min": "33",
+                "pts": 20,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
+              },
+              {
+                "name": "Stephon Castle",
+                "team": "SA",
+                "min": "29",
+                "pts": 19,
+                "reb": "6",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
               },
               {
                 "name": "Cedric Coward",
                 "team": "MEM",
-                "min": "5",
-                "pts": 2,
-                "reb": "3",
-                "ast": "0"
+                "min": "34",
+                "pts": 19,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
               },
               {
-                "name": "Scotty Pippen Jr.",
+                "name": "Carter Bryant",
+                "team": "SA",
+                "min": "21",
+                "pts": 18,
+                "reb": "3",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5061568.png"
+              },
+              {
+                "name": "Isaiah Stewart",
                 "team": "MEM",
-                "min": "2",
-                "pts": 2,
-                "reb": "1",
-                "ast": "0"
+                "min": "17",
+                "pts": 16,
+                "reb": "5",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4432810.png"
               }
             ]
           },
@@ -17556,7 +17611,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2026-12-30T10:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Paycom Center",
           "odds": {
             "provider": "DraftKings",
@@ -17622,66 +17677,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "2:14 - 1st Quarter",
-            "awayScore": 20,
-            "homeScore": 28,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 104,
+            "homeScore": 116,
             "lines": {
               "away": [
-                "20"
+                "25",
+                "22",
+                "30",
+                "27"
               ],
               "home": [
+                "30",
+                "32",
+                "26",
                 "28"
               ]
             },
+            "winner": "home",
             "top": [
-              {
-                "name": "Brayden Burries",
-                "team": "MIL",
-                "min": "8",
-                "pts": 9,
-                "reb": "0",
-                "ast": "1"
-              },
-              {
-                "name": "Jared McCain",
-                "team": "OKC",
-                "min": "9",
-                "pts": 8,
-                "reb": "1",
-                "ast": "0"
-              },
-              {
-                "name": "Isaiah Hartenstein",
-                "team": "OKC",
-                "min": "8",
-                "pts": 7,
-                "reb": "2",
-                "ast": "1"
-              },
               {
                 "name": "Shai Gilgeous-Alexander",
                 "team": "OKC",
-                "min": "10",
-                "pts": 7,
-                "reb": "1",
-                "ast": "5"
+                "min": "35",
+                "pts": 40,
+                "reb": "2",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+              },
+              {
+                "name": "Brayden Burries",
+                "team": "MIL",
+                "min": "37",
+                "pts": 24,
+                "reb": "5",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5082206.png"
               },
               {
                 "name": "Tyler Herro",
                 "team": "MIL",
-                "min": "10",
-                "pts": 6,
-                "reb": "2",
-                "ast": "1"
+                "min": "36",
+                "pts": 21,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png"
               },
               {
-                "name": "Aday Mara",
+                "name": "Kel'el Ware",
+                "team": "MIL",
+                "min": "36",
+                "pts": 17,
+                "reb": "10",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
+              },
+              {
+                "name": "Isaiah Hartenstein",
                 "team": "OKC",
-                "min": "4",
-                "pts": 4,
+                "min": "32",
+                "pts": 16,
+                "reb": "8",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png"
+              },
+              {
+                "name": "Jared McCain",
+                "team": "OKC",
+                "min": "32",
+                "pts": 16,
                 "reb": "1",
-                "ast": "1"
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
               }
             ]
           },

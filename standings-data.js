@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2026-12-30T08:50:16+09:00
+   생성 시각(기준): 2026-12-30T13:35:27+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2026-12-30T08:50:16+09:00",
+  "updated": "2026-12-30T13:35:27+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -5588,18 +5588,33 @@ window.CLUTCH_STANDINGS = {
               "team": "마이애미 히트",
               "abbr": "MIA",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
-              "played": 32,
+              "played": 33,
               "win": 20,
               "draw": null,
-              "loss": 12,
+              "loss": 13,
               "points": null,
-              "diff": 0,
-              "pct": ".625",
-              "gb": "4",
+              "diff": -16,
+              "pct": ".606",
+              "gb": "4.5",
               "zone": null
             },
             {
               "rank": 4,
+              "team": "애틀랜타 호크스",
+              "abbr": "ATL",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+              "played": 32,
+              "win": 19,
+              "draw": null,
+              "loss": 13,
+              "points": null,
+              "diff": 42,
+              "pct": ".594",
+              "gb": "5",
+              "zone": null
+            },
+            {
+              "rank": 5,
               "team": "디트로이트 피스턴스",
               "abbr": "DET",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
@@ -5614,33 +5629,18 @@ window.CLUTCH_STANDINGS = {
               "zone": null
             },
             {
-              "rank": 5,
-              "team": "애틀랜타 호크스",
-              "abbr": "ATL",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-              "played": 31,
-              "win": 18,
-              "draw": null,
-              "loss": 13,
-              "points": null,
-              "diff": 41,
-              "pct": ".581",
-              "gb": "5.5",
-              "zone": null
-            },
-            {
               "rank": 6,
               "team": "올랜도 매직",
               "abbr": "ORL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
-              "played": 31,
+              "played": 32,
               "win": 17,
               "draw": null,
-              "loss": 14,
+              "loss": 15,
               "points": null,
-              "diff": 41,
-              "pct": ".548",
-              "gb": "6.5",
+              "diff": 18,
+              "pct": ".531",
+              "gb": "7",
               "zone": null
             },
             {
@@ -5678,48 +5678,33 @@ window.CLUTCH_STANDINGS = {
               "team": "인디애나 페이서스",
               "abbr": "IND",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+              "played": 33,
+              "win": 15,
+              "draw": null,
+              "loss": 18,
+              "points": null,
+              "diff": 15,
+              "pct": ".455",
+              "gb": "9.5",
+              "zone": null
+            },
+            {
+              "rank": 10,
+              "team": "샬럿 호네츠",
+              "abbr": "CHA",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
               "played": 32,
               "win": 14,
               "draw": null,
               "loss": 18,
               "points": null,
-              "diff": 13,
+              "diff": -79,
               "pct": ".438",
               "gb": "10",
               "zone": null
             },
             {
-              "rank": 10,
-              "team": "시카고 불스",
-              "abbr": "CHI",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
-              "played": 31,
-              "win": 13,
-              "draw": null,
-              "loss": 18,
-              "points": null,
-              "diff": -99,
-              "pct": ".419",
-              "gb": "10.5",
-              "zone": null
-            },
-            {
               "rank": 11,
-              "team": "샬럿 호네츠",
-              "abbr": "CHA",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
-              "played": 31,
-              "win": 13,
-              "draw": null,
-              "loss": 18,
-              "points": null,
-              "diff": -102,
-              "pct": ".419",
-              "gb": "10.5",
-              "zone": null
-            },
-            {
-              "rank": 12,
               "team": "토론토 랩터스",
               "abbr": "TOR",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
@@ -5729,6 +5714,21 @@ window.CLUTCH_STANDINGS = {
               "loss": 19,
               "points": null,
               "diff": -30,
+              "pct": ".406",
+              "gb": "11",
+              "zone": null
+            },
+            {
+              "rank": 12,
+              "team": "시카고 불스",
+              "abbr": "CHI",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+              "played": 32,
+              "win": 13,
+              "draw": null,
+              "loss": 19,
+              "points": null,
+              "diff": -100,
               "pct": ".406",
               "gb": "11",
               "zone": null
@@ -5768,14 +5768,14 @@ window.CLUTCH_STANDINGS = {
               "team": "밀워키 벅스",
               "abbr": "MIL",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
-              "played": 33,
+              "played": 34,
               "win": 5,
               "draw": null,
-              "loss": 28,
+              "loss": 29,
               "points": null,
-              "diff": -363,
-              "pct": ".152",
-              "gb": "19.5",
+              "diff": -375,
+              "pct": ".147",
+              "gb": "20",
               "zone": null
             }
           ]
@@ -5788,13 +5788,13 @@ window.CLUTCH_STANDINGS = {
               "team": "샌안토니오 스퍼스",
               "abbr": "SA",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
-              "played": 34,
-              "win": 28,
+              "played": 35,
+              "win": 29,
               "draw": null,
               "loss": 6,
               "points": null,
-              "diff": 355,
-              "pct": ".824",
+              "diff": 374,
+              "pct": ".829",
               "gb": "-",
               "zone": null
             },
@@ -5810,7 +5810,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 132,
               "pct": ".750",
-              "gb": "3",
+              "gb": "3.5",
               "zone": null
             },
             {
@@ -5825,7 +5825,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 259,
               "pct": ".710",
-              "gb": "4.5",
+              "gb": "5",
               "zone": null
             },
             {
@@ -5840,36 +5840,36 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 224,
               "pct": ".647",
-              "gb": "6",
+              "gb": "6.5",
               "zone": null
             },
             {
               "rank": 5,
-              "team": "멤피스 그리즐리스",
-              "abbr": "MEM",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-              "played": 34,
-              "win": 22,
+              "team": "댈러스 매버릭스",
+              "abbr": "DAL",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+              "played": 31,
+              "win": 20,
               "draw": null,
-              "loss": 12,
+              "loss": 11,
               "points": null,
-              "diff": 226,
-              "pct": ".647",
-              "gb": "6",
+              "diff": 96,
+              "pct": ".645",
+              "gb": "7",
               "zone": null
             },
             {
               "rank": 6,
-              "team": "댈러스 매버릭스",
-              "abbr": "DAL",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-              "played": 30,
-              "win": 19,
+              "team": "멤피스 그리즐리스",
+              "abbr": "MEM",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+              "played": 35,
+              "win": 22,
               "draw": null,
-              "loss": 11,
+              "loss": 13,
               "points": null,
-              "diff": 80,
-              "pct": ".633",
+              "diff": 207,
+              "pct": ".629",
               "gb": "7",
               "zone": null
             },
@@ -5885,7 +5885,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 54,
               "pct": ".581",
-              "gb": "8.5",
+              "gb": "9",
               "zone": null
             },
             {
@@ -5893,13 +5893,13 @@ window.CLUTCH_STANDINGS = {
               "team": "오클라호마시티 썬더",
               "abbr": "OKC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-              "played": 32,
-              "win": 18,
+              "played": 33,
+              "win": 19,
               "draw": null,
               "loss": 14,
               "points": null,
-              "diff": 96,
-              "pct": ".563",
+              "diff": 108,
+              "pct": ".576",
               "gb": "9",
               "zone": null
             },
@@ -5915,7 +5915,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 58,
               "pct": ".531",
-              "gb": "10",
+              "gb": "10.5",
               "zone": null
             },
             {
@@ -5930,7 +5930,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -52,
               "pct": ".500",
-              "gb": "11",
+              "gb": "11.5",
               "zone": null
             },
             {
@@ -5945,7 +5945,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -25,
               "pct": ".485",
-              "gb": "11.5",
+              "gb": "12",
               "zone": null
             },
             {
@@ -5960,7 +5960,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -184,
               "pct": ".273",
-              "gb": "18.5",
+              "gb": "19",
               "zone": null
             },
             {
@@ -5975,7 +5975,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -217,
               "pct": ".235",
-              "gb": "20",
+              "gb": "20.5",
               "zone": null
             },
             {
@@ -5983,14 +5983,14 @@ window.CLUTCH_STANDINGS = {
               "team": "LA 클리퍼스",
               "abbr": "LAC",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
-              "played": 31,
+              "played": 32,
               "win": 6,
               "draw": null,
-              "loss": 25,
+              "loss": 26,
               "points": null,
-              "diff": -241,
-              "pct": ".194",
-              "gb": "20.5",
+              "diff": -243,
+              "pct": ".188",
+              "gb": "21.5",
               "zone": null
             },
             {
@@ -6005,7 +6005,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -351,
               "pct": ".133",
-              "gb": "22",
+              "gb": "22.5",
               "zone": null
             }
           ]
