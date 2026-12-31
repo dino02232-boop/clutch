@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2027-01-01T00:55:32+09:00",
+  updatedAt: "2027-01-01T06:41:10+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -13243,7 +13243,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — 우리카드(홈) 6승 9패·5위·승점 18, 현대캐피탈(원정) 10승 6패·2위·승점 29."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 00:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 06:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -13599,7 +13599,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 현대건설(홈) 6승 9패·4위·승점 20, 도로공사(원정) 12승 4패·1위·승점 35."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 00:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 06:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-31 END */,
@@ -18848,7 +18848,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 9승 6패·3위·승점 27, 삼성화재(원정) 9승 6패·4위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 00:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 06:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -19152,7 +19152,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 11승 4패·2위·승점 32, SOOP(원정) 3승 12패·7위·승점 10."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 00:55 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 06:40 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2027-01-01 END */,
@@ -19165,7 +19165,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-01T03:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Spectrum Center",
           "odds": {
             "provider": "Draft Kings",
@@ -19230,6 +19230,83 @@ window.CLUTCH_DATA = {
               "text": "**샬럿 호네츠**(홈) 14승 18패(홈 9승 9패, 최근 5경기 5승 0패, 5연승), **샌안토니오 스퍼스**(원정) 29승 6패(원정 16승 2패, 최근 5경기 5승 0패, 5연승). 직전 경기(12.30) **샌안토니오 스퍼스**는 멤피스 그리즐리스에 123-104로 이겼고, Victor Wembanyama 25점·9리바운드·4어시스트, Dylan Harper 20점·6리바운드·6어시스트를 기록했습니다. 직전 경기(12.30) **샬럿 호네츠**는 올랜도 매직에 102-79로 이겼고, Naz Reid 20점·10리바운드·5어시스트, Brandon Miller 18점·7리바운드·4어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 115,
+            "homeScore": 93,
+            "lines": {
+              "away": [
+                "24",
+                "31",
+                "27",
+                "33"
+              ],
+              "home": [
+                "29",
+                "29",
+                "14",
+                "21"
+              ]
+            },
+            "winner": "away",
+            "top": [
+              {
+                "name": "Victor Wembanyama",
+                "team": "SA",
+                "min": "28",
+                "pts": 31,
+                "reb": "13",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+              },
+              {
+                "name": "Stephon Castle",
+                "team": "SA",
+                "min": "35",
+                "pts": 28,
+                "reb": "2",
+                "ast": "14",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
+              },
+              {
+                "name": "Grayson Allen",
+                "team": "CHA",
+                "min": "29",
+                "pts": 18,
+                "reb": "0",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3135045.png"
+              },
+              {
+                "name": "Devin Vassell",
+                "team": "SA",
+                "min": "32",
+                "pts": 16,
+                "reb": "6",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395630.png"
+              },
+              {
+                "name": "Naz Reid",
+                "team": "CHA",
+                "min": "40",
+                "pts": 15,
+                "reb": "7",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+              },
+              {
+                "name": "Brandon Miller",
+                "team": "CHA",
+                "min": "37",
+                "pts": 14,
+                "reb": "7",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
