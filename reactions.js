@@ -1504,6 +1504,82 @@ window.CLUTCH_REACTIONS = {
     handle: "SpursReporter",
     url: "https://x.com/SpursReporter/status/2138184590585930013",
     at: "2026-12-30T08:05:06Z"
+  },
+
+  /* 2026-12-31 휴스턴 105 : 106 골든스테이트 — 포지엠스키 3점 6개·26점, 휴스턴 마지막 슛 놓치며 1점 차 승부 */
+  "nba-hou-gsw-20261231|Brandin Podziemski": {
+    text: "🏀 WEDNESDAY'S FINAL SCORES 🏀\n\nBrandin Podziemski fills it up from deep as the @warriors win a thriller against Houston!",
+    ko: "🏀 수요일 최종 스코어 🏀\n\n브랜딘 포지엠스키가 외곽에서 득점을 쏟아내며 워리어스가 휴스턴과의 접전을 승리로 마쳤다!",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2138517030273990980",
+    at: "2026-12-31T06:06:06Z"
+  },
+
+  "nba-hou-gsw-20261231|Jabari Smith Jr.": {
+    text: "📊 28 PTS for Jabari in the Bay",
+    ko: "📊 베이 지역 원정에서 자바리 28득점",
+    author: "Houston Rockets",
+    handle: "HoustonRockets",
+    url: "https://x.com/HoustonRockets/status/2138510216450703678",
+    at: "2026-12-31T05:39:01Z"
+  },
+
+  /* 2026-12-31 필라델피아 117 : 123 피닉스 — 브리지스 시즌 최다 33점(11-14), 북 36점과 함께 선즈 승리 */
+  "nba-phi-phx-20261231|Miles Bridges": {
+    text: "🏀 WEDNESDAY'S FINAL SCORES 🏀\n\nMiles Bridges, Devin Booker and the @Suns outduel Tyrese Maxey, Jaylen Brown and the Sixers in a thriller!\n\nBridges: 33 PTS, 11-14 FGM\nBooker: 36 PTS, 6 AST\nBrown: 36 PTS, 14-21 FGM\nMaxey: 34 PTS, 8 AST",
+    ko: "🏀 수요일 최종 스코어 🏀\n\n마일스 브리지스와 데빈 북이 이끄는 선즈가 타이리스 맥시·제일런 브라운의 식서스를 접전 끝에 꺾었다!\n\n브리지스: 33득점, 야투 11-14\n북: 36득점, 6어시스트\n브라운: 36득점, 야투 14-21\n맥시: 34득점, 8어시스트",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2138511648482906557",
+    at: "2026-12-31T05:44:43Z"
+  },
+
+  "nba-phi-phx-20261231|Anfernee Simons": {
+    text: "Was fine with Nick Nurse's rotation for about 44 minutes, but did not understand closing with Anfernee Simons. I would have gone Maxey-KCP-Jaylen-Wade-Barlow.",
+    ko: "닉 너스 감독의 로테이션은 44분 정도는 괜찮았지만, 경기 마무리에 안퍼니 사이먼스를 쓴 건 이해할 수 없었다. 나라면 맥시-KCP-제일런-웨이드-발로우로 갔을 것이다.",
+    author: "Adam Aaronson",
+    handle: "SixersAdam",
+    url: "https://x.com/SixersAdam/status/2138495075751690571",
+    at: "2026-12-31T04:38:52Z"
+  },
+
+  /* 2026-12-31 보스턴 115 : 100 시카고 — 프리처드 27점, 셀틱스 13연승·12월 전승 */
+  "nba-bos-chi-20261231|Payton Pritchard": {
+    text: "🏀 WEDNESDAY'S FINAL SCORES 🏀\n\nJayson Tatum goes off for 18 of his 24 in the 3Q, helping the @celtics win their 13TH STRAIGHT GAME and complete an undefeated December!\n\nPayton Pritchard: 27 PTS, 5 3PM\nPaul George: 25 PTS, 2 STL, 4 3PM",
+    ko: "🏀 수요일 최종 스코어 🏀\n\n제이슨 테이텀이 3쿼터에 24점 중 18점을 몰아넣으며 셀틱스의 13연승과 12월 전승을 이끌었다!\n\n페이턴 프리처드: 27득점, 3점 5개\n폴 조지: 25득점, 2스틸, 3점 4개",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2138486003493118028",
+    at: "2026-12-31T04:02:49Z"
+  },
+
+  "nba-bos-chi-20261231|Caleb Wilson": {
+    text: "Rookie Caleb Wilson was 1-for-11 overall and 0-for-7 from 3-point range in the Chicago Bulls’ 115-100 loss to the Boston Celtics on Wednesday.",
+    ko: "루키 케일럽 윌슨은 수요일 보스턴 셀틱스에 115-100으로 패한 시카고 불스전에서 야투 1-11, 3점 0-7에 그쳤다.",
+    author: "Chicago Tribune",
+    handle: "chicagotribune",
+    url: "https://x.com/chicagotribune/status/2138705122637008948",
+    at: "2026-12-31T18:33:31Z"
+  },
+
+  /* 2027-01-01 샌안토니오 115 : 93 샬럿 — 캐슬 28점·14어시스트, 웸반야마 31점·13리바운드 */
+  "nba-sas-cha-20270101|Stephon Castle": {
+    text: "🏀 THURSDAY’S FINAL SCORES 🏀\n\nVictor Wembanyama records his 19th consecutive game with 25+ PTS, surpassing George Gervin for the longest such streak in @spurs franchise history, as San Antonio wins their 7th straight!\n\nStephon Castle: 28 PTS, 14 AST, 3 STL, 4 3PM\nDevin Vassell: 16 PTS, 6 REB, 3 STL",
+    ko: "🏀 목요일 최종 스코어 🏀\n\n빅터 웸반야마가 19경기 연속 25득점 이상을 기록하며 조지 거빈을 넘어 스퍼스 구단 최장 기록을 세웠고, 샌안토니오는 7연승을 달렸다!\n\n스테폰 캐슬: 28득점, 14어시스트, 3스틸, 3점 4개\n데빈 바셀: 16득점, 6리바운드, 3스틸",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2138739521847955783",
+    at: "2026-12-31T20:50:12Z"
+  },
+
+  "nba-sas-cha-20270101|Naz Reid": {
+    text: "Naz Reid small ball center has boosted Charlotte’s scoring but has struggled to slow down San Antonio on the other end. Still, a worthy swing to try and get back in the game and it looked to be working for a moment",
+    ko: "스몰볼 센터 나즈 리드는 샬럿의 득점을 끌어올렸지만 반대쪽에서 샌안토니오를 막는 데는 애를 먹었다. 그래도 경기에 다시 들어붙으려는 시도로는 괜찮았고, 잠시 통하는 듯했다.",
+    author: "James Plowright",
+    handle: "British_Buzz",
+    url: "https://x.com/British_Buzz/status/2138731641115926814",
+    at: "2026-12-31T20:18:53Z"
   }
 
 };
