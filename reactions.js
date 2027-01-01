@@ -1580,6 +1580,63 @@ window.CLUTCH_REACTIONS = {
     handle: "British_Buzz",
     url: "https://x.com/British_Buzz/status/2138731641115926814",
     at: "2026-12-31T20:18:53Z"
+  },
+
+  /* 2027-01-01 LA 레이커스 116 : 111 뉴올리언스 — 리브스 33점·종료 22초 전 비하인드백 3점, 돈치치 36점·11어시스트, 레이커스 3연승 */
+  "nba-lal-nop-20270101|Austin Reaves": {
+    text: "\"See ya in 2027!\"\n\nAustin Reaves (33p, 8a, 2s, 4 threes) went BEHIND-THE-BACK for this CLUTCH triple to seal the @Lakers' New Year's Eve victory 🔥\n\nLos Angeles wins its 3rd straight and improves to 26-8 on the season!",
+    ko: "\"2027년에 보자!\"\n\n오스틴 리브스(33득점·8어시스트·2스틸·3점 4개)가 등 뒤로 감아 던진 결정적 3점슛으로 레이커스의 새해 전날 승리를 확정지었다 🔥\n\nLA 레이커스는 3연승을 달리며 시즌 26승 8패가 됐다!",
+    author: "NBA",
+    handle: "NBA",
+    url: "https://x.com/NBA/status/2138851563154325962",
+    at: "2027-01-01T04:15:25Z"
+  },
+
+  "nba-lal-nop-20270101|Jalen Green": {
+    text: "Malgré les 27 PTS, 6 REB et 5 INT de Fears et les 24 PTS de Jalen Green, New Orleans enchaîne une 10e défaite.",
+    ko: "펄스의 27득점·6리바운드·5스틸과 제일런 그린의 24득점에도 뉴올리언스는 10연패를 당했다.",
+    author: "Basket_Infos",
+    handle: "Basket_Infos",
+    url: "https://x.com/Basket_Infos/status/2138885994338267568",
+    at: "2027-01-01T06:32:14Z"
+  },
+
+  /* 2027-01-01 마이애미 109 : 114 오클라호마시티 — 길저스-알렉산더 40점(4Q 14점)·썬더 5연승 */
+  "nba-mia-okc-20270101|Shai Gilgeous-Alexander": {
+    text: "⚡ Shai Gilgeous-Alexander scored 14 of his 40 in the 4th quarter, his second straight 40-point game, and the Thunder beat the Heat 114-109 for their 5th straight win",
+    ko: "⚡ 셰이 길저스-알렉산더가 4쿼터에 40점 중 14점을 몰아넣으며 2경기 연속 40득점을 기록했고, 썬더는 히트를 114-109로 꺾고 5연승을 달렸다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2139029713817325600",
+    at: "2027-01-01T16:03:19Z"
+  },
+
+  "nba-mia-okc-20270101|Davion Mitchell": {
+    text: "Klay Thompson et Davion Mitchell ramènent le Heat à un point, mais SGA trouve le chemin du cercle à 26,1 secondes du buzzer.",
+    ko: "클레이 톰프슨과 데이비언 미첼이 히트를 1점 차까지 따라붙게 했지만, SGA가 종료 26.1초 전에 림을 찾으며 흐름을 끊었다.",
+    author: "Basket_Infos",
+    handle: "Basket_Infos",
+    url: "https://x.com/Basket_Infos/status/2138885994338267568",
+    at: "2027-01-01T06:32:14Z"
+  },
+
+  /* 2027-01-01 뉴욕 102 : 121 피닉스 — 데빈 북 37점·9어시스트, 12월 30득점 이상 11경기 선즈 신기록 */
+  "nba-nyk-phx-20270101|Devin Booker": {
+    text: "☀️ Devin Booker had 37 PTS and 9 AST in a 121-102 win over the Knicks. It was his 11th game of 30 or more in December, a Suns record for a calendar month that passes the 10 he had in January 2020",
+    ko: "☀️ 데빈 북은 닉스를 121-102로 꺾은 경기에서 37득점·9어시스트를 기록했다. 12월에 30득점 이상 경기를 11번 치르며 2020년 1월의 10번을 넘어 선즈의 한 달 기준 최다 기록을 세웠다.",
+    author: "NBA Top Shot",
+    handle: "NBATopShot",
+    url: "https://x.com/NBATopShot/status/2139029713817325600",
+    at: "2027-01-01T16:03:19Z"
+  },
+
+  "nba-nyk-phx-20270101|Josh Hart": {
+    text: "“If Hart is only getting you two rebounds, you have no shot. KAT can't rebound for everybody.”\n\n“What are we gonna act like the Phoenix Suns got Shaquille O'Neal out there?!”\n\n@CPTheFanchise sounds off after the Knicks lose the rebounding battle 48-35 against Phoenix.",
+    ko: "“하트가 리바운드를 고작 두 개만 잡아준다면 이길 가망이 없어. KAT가 모두의 리바운드를 대신 잡아줄 수는 없어.”\n\n“피닉스 선즈가 샤킬 오닐이라도 데리고 나온 줄 알아?!”\n\n@CPTheFanchise가 닉스가 피닉스에 리바운드 48-35로 밀린 뒤 작심하고 쓴소리를 쏟아냈다.",
+    author: "Knicks Fan TV",
+    handle: "KnicksFanTv",
+    url: "https://x.com/KnicksFanTv/status/2139041464495796674",
+    at: "2027-01-01T16:50:01Z"
   }
 
 };
