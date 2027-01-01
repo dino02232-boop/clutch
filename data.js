@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2027-01-01T11:22:21+09:00",
+  updatedAt: "2027-01-01T18:59:25+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -7545,7 +7545,7 @@ window.CLUTCH_DATA = {
             "record": "10승 6패",
             "badges": [
               {
-                "text": "리그 2위",
+                "text": "리그 3위",
                 "tone": "rank"
               }
             ],
@@ -7651,7 +7651,7 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**우리카드**(홈) 6승 9패(리그 5위, 최근 흐름 4패), **현대캐피탈**(원정) 10승 6패(리그 2위, 최근 흐름 1승). V리그 남자부 3라운드 서울장충체육관에서 열립니다."
+              "text": "**우리카드**(홈) 6승 9패(리그 5위, 최근 흐름 4패), **현대캐피탈**(원정) 10승 6패(리그 3위, 최근 흐름 1승). V리그 남자부 3라운드 서울장충체육관에서 열립니다."
             },
             {
               "kind": "watch",
@@ -7717,7 +7717,7 @@ window.CLUTCH_DATA = {
                 "record": "10승 6패",
                 "badges": [
                   {
-                    "text": "리그 2위",
+                    "text": "리그 3위",
                     "tone": "rank"
                   }
                 ],
@@ -7728,7 +7728,7 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "리그 순위",
-                    "value": "2위"
+                    "value": "3위"
                   },
                   {
                     "label": "세트",
@@ -7881,9 +7881,9 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "**경기장** — 서울장충체육관에서 열립니다.",
-              "**순위표** — 우리카드(홈) 6승 9패·5위·승점 18, 현대캐피탈(원정) 10승 6패·2위·승점 29."
+              "**순위표** — 우리카드(홈) 6승 9패·5위·승점 18, 현대캐피탈(원정) 10승 6패·3위·승점 29."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 11:22 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 18:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -8239,7 +8239,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 현대건설(홈) 6승 9패·4위·승점 20, 도로공사(원정) 12승 4패·1위·승점 35."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 11:22 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 18:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2026-12-31 END */,
@@ -13196,11 +13196,12 @@ window.CLUTCH_DATA = {
           "leagueFull": "V리그 남자부",
           "source": "kovo",
           "start": "2027-01-01T14:00:00+09:00",
+          "status": "final",
           "venue": "인천계양체육관",
           "away": {
             "name": "삼성화재",
             "abbr": "SAM",
-            "record": "9승 6패",
+            "record": "9승 7패",
             "badges": [
               {
                 "text": "리그 4위",
@@ -13250,10 +13251,10 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "대한항공",
             "abbr": "KAL",
-            "record": "9승 6패",
+            "record": "10승 6패",
             "badges": [
               {
-                "text": "리그 3위",
+                "text": "리그 2위",
                 "tone": "rank"
               }
             ],
@@ -13307,21 +13308,69 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**대한항공**(홈) 9승 6패(리그 3위, 최근 흐름 1패), **삼성화재**(원정) 9승 6패(리그 4위, 최근 흐름 1승). V리그 남자부 3라운드 인천계양체육관에서 열립니다."
+              "text": "**대한항공**(홈) 10승 6패(리그 2위, 최근 흐름 1승), **삼성화재**(원정) 9승 7패(리그 4위, 최근 흐름 1패). V리그 남자부 3라운드 인천계양체육관에서 열립니다."
             },
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "리그 순위는 대한항공(홈) 3위·삼성화재(원정) 4위로 바로 옆, 승점 차가 1점, 세트 승리 수 차가 1입니다. 이 경기 결과가 순위표 승점에 바로 반영되는 구간입니다."
+              "text": "세트 승리 수 차가 2입니다. 이 경기 결과가 순위표 승점에 바로 반영되는 구간입니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 0,
+            "homeScore": 3,
+            "winner": "home",
+            "lines": {
+              "away": [
+                "21",
+                "16",
+                "23"
+              ],
+              "home": [
+                "25",
+                "25",
+                "25"
+              ]
+            },
+            "kovoNumber": "107",
+            "source": "kovo",
+            "players": [
+                  {"n": "케트진스키", "p": "OH", "s": "home", "pt": 18, "at": 30, "asn": 16, "ap": 53.3, "bk": 2, "sv": 0, "dg": 3, "rc": 0, "rt": 0, "set": 0, "er": 6, "ep": 39.5},
+                  {"n": "호키", "p": "OP", "s": "away", "pt": 18, "at": 33, "asn": 13, "ap": 39.4, "bk": 1, "sv": 4, "dg": 3, "rc": 0, "rt": 4, "set": 0, "er": 9, "ep": 40.2},
+                  {"n": "정한용", "p": "OH", "s": "home", "pt": 11, "at": 18, "asn": 8, "ap": 44.4, "bk": 1, "sv": 2, "dg": 10, "rc": 5, "rt": 14, "set": 2, "er": 2, "ep": 23.7},
+                  {"n": "김우진", "p": "OH", "s": "away", "pt": 10, "at": 21, "asn": 8, "ap": 38.1, "bk": 2, "sv": 0, "dg": 2, "rc": 3, "rt": 12, "set": 0, "er": 2, "ep": 25.6},
+                  {"n": "정지석", "p": "OH", "s": "home", "pt": 8, "at": 10, "asn": 4, "ap": 40.0, "bk": 2, "sv": 2, "dg": 3, "rc": 8, "rt": 24, "set": 1, "er": 8, "ep": 13.2},
+                  {"n": "최준혁", "p": "MB", "s": "home", "pt": 7, "at": 7, "asn": 5, "ap": 71.4, "bk": 2, "sv": 0, "dg": 2, "rc": 0, "rt": 0, "set": 1, "er": 0, "ep": 9.2},
+                  {"n": "김규민", "p": "MB", "s": "home", "pt": 6, "at": 9, "asn": 6, "ap": 66.7, "bk": 0, "sv": 0, "dg": 1, "rc": 0, "rt": 0, "set": 0, "er": 0, "ep": 11.8},
+                  {"n": "왕빈", "p": "OH", "s": "away", "pt": 6, "at": 18, "asn": 6, "ap": 33.3, "bk": 0, "sv": 0, "dg": 4, "rc": 0, "rt": 18, "set": 0, "er": 7, "ep": 21.9},
+                  {"n": "김준우", "p": "MB", "s": "away", "pt": 3, "at": 3, "asn": 1, "ap": 33.3, "bk": 2, "sv": 0, "dg": 2, "rc": 0, "rt": 0, "set": 0, "er": 1, "ep": 3.7},
+                  {"n": "박찬웅", "p": "MB", "s": "away", "pt": 2, "at": 4, "asn": 1, "ap": 25.0, "bk": 1, "sv": 0, "dg": 3, "rc": 0, "rt": 0, "set": 0, "er": 3, "ep": 4.9},
+                  {"n": "한선수", "p": "S", "s": "home", "pt": 1, "at": 1, "asn": 0, "ap": 0.0, "bk": 1, "sv": 0, "dg": 6, "rc": 0, "rt": 0, "set": 29, "er": 4, "ep": 1.3},
+                  {"n": "이호건", "p": "S", "s": "away", "pt": 1, "at": 1, "asn": 0, "ap": 0.0, "bk": 1, "sv": 0, "dg": 3, "rc": 0, "rt": 0, "set": 11, "er": 0, "ep": 1.2},
+                  {"n": "강승일", "p": "L", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 2, "rc": 3, "rt": 7, "set": 2, "er": 1},
+                  {"n": "이상욱", "p": "L", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 5, "rc": 0, "rt": 9, "set": 1, "er": 0},
+                  {"n": "유광우", "p": "S", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 5, "rc": 0, "rt": 1, "set": 14, "er": 0},
+                  {"n": "부용찬", "p": "L", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 7, "rc": 2, "rt": 8, "set": 1, "er": 0},
+                  {"n": "김선호", "p": "L", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 5, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "김관우", "p": "S", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "나두환", "p": "OH", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 3, "rc": 1, "rt": 5, "set": 0, "er": 0},
+                  {"n": "최현민", "p": "OH", "s": "away", "pt": 0, "at": 1, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 1, "set": 0, "er": 1, "ep": 1.2},
+                  {"n": "송정민", "p": "S", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "조국기", "p": "OH", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 1, "set": 0, "er": 0},
+                  {"n": "양수현", "p": "MB", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "이우진", "p": "OH", "s": "away", "pt": 0, "at": 1, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 1, "rc": 0, "rt": 3, "set": 0, "er": 0, "ep": 1.2},
+                  {"n": "임동혁", "p": "OP", "s": "home", "pt": 0, "at": 1, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0, "ep": 1.3}
+                ]
+          },
           "details": {
             "teams": [
               {
                 "name": "삼성화재",
                 "abbr": "SAM",
                 "side": "away",
-                "record": "9승 6패",
+                "record": "9승 7패",
                 "badges": [
                   {
                     "text": "리그 4위",
@@ -13331,7 +13380,7 @@ window.CLUTCH_DATA = {
                 "cells": [
                   {
                     "label": "시즌 전적",
-                    "value": "9승 6패"
+                    "value": "9승 7패"
                   },
                   {
                     "label": "리그 순위",
@@ -13339,11 +13388,11 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "세트",
-                    "value": "33-26"
+                    "value": "33-29"
                   },
                   {
                     "label": "최근 흐름",
-                    "value": "1승"
+                    "value": "1패"
                   }
                 ],
                 "nums": [
@@ -13353,11 +13402,11 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "득점",
-                    "value": 1407
+                    "value": 1467
                   },
                   {
                     "label": "실점",
-                    "value": 1364
+                    "value": 1439
                   }
                 ],
                 "last5Detail": [
@@ -13404,43 +13453,43 @@ window.CLUTCH_DATA = {
                 "name": "대한항공",
                 "abbr": "KAL",
                 "side": "home",
-                "record": "9승 6패",
+                "record": "10승 6패",
                 "badges": [
                   {
-                    "text": "리그 3위",
+                    "text": "리그 2위",
                     "tone": "rank"
                   }
                 ],
                 "cells": [
                   {
                     "label": "시즌 전적",
-                    "value": "9승 6패"
+                    "value": "10승 6패"
                   },
                   {
                     "label": "리그 순위",
-                    "value": "3위"
+                    "value": "2위"
                   },
                   {
                     "label": "세트",
-                    "value": "32-25"
+                    "value": "35-25"
                   },
                   {
                     "label": "최근 흐름",
-                    "value": "1패"
+                    "value": "1승"
                   }
                 ],
                 "nums": [
                   {
                     "label": "승점",
-                    "value": 27.0
+                    "value": 30.0
                   },
                   {
                     "label": "득점",
-                    "value": 1349
+                    "value": 1424
                   },
                   {
                     "label": "실점",
-                    "value": 1317
+                    "value": 1377
                   }
                 ],
                 "last5Detail": [
@@ -13486,9 +13535,9 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "**경기장** — 인천계양체육관에서 열립니다.",
-              "**순위표** — 대한항공(홈) 9승 6패·3위·승점 27, 삼성화재(원정) 9승 6패·4위·승점 26."
+              "**순위표** — 대한항공(홈) 10승 6패·2위·승점 30, 삼성화재(원정) 9승 7패·4위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 11:22 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 18:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -13498,11 +13547,12 @@ window.CLUTCH_DATA = {
           "leagueFull": "V리그 여자부",
           "source": "kovo",
           "start": "2027-01-01T16:00:00+09:00",
+          "status": "final",
           "venue": "서울장충체육관",
           "away": {
             "name": "SOOP",
             "abbr": "SOOP",
-            "record": "3승 12패",
+            "record": "4승 12패",
             "badges": [
               {
                 "text": "리그 7위",
@@ -13552,7 +13602,7 @@ window.CLUTCH_DATA = {
           "home": {
             "name": "GS칼텍스",
             "abbr": "GSC",
-            "record": "11승 4패",
+            "record": "11승 5패",
             "badges": [
               {
                 "text": "리그 2위",
@@ -13610,21 +13660,75 @@ window.CLUTCH_DATA = {
             {
               "kind": "flow",
               "label": "흐름",
-              "text": "**GS칼텍스**(홈) 11승 4패(리그 2위, 최근 흐름 2승), **SOOP**(원정) 3승 12패(리그 7위, 최근 흐름 1승). V리그 여자부 3라운드 서울장충체육관에서 열립니다."
+              "text": "**GS칼텍스**(홈) 11승 5패(리그 2위, 최근 흐름 1패), **SOOP**(원정) 4승 12패(리그 7위, 최근 흐름 2승). V리그 여자부 3라운드 서울장충체육관에서 열립니다."
             },
             {
               "kind": "watch",
               "label": "관전 포인트",
-              "text": "세트 승리 수 차가 16입니다. 이 경기 결과가 순위표 승점에 바로 반영되는 구간입니다."
+              "text": "세트 승리 수 차가 15입니다. 이 경기 결과가 순위표 승점에 바로 반영되는 구간입니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 3,
+            "homeScore": 2,
+            "winner": "away",
+            "lines": {
+              "away": [
+                "25",
+                "12",
+                "25",
+                "12",
+                "15"
+              ],
+              "home": [
+                "19",
+                "25",
+                "23",
+                "25",
+                "13"
+              ]
+            },
+            "kovoNumber": "108",
+            "source": "kovo",
+            "players": [
+                  {"n": "실바", "p": "OP", "s": "home", "pt": 37, "at": 67, "asn": 34, "ap": 50.8, "bk": 2, "sv": 1, "dg": 21, "rc": 4, "rt": 4, "set": 0, "er": 7, "ep": 38.5},
+                  {"n": "오드리아나", "p": "OP", "s": "away", "pt": 19, "at": 63, "asn": 18, "ap": 28.6, "bk": 1, "sv": 0, "dg": 8, "rc": 0, "rt": 0, "set": 0, "er": 6, "ep": 38.4},
+                  {"n": "타나차", "p": "OH", "s": "home", "pt": 19, "at": 45, "asn": 17, "ap": 37.8, "bk": 2, "sv": 0, "dg": 15, "rc": 9, "rt": 26, "set": 0, "er": 5, "ep": 25.9},
+                  {"n": "이즈쉬에", "p": "MB", "s": "away", "pt": 15, "at": 24, "asn": 10, "ap": 41.7, "bk": 4, "sv": 1, "dg": 11, "rc": 2, "rt": 2, "set": 1, "er": 3, "ep": 14.6},
+                  {"n": "최가은", "p": "MB", "s": "home", "pt": 12, "at": 15, "asn": 12, "ap": 80.0, "bk": 0, "sv": 0, "dg": 4, "rc": 0, "rt": 2, "set": 1, "er": 1, "ep": 8.6},
+                  {"n": "하혜진", "p": "MB", "s": "away", "pt": 8, "at": 11, "asn": 3, "ap": 27.3, "bk": 4, "sv": 1, "dg": 6, "rc": 1, "rt": 3, "set": 0, "er": 0, "ep": 6.7},
+                  {"n": "유서연", "p": "OH", "s": "home", "pt": 8, "at": 27, "asn": 7, "ap": 25.9, "bk": 0, "sv": 1, "dg": 10, "rc": 2, "rt": 18, "set": 2, "er": 1, "ep": 15.5},
+                  {"n": "고예림", "p": "OH", "s": "away", "pt": 6, "at": 21, "asn": 6, "ap": 28.6, "bk": 0, "sv": 0, "dg": 17, "rc": 9, "rt": 28, "set": 1, "er": 3, "ep": 12.8},
+                  {"n": "서지혜", "p": "OH", "s": "away", "pt": 6, "at": 17, "asn": 4, "ap": 23.5, "bk": 2, "sv": 0, "dg": 5, "rc": 8, "rt": 20, "set": 0, "er": 2, "ep": 10.4},
+                  {"n": "권민지", "p": "OH", "s": "home", "pt": 6, "at": 14, "asn": 4, "ap": 28.6, "bk": 2, "sv": 0, "dg": 10, "rc": 3, "rt": 10, "set": 0, "er": 2, "ep": 8.1},
+                  {"n": "박은서", "p": "OH", "s": "away", "pt": 5, "at": 21, "asn": 3, "ap": 14.3, "bk": 2, "sv": 0, "dg": 7, "rc": 4, "rt": 21, "set": 1, "er": 2, "ep": 12.8},
+                  {"n": "오세연", "p": "MB", "s": "home", "pt": 4, "at": 3, "asn": 1, "ap": 33.3, "bk": 1, "sv": 2, "dg": 6, "rc": 0, "rt": 2, "set": 3, "er": 2, "ep": 1.7},
+                  {"n": "박수빈", "p": "S", "s": "away", "pt": 3, "at": 1, "asn": 1, "ap": 100.0, "bk": 0, "sv": 2, "dg": 7, "rc": 0, "rt": 0, "set": 28, "er": 2, "ep": 0.6},
+                  {"n": "전하리", "p": "OH", "s": "away", "pt": 1, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 1, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "유가람", "p": "OH", "s": "away", "pt": 1, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 1, "dg": 4, "rc": 1, "rt": 3, "set": 0, "er": 0},
+                  {"n": "이원정", "p": "S", "s": "away", "pt": 1, "at": 0, "asn": 0, "ap": 0.0, "bk": 1, "sv": 0, "dg": 4, "rc": 0, "rt": 0, "set": 12, "er": 0},
+                  {"n": "이주아", "p": "OH", "s": "home", "pt": 1, "at": 3, "asn": 1, "ap": 33.3, "bk": 0, "sv": 0, "dg": 2, "rc": 0, "rt": 0, "set": 0, "er": 1, "ep": 1.7},
+                  {"n": "전새얀", "p": "OH", "s": "away", "pt": 1, "at": 4, "asn": 1, "ap": 25.0, "bk": 0, "sv": 0, "dg": 1, "rc": 2, "rt": 3, "set": 0, "er": 0, "ep": 2.4},
+                  {"n": "한다혜", "p": "L", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 23, "rc": 7, "rt": 19, "set": 1, "er": 0},
+                  {"n": "김지원", "p": "S", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 11, "rc": 0, "rt": 0, "set": 59, "er": 3},
+                  {"n": "한수진", "p": "L", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 31, "rc": 5, "rt": 16, "set": 6, "er": 1},
+                  {"n": "김효임", "p": "OH", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 2, "rc": 1, "rt": 4, "set": 0, "er": 0},
+                  {"n": "박사랑", "p": "S", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 1, "rc": 0, "rt": 0, "set": 3, "er": 0},
+                  {"n": "임주은", "p": "MB", "s": "away", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "박연화", "p": "OP", "s": "away", "pt": 0, "at": 2, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0, "ep": 1.2},
+                  {"n": "박은빈", "p": "OH", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 2, "rc": 0, "rt": 0, "set": 0, "er": 0},
+                  {"n": "김미연", "p": "OH", "s": "home", "pt": 0, "at": 0, "asn": 0, "ap": 0.0, "bk": 0, "sv": 0, "dg": 0, "rc": 0, "rt": 0, "set": 0, "er": 0}
+                ]
+          },
           "details": {
             "teams": [
               {
                 "name": "SOOP",
                 "abbr": "SOOP",
                 "side": "away",
-                "record": "3승 12패",
+                "record": "4승 12패",
                 "badges": [
                   {
                     "text": "리그 7위",
@@ -13634,7 +13738,7 @@ window.CLUTCH_DATA = {
                 "cells": [
                   {
                     "label": "시즌 전적",
-                    "value": "3승 12패"
+                    "value": "4승 12패"
                   },
                   {
                     "label": "리그 순위",
@@ -13642,25 +13746,25 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "세트",
-                    "value": "19-39"
+                    "value": "22-41"
                   },
                   {
                     "label": "최근 흐름",
-                    "value": "1승"
+                    "value": "2승"
                   }
                 ],
                 "nums": [
                   {
                     "label": "승점",
-                    "value": 10.0
+                    "value": 12.0
                   },
                   {
                     "label": "득점",
-                    "value": 1227
+                    "value": 1316
                   },
                   {
                     "label": "실점",
-                    "value": 1345
+                    "value": 1450
                   }
                 ],
                 "last5Detail": [
@@ -13707,7 +13811,7 @@ window.CLUTCH_DATA = {
                 "name": "GS칼텍스",
                 "abbr": "GSC",
                 "side": "home",
-                "record": "11승 4패",
+                "record": "11승 5패",
                 "badges": [
                   {
                     "text": "리그 2위",
@@ -13717,7 +13821,7 @@ window.CLUTCH_DATA = {
                 "cells": [
                   {
                     "label": "시즌 전적",
-                    "value": "11승 4패"
+                    "value": "11승 5패"
                   },
                   {
                     "label": "리그 순위",
@@ -13725,25 +13829,25 @@ window.CLUTCH_DATA = {
                   },
                   {
                     "label": "세트",
-                    "value": "35-17"
+                    "value": "37-20"
                   },
                   {
                     "label": "최근 흐름",
-                    "value": "2승"
+                    "value": "1패"
                   }
                 ],
                 "nums": [
                   {
                     "label": "승점",
-                    "value": 32.0
+                    "value": 33.0
                   },
                   {
                     "label": "득점",
-                    "value": 1240
+                    "value": 1345
                   },
                   {
                     "label": "실점",
-                    "value": 1135
+                    "value": 1224
                   }
                 ],
                 "last5Detail": [
@@ -13790,9 +13894,9 @@ window.CLUTCH_DATA = {
             ],
             "checkpoints": [
               "**경기장** — 서울장충체육관에서 열립니다.",
-              "**순위표** — GS칼텍스(홈) 11승 4패·2위·승점 32, SOOP(원정) 3승 12패·7위·승점 10."
+              "**순위표** — GS칼텍스(홈) 11승 5패·2위·승점 33, SOOP(원정) 4승 12패·7위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 11:22 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-01 18:59 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2027-01-01 END */,
@@ -16007,7 +16111,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-01T10:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Smoothie King Center",
           "odds": {
             "provider": "DraftKings",
@@ -16073,66 +16177,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "3:17 - 1st Quarter",
-            "awayScore": 28,
-            "homeScore": 21,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 116,
+            "homeScore": 111,
             "lines": {
               "away": [
-                "28"
+                "32",
+                "37",
+                "21",
+                "26"
               ],
               "home": [
-                "21"
+                "28",
+                "31",
+                "19",
+                "33"
               ]
             },
+            "winner": "away",
             "top": [
               {
                 "name": "Luka Doncic",
                 "team": "LAL",
-                "min": "9",
-                "pts": 10,
-                "reb": "3",
-                "ast": "5"
-              },
-              {
-                "name": "Jake LaRavia",
-                "team": "LAL",
-                "min": "7",
-                "pts": 9,
-                "reb": "1",
-                "ast": "0"
+                "min": "37",
+                "pts": 36,
+                "reb": "8",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
               },
               {
                 "name": "Austin Reaves",
                 "team": "LAL",
-                "min": "9",
-                "pts": 9,
-                "reb": "0",
-                "ast": "1"
+                "min": "37",
+                "pts": 33,
+                "reb": "3",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
               },
               {
                 "name": "Jeremiah Fears",
                 "team": "NO",
-                "min": "9",
-                "pts": 8,
-                "reb": "0",
-                "ast": "0"
+                "min": "39",
+                "pts": 27,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
               },
               {
                 "name": "Jalen Green",
                 "team": "NO",
-                "min": "7",
-                "pts": 6,
-                "reb": "0",
-                "ast": "0"
+                "min": "39",
+                "pts": 24,
+                "reb": "2",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png"
               },
               {
                 "name": "Derik Queen",
                 "team": "NO",
-                "min": "9",
-                "pts": 4,
-                "reb": "3",
-                "ast": "0"
+                "min": "34",
+                "pts": 20,
+                "reb": "10",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
+              },
+              {
+                "name": "Bennedict Mathurin",
+                "team": "NO",
+                "min": "27",
+                "pts": 20,
+                "reb": "5",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683634.png"
               }
             ]
           },
@@ -16367,7 +16484,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-01T10:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Paycom Center",
           "odds": {
             "provider": "DraftKings",
@@ -16433,66 +16550,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "2:56 - 1st Quarter",
-            "awayScore": 15,
-            "homeScore": 21,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 109,
+            "homeScore": 114,
             "lines": {
               "away": [
-                "15"
+                "24",
+                "30",
+                "33",
+                "22"
               ],
               "home": [
-                "21"
+                "23",
+                "33",
+                "30",
+                "28"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Shai Gilgeous-Alexander",
                 "team": "OKC",
-                "min": "9",
-                "pts": 7,
-                "reb": "0",
-                "ast": "3"
-              },
-              {
-                "name": "Klay Thompson",
-                "team": "MIA",
-                "min": "8",
-                "pts": 6,
-                "reb": "1",
-                "ast": "0"
-              },
-              {
-                "name": "Jared McCain",
-                "team": "OKC",
-                "min": "7",
-                "pts": 6,
+                "min": "37",
+                "pts": 40,
                 "reb": "2",
-                "ast": "1"
-              },
-              {
-                "name": "Kenrich Williams",
-                "team": "OKC",
-                "min": "3",
-                "pts": 6,
-                "reb": "3",
-                "ast": "0"
+                "ast": "7",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
               },
               {
                 "name": "Giannis Antetokounmpo",
                 "team": "MIA",
-                "min": "8",
-                "pts": 3,
-                "reb": "4",
-                "ast": "2"
+                "min": "33",
+                "pts": 27,
+                "reb": "13",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+              },
+              {
+                "name": "Jared McCain",
+                "team": "OKC",
+                "min": "35",
+                "pts": 24,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
               },
               {
                 "name": "Bam Adebayo",
                 "team": "MIA",
-                "min": "6",
-                "pts": 3,
-                "reb": "1",
-                "ast": "1"
+                "min": "37",
+                "pts": 18,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+              },
+              {
+                "name": "Ryan Conwell",
+                "team": "MIA",
+                "min": "20",
+                "pts": 17,
+                "reb": "2",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107157.png"
+              },
+              {
+                "name": "Kenrich Williams",
+                "team": "OKC",
+                "min": "27",
+                "pts": 14,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3133626.png"
               }
             ]
           },
@@ -16732,7 +16862,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-01T11:00:00+09:00",
-          "status": "scheduled",
+          "status": "final",
           "venue": "Mortgage Matchup Center",
           "odds": {
             "provider": "DraftKings",
@@ -16797,6 +16927,83 @@ window.CLUTCH_DATA = {
               "text": "**피닉스 선즈**(홈) 17승 16패(홈 9승 9패, 최근 5경기 3승 2패, 2연승), **뉴욕 닉스**(원정) 17승 16패(원정 9승 8패, 최근 5경기 2승 3패, 2연승). 직전 경기(12.31) **뉴욕 닉스**는 유타 재즈에 115-111로 이겼고, OG Anunoby 25점·8리바운드·2어시스트, Jalen Brunson 23점·4리바운드·6어시스트를 기록했습니다. 직전 경기(12.31) **피닉스 선즈**는 필라델피아 세븐티식서스에 123-117로 이겼고, Devin Booker 36점·1리바운드·6어시스트, Miles Bridges 33점·6리바운드·6어시스트를 기록했습니다."
             }
           ],
+          "result": {
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 102,
+            "homeScore": 121,
+            "lines": {
+              "away": [
+                "25",
+                "27",
+                "29",
+                "21"
+              ],
+              "home": [
+                "33",
+                "38",
+                "23",
+                "27"
+              ]
+            },
+            "winner": "home",
+            "top": [
+              {
+                "name": "Devin Booker",
+                "team": "PHX",
+                "min": "37",
+                "pts": 37,
+                "reb": "6",
+                "ast": "9",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
+              },
+              {
+                "name": "Karl-Anthony Towns",
+                "team": "NY",
+                "min": "32",
+                "pts": 24,
+                "reb": "20",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
+              },
+              {
+                "name": "Jalen Brunson",
+                "team": "NY",
+                "min": "37",
+                "pts": 24,
+                "reb": "2",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
+              },
+              {
+                "name": "Jamaree Bouyea",
+                "team": "PHX",
+                "min": "20",
+                "pts": 16,
+                "reb": "4",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4280245.png"
+              },
+              {
+                "name": "Mikal Bridges",
+                "team": "NY",
+                "min": "37",
+                "pts": 15,
+                "reb": "1",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png"
+              },
+              {
+                "name": "Oso Ighodaro",
+                "team": "PHX",
+                "min": "26",
+                "pts": 14,
+                "reb": "8",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4601023.png"
+              }
+            ]
+          },
           "details": {
             "teams": [
               {
