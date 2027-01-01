@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2027-01-02T02:59:40+09:00
+   생성 시각(기준): 2027-01-02T08:25:39+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2027-01-02T02:59:40+09:00",
+  "updated": "2027-01-02T08:25:39+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -80,15 +80,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 4,
-              "team": "리버풀",
-              "abbr": "LIV",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-              "played": 18,
+              "team": "리즈 유나이티드",
+              "abbr": "LEE",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+              "played": 19,
               "win": 9,
               "draw": 6,
-              "loss": 3,
+              "loss": 4,
               "points": 33,
-              "diff": 10,
+              "diff": 15,
               "pct": null,
               "gb": null,
               "zone": {
@@ -99,15 +99,15 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 5,
-              "team": "리즈 유나이티드",
-              "abbr": "LEE",
-              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+              "team": "리버풀",
+              "abbr": "LIV",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
               "played": 18,
-              "win": 8,
+              "win": 9,
               "draw": 6,
-              "loss": 4,
-              "points": 30,
-              "diff": 13,
+              "loss": 3,
+              "points": 33,
+              "diff": 10,
               "pct": null,
               "gb": null,
               "zone": {
@@ -241,12 +241,12 @@ window.CLUTCH_STANDINGS = {
               "team": "에버턴",
               "abbr": "EVE",
               "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-              "played": 18,
+              "played": 19,
               "win": 4,
               "draw": 7,
-              "loss": 7,
+              "loss": 8,
               "points": 19,
-              "diff": -7,
+              "diff": -9,
               "pct": null,
               "gb": null,
               "zone": null
