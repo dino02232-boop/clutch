@@ -92,7 +92,7 @@
 
 window.CLUTCH_DATA = {
   version: 1,
-  updatedAt: "2027-01-02T10:27:11+09:00",
+  updatedAt: "2027-01-02T12:36:08+09:00",
 
   sports: [
     { id: "soccer", name: "축구", icon: "⚽" },
@@ -11352,7 +11352,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 인천계양체육관에서 열립니다.",
               "**순위표** — 대한항공(홈) 10승 6패·2위·승점 30, 삼성화재(원정) 9승 7패·4위·승점 26."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 08:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 12:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -11711,7 +11711,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 서울장충체육관에서 열립니다.",
               "**순위표** — GS칼텍스(홈) 11승 5패·2위·승점 33, SOOP(원정) 4승 12패·7위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 08:25 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 12:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2027-01-01 END */,
@@ -15382,7 +15382,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 수원체육관에서 열립니다.",
               "**순위표** — 한국전력(홈) 11승 4패·1위·승점 32, KB손해보험(원정) 4승 11패·7위·승점 12."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 10:26 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 12:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         },
         {
@@ -15684,7 +15684,7 @@ window.CLUTCH_DATA = {
               "**경기장** — 화성종합실내체육관에서 열립니다.",
               "**순위표** — IBK기업은행(홈) 9승 6패·3위·승점 28, 흥국생명(원정) 6승 9패·5위·승점 18."
             ],
-            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 10:26 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
+            "note": "일정·순위는 KOVO 공식 데이터 2027-01-02 12:35 기준입니다. 부상·결장·배당 정보는 이 소스에 없습니다."
           }
         }
         /* VOLLEY-AUTO 2027-01-02 END */,
@@ -18244,7 +18244,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-02T09:30:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Little Caesars Arena",
           "odds": {
             "provider": "DraftKings",
@@ -18310,68 +18310,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "5:47 - 2nd Quarter",
-            "awayScore": 36,
-            "homeScore": 52,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 104,
+            "homeScore": 119,
             "lines": {
               "away": [
                 "23",
-                "13"
+                "31",
+                "32",
+                "18"
               ],
               "home": [
                 "34",
-                "19"
+                "31",
+                "32",
+                "22"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Daniss Jenkins",
                 "team": "DET",
-                "min": "13",
-                "pts": 13,
-                "reb": "0",
-                "ast": "0"
-              },
-              {
-                "name": "Nikola Vucevic",
-                "team": "ORL",
-                "min": "13",
-                "pts": 11,
-                "reb": "3",
-                "ast": "1"
-              },
-              {
-                "name": "Ronald Holland II",
-                "team": "DET",
-                "min": "8",
-                "pts": 9,
+                "min": "34",
+                "pts": 25,
                 "reb": "2",
-                "ast": "3"
-              },
-              {
-                "name": "Kevin Huerter",
-                "team": "DET",
-                "min": "12",
-                "pts": 9,
-                "reb": "1",
-                "ast": "4"
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
               },
               {
                 "name": "Wendell Carter Jr.",
                 "team": "ORL",
-                "min": "12",
-                "pts": 8,
-                "reb": "1",
-                "ast": "1"
+                "min": "35",
+                "pts": 20,
+                "reb": "6",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png"
               },
               {
-                "name": "Jalen Duren",
+                "name": "Desmond Bane",
+                "team": "ORL",
+                "min": "31",
+                "pts": 20,
+                "reb": "7",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png"
+              },
+              {
+                "name": "Kevin Porter Jr.",
+                "team": "ORL",
+                "min": "29",
+                "pts": 20,
+                "reb": "2",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
+              },
+              {
+                "name": "Nikola Vucevic",
+                "team": "ORL",
+                "min": "27",
+                "pts": 15,
+                "reb": "6",
+                "ast": "4",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/6478.png"
+              },
+              {
+                "name": "Isaiah Joe",
                 "team": "DET",
-                "min": "10",
-                "pts": 7,
-                "reb": "5",
-                "ast": "1"
+                "min": "28",
+                "pts": 14,
+                "reb": "6",
+                "ast": "6",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png"
               }
             ]
           },
@@ -18625,7 +18636,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-02T09:30:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Scotiabank Arena",
           "odds": {
             "provider": "DraftKings",
@@ -18691,68 +18702,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "5:55 - 2nd Quarter",
-            "awayScore": 35,
-            "homeScore": 41,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 95,
+            "homeScore": 130,
             "lines": {
               "away": [
                 "29",
-                "6"
+                "18",
+                "25",
+                "23"
               ],
               "home": [
                 "33",
-                "8"
+                "27",
+                "28",
+                "42"
               ]
             },
+            "winner": "home",
             "top": [
               {
                 "name": "Collin Murray-Boyles",
                 "team": "TOR",
-                "min": "12",
-                "pts": 13,
-                "reb": "2",
-                "ast": "0"
+                "min": "29",
+                "pts": 28,
+                "reb": "5",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
               },
               {
-                "name": "Jalen Pickett",
+                "name": "Keaton Wagler",
                 "team": "LAC",
-                "min": "9",
-                "pts": 11,
-                "reb": "0",
-                "ast": "0"
-              },
-              {
-                "name": "Jamison Battle",
-                "team": "TOR",
-                "min": "11",
-                "pts": 9,
-                "reb": "3",
-                "ast": "1"
-              },
-              {
-                "name": "Aaron Gordon",
-                "team": "LAC",
-                "min": "9",
-                "pts": 8,
-                "reb": "7",
-                "ast": "1"
+                "min": "30",
+                "pts": 27,
+                "reb": "4",
+                "ast": "2",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5254165.png"
               },
               {
                 "name": "RJ Barrett",
                 "team": "TOR",
-                "min": "11",
-                "pts": 6,
-                "reb": "2",
-                "ast": "2"
+                "min": "26",
+                "pts": 25,
+                "reb": "5",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
               },
               {
                 "name": "Immanuel Quickley",
                 "team": "TOR",
+                "min": "29",
+                "pts": 19,
+                "reb": "3",
+                "ast": "8",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+              },
+              {
+                "name": "Ja'Kobe Walter",
+                "team": "TOR",
+                "min": "32",
+                "pts": 18,
+                "reb": "4",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4684272.png"
+              },
+              {
+                "name": "Jalen Pickett",
+                "team": "LAC",
                 "min": "12",
-                "pts": 6,
-                "reb": "1",
-                "ast": "3"
+                "pts": 11,
+                "reb": "0",
+                "ast": "0",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4398390.png"
               }
             ]
           },
@@ -19003,7 +19025,7 @@ window.CLUTCH_DATA = {
           "league": "NBA",
           "source": "espn",
           "start": "2027-01-02T10:00:00+09:00",
-          "status": "live",
+          "status": "final",
           "venue": "Fiserv Forum",
           "odds": {
             "provider": "DraftKings",
@@ -19069,66 +19091,79 @@ window.CLUTCH_DATA = {
             }
           ],
           "result": {
-            "state": "live",
-            "detail": "5:05 - 1st Quarter",
-            "awayScore": 11,
-            "homeScore": 14,
+            "state": "final",
+            "detail": "Final",
+            "awayScore": 113,
+            "homeScore": 101,
             "lines": {
               "away": [
-                "11"
+                "29",
+                "24",
+                "30",
+                "30"
               ],
               "home": [
-                "14"
+                "19",
+                "32",
+                "29",
+                "21"
               ]
             },
+            "winner": "away",
             "top": [
               {
-                "name": "Joel Embiid",
-                "team": "PHI",
-                "min": "7",
-                "pts": 7,
-                "reb": "3",
-                "ast": "0"
-              },
-              {
-                "name": "Nate Ament",
+                "name": "Tyler Herro",
                 "team": "MIL",
-                "min": "7",
-                "pts": 5,
-                "reb": "1",
-                "ast": "0"
-              },
-              {
-                "name": "Kel'el Ware",
-                "team": "MIL",
-                "min": "7",
-                "pts": 4,
+                "min": "37",
+                "pts": 35,
                 "reb": "4",
-                "ast": "0"
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4395725.png"
               },
               {
                 "name": "Jaylen Brown",
                 "team": "PHI",
-                "min": "7",
-                "pts": 3,
-                "reb": "0",
-                "ast": "0"
+                "min": "39",
+                "pts": 30,
+                "reb": "4",
+                "ast": "3",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png"
+              },
+              {
+                "name": "Tyrese Maxey",
+                "team": "PHI",
+                "min": "35",
+                "pts": 28,
+                "reb": "4",
+                "ast": "5",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
+              },
+              {
+                "name": "Joel Embiid",
+                "team": "PHI",
+                "min": "34",
+                "pts": 26,
+                "reb": "8",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
               },
               {
                 "name": "LeBron James",
                 "team": "PHI",
-                "min": "7",
-                "pts": 2,
-                "reb": "4",
-                "ast": "1"
+                "min": "37",
+                "pts": 17,
+                "reb": "11",
+                "ast": "11",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
               },
               {
-                "name": "Tyler Herro",
+                "name": "Kel'el Ware",
                 "team": "MIL",
-                "min": "7",
-                "pts": 2,
-                "reb": "1",
-                "ast": "1"
+                "min": "29",
+                "pts": 17,
+                "reb": "11",
+                "ast": "1",
+                "photo": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
               }
             ]
           },
