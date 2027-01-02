@@ -4,10 +4,10 @@
    팀 순위 · 개인 순위를 ESPN 공개 API 에서 받아 그대로 넣습니다.
    손으로 고치지 말고 생성기를 다시 돌리세요(값을 지어내지 않습니다).
      python3 tools/fetch_standings.py
-   생성 시각(기준): 2027-01-02T12:36:08+09:00
+   생성 시각(기준): 2027-01-02T20:01:53+09:00
    ============================================================= */
 window.CLUTCH_STANDINGS = {
-  "updated": "2027-01-02T12:36:08+09:00",
+  "updated": "2027-01-02T20:01:53+09:00",
   "source": "ESPN",
   "leagues": [
     {
@@ -376,22 +376,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 2,
-              "name": "Harvey Barnes",
-              "id": "243386",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/243386.png",
-              "team": "뉴캐슬 유나이티드",
-              "teamAbbr": "NEW",
-              "value": 10.0,
-              "display": "10골",
-              "played": 18
-            },
-            {
-              "rank": 3,
               "name": "Dominic Calvert-Lewin",
               "id": "197717",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/197717.png",
               "team": "리즈 유나이티드",
               "teamAbbr": "LEE",
+              "value": 11.0,
+              "display": "11골",
+              "played": 19
+            },
+            {
+              "rank": 3,
+              "name": "Harvey Barnes",
+              "id": "243386",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/243386.png",
+              "team": "뉴캐슬 유나이티드",
+              "teamAbbr": "NEW",
               "value": 10.0,
               "display": "10골",
               "played": 18
@@ -442,22 +442,22 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 8,
-              "name": "Morgan Rogers",
-              "id": "265653",
-              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265653.png",
-              "team": "첼시",
-              "teamAbbr": "CHE",
-              "value": 7.0,
-              "display": "7골",
-              "played": 18
-            },
-            {
-              "rank": 9,
               "name": "Thierno Barry",
               "id": "301166",
               "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/301166.png",
               "team": "에버턴",
               "teamAbbr": "EVE",
+              "value": 7.0,
+              "display": "7골",
+              "played": 19
+            },
+            {
+              "rank": 9,
+              "name": "Morgan Rogers",
+              "id": "265653",
+              "photo": "https://a.espncdn.com/i/headshots/soccer/players/full/265653.png",
+              "team": "첼시",
+              "teamAbbr": "CHE",
               "value": 7.0,
               "display": "7골",
               "played": 18
@@ -5558,13 +5558,13 @@ window.CLUTCH_STANDINGS = {
               "team": "보스턴 셀틱스",
               "abbr": "BOS",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
-              "played": 33,
-              "win": 25,
+              "played": 34,
+              "win": 26,
               "draw": null,
               "loss": 8,
               "points": null,
-              "diff": 348,
-              "pct": ".758",
+              "diff": 362,
+              "pct": ".765",
               "gb": "-",
               "zone": null
             },
@@ -5580,7 +5580,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 10,
               "pct": ".657",
-              "gb": "3",
+              "gb": "3.5",
               "zone": null
             },
             {
@@ -5595,7 +5595,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 137,
               "pct": ".618",
-              "gb": "4.5",
+              "gb": "5",
               "zone": null
             },
             {
@@ -5610,7 +5610,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 59,
               "pct": ".606",
-              "gb": "5",
+              "gb": "5.5",
               "zone": null
             },
             {
@@ -5625,7 +5625,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -21,
               "pct": ".588",
-              "gb": "5.5",
+              "gb": "6",
               "zone": null
             },
             {
@@ -5640,7 +5640,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 28,
               "pct": ".529",
-              "gb": "7.5",
+              "gb": "8",
               "zone": null
             },
             {
@@ -5655,7 +5655,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 50,
               "pct": ".500",
-              "gb": "8.5",
+              "gb": "9",
               "zone": null
             },
             {
@@ -5670,7 +5670,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -30,
               "pct": ".471",
-              "gb": "9.5",
+              "gb": "10",
               "zone": null
             },
             {
@@ -5685,7 +5685,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": 18,
               "pct": ".441",
-              "gb": "10.5",
+              "gb": "11",
               "zone": null
             },
             {
@@ -5700,7 +5700,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -10,
               "pct": ".441",
-              "gb": "10.5",
+              "gb": "11",
               "zone": null
             },
             {
@@ -5715,7 +5715,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -101,
               "pct": ".424",
-              "gb": "11",
+              "gb": "11.5",
               "zone": null
             },
             {
@@ -5730,7 +5730,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -115,
               "pct": ".394",
-              "gb": "12",
+              "gb": "12.5",
               "zone": null
             },
             {
@@ -5745,7 +5745,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -126,
               "pct": ".382",
-              "gb": "12.5",
+              "gb": "13",
               "zone": null
             },
             {
@@ -5760,7 +5760,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -232,
               "pct": ".343",
-              "gb": "14",
+              "gb": "14.5",
               "zone": null
             },
             {
@@ -5775,7 +5775,7 @@ window.CLUTCH_STANDINGS = {
               "points": null,
               "diff": -404,
               "pct": ".139",
-              "gb": "21.5",
+              "gb": "22",
               "zone": null
             }
           ]
@@ -5815,32 +5815,32 @@ window.CLUTCH_STANDINGS = {
             },
             {
               "rank": 3,
-              "team": "휴스턴 로키츠",
-              "abbr": "HOU",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
-              "played": 33,
-              "win": 22,
+              "team": "댈러스 매버릭스",
+              "abbr": "DAL",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+              "played": 32,
+              "win": 21,
               "draw": null,
               "loss": 11,
               "points": null,
-              "diff": 240,
-              "pct": ".667",
-              "gb": "7",
+              "diff": 106,
+              "pct": ".656",
+              "gb": "7.5",
               "zone": null
             },
             {
               "rank": 4,
-              "team": "댈러스 매버릭스",
-              "abbr": "DAL",
-              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-              "played": 31,
-              "win": 20,
+              "team": "휴스턴 로키츠",
+              "abbr": "HOU",
+              "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+              "played": 34,
+              "win": 22,
               "draw": null,
-              "loss": 11,
+              "loss": 12,
               "points": null,
-              "diff": 96,
-              "pct": ".645",
-              "gb": "8",
+              "diff": 230,
+              "pct": ".647",
+              "gb": "7.5",
               "zone": null
             },
             {
@@ -5953,14 +5953,14 @@ window.CLUTCH_STANDINGS = {
               "team": "유타 재즈",
               "abbr": "UTAH",
               "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-              "played": 34,
+              "played": 35,
               "win": 9,
               "draw": null,
-              "loss": 25,
+              "loss": 26,
               "points": null,
-              "diff": -188,
-              "pct": ".265",
-              "gb": "20.5",
+              "diff": -202,
+              "pct": ".257",
+              "gb": "21",
               "zone": null
             },
             {
@@ -6714,15 +6714,15 @@ window.CLUTCH_STANDINGS = {
               "team": "한국전력",
               "abbr": "KEP",
               "logo": "https://cdn.kovo.co.kr/emblems/vixtorm.svg",
-              "played": 15,
-              "win": 11,
+              "played": 16,
+              "win": 12,
               "draw": null,
               "loss": 4,
               "diff": null,
-              "points": 32,
+              "points": 35,
               "pct": null,
               "gb": null,
-              "sets": "38-22",
+              "sets": "41-23",
               "zone": null
             },
             {
@@ -6810,15 +6810,15 @@ window.CLUTCH_STANDINGS = {
               "team": "KB손해보험",
               "abbr": "KB",
               "logo": "https://cdn.kovo.co.kr/emblems/stars.svg",
-              "played": 15,
+              "played": 16,
               "win": 4,
               "draw": null,
-              "loss": 11,
+              "loss": 12,
               "diff": null,
               "points": 12,
               "pct": null,
               "gb": null,
-              "sets": "23-37",
+              "sets": "24-40",
               "zone": null
             }
           ]
@@ -6863,19 +6863,35 @@ window.CLUTCH_STANDINGS = {
               "team": "IBK기업은행",
               "abbr": "IBK",
               "logo": "https://cdn.kovo.co.kr/emblems/altos.svg",
-              "played": 15,
+              "played": 16,
               "win": 9,
               "draw": null,
-              "loss": 6,
+              "loss": 7,
               "diff": null,
               "points": 28,
               "pct": null,
               "gb": null,
-              "sets": "32-23",
+              "sets": "33-26",
               "zone": null
             },
             {
               "rank": 4,
+              "team": "흥국생명",
+              "abbr": "HUN",
+              "logo": "https://cdn.kovo.co.kr/emblems/pinkspiders.svg",
+              "played": 16,
+              "win": 7,
+              "draw": null,
+              "loss": 9,
+              "diff": null,
+              "points": 21,
+              "pct": null,
+              "gb": null,
+              "sets": "27-32",
+              "zone": null
+            },
+            {
+              "rank": 5,
               "team": "현대건설",
               "abbr": "HDC",
               "logo": "https://cdn.kovo.co.kr/emblems/hillstate.svg",
@@ -6888,22 +6904,6 @@ window.CLUTCH_STANDINGS = {
               "pct": null,
               "gb": null,
               "sets": "25-30",
-              "zone": null
-            },
-            {
-              "rank": 5,
-              "team": "흥국생명",
-              "abbr": "HUN",
-              "logo": "https://cdn.kovo.co.kr/emblems/pinkspiders.svg",
-              "played": 15,
-              "win": 6,
-              "draw": null,
-              "loss": 9,
-              "diff": null,
-              "points": 18,
-              "pct": null,
-              "gb": null,
-              "sets": "24-31",
               "zone": null
             },
             {
